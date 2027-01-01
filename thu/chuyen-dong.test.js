@@ -28,3 +28,6 @@ test('lỗi cố ý: bỏ phần nhường tay thì đèn cắt vào cẳng tay,
 
 // phép đo tổng qa/chuyen-dong.mjs: phim thật đạt, bốn lỗi gài đều bị bắt
 test('qa/chuyen-dong: KD00, TX01 đạt mọi ngưỡng; gài trượt chân, tuột tay, nhảy khớp, đèn cắt tay đều bị bắt', async () => { for (const ma of ['KD00', 'TX01']) { const k = doChuyenDong((await bienDich(path.join(G, ma))).film); assert.ok(k.dat, ma + ': ' + JSON.stringify(k.viPham.slice(0, 3))); } const f = (await bienDich(path.join(G, 'KD00'))).film; for (const [loi, loai] of [['truot', 'truot'], ['tuot', 'lechNam'], ['nhay', 'nhay'], ['den', 'denCatTay']]) assert.ok(doChuyenDong(f, { loi }).viPham.some(v => v.loai === loai), 'không bắt được lỗi ' + loi); });
+
+// hông nhấp nhô khi đi: bước nhanh không được tụt như ngồi xổm (bản trước tụt 13 cm ở JP01 giây 11)
+test('JP01, US01: hông nhấp nhô khi đi thường không quá 7 cm trong mỗi 0,7 giây', async () => { for (const [ma, nv, a, b] of [['JP01', 'YUKI', 10, 13.4], ['JP01', 'YUKI', 22.4, 26], ['US01', 'MIA', 2, 4.6]]) { const n = (await bienDich(path.join(G, ma))).CS.C1.nguoi[nv]; let m = 0; for (let t = a; t < b - .7; t += .1) { const Y = day(t, t + .7, 1 / 24).map(u => n.luc(u).J.hong.y); m = Math.max(m, Math.max(...Y) - Math.min(...Y)); } duoi(m, .07, `${ma} từ ${a} s`); } });

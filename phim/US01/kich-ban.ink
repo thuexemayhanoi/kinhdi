@@ -39,7 +39,7 @@ MIA (t=13.0 net=longo): There's nothing in here.
 @di MIA -1.10,-.06 t=18.4 kieu=cham yaw=190
 @nhin MIA cuaKho.tay t=18.9
 @tay MIA R cuaKho.tay t=19.25 den=27.0 vao=.6 ra=.55
-@di MIA -1.10,.60 t=20.35 kieu=lui yaw=184 den=21.75
+@di MIA -1.10,.60 t=20.05 kieu=lui yaw=184 den=21.45
 @keo cuaKho.goc 19.95:80 21.45:0:mem
 @soi MIA cuaKho.matTruoc t=20.4 dai=.8
 // giữ cửa, nghe; tưởng đã yên
