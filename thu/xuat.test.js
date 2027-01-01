@@ -1,0 +1,7 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { chamDiem, srt, MUC } from '../cong-cu/xuat.mjs'; import { canCua } from '../dong-co/bien-dich.js';
+const du = so => Object.fromEntries(MUC.map(m => [m, { so, canCu: 'giây 3: …' }]));
+test('điểm của bản phim khác không được mang sang', () => { const r = chamDiem({ ban: 'cu', xem: 'đã xem', nghe: 'đã nghe', diem: du(9) }, 'moi'); assert.equal(r.dat, false); assert.equal(r.xem, 'CHƯA XEM'); assert.equal(r.nghe, 'CHƯA NGHE'); assert.equal(r.thieu.length, 5); });
+test('thiếu căn cứ thì coi như chưa chấm', () => { const d = du(8); d.amThanh = { so: 8 }; assert.deepEqual(chamDiem({ ban: 'a', diem: d }, 'a').thieu, ['amThanh']); });
+test('một mục dưới 7 là không đạt, không lấy trung bình', () => { const d = du(9); d.anhSang.so = 6.9; assert.equal(chamDiem({ ban: 'a', diem: d }, 'a').dat, false); assert.equal(chamDiem({ ban: 'a', diem: du(7) }, 'a').dat, true); });
+test('SRT theo giờ phim, không vượt quá cuối phim', () => { const s = srt({ dai: 15, thoai: [{ tPhim: 13.5, dai: 2, chu: 'There is nothing in here.' }] }); assert.match(s, /^1\n00:00:13,500 --> 00:00:15,000\n/); });
+test('cửa mở rộng dần thì tiếng bớt bị chắn; cửa lạ phải báo lỗi', () => { const S = { VAT: { c: 1 }, trangThaiVat: (i, t) => ({ goc: t }) }; assert.equal(canCua(S, 'c', 0), 1); assert.ok(canCua(S, 'c', 10) > canCua(S, 'c', 30)); assert.equal(canCua(S, 'c', 80), 0); assert.throws(() => canCua(S, 'x', 0), /không có cửa/); });
