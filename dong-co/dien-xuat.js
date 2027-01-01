@@ -302,6 +302,7 @@ export class DienXuat {
   diemThan(ten, s) { const J = s.J, X = this.X, k = X.k, vo = X.v, v = p => [p.x, p.y, p.z], b = ten.slice(-1), d = b === 'L' ? 1 : -1, DAY = .012, da = (goc, Q, p, n, ngon = 'voi', chuc = 0) => ({ p: v(V(...p).multiplyScalar(k).applyQuaternion(Q).add(goc)), phap: v(V(...n).normalize().applyQuaternion(Q)), truc: v(V(0, 1, 0).applyQuaternion(Q)), ngon, ...(chuc ? { chuc } : {}) });
     switch (ten) {
       case 'vaiL': case 'vaiR': return da(J['vai' + b], J.Qc, [d * .004, .050 * vo.tay ** .5, .004], [d * .42, 1, .10], 'voi', .42);
+      case 'miengL': case 'miengR': return da(J.dau, J.Qd, [d * .006, .072, .112], [d * .10, -.05, 1], v(V(-d * .80, .60, 0).normalize().applyQuaternion(J.Qd)));   // tay của chính mình che miệng: L/R là bàn tay nào
       case 'gayL': case 'gayR': return da(J.nguc, J.Qc, [d * .105, .286 + .012 * vo.tay, -.012], [d * .30, 1, -.05], v(V(d * .62, -.10, .62).normalize().applyQuaternion(J.Qc)));   // cầu vai, nơi cánh tay người được dìu vắt qua
       case 'suonL': case 'suonR': return da(J.nguc, J.Qc, [d * (vo.nguc[0] * .86 + DAY), -.03, -vo.nguc[1] * .72 - DAY], [d * .62, 0, -.78], v(V(-d * .78, -.10, -.62).normalize().applyQuaternion(J.Qc)));   // mạn sườn sau: chỗ bàn tay vòng qua khi ôm
       case 'lungL': case 'lungR': return da(J.nguc, J.Qc, [d * .075, .10, -vo.nguc[1] - DAY], [0, .05, -1], v(V(-d * .92, -.16, -.1).normalize().applyQuaternion(J.Qc)));

@@ -12,7 +12,7 @@
 @di MIA .42,.58 t=.1 kieu=cham yaw=180
 @nhin MIA guong1.mat t=1.2
 // chạm tay lên mặt kính: tay trong gương tới sau
-@tay MIA R .36,1.40,.035 t=6.2 den=8.8 kieu=mo vao=.9 ra=.7
+@tay MIA R .36,1.40,.035 t=6.2 den=8.8 kieu=mo vao=.9 ra=.7 nghieng=-40
 @am tay-cham t=7.1 tai=guong1.mat vol=-6
 @net MIA nghi t=7.9 k=.6
 // tiếng sàn phía sau lưng; cô nhìn qua gương ra sau mình

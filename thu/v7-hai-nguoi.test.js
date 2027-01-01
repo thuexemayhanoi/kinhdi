@@ -1,7 +1,7 @@
 // Hai người và vật: không phụ thuộc thứ tự dựng, trao tay liên tục, tay gặp nhau, buông tay hạ tự nhiên. Mỗi phép đo có một ca gài lỗi.
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { bienDich } from '../dong-co/bien-dich.js'; import { CanhSong } from '../dong-co/canh-song.js'; import { doNhom } from '../qa/v7/hai-nguoi.mjs'; import { doChuyenDong } from '../qa/chuyen-dong.mjs';
-const P = {}; for (const m of ['V706', 'V710', 'V711', 'V713', 'JP01']) P[m] = await bienDich('phim/' + m);
+const P = {}; for (const m of ['V706', 'V710', 'V711', 'V713', 'V718', 'JP01', 'US02']) P[m] = await bienDich('phim/' + m);
 const dung = (film, tv) => Object.fromEntries(Object.keys(film.canh).map(m => [m, new CanhSong(film, m, tv)])), loi = (film, tv) => Object.values(doNhom(film, dung(film, tv))).flatMap(r => r.loi.map(l => l.loai));
 const KHOP = ['hong', 'nguc', 'dau', 'khuyuL', 'khuyuR', 'co_tayL', 'co_tayR', 'goiL', 'goiR'], chup = (S, k, t) => { const L = S.nguoi[k].luc(t); return [...KHOP.flatMap(j => L.J[j].toArray()), ...L.J.Qtay.L.toArray(), ...L.J.Qtay.R.toArray(), ...L.nhin]; };
 
@@ -9,7 +9,7 @@ test('hỏi người nào trước, tua xuôi hay ngược đều ra cùng một
   for (const m of ['V710', 'V711']) { const { film, tv } = P[m]; for (const ma of Object.keys(film.canh)) { const A = new CanhSong(film, ma, tv), B = new CanhSong(film, ma, tv), T = []; for (let t = .05; t < film.canh[ma].dai; t += .31) T.push(t); const x = {}, K = Object.keys(A.nguoi), vat = Object.keys(film.canh[ma].vat); for (const t of T) { for (const k of K) x[k + t] = chup(A, k, t); for (const v of vat) x[v + t] = A.khungVat(v, t).p.toArray(); }
     for (const t of T.reverse()) { for (const v of vat) assert.deepEqual(B.khungVat(v, t).p.toArray(), x[v + t], `${m} ${ma} ${v} ${t}`); for (const k of [...K].reverse()) assert.deepEqual(chup(B, k, t), x[k + t], `${m} ${ma} ${k} ${t}`); } } } });
 test('phim thử sạch lỗi: không xuyên nhau, tay gặp tay, vật không nhảy, tay buông không treo', () => { for (const m in P) assert.deepEqual(loi(P[m].film, P[m].tv), [], m); });
-test('ràng buộc hai người không làm hỏng bước chân, khớp, điểm nắm', () => { for (const m of ['V706', 'V710', 'V711']) { const k = doChuyenDong(P[m].film, { tv: P[m].tv }); assert.deepEqual(k.viPham, [], m); assert.ok(k.lechThuTu < 1e-9); } });
+test('ràng buộc hai người không làm hỏng bước chân, khớp, điểm nắm', () => { for (const m of ['V706', 'V710', 'V711', 'V718']) { const k = doChuyenDong(P[m].film, { tv: P[m].tv }); assert.deepEqual(k.viPham, [], m); assert.ok(k.lechThuTu < 1e-9); } });
 test('một vật mỗi lúc một chủ; đổi chủ khi hai tay cùng chạm', () => { const { film, tv } = P.V711, S = new CanhSong(film, 'C2', tv), c = film.canh.C2.nguoi.MAI.cam[0]; assert.equal(S.khungVat('den1', c.t - .05).ai, 'NAM'); assert.equal(S.khungVat('den1', c.t + .4).ai, 'MAI'); for (let t = 0; t < 5; t += .05) assert.equal(['NAM', 'MAI'].filter(k => S.nguoi[k].vatCam('R', t) === 'den1').length, 1, `giây ${t}`); });
 test('GÀI LỖI: đổi chủ tức thời, không có chỗ hẹn → bắt vật nhảy', () => { const f = structuredClone(P.V711.film), C = f.canh.C2; for (const n of Object.values(C.nguoi)) n.tay = []; C.nguoi.MAI.cam[0].dai = 0; assert.ok(loi(f, P.V711.tv).some(l => l === 'vatNhay' || l === 'traoHut')); });
 test('GÀI LỖI: hai người đứng lồng vào nhau → bắt xuyên thân', () => { const f = structuredClone(P.V711.film), C = f.canh.C2; C.nguoi.MAI.dat[0] = -.42; assert.ok(loi(f, P.V711.tv).includes('xuyenThan')); });

@@ -40,6 +40,21 @@
    "phim": "V713",
    "giay": 10.4,
    "thay": "chạy thật, ngoái đầu rồi chạy tiếp; kẻ đuổi chạy sau"
+  },
+  {
+   "phim": "V718",
+   "giay": 3.6,
+   "thay": "trốn sau mép tường bịt miệng, kẻ tìm đứng ngay ngoài cửa nhìn vào"
+  },
+  {
+   "phim": "V718",
+   "giay": 10.4,
+   "thay": "đi ngược chiều trong hành lang hẹp: nghiêng vai nhường, liếc nhau rồi đi tiếp"
+  },
+  {
+   "phim": "V718",
+   "giay": 17.5,
+   "thay": "thấy thực thể: khựng, nín thở, lùi từng bước không quay lưng"
   }
  ],
  "con": [
@@ -52,11 +67,6 @@
    "phim": "V711",
    "giay": 17,
    "loi": "đỡ dậy từ sàn sau khi ngã chưa có phim thử, chờ lớp toàn thân"
-  },
-  {
-   "phim": "V710",
-   "giay": 0,
-   "loi": "trốn–tìm, tránh nhau ở lối hẹp, đối mặt thực thể chưa có phim thử"
   }
  ]
 }

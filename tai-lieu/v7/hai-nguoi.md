@@ -22,6 +22,8 @@ Mỗi tầng hỏi lồng nhau có bộ xương riêng nên không ghi đè kh�
 | `@doday A B` | B đang `@ngoi`: tự đứng lên khi bị kéo |
 | `@trao A B vat` | đổi chủ lúc t+1,25 khi hai tay cùng chạm; B nắm khúc dưới, lệch `lech` mét |
 | `@om A B den=` | đứng cách nhau 0,36–0,4 m, mặt đối mặt |
+| `@chemieng A den= [tay=R]` | bịt miệng mình; tay bám miệng thật nên đầu quay vẫn đúng. Dùng thay DT023/DT024 khi thân vặn |
+| `@tranhduong A B t=` | viết sau `@di` của cả hai; tự tìm lúc sát nhau nhất, nghiêng vai nhường |
 | `@day A B xa=.55` | B ngửa ra rồi mới lùi |
 
 `@tay … buong=giu`: giữ tay trên cao sau khi nhả. Mặc định, động tác bắt đầu trong 0,15 s quanh lúc nhả chỉ tác động lên thân, còn tay vừa nhả thì rơi về cạnh người và đong đưa tắt dần; nhả khỏi mặt nằm ngang thì nhấc lên rồi mới rút.
@@ -32,11 +34,9 @@ Mỗi tầng hỏi lồng nhau có bộ xương riêng nên không ghi đè kh�
 ## Trạng thái
 - **08 bàn tay, 7,5**: JP01 20,4–22 s hết treo tay, hết ngửa cổ tay; V706 nắm, vặn, khép, buông núm và lưng ghế.
 - **09 đồ vật, 7,5**: V711 trao đèn ở giây phim 6,4–8,4, vật không nhảy (0,03 cm), hai lòng bàn tay cách trục vật tối đa 1,2 cm.
-- **15 hai người, HOLD**: phần đã xem đạt (gọi và quay lại, đối thoại, chạm vai, ôm, kéo, dìu, đỡ dậy từ ghế, chộp vai, đẩy ra, rượt đuổi). Xuyên thân lớn nhất 2,3 cm (ngưỡng 2,5).
+- **15 hai người, HOLD**: phần đã xem đạt (gọi và quay lại, đối thoại, chạm vai, ôm, kéo, dìu, đỡ dậy từ ghế, chộp vai, đẩy ra, rượt đuổi, trốn–tìm, nhường đường, đối mặt thực thể trong V718). Xuyên thân lớn nhất 2,3 cm (ngưỡng 2,5).
 
 ## Checkpoint: còn lại
 1. V713 đã dùng bộ chạy `hoang`, `chay` của phiên A. Còn 1–3 khung lúc chuyển từ chạy sang dừng (giây 10,4–11,6) hai chân rời sàn 1,6 cm.
 2. Đỡ dậy từ sàn sau khi ngã: chờ lớp toan-than của phiên B. `@doday` hiện chỉ tự cho đứng khi B đang `@ngoi`.
-3. Trốn–tìm, hai người tránh nhau ở lối hẹp, người đối mặt thực thể: chưa có phim thử.
-4. V710 4,4–9,3 s: chấm nhiễu ở cổ áo sơ mi NG03 khi nhìn từ sau (phần F). V713 8,2 s: đuôi ngựa vắt qua mặt khi quay nhanh (phần F).
-5. US02 6,6–9,2 s cổ tay phải quá tầm: có từ trước V7, chưa sửa.
+3. V710 4,4–9,3 s: chấm nhiễu ở cổ áo sơ mi NG03 khi nhìn từ sau (phần F). V713 8,2 s: đuôi ngựa vắt qua mặt khi quay nhanh (phần F).

@@ -30,13 +30,17 @@
    "phim": "V701",
    "giay": 1.6,
    "thay": "tay vung khi đi: ngón cái ra trước, lòng vào đùi, ngón co tăng dần"
-  }
- ],
- "con": [
+  },
   {
    "phim": "US02",
-   "giay": 6.6,
-   "loi": "cổ tay phải quá tầm khi áp kính, có từ trước V7"
+   "giay": 7.3,
+   "thay": "áp tay lên gương, ngón chếch lên, cổ tay 55°"
+  },
+  {
+   "phim": "V718",
+   "giay": 4,
+   "thay": "bịt miệng, bàn tay nằm đúng trên miệng khi đầu quay ngang"
   }
- ]
+ ],
+ "con": []
 }
