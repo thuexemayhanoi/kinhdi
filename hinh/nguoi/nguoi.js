@@ -1,6 +1,7 @@
 // NGƯỜI: ghép đầu, tóc, bàn tay, quần áo lên bộ xương. Giao diện giữ nguyên: new Nguoi(S, hoSo, id); dung(dx, t, tDau) → trạng thái; xoa().
 import { THREE, V, cl, lerp, ss, nhieu } from '../nen.js';
 import { KhungDa, X, DANG_TAY, phangDang } from './khung-da.js';
+import { doAp } from './ap-mat.js';
 import { lucNgon, tronNgon, DON } from './ngon.js';
 import { Phom, lamAo, lamQuan, lamChan, lamKhan } from './than.js';
 import { hinhTay } from './tay.js';
@@ -43,7 +44,7 @@ export class Nguoi {
   datXuong(J, D, al = 1) { const M = this.K.tinh(J, D), q = this.gau; if (q.p) { const x = q.x0.clone().lerp(q.x, al), no = 1 + Math.min(.05, x.length() * 3); M[X.gau].multiply(this.mG.makeRotationY(lerp(q.g0, q.g, al))).scale(a3.set(no, 1, no)); const e = M[X.gau].elements; e[12] += x.x; e[13] += x.y; e[14] += x.z; } const g = this.dau.g; g.matrix.copy(M[X.dau]).multiply(this.tiLe); // cổ: phần dưới bám theo ngực, tính trong hệ đầu
     this.Mn0.copy(g.matrix).invert().multiply(M[X.nguc]).multiply(this.K.Mn[X.nguc]).multiply(this.K.M0[X.dau]).multiply(this.tiLe); }
   // dáng tay đích (28 số + độ lùi bàn tay): đang nắm vật có hình thì khép từng đốt theo vật, còn lại lấy bảng dáng
-  dangTay(dx, s, b, t) { const q = s.bam?.[b]; if (q?.hinh && q.kieu === 'nam' && q.w > .02) { if (q.w < .8) return [[...DON, 0], q.w * .5]; const cam = !!s.X?.nam?.[b]; let phap; const d = !cam && dx.tra ? dx.tra(q.dich, t) : null; if (d?.phap) phap = V(...d.phap).applyQuaternion(s.J.Qtay[b].clone().invert()).toArray(); const r = lucNgon({ ...q, phap }, b, this.K.k, { kt: this.K.kt, cam }); if (r) return [tronNgon(r, q.w), q.w]; } return [[...phangDang(DANG_TAY[s.P['k' + b]] || DANG_TAY.long), 0], 0]; }
+  dangTay(dx, s, b, t) { const q = s.bam?.[b]; if (q?.hinh && q.kieu === 'nam' && q.w > .02) { if (q.w < .8) return [[...DON, 0], q.w * .5]; const cam = !!s.X?.nam?.[b]; let phap; const d = !cam && dx.tra ? dx.tra(q.dich, t) : null; if (d?.phap) phap = V(...d.phap).applyQuaternion(s.J.Qtay[b].clone().invert()).toArray(); const r = lucNgon({ ...q, phap }, b, this.K.k, { kt: this.K.kt, cam }); if (r) return [tronNgon(r, q.w), q.w]; } if (s.omMat?.[b] > .4) return [[...doAp(s.J, this.K.X.hs, this.K.k, b, this.K.kt).D, 0], 0]; return [[...phangDang(DANG_TAY[s.P['k' + b]] || DANG_TAY.long), 0], 0]; }
   // một bước mô phỏng 1/60 s tại giờ t
   buoc(dx, t, dau) {
     const s = dx.luc(t), J = s.J, dt = 1 / 60; for (const b of ['L', 'R']) { const [D, w] = this.dangTay(dx, s, b, t), A = this.tay[b], k = dau ? 1 : 1 - Math.exp(-dt * (w ? lerp(10, 38, w) : s.P['k' + b] === 'nam' ? 15 : 9)); this.bamW ||= {}; this.bamW[b] = w; this.tay0[b] = [...A]; for (let i = 0; i < A.length; i++) A[i] += (D[i] - A[i]) * k; }

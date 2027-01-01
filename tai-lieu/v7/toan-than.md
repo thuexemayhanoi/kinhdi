@@ -31,6 +31,8 @@ Chấm trên commit `e48e90c`. Đã xem ảnh và dải khung, CHƯA NGHE.
 - `@tha` giữa không trung: vật rơi như trên. Chỗ nằm (`dat`) cách tay dưới 35 cm, hoặc vật có track `cho`, thì hiểu là đặt xuống như cũ.
 - Sàn có thềm, bậc: cả đoạn lấy độ cao chỗ người đáp xuống. Bò qua chỗ sàn đổi độ cao chưa làm, lúc dựng sẽ báo lỗi.
 
+- Tay áp lên đầu (`chemieng`, `nintho`, `bittai`, `omdau`, `DT023`, `@chemieng`): `hinh/nguoi/ap-mat.js` đặt lòng tay chạm mặt da thật của từng người rồi khép ngón ôm theo. Đổi chỗ áp thì sửa bảng `CHO` trong `dong-co/lop/san/tiep-xuc.js`; độ xa máy tự tính.
+
 ## Cách kiểm
 ```
 node qa/v7.mjs --phim V704,V705,V714
@@ -39,6 +41,7 @@ node --test thu/v7-toan-than.test.js
 - Trên sàn không có chân trụ, nên đo trượt của tay, gối, khuỷu, mũi chân (≤ 3 cm), lún (≤ 0,5 cm), độ hở, gia tốc rơi. Ngưỡng của đoạn đi giữ nguyên.
 - Góc xoay đùi trên sàn đọc từ cẳng chân vì công thức cũ vô nghĩa khi đùi gập ngang: trần 62°, lúc hông sát sàn 95°.
 - `qa/v7/khop-nhay.mjs` đưa nguyên kết quả `qa/chuyen-dong.mjs` (khớp nhảy trên 1 cm, khớp quá tầm, trượt chân) vào nhóm 01, 18, và 06 nếu phim có ngã. Lượt mặc định đo cả TG08.
+- `qa/v7/ap-mat.mjs` (nhóm 08, 14): khe lòng tay ≤ 1 cm, môi tới tay ≤ 1 cm, lún ≤ 0,5 cm, ngón hở ≤ 1,5 cm. Gài lỗi: `--loi ho|lun|ngon`.
 - Giật mình đo bằng hiệu hai lần dựng có và không có cú giật. Cú chạm vai nhẹ (k < 0,3) chỉ cần nhúc nhích.
 - Gài lỗi: `--loi truot|lun|noi|gay|saiHuong|yeu`, lỗi nào cũng bị bắt.
 

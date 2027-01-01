@@ -66,9 +66,9 @@ export class Xuong {
   }
   // trộn hai hướng bàn tay như cổ tay thật: hướng ngón nghiêng dần, còn góc sấp ngửa quanh cẳng tay là một số nằm trong tầm −100°…260°
   // nên không bao giờ đi vòng qua phía khớp không quay tới và không lật đột ngột như nội suy quaternion ở gần 180°
-  tronTay(s, A, B, t) {
+  tronTay(s, A, B, t, cat = 1.75) {
     const J = this.J, f = V().copy(J['co_tay' + s]).sub(J['khuyu' + s]).normalize(), c = V().copy(J['cuc' + s]); c.addScaledVector(f, -c.dot(f)).normalize(); const S = Qn(), L = s === 'L';
-    const tach = Q => { const Z = V(0, 0, 1).applyQuaternion(Q), x = V(1, 0, 0).applyQuaternion(Q), q = V().copy(c).applyQuaternion(S.setFromUnitVectors(f, Z)), y = V().crossVectors(Z, q); let g = Math.atan2(x.dot(y), x.dot(q)); if (L) g = Math.PI - g; g -= Math.floor((g + 1.75) / (2 * Math.PI)) * 2 * Math.PI; return [Z, g]; };
+    const tach = Q => { const Z = V(0, 0, 1).applyQuaternion(Q), x = V(1, 0, 0).applyQuaternion(Q), q = V().copy(c).applyQuaternion(S.setFromUnitVectors(f, Z)), y = V().crossVectors(Z, q); let g = Math.atan2(x.dot(y), x.dot(q)); if (L) g = Math.PI - g; g -= Math.floor((g + cat) / (2 * Math.PI)) * 2 * Math.PI; return [Z, g]; };
     const [Za, ga] = tach(A), [Zb, gb] = tach(B), Z = Za.lerp(Zb, t).normalize(); let g = lerp(ga, gb, t); if (L) g = Math.PI - g; const q = V().copy(c).applyQuaternion(S.setFromUnitVectors(f, Z)), y = V().crossVectors(Z, q), X = q.multiplyScalar(Math.cos(g)).addScaledVector(y, Math.sin(g));
     return J.Qtay[s].setFromRotationMatrix(M4.makeBasis(X, V().crossVectors(Z, X), Z));
   }
