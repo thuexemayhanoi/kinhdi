@@ -11,7 +11,7 @@ import { Dai, KENH, moRong, latKhoa, raThe, quay, RAD } from './san/kenh.js';
 import { THE, CHUYEN, TOI, duong, than } from './san/the-san.js';
 import { KIEU_BO, keHoach, vietBo } from './san/bo.js';
 import { layThe, tronThe, dungJ, giaiKenh, tachHong, tachE, v3 } from './san/giai.js';
-import { tiepXuc, apDau } from './san/tiep-xuc.js';
+import { tiepXuc, apDau, chonTayChe } from './san/tiep-xuc.js';
 import { PHAN_UNG, phanTruoc, giatHuong, giatHa, nguLucGiu } from './san/phan-ung.js';
 const TEN = 'toan-than', r4 = v => +v.toFixed(4), ghep = ([X, Z, Y], [x, z, y], k) => { const [a, b] = quay(x * k, z * k, Y * RAD); return [r4(X + a), r4(Z + b), r4(Y + y)]; };
 const caoNguoi = (cx, nv) => { const h = cx.tv?.nguoi?.[cx.film.vai[nv]?.nguoi] || {}; return (h.cao || (h.nu ? 1.64 : 1.76)) / 1.76; };
@@ -50,7 +50,7 @@ export const lenh = {
 // nhóm các đoạn liền nhau từ lúc rời thế đứng tới lúc đứng lại
 function nhomDoan(S) { const r = []; let g = null; for (const q of S || []) { if (!g) r.push(g = { ds: [], a: q.t, b: 1e9 }); g.ds.push(q); if (q.toi === 'dung') { g.b = q.t + q.dai; g = null; } } return r; }
 const RA = .34;   // giây trộn về thế đứng thường
-function chuanBi(dx) {
+function chuanBi(dx) { chonTayChe(dx);
   const S = dx.T.san, B = dx.bo[TEN] = { nhom: nhomDoan(S), than: than(dx.X.v) }; if (!S?.length) return; const k = dx.X.k;
   for (const g of B.nhom) { const KH = {}; g.KH = KH; g.ds.forEach((q, i) => { if (q.c === 'bo') KH[i] = keHoach(q.kieu, q.tu, q.den, k, { yaw: q.yaw, toc: q.nhip }); }); }
   // gốc người đi theo thân, để hướng nhìn, bóng và người khác hỏi chỗ đứng đều đúng

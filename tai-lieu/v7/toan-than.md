@@ -25,6 +25,8 @@ Chấm trên commit `e48e90c`. Đã xem ảnh và dải khung, CHƯA NGHE.
 - Hông rơi theo rơi tự do, tới sàn còn nguyên đà. Gối, khuỷu đã chống thì hông, vai nhường theo.
 - Giật mình: đầu trước, vai sau 0,03 s trở lên, hông sau nữa, cả người né ra xa nguồn. Có người đỡ thì phần tự chồm và tay chống gối nhả ra.
 
+- `DT023` (che miệng): tay áp theo đầu thật, tự dùng tay bên kia hướng nhìn. Nhìn thẳng mà xoay người giữa chừng thì tay còn hở miệng khoảng 8 cm.
+
 ## Cách kiểm
 ```
 node qa/v7.mjs --phim V704,V705,V714

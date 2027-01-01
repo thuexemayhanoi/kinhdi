@@ -12,7 +12,7 @@ DT015 | Cầm đèn, tay trái đưa tới cửa | cầm đèn | .90 | 0 thu R:d
 DT020 | Dừng khựng lắng nghe | nghe | 2.40 | 0 dung B:nhien ; .18 thu B:nhien vs.5 gat-2 @nhanh ; .9 thu B:nhien vs.35 nd6 qd6 @mem ; 2.4 thu B:nhien vs.3 nd7 qd8 @mem
 DT021 | Nghiêng tai về phía tiếng | nghe | 1.60 | 0 thu B:nhien ; .7 nep B:nhien ngh8 nd10 qd-14 ng5 @mem ; 1.6 nep B:nhien ngh9 nd11 qd-16 ng6 @mem
 DT022 | Áp tai vào cửa | nghe | 1.80 | 0 thu R:nhien L:dotim ng4 ; .9 nep R:nhien L:chuong ng10 ngh10 nd12 @mem ; 1.8 nep R:nhien L:chuong ng11 ngh11 nd13 @mem
-DT023 | Nín thở, tay che miệng | nghe | 2.00 | 0 dung B:nhien ; .55 thu R:bitmieng L:omvai vs.6 ng4 @mem ; 2 thu R:bitmieng L:omvai vs.5 ng5 @mem
+DT023 | Nín thở, tay che miệng | nghe | 2.00 | 0 dung B:nhien ; .55 thu R:bitmieng L:khunglai vs.6 ng4 @mem ; 2 thu R:bitmieng L:khunglai vs.5 ng5 @mem
 DT024 | Một tay che miệng | nghe | 1.60 | 0 dung B:nhien ; .5 thu L:bitmieng R:nhien vs.4 @mem ; 1.6 thu L:bitmieng R:nhien vs.35 @mem
 DT030 | Giật mình tại chỗ | sợ | 1.20 | 0 dung B:nhien ; .12 thu B:nghi vs1.2 gat-5 ng-5 @nhanh ; .5 thu B:ganmep vs.8 ng-3 @mem ; 1.2 thu B:ganmep vs.5 @mem
 DT031 | Giơ tay che người lùi | sợ | 1.40 | 0 dung B:nhien ; .16 thu B:thuchuong ng-9 gat-6 vs.9 @nhanh ; .7 thu B:thuchuong ng-8 vs.7 @ra ; 1.4 thu B:nemvai ng-6 vs.6 @mem
