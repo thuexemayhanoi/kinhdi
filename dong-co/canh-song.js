@@ -1,7 +1,7 @@
 // CẢNH SỐNG: trạng thái của một cảnh ở thời điểm t (người, đạo cụ, đèn, điểm gọi tên), không cần WebGL.
 // Bộ dựng hình, bộ biên dịch, máy quay và QA cùng đọc lớp này, nên chúng không thể nói khác nhau.
 import { THREE, V, cl, lerp, ss, nhieu, h1 } from '../hinh/nen.js';
-import { DienXuat } from './dien-xuat.js';
+import { DienXuat } from './dien-xuat.js'; import { omVat } from './lop/buoc-chan.js';
 import { DO_VAT } from '../do-vat/kho.js';
 import { BOI_CANH } from '../canh/kho.js';
 import { lucKhoa } from '../do-vat/tien-ich.js'; import { diemChung } from './lop/tuong-tac.js';
@@ -28,6 +28,7 @@ export class CanhSong {
     const v = this.VAT[id], d = lucKhoa(v.track.cho, t) || v.dat || [0, 0, 0, 0], nghi = () => ({ p: V(d[0], d[1], d[2]), q: new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), (d[3] || 0) * RAD).multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), (d[4] || 0) * RAD)) /* d[4]: đặt nằm nghiêng quanh trục x, độ */ }); if ((this.dangVat ||= new Set()).has(id)) return nghi();   // tay đang với tới vật mà vật đang hỏi tay: lấy chỗ vật nằm
     const m0 = this.goiTra.muc, m = m0 == null ? 2 : Math.max(0, m0 - 1);
     // trao tay: từ mốc nhận, vật chuyển chủ trong khi hai bàn tay cùng chạm; `lech` là chỗ nắm của người nhận dọc thân vật
+    for (const [k, n] of Object.entries(this.nguoi)) if (omVat(n, id, t)) { this.dangVat.add(id); try { const J = n.luc(t).J; return { p: V(0, -.12, .07).applyQuaternion(J.Qa).add(V().addVectors(J.co_tayL, J.co_tayR).multiplyScalar(.5)), q: J.Qa.clone(), ai: k, tay: 'LR' }; } finally { this.dangVat.delete(id); } }   // ôm hai tay: theo điểm giữa hai cổ tay
     for (const [k, n] of Object.entries(this.nguoi)) for (const c of n.cam) { if (c.vat !== id || !c.tu || t < c.t || n.cam.some(x => x.ben === c.ben && x.t > c.t && x.t <= t)) continue; if (m0 === 0) return nghi(); this.dangVat.add(id); try { const dai = c.dai ?? .3, B = this.vatTrongTay(n, c.ben, t, m, lerp(c.lech || 0, c.lechSau ?? c.lech ?? 0, ss(.5, 1.5, t - c.t))); /* nhận xong thì nhích tay về chỗ cầm quen */ if (t < c.t + dai) { const a = n.ma === c.tu.ai ? null : this.nguoi[c.tu.ai], u = ss(0, dai, t - c.t); if (a) { const A = this.vatTrongTay(a, c.tu.ben, t, m, c.tu.lech || 0); B.p.lerpVectors(A.p, B.p, u); B.q = A.q.slerp(B.q, u); } } return B; } finally { this.dangVat.delete(id); } }
     for (const [k, n] of Object.entries(this.nguoi)) for (const c of n.cam) { if (c.vat !== id || t < c.t) continue; const s = c.ben, het = n.cam.find(x => x.ben === s && x.t > c.t && x.vat !== id)?.t ?? 1e9, NOI = .18; if (t > het + NOI || (t >= het && Object.values(this.nguoi).some(x => x.cam.some(y => y.tu && y.vat === id && y.t <= t && y.t >= c.t && !(c.tu && c.t >= y.t))))) continue; if (m0 === 0 && this.goiTra.ai !== k) return nghi();
       this.dangVat.add(id); let K; try { K = this.vatTrongTay(n, s, t, m, c.lech || 0); } finally { this.dangVat.delete(id); }

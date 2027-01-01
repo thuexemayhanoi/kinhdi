@@ -6,9 +6,9 @@ Nhóm 02, 03, 04, 05, 18. Người chấm là tác nhân dựng phim, không ph�
 |---|---|---|
 | 02 Đi, rón rén | 7 | V701 cả phim; V717 0–8,6 s và cảnh C2, C3; KD00 0–4 s |
 | 03 Xoay, lùi | 7 | V702 0,5–4,5 s xoay 45/90/180°; 6–8,9 s lùi; KD00 9,4–11,7 s |
-| 04 Trọng lượng | 7 | V716 9–10,5 s bước qua gỗ; 13–16 s và 25–28 s cầu thang; V717 cảnh C3 xách nặng |
-| 05 Chạy | 7,5 | V703 0,9–3,8 s lấy đà, pha bay, hãm; 8–9,9 s chạy hoảng, ngoái đầu, rẽ |
-| 18 Chuyển tiếp | 7 | V703 3,1–4,2 s dừng còn đà; 12,9–15 s chống gối thở; V702 9–12 s đi có rẽ gắt |
+| 04 Trọng lượng | 7 | V716 9–10,5 s bước qua gỗ; 13–16 s và 25–28 s cầu thang; V717 cảnh C3 xách nặng; V719 cảnh C2 ôm thùng; V717 4–8,4 s khập khiễng |
+| 05 Chạy | 7,5 | V703 0,5–3,3 s lấy đà, pha bay, hãm; 5,9–8,2 s chạy hoảng, ngoái đầu; 9,3–12,3 s rẽ gắt; V719 0,4–2,9 s cầm đèn trong hành lang hẹp |
+| 18 Chuyển tiếp | 7 | V703 2,8–3,6 s dừng còn đà; 12,9–15 s chống gối thở; V702 9–12 s đi có rẽ gắt |
 
 ## Đổi gì trong đường mặc định (kịch bản cũ tự hưởng)
 - Gót chạm trước rồi bàn chân lăn xuống; gót nhấc vừa đủ để hông khỏi phải hạ, nên gối duỗi gần thẳng khi đi.
@@ -26,6 +26,7 @@ Nhóm 02, 03, 04, 05, 18. Người chấm là tác nhân dựng phim, không ph�
 @di … kieu=khap dau=L       chân đau là L
 @di … vuot=x,z,cao,dày      bước qua vật ở x,z
 @mang LAN nang=.9 ben=R t=0 den=7     ben: L, R, LR (ôm hai tay)
+@mang LAN vat=thung1 nang=.9 t=0      ôm đạo cụ trước ngực bằng hai tay, vật đi theo tay
 ```
 - `chay`, `hoang` có pha bay; tự lấy đà hai bước đầu, hãm hai bước cuối.
 - Bậc thềm, cầu thang: bối cảnh khai `san(x, z)` trả độ cao sàn (mẫu: `canh/BC04.js`), bộ lập bước tự đặt mỗi mặt bậc một bàn chân. Nên dùng `kieu=bac`.
@@ -47,8 +48,6 @@ Khớp nhảy lớn nhất giảm so với mốc: KD00 0,73 → 0,35 cm. Mọi p
 ## Lỗi còn lại
 | Phim, giây | Lỗi |
 |---|---|
-| V717 4–8,4 | HOLD riêng kiểu khập khiễng: nhịp lệch đọc được ở góc chéo, nhìn chính diện thân đổ còn nhẹ, chừng 6/10 |
-| V717 cảnh C1, V703 | bàn tay buông và bàn tay chạy xòe thẳng, chưa nắm hờ (phần của phiên E) |
-| V703 4–5 | đứng sau khi dừng chạy, lồng ngực thở chưa đủ mạnh (phần của phiên C) |
+| V703 3,3–4,1 | đứng sau khi dừng chạy, lồng ngực thở chưa đủ mạnh (phần của phiên C) |
 | V716 20–24 | đi trên chiếu nghỉ bằng bước ngắn `bac`, hơi dè dặt |
-| chưa có phim thử | chạy trong hành lang hẹp, chạy cầm đèn, ôm vật hai tay (`ben=LR`): mã có, CHƯA XEM |
+| V719 0–2 | hành lang tối, mặt người khó đọc; có chủ ý, đèn nằm trong tay nhân vật |

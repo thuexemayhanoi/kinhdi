@@ -1,5 +1,5 @@
 // BƯỚC CHÂN (phiên A): quỹ đạo bàn chân, quán tính thân, dáng thân và tay khi đi, chạy, xoay. DienXuat gọi ba hàm này khi tính chân và khi dựng tư thế.
-// Lệnh kịch bản: @mang LAN nang=.7 ben=R t= den=   đang xách hay ôm vật nặng (0 nhẹ … 1 rất nặng), ben = L, R hoặc LR (ôm hai tay)
+// Lệnh kịch bản: @mang LAN nang=.7 ben=R t= den=   đang xách hay ôm vật nặng (0 nhẹ … 1 rất nặng), ben = L, R hoặc LR (ôm hai tay); vat=thung1: ôm đạo cụ đó trước ngực (gốc ở đáy, rộng lấy từ ts.rong)
 import { V, PI, cl, lerp, ss, EASE } from '../../hinh/nen.js';
 const HZ = 60, goc = a => ((a + PI) % (2 * PI) + 2 * PI) % (2 * PI) - PI;
 
@@ -35,7 +35,7 @@ export function mangLuc(T, t) { const r = [0, 0, 0]; for (const q of T.mang || [
 
 // Dáng riêng của từng kiểu đi: cui = khom thân, vs = nhô vai, dau = rụt hay vươn cổ, L/R = tay không cầm gì đặt ở đâu [ra ngoài, cao, trước, độ theo]
 const DANG = {
-  ronren: { cui: .10, vs: .35, dau: -.05, L: [.17, -.36, .17, .85], R: [.15, -.34, .22, .85] },
+  ronren: { cui: .13, vs: .45, dau: .03, L: [.15, -.30, .24, .9], R: [.13, -.27, .28, .9] },
   so: { cui: .07, vs: .75, dau: -.02, L: [-.08, -.15, .215, .95], R: [-.07, -.30, .215, .95] },
   tham: { cui: .06, vs: .25, dau: -.03, L: [.02, -.16, .40, .9], R: [.12, -.36, .20, .7] },
   lui: { cui: .01, vs: .30, dau: 0, L: [.09, -.33, .18, .6], R: [.09, -.35, .16, .6] },
@@ -59,17 +59,20 @@ export function dangNguoi(dx, P, t, { tv, pha }) {
   // vai đi trước hông khi xoay
   const xo = goc(dx.lay(G.yaw, Math.min(dx.dai, t + .11)) - dx.lay(G.yaw, t)); P.sr[1] += cl(xo * .55, -.28, .28);
   const tron = L(G.ngoV), lac = L(G.daV), ngh = L(G.nghV); P.hr[0] += tron * (tron < 0 ? .30 : .35); P.sr[0] += tron * (tron < 0 ? .08 : .30) + lac; P.hd[0] += lac * .45; P.hr[2] -= ngh * .45; P.sr[2] -= ngh * .35; P.hd[2] += ngh * .35;
-  const khap = dx.L.duong.find(q => q.dauChan && t > q.t0 && t < q.t1 + .2); if (khap) { const s = khap.dauChan === 'L' ? 1 : -1, m = ss(khap.t0, khap.t0 + .5, t) * (1 - ss(khap.t1 - .3, khap.t1 + .2, t)), de = cl(w * s * 2.2, 0, 1) * m; /* đứng trên chân đau: người đổ sang bên đó và chúi xuống cho nhanh qua */ P.sr[2] -= s * .25 * de; P.hp[0] += s * .03 * de; P.hd[2] += s * .10 * de; P.sr[0] += .10 * de; P.hp[1] -= .028 * de; }
+  const khap = dx.L.duong.find(q => q.dauChan && t > q.t0 && t < q.t1 + .2); if (khap) { const s = khap.dauChan === 'L' ? 1 : -1, m = ss(khap.t0, khap.t0 + .5, t) * (1 - ss(khap.t1 - .3, khap.t1 + .2, t)), de = ss(-.05, .24, w * s) * m, lanh = ss(.05, .28, -w * s) * m; /* đứng trên chân đau: người đổ sang bên đó và chúi xuống cho nhanh qua */ P.sr[2] -= s * (.27 * de - .05 * lanh); P.hr[2] -= s * .07 * de; P.hp[0] += s * .035 * de; P.hd[2] += s * .13 * de; P.hr[2] += s * .05 * lanh; /* kéo hông bên đau lên để lê chân qua */ P.sr[0] += .10 * de; P.hp[1] -= .034 * de; }
   const M = mangLuc(T, t), hai = M[2]; if (M[0] || M[1] || hai) { const lech = M[1] - M[0]; /* xách một bên thì thân ngả sang bên kia; ôm trước ngực thì ngả ra sau */ P.sr[2] -= lech * .20; P.hr[2] -= lech * .06; P.hp[0] += lech * .02; P.sr[0] -= hai * .13; P.sr[0] += Math.abs(lech) * .05; P.hp[1] -= (hai + M[0] + M[1]) * .012; P.hd[2] += lech * .09; }
   for (const [i, s] of ['L', 'R'].entries()) {
     const d = s === 'L' ? 1 : -1, cam = !!dx.vatCam(s, t), nang = Math.max(M[i], hai), a = P['a' + s] , e = P['e' + s] = [...P['e' + s]];
-    const q = -d * phaT, bien = cam && c < .05 ? 0 : lerp(1, .12, nang) * (cam ? .45 : 1), v = q * tv * bien; // tay ngược chân cùng bên
-    if (c > .001) { const r = [d * lerp(.060, -.035, ss(-.2, .9, q)), -.285 + .10 * q * bien + .03, .10 + q * tv * bien], k = c * (cam ? .30 : 1); for (let j = 0; j < 3; j++) a[j] = lerp(a[j], r[j], k); e[0] = lerp(e[0], d * .50, c); e[1] = lerp(e[1], -.35, c); e[2] = lerp(e[2], -1, c); if (cam) { a[2] += q * .05 * c; a[1] += q * .03 * c; } }
+    const q = -d * lerp(phaT, 1.15 * Math.tanh(phaT / 1.15), c) /* chạy: biên vung có giới hạn, khuỷu luôn còn gập */, bien = cam && c < .05 ? 0 : lerp(1, .12, nang) * (cam ? .45 : 1), v = q * tv * bien; // tay ngược chân cùng bên
+    if (c > .001) { const r = [d * lerp(.060, -.035, ss(-.2, .9, q)), -.285 + .10 * q * bien + .03, .10 + q * tv * bien], k = c * (cam ? .30 : 1); for (let j = 0; j < 3; j++) a[j] = lerp(a[j], r[j], k); e[0] = lerp(e[0], d * .50, c); e[1] = lerp(e[1], -.35, c); e[2] = lerp(e[2], -1, c); if (cam) { if (dx.tra.laDen?.(dx.vatCam(s, t))) { const n = c * ss(-.30, -.42, a[1]); /* chạy thì đèn đưa lên soi đường, không buông dọc đùi */ a[0] = lerp(a[0], d * .02, n); a[1] = lerp(a[1], -.21, n); a[2] = lerp(a[2], .31, n); } a[2] += q * .07 * c; a[1] += q * .04 * c; } }
     const g = 1 - c; a[2] += v * g * (v > 0 ? 1.05 : .9); a[1] += g * (v > 0 ? v * .30 : -v * .12); a[0] += d * (Math.max(0, -v) * .10 - Math.max(0, v) * .08) * g; /* vung tới thì gập khuỷu và khép vào trong, vung lui thì duỗi */
     if (!cam) { a[2] += lac * .55; a[0] += d * (Math.abs(ngh) * .12 + Math.max(0, lac) * .30); a[1] += Math.abs(lac) * .30; } /* chới với lấy thăng bằng */
     if (M[i]) { a[0] = lerp(a[0], d * .085, M[i]); a[1] = lerp(a[1], -.535, M[i]); a[2] = lerp(a[2], .03, M[i]); } if (M[1 - i]) { a[0] += d * .16 * M[1 - i]; a[1] += .05 * M[1 - i]; } }
+  // ôm thùng trước ngực: hai cổ tay áp hai mặt bên, không vung; thùng đi theo hai tay (canh-song.khungVat)
+  const om = (T.mang || []).find(q => q.vat && t >= q.t - .5 && t < (q.den ?? 1e9)); if (om) { const k = dx.X.k, g = ss(om.t - .5, om.t, t), vx = dx.X.v.vx; for (const s of ['L', 'R']) { const d = s === 'L' ? 1 : -1; P['a' + s] = P['a' + s].map((v, i) => lerp(v, [d * ((om.rong / 2 + .035) / k - vx), -.345, .285][i], g)); P['e' + s] = P['e' + s].map((v, i) => lerp(v, [d * .75, -.7, -.55][i], g)); if (g > .5) { P['o' + s] = 'xuoi'; P['k' + s] = 'mo'; } } }
 }
+export const omVat = (n, id, t) => (n.T.mang || []).find(q => q.vat === id && t >= q.t && t < (q.den ?? 1e9));
 export default {
   ten: 'buoc-chan',
-  lenh: { mang(n, { o, t }, cx) { const q = { t, nang: o.nang ?? .6, ben: o.ben || 'LR' }; if (o.den) q.den = cx.gio(o.den); (n.mang ||= []).push(q); return t; } },
+  lenh: { mang(n, { o, t }, cx) { const q = { t, nang: o.nang ?? .6, ben: o.ben || 'LR' }; if (o.vat) { const v = cx.c.vat[o.vat]; if (!v) throw Error('@mang: chưa có @vat ' + o.vat); q.vat = o.vat; q.ben = 'LR'; q.rong = o.rong ?? v.ts?.rong ?? .46; } if (o.den) q.den = cx.gio(o.den); (n.mang ||= []).push(q); return t; } },
 };
