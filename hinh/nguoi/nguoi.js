@@ -8,6 +8,7 @@ import { Dau, NHAC } from './dau.js';
 import { VaiRu } from './vai-ao.js';
 import { Toc } from './toc.js';
 import { vaiMat, daMat, tronMat } from './chat-lieu.js';
+import { lucKhoa } from '../../do-vat/tien-ich.js';
 // lớp lót cùng màu váy từ gối trở lên: bắp chân để lộ, còn đùi luôn là vải
 const tiLeMau = (a, b) => { const c = new THREE.Color(a); return [c.r / b.r, c.g / b.g, c.b / b.b]; };
 export class Nguoi {
@@ -48,7 +49,7 @@ export class Nguoi {
   dung(dx, t, tDau = 0) {
     const al = this.chay(dx, t, tDau), s = dx.luc(t), J = s.J; this.g.visible = !s.an; if (s.an) return s;
     const D = {}; for (const b of ['L', 'R']) { const a = this.tay0[b], c = this.tay[b], d = D[b] = a.map((v, i) => lerp(v, c[i], al)), tu = 1 - (this.bamW?.[b] || 0); for (let n = 0; n < 4; n++) { d[n * 4] += tu * .020 * nhieu(t * .45 + n * 3.1, n + (b === 'L' ? 20 : 30)) + tu * (s.run || 0) * .05 * nhieu(t * 11, n + (b === 'L' ? 50 : 60)); d[n * 4 + 2] += tu * .025 * nhieu(t * .4 + n * 1.7, n + 70); } }
-    this.datXuong(J, D); this.dau.dat(s.net, s.nhin, s.chop, s.khau, t, this.Mn0); this.toc.ve(this.dau.g.matrix, J.Qd, al); for (const v of this.vai) v.ve(al); this.Jm = J; return s;
+    this.datXuong(J, D); this.dau.dat(s.net, s.nhin, s.chop, s.khau, t, this.Mn0); this.toc.ve(this.dau.g.matrix, J.Qd, al); for (const v of this.vai) v.ve(al); if (this.dau.uM.uDem) this.dau.uM.uDem.value = lucKhoa(dx.T?.matSang, t) ?? 0; /* mắt dội đèn hồng ngoại */ this.Jm = J; return s;
   }
   // mức sáng quanh mặt, để điểm phản quang trong mắt không sáng rực khi người đứng trong tối
   sangMat(J) { let r = this.g; while (r.parent) r = r.parent; if (!this.den || this.denN !== r.children.length) { this.den = []; this.denN = r.children.length; r.traverse(o => o.isLight && this.den.push(o)); } let E = 0; const a = V(), b = V(); for (const d of this.den) { if (!d.visible || !d.intensity) continue; let p = d.parent, an = 0; while (p) { if (!p.visible) an = 1; p = p.parent; } if (an) continue; if (d.isHemisphereLight) E += d.intensity * .25; else if (d.isDirectionalLight) E += d.intensity * .30; else { d.getWorldPosition(a); const q = a.distanceToSquared(J.dau); let k = d.intensity / (q + .2) * .30; if (d.isSpotLight) { d.target.getWorldPosition(b).sub(a).normalize(); const c = b.dot(a.clone().subVectors(J.dau, a).normalize()); k *= cl((c - Math.cos(d.angle * 1.15)) / .1, .06, 1); } E += k; } } return cl(.06 + E * .55, .06, 1); }

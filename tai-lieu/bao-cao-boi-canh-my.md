@@ -49,3 +49,28 @@ Cả ba dùng người tạm, chưa có lưới người thật của phần A. 
 - CHƯA XEM với lưới người thật của phần A: ảnh kiểm dùng người tạm.
 - CHƯA XEM: HT01 với `goc` (cửa thứ hai hé mở); máy giặt mở nắp; xe nôi gập mui; búp bê đổ; ghế đổ.
 - VD01 mở vào trong thì mép cánh lẹm khoảng 4 cm vào nẹp phía bản lề, vì trục quay đặt ở mặt trước cánh. Các góc máy gợi ý không thấy. Sửa phải dời trục, sẽ đổi tọa độ núm, nên để phiên chính quyết.
+
+## Việc bổ sung: bản thử 8 phút, khung dọc, ngắt rồi chạy tiếp
+Việc đối chiếu repo ngoài đã chuyển cho phiên chính.
+
+### TG08, bản thử kỹ thuật 8 phút (không phải phim)
+- 12 cảnh × 40 giây trong BC01, BC02, BC03, BC11; 48 phân cảnh, 480 giây, 11520 khung. Mốc cắt cố ý không đều. `node kinhdi.mjs kiem` qua soát.
+- `chiKhiGoi`: lệnh dựng tất cả và xuất tất cả bỏ qua phim này.
+- `thu/thoi-gian-dai.test.js`: tổng khung; khúc k/n với n = 1..60 ghép lại đủ, không trùng, không hở; chia theo 1–16 luồng, mỗi khung quay đúng một lần; chạy lại khi thiếu thì mốc cắt giữ nguyên.
+- Đã dựng thật trọn 8 phút ở 96×54 (QA sau khi dựng: 0 lỗi, 2 cảnh báo): ba tiến trình `--khuc 1/3`, `2/3`, `3/3` chạy song song, rồi ghép. Lần ghép dùng lại đủ 48 phân cảnh, không quay thêm khung nào. File ra 11520 khung, 480 giây. So đầu, giữa, cuối của 48 cú với bản ghép: đúng thứ tự.
+- Chưa kiểm: 8 phút ở khổ 854 trở lên, và 8 phút có tiếng (máy này thiếu thư viện âm thanh).
+
+### Khung dọc 9:16
+- `khungDoc` trong `cau-hinh.json` của US01 (sáu cú, cú chèn S04a, góc cctv) và KD00 (cú chính, góc ngang, góc tay). Diễn xuất và số khung giữ nguyên.
+- Bài thử đo đầu, hông, hai núm cửa, tranh nằm trong khung suốt từng cú. S01 cho Mia bước vào từ mép phải nên chỉ đo từ giây thứ 2. S03 có lia nhẹ theo Mia lúc với núm.
+- Bộ soát trước khi quay giờ đọc đúng tỷ lệ khung dọc; trước đó luôn đo theo 16:9.
+- Cỡ đặt sẵn: `--co nhap | hd | doc-nhap | doc-hd`. Đã dựng ảnh 1080×1920 (US01) và 1920×1080 (KD00), khoảng 1 giây mỗi khung khi có hai tiến trình cùng chạy.
+- Đã mở xem ảnh ở nhiều mốc của mọi cú. CHƯA XEM dạng video dọc. JP01 dùng máy dọc có sẵn của BC11, tôi chưa xem.
+- US01 S04a (cú cận do kỹ thuật chèn): mặt Mia gần như tối đen ở bản dọc. Máy ngang đặt cùng chỗ nên nhiều khả năng cũng vậy; phiên chính xem lại.
+
+### Ngắt rồi chạy tiếp
+- `node thu/ngat-chay-tiep.mjs`: giết hẳn nhóm tiến trình quay, chạy lại, so với bản quay một mạch. KD00: còn 144/288 khung khi bị giết, chạy lại quay đúng 144 khung thiếu, 288 khung giải mã trùng hết. US01: 415/888, quay thêm 473, trùng hết. Không sót file dở; chạy lần ba không quay khung nào.
+- Sửa `cong-cu/quay.mjs`: cỡ đoạn trước đây tính theo phần còn thiếu, nên chạy lại có thể đổi mốc cắt và bỏ phí đoạn đã xong. Giờ tính theo cả phần được giao, dọn file dở của tiến trình đã chết.
+
+### Lỗi không thuộc phần này
+`KT106` và `KT132` trượt phép đo trong bối cảnh `phong`, đã trượt sẵn trên bản nhánh sạch trước khi tôi sửa.

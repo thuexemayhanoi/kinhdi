@@ -1,0 +1,25 @@
+{
+ "ma": "TG08",
+ "ten": "BẢN THỬ KỸ THUẬT 8 phút: lịch, số khung, chia khúc, ghép",
+ "nguon": "kich-ban.ink",
+ "seed": 8,
+ "fps": 24,
+ "truongPhai": "my",
+ "ngonNgu": "en",
+ "chiKhiGoi": true,
+ "vai": {
+  "LAN": {
+   "nguoi": "NG01"
+  },
+  "YUKI": {
+   "nguoi": "NG02"
+  }
+ },
+ "khai": {
+  "loai": "ban-ky-thuat",
+  "tatNhac": true,
+  "noiDungAI": true,
+  "tieuDe": "[TECHNICAL TEST, NOT A FILM] 8-minute timeline",
+  "moTa": "BẢN THỬ KỸ THUẬT, KHÔNG PHẢI PHIM. Ghép 12 cảnh 40 giây từ bối cảnh có sẵn để kiểm tra lịch, số khung, chia phần và ghép. Không có cốt truyện, không đăng."
+ }
+}

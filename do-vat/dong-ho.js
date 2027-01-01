@@ -1,14 +1,16 @@
 // ĐỒNG HỒ CÂY QUẢ LẮC. Gốc ở giữa, sát sàn, lưng về −z. Quả lắc là con lắc đơn dài L: chu kỳ 2π√(L/g), có bù biên độ lớn.
-// ts.gio = giờ lúc t = 0 (ví dụ 3.1); track.dung = [[t, 1]]: kim và quả lắc đứng dần; track.nguoc: 1 = kim chạy ngược.
+// ts.gio = giờ lúc t = 0 (ví dụ 3.1); track.dung = [[t, 1]]: kim và quả lắc đứng dần; track.nguoc: 1 = kim chạy ngược;
+// track.toc = [[t, k]]: từ t kim chạy nhanh gấp k lần (âm là lùi), nối liền với chỗ đang đứng, không nhảy.
 import { THREE } from '../hinh/nen.js';
 import { lucKhoa } from './tien-ich.js';
 import { go, hop, kimLoai, tru, luoi, veVan } from '../hinh/vat-lieu.js';
 import { canHop } from './phu-my.js';
 const mac = { L: .994, bien: 3.2, gio: 2.95, mau: '#4b2c1a' }, RAD = Math.PI / 180;
 export const chuKy = (L, bien) => { const a = bien * RAD; return 2 * Math.PI * Math.sqrt(L / 9.81) * (1 + a * a / 16); };
+const tichToc = (K, t) => { let s = Math.min(t, K[0][0]); K.forEach((k, i) => { const a = k[0], b = Math.min(t, K[i + 1]?.[0] ?? 1e9); if (b > a) s += (b - a) * k[1]; }); return s; };
 export default {
   ma: 'VD18', ten: 'Đồng hồ cây quả lắc', loai: 'noi-that', kich: [.46, 2.02, .27],
-  dong(track = {}, ts = {}) { const o = { ...mac, ...ts }, T = chuKy(o.L, o.bien), K = (track.dung || []).find(q => q[1] >= 1), td = K ? K[0] : 1e9; return t => { const s = Math.max(0, t - td), a = o.bien * Math.exp(-s / 1.1), chay = t < td ? t : td, d = (lucKhoa(track.nguoc, t) ?? 0) ? -1 : 1, gio = o.gio + d * Math.floor(chay / (T / 2)) * (T / 2) / 3600; return { lac: a * Math.cos(2 * Math.PI * t / T), gio }; }; },
+  dong(track = {}, ts = {}) { const o = { ...mac, ...ts }, T = chuKy(o.L, o.bien), K = (track.dung || []).find(q => q[1] >= 1), td = K ? K[0] : 1e9; return t => { const s = Math.max(0, t - td), a = o.bien * Math.exp(-s / 1.1), chay = t < td ? t : td, d = (lucKhoa(track.nguoc, t) ?? 0) ? -1 : 1, gio = o.gio + d * Math.floor(chay / (T / 2)) * (T / 2) / 3600; return { lac: a * Math.cos(2 * Math.PI * t / T), gio: track.toc ? o.gio + tichToc(track.toc, chay) / 3600 : gio }; }; },
   diem: ten => ({ p: ten === 'mat' ? [0, 1.68, .15] : [0, 1.0, .14], truc: [0, 1, 0], phap: [0, 0, 1] }), can: () => canHop(.46, .27, 2.02),
   dung(S, ts) {
     const o = { ...mac, ...ts }, g = new THREE.Group(), m = go(o.mau, { seed: 23, nham: .34 }), d = kimLoai('#b08d4c', { nham: .3 }), toi = go('#22140c', { seed: 24, nham: .7 });
