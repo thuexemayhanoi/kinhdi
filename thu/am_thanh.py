@@ -209,6 +209,20 @@ def thu_tron(tam):
     dat("ghi được thẳng ra tên .wav", (tam / "la.wav").exists() and (tam / "la.tron.json").exists())
 
 
+def thu_muc():
+    """Ba cách ghi độ to: lệch so với tự nhiên, mức thật (vol ≤ -12), và `muc`."""
+    def dinh(**kw):
+        b = BanTron(phim(am=[dict(t=2, id="buoc-go", xa=1.5, vang="nha-go", ts=dict(seed=3), **kw)], canh={"C1": {}, "C2": {}}))
+        b.dat_am()
+        return 20 * np.log10(np.abs(b.stem["dong-bo"]).max() + 1e-9)
+    dat("vol -6 nhỏ hơn vol 0 đúng 6 dB", abs(dinh(vol=0) - dinh(vol=-6) - 6) < .2)
+    dat("vol -30 nhỏ hơn vol -20 đúng 10 dB", abs(dinh(vol=-20) - dinh(vol=-30) - 10) < .2)
+    dat("muc đặt thẳng mức, thắng vol", abs(dinh(muc=-30, vol=-3) - dinh(muc=-40) - 10) < .2)
+    b = BanTron(phim(canh={"C1": {"nen": [{"t0": 0, "t1": 20, "id": "u-tram", "vol": -40}]}, "C2": {}}))
+    b.dat_nen()
+    dat("tiếng có `dai` làm nền được", np.abs(b.nen[3 * SR:8 * SR]).max() > 1e-3 and not b.ma_la)
+
+
 # ————— khẩu hình và phụ đề —————
 def thu_khau():
     from dsp import bang, on
@@ -255,7 +269,7 @@ def main(a):
     t = time.time()
     with tempfile.TemporaryDirectory() as d:
         tam = pathlib.Path(d)
-        for ham_thu in (thu_ma, thu_vong, lambda: thu_bat_loi(tam), thu_vat_can, thu_khau, lambda: thu_tron(tam), lambda: thu_giong(tam, "--kem-giong" in a)):
+        for ham_thu in (thu_ma, thu_vong, lambda: thu_bat_loi(tam), thu_vat_can, thu_muc, thu_khau, lambda: thu_tron(tam), lambda: thu_giong(tam, "--kem-giong" in a)):
             try:
                 ham_thu()
             except Exception as e:   # một phần hỏng không che các phần sau

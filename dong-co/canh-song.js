@@ -6,14 +6,18 @@ import { DO_VAT } from '../do-vat/kho.js';
 import { BOI_CANH } from '../canh/kho.js';
 import { lucKhoa } from '../do-vat/tien-ich.js';
 const RAD = Math.PI / 180;
+// Bước chân và hướng nhìn chỉ phụ thuộc bối cảnh, đạo cụ, người, vai, lời thoại và hạt giống. Cùng kho và cùng các đầu vào đó thì khỏi tính lại.
+const KHO_TINH = new WeakMap();
 export class CanhSong {
   constructor(film, ma, tv) {
     this.film = film; this.ma = ma; const C = this.C = film.canh[ma]; this.tv = tv; this.loi = []; this.boi = BOI_CANH[C.boi]; if (!this.boi) throw Error(`cảnh ${ma}: không có bối cảnh ${C.boi}`);
     const DV = this.VAT = {}; for (const [id, d] of Object.entries({ ...(this.boi.vat || {}), ...(C.vat || {}) })) { const goc = this.boi.vat?.[id] || {}, v = { ...goc, ...d, ts: { ...(goc.ts || {}), ...(d.ts || {}) }, track: d.track || {} }, mod = DO_VAT[v.loai]; if (!mod) { this.loi.push(`cảnh ${ma}: không có đạo cụ ${v.loai} (${id})`); continue; } DV[id] = { ...v, id, mod, f: mod.dong(v.track, v.ts, C.dai, film.seed) }; }
     const tra = (ten, t) => this.tra(ten, t); tra.laDen = id => !!DV[id]?.mod.den; tra.nghi = (ten, t) => { const id = ten.split('.')[0], D = this.dangVat ||= new Set(), co = D.has(id); D.add(id); try { return this.tra(ten, t); } finally { if (!co) D.delete(id); } }; tra.hinhVat = id => DV[id]?.mod.diem?.('', DV[id].f(0), DV[id].ts, 0)?.hinh; this.nguoi = {}; this.cho = {}; this.dangTinh = new Set();
-    for (const [k, tr] of Object.entries(C.nguoi || {})) { const vai = film.vai[k]; if (!vai) { this.loi.push(`cảnh ${ma}: vai ${k} chưa khai báo`); continue; } const hs = { ...(tv.nguoi[vai.nguoi] || (this.loi.push(`không có người ${vai.nguoi}`), {})), ...(vai.hs || {}) }; this.nguoi[k] = new DienXuat(tr, hs, tra, { ma: k, seed: film.seed, dai: C.dai, DT: tv.DT, thoai: (film.thoai || []).filter(l => l.canh === ma && l.nv === k) }); this.loi.push(...this.nguoi[k].loi.map(e => `cảnh ${ma}, ${k}: ${e}`)); }
+    const khoa = JSON.stringify([C.boi, C.dai, C.vat, C.nguoi, film.vai, film.seed, film.thoai]), kho = KHO_TINH.get(tv) || KHO_TINH.set(tv, new Map()).get(tv), san = DienXuat.nguyen() ? kho.get(khoa) : null;
+    for (const [k, tr] of Object.entries(C.nguoi || {})) { const vai = film.vai[k]; if (!vai) { this.loi.push(`cảnh ${ma}: vai ${k} chưa khai báo`); continue; } const hs = { ...(tv.nguoi[vai.nguoi] || (this.loi.push(`không có người ${vai.nguoi}`), {})), ...(vai.hs || {}) }; this.nguoi[k] = new DienXuat(tr, hs, tra, { ma: k, san: san?.[k], seed: film.seed, dai: C.dai, DT: tv.DT, thoai: (film.thoai || []).filter(l => l.canh === ma && l.nv === k) }); this.loi.push(...this.nguoi[k].loi.map(e => `cảnh ${ma}, ${k}: ${e}`)); }
     // người khai trước chưa thấy người khai sau: tính lại hướng nhìn một lượt khi đã đủ mặt
-    for (const n of Object.values(this.nguoi)) if ((n.T.nhin || []).some(q => typeof q.dich === 'string' && this.nguoi[q.dich.split('.')[0]])) n.tinhNhin();
+    if (!san) for (const n of Object.values(this.nguoi)) if ((n.T.nhin || []).some(q => typeof q.dich === 'string' && this.nguoi[q.dich.split('.')[0]])) n.tinhNhin();
+    if (!san && DienXuat.nguyen()) { kho.set(khoa, Object.fromEntries(Object.entries(this.nguoi))); if (kho.size > 64) kho.delete(kho.keys().next().value); }
   }
   trangThaiVat(id, t) { return this.VAT[id].f(t); }
   // khung tọa độ của đạo cụ: đang cầm thì theo bàn tay, không thì theo `dat` hoặc track `cho`

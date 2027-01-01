@@ -69,12 +69,15 @@ export function lapBuoc(track, k = 1) {
 // bộ xương cho đầu (0.9) và vai tay (0.82) xoay ngược lại phần thân đã vặn; muốn mắt và đèn tới đúng đích thì phải cộng bù phần này
 const buXoan = P => { const x = P.hr[1] + P.sr[1]; return cl(x, -1.1, 1.1) * ss(2.3, 1.3, Math.abs(x)); };
 const moiNguoi = (ma, seed) => bam(ma + '|' + seed) % 1000;
+// các mảng tính một lần khi dựng cảnh (bước chân, trọng tâm, hướng nhìn)
+const PHAN_TINH = ['L', 'n', 'catCho', 'F', 'G', 'N'];
 export class DienXuat {
   // track: mục `nguoi` trong phim.json; hs: hồ sơ người; tra(ten, t) → { p, truc, phap }; o: { ma, seed, dai, DT (thư viện), thoai }
   constructor(track, hs, tra, o = {}) {
     this.T = track; this.hs = hs; this.tra = tra || (() => null); this.DT = o.DT || {}; this.ma = o.ma || 'X'; this.dai = (o.dai || 12) + .5; this.sd = moiNguoi(this.ma, o.seed || 1); this.thoai = o.thoai || []; this.X = new Xuong(hs); this.loi = []; this.ma_ = !!hs.thucThe; this.X.cheo = !this.ma_;
     this.cam = [...(track.cam || [])].sort((a, b) => a.t - b.t); this.dang = [...(track.dang || [])].sort((a, b) => a.t - b.t); for (const d of this.dang) if (!this.DT[d.ma]) this.loi.push(`không có động tác ${d.ma}`);
-    this.tinhChan(); this.tinhNhin();
+    if (o.san && DienXuat.nguyen()) { const q = o.san; for (const k of PHAN_TINH) this[k] = q[k]; this.chopThem = [...q.chopThem]; this.loi.push(...q.loiChan); this.loiChan = q.loiChan; return; } /* đầu vào y hệt lần trước: dùng lại mảng đã tính, chỉ đọc */
+    const n0 = this.loi.length; this.tinhChan(); this.loiChan = this.loi.slice(n0); this.tinhNhin();
   }
   // vật đang cầm ở tay s lúc t
   vatCam(s, t) { let v = null; for (const c of this.cam) if (c.ben === s && t >= c.t) v = c.vat; return v; }
@@ -113,7 +116,10 @@ export class DienXuat {
   // mắt → đầu → vai → hông. Mỗi lớp đuổi theo cùng một đích với độ trễ và tốc độ riêng, lớp trong chỉ gánh phần lớp ngoài còn thiếu.
   tinhNhin() {
     const n = this.n, A = this.N = { my: new Float64Array(n), mx: new Float64Array(n), dy: new Float64Array(n), dx: new Float64Array(n), vy: new Float64Array(n), hy: new Float64Array(n) }, k = this.X.k; const dY = new Float64Array(n), dX = new Float64Array(n), toc = new Float64Array(n), dauK = new Float64Array(n), G = this.G; this.chopThem = [];
-    let d0 = undefined; for (let j = 0; j < n; j++) { const t = j / HZ, [p, d] = this.diemNhin(t); toc[j] = d?.nhanh || 1; dauK[j] = d?.dau ?? 1; if (!p) { dY[j] = G.yaw[j] + .10 * nhieu(t * .33, this.sd) * (this.ma_ ? 0 : 1); dX[j] = .05; } else { const x = p[0] - G.x[j], z = p[2] - G.z[j], y = p[1] - (1.58 - G.ha[j]) * k - (lucKhoa(this.T.cao, t) || 0); dY[j] = Math.atan2(x, z); dX[j] = -Math.atan2(y, Math.hypot(x, z) || .01); } const dm = d ? (d.t + '|' + d.dich) : null; if (dm !== d0) { if (d0 !== undefined && !this.ma_) this.chopThem.push(t + .03); d0 = dm; } }
+    // đích là người hay vật: dựng lại cả tư thế của họ ở từng 1/60 giây rất tốn, nên lấy mẫu 12 lần mỗi giây rồi nội suy. Đích dời xa bất thường giữa hai mẫu (cắt chỗ, biến mất) thì tính thẳng
+    const DS = this.T.nhin || [], nhoN = new Map(), mauN = (d, i) => { const k = d.t + '|' + i; if (!nhoN.has(k)) nhoN.set(k, this.tra(d.dich, i / HZ)?.p || null); return nhoN.get(k); };
+    const nhinThua = j => { const t = j / HZ; let d = null, sau = Infinity; for (const q of DS) { if (t >= q.t) d = q; else sau = Math.min(sau, q.t); } if (!d || typeof d.dich !== 'string') return this.diemNhin(t); const a = Math.floor(j / 5) * 5, b = a + 5; if (a / HZ < d.t || b / HZ >= sau || b >= n) return [mauN(d, j), d]; const A = mauN(d, a), B = mauN(d, b); if (!A || !B || Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]) > .25) return [mauN(d, j), d]; const u = (j - a) / 5; return [[0, 1, 2].map(i => lerp(A[i], B[i], u)), d]; };
+    let d0 = undefined; for (let j = 0; j < n; j++) { const t = j / HZ, [p, d] = nhinThua(j); toc[j] = d?.nhanh || 1; dauK[j] = d?.dau ?? 1; if (!p) { dY[j] = G.yaw[j] + .10 * nhieu(t * .33, this.sd) * (this.ma_ ? 0 : 1); dX[j] = .05; } else { const x = p[0] - G.x[j], z = p[2] - G.z[j], y = p[1] - (1.58 - G.ha[j]) * k - (lucKhoa(this.T.cao, t) || 0); dY[j] = Math.atan2(x, z); dX[j] = -Math.atan2(y, Math.hypot(x, z) || .01); } const dm = d ? (d.t + '|' + d.dich) : null; if (dm !== d0) { if (d0 !== undefined && !this.ma_) this.chopThem.push(t + .03); d0 = dm; } }
     for (let j = 1; j < n; j++) dY[j] = dY[j - 1] + goc(dY[j] - dY[j - 1]);
     // lò xo tắt dần tới hạn, giải đúng theo công thức nên mắt liếc nhanh (nhanh > 1.3) không bị văng qua lại
     const loXo = (x0) => ({ x: x0, v: 0, b(d, w, dt) { const a = this.x - d, c = this.v + w * a, q = Math.exp(-w * dt); this.x = d + (a + c * dt) * q; this.v = (this.v - w * c * dt) * q; return this.x; } }); let mocCat = 0; const tre = (j, s) => cl(Math.round(j - s * HZ), mocCat, n - 1), dt = 1 / HZ; const re0 = goc(dY[0] - G.yaw[0]), S = { m: loXo(re0), mx: loXo(dX[0]), d: loXo(cl(re0 * .8, -1, 1)), dx: loXo(dX[0] * .7), v: loXo(0), h: loXo(0) };
@@ -200,3 +206,5 @@ export class DienXuat {
   // điểm nhìn/nghe cho máy quay và người khác
   diem(ten, t) { const s = this.luc(t), J = s.J, v = p => [p.x, p.y, p.z]; switch (ten) { case 'mat': return v(this.X.mat()); case 'dau': return v(V(0, .12 * this.X.k, 0).applyQuaternion(J.Qd).add(J.dau)); case 'nguc': return v(J.nguc); case 'than': case 'hong': return v(J.hong); case 'chan': return s.goc; case 'tayL': return v(J.co_tayL); case 'tayR': return v(J.co_tayR); case 'banL': return v(J.banL); case 'banR': return v(J.banR); default: return v(J.nguc); } }
 }
+// bài thử QA có lúc thay hàm tính để cố ý gây lỗi: khi đó không được dùng hay cất mảng chung
+const GOC_TINH = [DienXuat.prototype.tinhChan, DienXuat.prototype.tinhNhin]; DienXuat.nguyen = () => DienXuat.prototype.tinhChan === GOC_TINH[0] && DienXuat.prototype.tinhNhin === GOC_TINH[1];

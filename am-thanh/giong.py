@@ -64,14 +64,15 @@ def co_may():
 
 
 # ————————————————————————————— CÀI —————————————————————————————
-def _venv(duong, goi):
+def _venv(duong, goi, khoa):
+    """Cài gói vào venv riêng. `khoa` ghim mọi gói phụ thuộc: để tự chọn thì trình cài từng lấy phải bản cũ không chạy được."""
     if not duong.exists():
         if shutil.which("uv"):
             subprocess.run(["uv", "venv", "--python", "3.12", str(duong.parents[1])], check=True)
         else:
             subprocess.run([shutil.which("python3.12") or sys.executable, "-m", "venv", str(duong.parents[1])], check=True)
     cai_goi = ["uv", "pip", "install", "--python", str(duong)] if shutil.which("uv") else [str(duong), "-m", "pip", "install"]
-    subprocess.run([*cai_goi, "-q", *goi], check=True)
+    subprocess.run([*cai_goi, "-q", "-c", str(DAY.parent / "khoa-goi" / khoa), *goi], check=True)
 
 
 def _bam(f):
@@ -86,7 +87,7 @@ def cai(phan):
     """Cài phần được yêu cầu. Chạy lại an toàn. Cần mạng tới pypi.org, github.com (en, ja) và huggingface.co (vi, nghe-lai)."""
     phan = set(phan or ["en", "ja", "vi", "nghe-lai"])
     if phan & {"en", "ja"}:
-        _venv(PY["kokoro"], ["kokoro-onnx==0.6.1", "soundfile==0.14.0"] + (["misaki[ja]==0.9.4", "pyopenjtalk==0.4.1"] if "ja" in phan else []))
+        _venv(PY["kokoro"], ["kokoro-onnx", "soundfile"] + (["misaki[ja]", "pyopenjtalk"] if "ja" in phan else []), "kokoro.txt")
         d = NHA / "kokoro"
         d.mkdir(parents=True, exist_ok=True)
         for ten, ma in KOKORO.items():
@@ -100,10 +101,8 @@ def cai(phan):
         if "ja" in phan:   # lần gọi đầu thư viện tự tải từ điển, làm luôn lúc cài
             subprocess.run([str(PY["kokoro"]), "-c", "import pyopenjtalk; pyopenjtalk.g2p('あ')"], check=True)
     if phan & {"vi", "nghe-lai"}:
-        _venv(PY["vieneu"], ["huggingface_hub==2.6.0", "soundfile==0.14.0"]
-              # ghim cả librosa, numba: để tự chọn thì trình cài lùi về bản cũ không chạy trên Python 3.12
-              + (["vieneu==3.8.7", "sea-g2p==0.11.0", "onnxruntime==1.32.0", "librosa==1.0.1", "numba==0.68.1", "numpy==2.5.5"] if "vi" in phan else [])
-              + (["faster-whisper==1.2.1", "ctranslate2==4.9.5", "scipy==1.18.1"] if "nghe-lai" in phan else []))
+        _venv(PY["vieneu"], ["huggingface_hub", "soundfile"] + (["vieneu", "sea-g2p"] if "vi" in phan else [])
+              + (["faster-whisper", "scipy"] if "nghe-lai" in phan else []), "vieneu.txt")
         for p in ("vi", "nghe-lai"):
             for kho, ban, ten, mau_ in HF[p] if p in phan else []:
                 print("tải", kho, flush=True)
@@ -113,26 +112,39 @@ def cai(phan):
 
 
 # ————————————————————————————— THỢ: chạy trong venv của từng bộ —————————————————————————————
+def tung_cau(viec, lam):
+    """Làm từng câu; câu hỏng thì bỏ riêng câu đó và nêu lý do."""
+    xong = []
+    for v in viec:
+        try:
+            lam(v)
+            xong.append(v)
+        except Exception as e:
+            print(f"bỏ câu {v.get('chu', v.get('khoa'))!r}: {e!r}", file=sys.stderr)
+    return xong
+
+
 def tho_kokoro(viec):
     import numpy as np
     import soundfile as sf
     from kokoro_onnx import Kokoro
-    k, ja = None, None
-    for v in viec:
+    may = {}
+
+    def lam(v):
         if v["ngonNgu"] == "ja":
-            if ja is None:
-                from misaki import ja as J
-                ja = J.JAG2P(version="pyopenjtalk")
+            if "ja" not in may:
+                from misaki import ja as J   # chỉ có khi đã cài phần ja
+                may["ja"] = J.JAG2P(version="pyopenjtalk")
             # chuỗi trả thẳng có kèm dấu cao độ ở cuối, chỉ lấy âm vị của từng từ
-            v["am"] = "".join(t.phonemes + t.whitespace for t in ja(v["chu"])[1]).strip()
-        if k is None and ("ra" in v or v["ngonNgu"] != "ja"):
-            k = Kokoro(str(NHA / "kokoro/kokoro-v1.0.onnx"), str(NHA / "kokoro/voices-v1.0.bin"))
+            v["am"] = "".join(t.phonemes + t.whitespace for t in may["ja"](v["chu"])[1]).strip()
+        if "k" not in may and ("ra" in v or v["ngonNgu"] != "ja"):
+            may["k"] = Kokoro(str(NHA / "kokoro/kokoro-v1.0.onnx"), str(NHA / "kokoro/voices-v1.0.bin"))
         if v["ngonNgu"] != "ja":
-            v["am"] = k.tokenizer.phonemize(v["chu"], "en-gb" if v.get("ten", "").startswith("b") else "en-us")
+            v["am"] = may["k"].tokenizer.phonemize(v["chu"], "en-gb" if v.get("ten", "").startswith("b") else "en-us")
         if "ra" in v:
-            x, sr = k.create(v["am"], voice=v["ten"], speed=v["toc"], is_phonemes=True)
+            x, sr = may["k"].create(v["am"], voice=v["ten"], speed=v["toc"], is_phonemes=True)
             sf.write(v["ra"], np.asarray(x, np.float32), sr, subtype="FLOAT")
-    return viec
+    return tung_cau(viec, lam)
 
 
 def tho_vieneu(viec):
@@ -149,11 +161,12 @@ def tho_vieneu(viec):
     orl.OnnxV3LiteEngine.__init__ = khoi
     from vieneu import Vieneu
     tts = Vieneu(mode="v3turbo", backend="onnx", backbone_repo=str(m / "vieneu-v3-turbo"), onnx_dir=str(m / "vieneu-v3-turbo/onnx_int8"))
-    for v in viec:
+
+    def lam(v):
         np.random.seed(v["seed"] % 2 ** 32)
         x = tts.infer(v["chu"], voice=v["ten"], apply_watermark=False, temperature=.7)
         sf.write(v["ra"], np.asarray(x, np.float32), 48000, subtype="FLOAT")
-    return viec
+    return tung_cau(viec, lam)
 
 
 def tho_nghe(viec):
@@ -185,6 +198,7 @@ def goi_tho(may, viec, tam):
     if r.returncode or not ra.exists():
         print(f"giọng: bộ {may} hỏng: {r.stderr.strip()[-400:]}", file=sys.stderr)
         return []
+    print("".join(f"giọng: {d}\n" for d in r.stderr.splitlines() if d.startswith("bỏ câu")), end="", file=sys.stderr)
     return json.loads(ra.read_text(encoding="utf-8"))
 
 

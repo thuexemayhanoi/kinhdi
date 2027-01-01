@@ -280,7 +280,7 @@ def tay_nam_xoay(ts, seed):
     return dat(y, _lach(seed + 3, 1.0, .5), d)
 
 
-@tieng("tay-nam-nha", "Nhả tay nắm", "dong-bo", "cua", -30, "Lò xo bật về, lưỡi gà đóng, tay nắm rung lắc nhẹ", ts=dict(luc=.5))
+@tieng("tay-nam-nha", "Nhả tay nắm", "dong-bo", "cua", -30, "Lò xo bật về, lưỡi gà đóng, tay nắm rung lắc nhẹ; dai là thời gian tay quay về, không đổi tiếng", ts=dict(luc=.5, dai=0))
 def tay_nam_nha(ts, seed):
     y = np.zeros(mau(.45))
     lo = gio(.14)
@@ -923,7 +923,7 @@ def vo_go(ts, seed):
     return y
 
 
-@tieng("sam", "Sấm", "hieu-ung", "thien-nhien", -16, "Sét xé rồi ầm lăn dài; gan=0..1 càng gần càng có tiếng xé", ts=dict(luc=.8, dai=5, gan=.4))
+@tieng("sam", "Sấm", "hieu-ung", "moi-truong", -16, "Sét xé rồi ầm lăn dài; gan=0..1 càng gần càng có tiếng xé", ts=dict(luc=.8, dai=5, gan=.4))
 def sam(ts, seed):
     d = max(1.5, ts["dai"])
     n = mau(d)
@@ -936,7 +936,7 @@ def sam(ts, seed):
     return (am_ * bao_ * troi(n, 3, seed + 4, .6, 1.2) + xe * .8) * vao_ra(n, .01, min(1, d * .25))
 
 
-@tieng("xe-qua", "Xe chạy qua ngoài đường", "moi-truong", "thien-nhien", -31, "Lốp và máy lướt qua sau vách, trầm dần khi đi xa; dai giây", ts=dict(luc=.5, dai=6))
+@tieng("xe-qua", "Xe chạy qua ngoài đường", "moi-truong", "moi-truong", -31, "Lốp và máy lướt qua sau vách, trầm dần khi đi xa; dai giây", ts=dict(luc=.5, dai=6))
 def xe_qua(ts, seed):
     d = max(1.5, ts["dai"])
     n = mau(d)
@@ -1013,7 +1013,7 @@ def nhac_may(ts, seed):
     return dat(y, _lach(seed, .6, .5), .17, .5)
 
 
-@tieng("u-tram", "Ù trầm", "moi-truong", "tram", -34, "Ba âm trầm chồng nhau, trôi rất chậm; goc là tần số gốc (Hz), dai giây", ts=dict(luc=.5, dai=6, goc=55))
+@tieng("u-tram", "Ù trầm", "moi-truong", "hien-tuong", -34, "Ba âm trầm chồng nhau, trôi rất chậm; goc là tần số gốc (Hz), dai giây", ts=dict(luc=.5, dai=6, goc=55))
 def u_tram(ts, seed):
     d = max(.5, ts["dai"])
     n = mau(d)
