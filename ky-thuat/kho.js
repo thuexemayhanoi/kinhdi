@@ -1,7 +1,7 @@
 // KHO KỸ THUẬT: gom các file nhóm trong thư mục này, kiểm tham số, áp danh sách film.kyThuat theo thứ tự. Chạy trong Node.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 import { TroLy, laThucThe } from './tro-ly.js';
-const DAY = path.dirname(fileURLToPath(import.meta.url)), BO = new Set(['tro-ly.js', 'kho.js', 'do.js', 'chung.js']);
+const DAY = path.dirname(fileURLToPath(import.meta.url)), BO = new Set(['tro-ly.js', 'kho.js', 'do.js', 'chung.js', 'chung-2.js']);
 export const KY_THUAT = {}, NHOM = {};
 for (const f of fs.readdirSync(DAY).filter(f => f.endsWith('.js') && !BO.has(f)).sort()) { const M = (await import(pathToFileURL(path.join(DAY, f)).href)).default; if (!Array.isArray(M)) throw Error(`ky-thuat/${f}: phải export default một mảng kỹ thuật`); for (const k of M) { if (KY_THUAT[k.id]) throw Error(`trùng mã kỹ thuật ${k.id} trong ${f}`); KY_THUAT[k.id] = k; (NHOM[k.nhom] ||= []).push(k.id); } }
 
