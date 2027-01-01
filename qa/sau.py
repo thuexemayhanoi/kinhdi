@@ -130,7 +130,7 @@ def kiem(f, film, hop=None, nhap=False, bang=None):
     if hop:
         s = w / hop['W']; im = set(map(tuple, hop.get('nin', []))); ten = sorted({k for q in hop['khung'] for k in q}); NG = so['nguoi'] = {}; B = 6; dau = {p['k0'] for p in hop['phanCanh']}; doan_dau = lambda i: max((d for d in dau if d <= i), default=0)
         for k in ten:
-            v = np.full(n, np.nan); nen = np.full(n, np.nan); sg = []; lac = np.zeros(n, bool)
+            v = np.full(n, np.nan); nen = np.full(n, np.nan); sg = []; lac = np.zeros(n, bool); xg = np.zeros(n)
             for i in range(B, min(n, len(hop['khung']))):
                 q = hop['khung'][i].get(k); q0 = hop['khung'][i - B].get(k)
                 if not q or not q0 or i - B < doan_dau(i): continue
@@ -139,13 +139,36 @@ def kiem(f, film, hop=None, nhap=False, bang=None):
                 A_, B_ = Y[i - B].astype(np.float32), Y[i].astype(np.float32); vung = B_[y0:y1, x0:x1]; sg.append(vung.mean())
                 if np.percentile(vung, 95) < 9: continue   # tối đen, không đo được
                 K0, K1 = np.array(hop['khoi'][i - B][k][:2], float), np.array(hop['khoi'][i][k][:2], float)
-                if K0.shape == K1.shape and np.hypot(*(K1 - K0)[:, :2].T).mean() * s > 4: m0 = mat_na(K0, s, w, h); lac[i] = m0.sum() > 40 and (np.abs(A_ - B_) > 6 + .06 * B_)[m0].mean() < .01   # xương đã dời chỗ mà thân trong hình vẫn y nguyên
+                if K0.shape == K1.shape: xg[i] = np.hypot(*(K1 - K0)[:, :2].T).mean() * s
+                if K0.shape == K1.shape and xg[i] > 4: m0 = mat_na(K0, s, w, h); lac[i] = m0.sum() > 40 and (np.abs(A_ - B_) > 6 + .06 * B_)[m0].mean() < .01   # xương đã dời chỗ mà thân trong hình vẫn y nguyên
                 m = mat_na(hop['khoi'][i][k], s, w, h); g = dong_vung(A_, B_, m); v[i] = np.nan if g is None else g; ngoai = np.ones_like(B_, bool); ngoai[y0:y1, x0:x1] = False; nen[i] = float((np.abs(A_ - B_) > 5 + .05 * B_)[ngoai].mean()) if ngoai.any() else np.nan
             for x, y in dom(lac, int(fps * .5)): loi.append(f'[hinh-khong-theo-xuong] {k} {giay(x - B)}–{giay(y + 1)} s: bộ xương di chuyển nhưng người trong hình đứng nguyên')
             co = ~np.isnan(v)
             if not co.any(): NG[k] = dict(do_duoc=0, sang=round(float(np.mean(sg)), 1) if sg else None); cb.append(f'[khong-do-duoc] {k}: không đo được chuyển động (quá tối hoặc quá nhỏ)'); continue
             NG[k] = dict(do_duoc=int(co.sum()), dong_tb=round(float(np.nanmean(v)), 4), dong_nho=round(float(np.nanmin(v)), 4), nen_tb=round(float(np.nanmean(nen)), 4), sang=round(float(np.mean(sg)), 1)); ngung = np.array([co[i] and v[i] < N_['dong_nguoi'] and (i, k) not in im and not cho(i, 'dung-hinh') for i in range(n)])
-            for x, y in dom(ngung, int(fps * (N_['im_nguoi'] - B / fps))): loi.append(f"[nguoi-dung-hinh] {k} {giay(x - B)}–{giay(y + 1)} s: vùng người đổi {np.nanmean(v[x:y + 1]) * 100:.2f}% trong khi nền đổi {np.nanmean(nen[x:y + 1]) * 100:.2f}%")
+            for x, y in dom(ngung, int(fps * (N_['im_nguoi'] - B / fps))):
+                d = xg[x:y + 1].mean(); nhe = .03 < d < 1   # xương có thở, có nhúc nhích nhưng dưới một điểm ảnh: người xem thấy gần như im, không phải lỗi dựng
+                (cb if nhe else loi).append(f"[{'nguoi-gan-nhu-im' if nhe else 'nguoi-dung-hinh'}] {k} {giay(x - B)}–{giay(y + 1)} s: vùng người đổi {np.nanmean(v[x:y + 1]) * 100:.2f}% trong khi nền đổi {np.nanmean(nen[x:y + 1]) * 100:.2f}%, xương dời {d:.2f} điểm ảnh")
+    # ——— bóng có đọc ra trên màn hình nhỏ không (LC09): chênh ≥ 8 bậc L* so với nền cùng chất liệu, và trước lúc hiện thì gần bằng nhau ———
+    if hop and hop.get('vung'):
+        s = w / hop['W']; so['vung_nhin'] = []; Ls = lambda y: (lambda q: 116 * q ** (1 / 3) - 16 if q > .008856 else 903.3 * q)((float(y) / 255) ** 2.2)
+        def sang(i, D): m = Image.new('1', (w, h)); ImageDraw.Draw(m).polygon([(a * s, b * s) for a, b in D], fill=1); m = np.asarray(m); return Ls(Y[i].astype(np.float32)[m].mean()) if m.sum() >= 6 else None
+        for ma, C in film['canh'].items():
+            for hh in C.get('hienTuong') or []:
+                K = (hh.get('ts') or {}).get('hien')
+                if hh['ma'] != 'HT02' or not isinstance(K, list): continue
+                for p in PC:
+                    if p['canh'] != ma: continue
+                    for ten, V in hop['vung'].items():
+                        r = {}
+                        for moc, t in (('truoc', K[0][0] - .4), ('dung_luc', (K[0][0] + K[-1][0]) / 2), ('sau', K[-1][0] + 1.)):
+                            i = p['k0'] + int((t - p['tu']) * fps)
+                            if p['tu'] <= t < p['den'] and str(i) in V and i < n: b, c = (sang(i, D) for D in V[str(i)]); r[moc] = None if b is None or c is None else round(c - b, 1)
+                        if r.get('sau') is not None: so['vung_nhin'].append(dict(phanCanh=p['id'], vung=ten, **r))
+        do_ = [r for r in so['vung_nhin']]
+        if do_ and max(r['sau'] for r in do_) < 8: loi.append(f"[bong-kho-doc] bóng chỉ chênh nền {max(r['sau'] for r in do_)} bậc L*, cần ≥ 8")
+        for r in do_:
+            if r.get('truoc') is not None and abs(r['truoc']) > 4: cb.append(f"[bong-lo-som] {r['phanCanh']}/{r['vung']}: trước lúc hiện đã chênh {r['truoc']} bậc L*")
     # ——— tiếng ———
     if not dd['tieng']: (cb if nhap else loi).append('[khong-tieng] file không có tiếng')
     else:
