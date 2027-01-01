@@ -27,7 +27,7 @@ export default {
     for (const x of [X0 - .07, X1 + .07]) hop(g, [.14, 3, Z1 - ZT + .3], tuong, [x, 1.5, (Z1 + ZT) / 2]); hop(g, [X1 - X0 + .3, .1, Z1 - ZT], nep, [0, 3.05, (Z1 + ZT) / 2]);
     for (const x of [-5.5, -2.2, 1.0]) { const y = san(x, 0); hop(g, [1.0, 2.12, .05], nep, [x, y + 1.06, ZT + .015]); hop(g, [.84, 2.02, .06], cua, [x, y + 1.01, ZT + .025]); hop(g, [.05, .05, .07], nep, [x + .33, y + 1.0, ZT + .07]); }
     hop(g, [THEM.x1 - X0, THEM.cao, Z1 - ZT + 3], bac, [(THEM.x1 + X0) / 2, THEM.cao / 2, (Z1 + ZT + 3) / 2]);
-    for (let i = 0; i < BAC.n; i++) { const a = BAC.x0 + i * BAC.sau, b = X1, h = BAC.cao; hop(g, [b - a, h, ZB - ZT], i % 2 ? bac : nep, [(a + b) / 2, h * (i + .5), (ZB + ZT) / 2]); hop(g, [i < BAC.n - 1 ? BAC.sau + .02 : b - a + .02, .025, ZB - ZT + .02], bac, [i < BAC.n - 1 ? a + BAC.sau / 2 - .01 : (a + b) / 2 - .01, h * (i + 1) - .0125, (ZB + ZT) / 2]); }
+    for (let i = 0; i < BAC.n; i++) { const a = BAC.x0 + i * BAC.sau, b = X1, h = BAC.cao; hop(g, [b - a, h - .012, ZB - ZT], i % 2 ? bac : nep, [(a + b) / 2, h * (i + .5) - .006, (ZB + ZT) / 2]); /* thấp hơn mặt ván 12 mm, hai mặt trùng nhau thì nhấp nháy */ hop(g, [i < BAC.n - 1 ? BAC.sau + .02 : b - a + .02, .025, ZB - ZT + .02], bac, [i < BAC.n - 1 ? a + BAC.sau / 2 - .01 : (a + b) / 2 - .01, h * (i + 1) - .0125, (ZB + ZT) / 2]); }
     return g;
   },
 };

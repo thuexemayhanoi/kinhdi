@@ -4,24 +4,29 @@
  "diem": 7.5,
  "trangThai": "PASS",
  "nguoiCham": "tác nhân dựng phim (phiên A), không phải chủ kênh",
- "commit": "943a1c5",
+ "commit": "c8e0aa0",
  "bangChung": [
   {
    "phim": "V703",
-   "giay": 2.2,
+   "giay": 1.9,
    "thay": "pha bay, gót cuộn lên, tay gập đánh ngược chân"
   },
   {
+   "phim": "V719",
+   "giay": 1.8,
+   "thay": "chạy cầm đèn trong hành lang 1,56 m, đèn đưa lên soi đường"
+  },
+  {
    "phim": "V703",
-   "giay": 8.8,
+   "giay": 7.2,
    "thay": "chạy hoảng, ngoái đầu mà chân vẫn đúng nhịp"
   }
  ],
  "con": [
   {
    "phim": "V703",
-   "giay": 2,
-   "loi": "bàn tay khi chạy còn xòe thẳng"
+   "giay": 3.8,
+   "loi": "dừng xong thở chưa đủ mạnh"
   }
  ]
 }

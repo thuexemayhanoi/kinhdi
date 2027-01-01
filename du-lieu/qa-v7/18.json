@@ -4,11 +4,11 @@
  "diem": 7,
  "trangThai": "PASS",
  "nguoiCham": "tác nhân dựng phim (phiên A), không phải chủ kênh",
- "commit": "943a1c5",
+ "commit": "c8e0aa0",
  "bangChung": [
   {
    "phim": "V703",
-   "giay": 1.1,
+   "giay": 0.8,
    "thay": "đứng yên chuyển sang chạy: đổ người, bước ngắn trước"
   },
   {

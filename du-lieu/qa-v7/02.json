@@ -4,7 +4,7 @@
  "diem": 7,
  "trangThai": "PASS",
  "nguoiCham": "tác nhân dựng phim (phiên A), không phải chủ kênh",
- "commit": "943a1c5",
+ "commit": "c8e0aa0",
  "bangChung": [
   {
    "phim": "V701",
@@ -14,7 +14,12 @@
   {
    "phim": "V701",
    "giay": 12,
-   "thay": "rón rén: khom nhẹ, hai tay thấp giữ thăng bằng, mũi chạm trước"
+   "thay": "rón rén: thân chồm, hai tay co hờ, nhấc gối rõ, mũi chạm trước"
+  },
+  {
+   "phim": "V717",
+   "giay": 5.6,
+   "thay": "khập khiễng: thân đổ sang chân đau rồi vội bỏ xuống"
   },
   {
    "phim": "KD00",
@@ -22,11 +27,5 @@
    "thay": "hết dáng ngồi xổm, tay trái hạ thấp"
   }
  ],
- "con": [
-  {
-   "phim": "V717",
-   "giay": 6,
-   "loi": "khập khiễng nhìn chính diện thân đổ còn nhẹ"
-  }
- ]
+ "con": []
 }

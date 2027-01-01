@@ -4,7 +4,7 @@
  "diem": 7,
  "trangThai": "PASS",
  "nguoiCham": "tác nhân dựng phim (phiên A), không phải chủ kênh",
- "commit": "943a1c5",
+ "commit": "c8e0aa0",
  "bangChung": [
   {
    "phim": "V716",
@@ -17,8 +17,13 @@
    "thay": "lên bậc, hông lên theo chân chịu lực"
   },
   {
+   "phim": "V719",
+   "giay": 14,
+   "thay": "ôm thùng nặng hai tay, thân ngả sau, không vung"
+  },
+  {
    "phim": "V703",
-   "giay": 3.5,
+   "giay": 3.0,
    "thay": "dừng chạy, ngực còn chồm tới"
   }
  ],
