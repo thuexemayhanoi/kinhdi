@@ -14,7 +14,7 @@
 // cúi nhặt đèn
 @nhin LAN den1.dau t=5.9
 @di LAN .74,2.00 t=6.0 kieu=cham yaw=198 den=7.2
-@tay LAN R den1.than t=7.4 den=8.75 vao=1.05 ra=.4
+@tay LAN R den1.than t=7.4 den=8.9 vao=1.05 ra=.75
 @cam LAN R den1 t=8.7
 @dang LAN DT010 t=8.8 tron=.9
 @nhin LAN boi.dauBep t=9.3

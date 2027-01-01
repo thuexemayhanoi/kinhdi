@@ -24,7 +24,7 @@ export const gocCoTay = (J, s) => t1.set(0, 0, 1).applyQuaternion(J.Qtay[s]).ang
 // kéo bàn tay về phía cẳng tay khi gập quá tầm; `tran` = số radian tối đa được xoay. Trả quaternion mới
 export function thuCoTay(J, s, Q, tu, tran) {
   const z = V(0, 0, 1).applyQuaternion(Q), f = V().copy(J['co_tay' + s]).sub(J['khuyu' + s]).normalize(), b = z.angleTo(f); if (b <= tu) return Q.clone();
-  const du = b - tu, a = tran * (1 - Math.exp(-du / tran)), n = V().crossVectors(z, f); if (n.lengthSq() < 1e-8) return Q.clone(); return new THREE.Quaternion().setFromAxisAngle(n.normalize(), a).multiply(Q);
+  const du = b - tu, a = tran * (1 - Math.exp(-du / tran)) * ss(3.1, 2.3, b) /* gần đối đỉnh thì trục xoay đổi dấu, phải tắt về 0 */, n = V().crossVectors(z, f); if (n.lengthSq() < 1e-8) return Q.clone(); return new THREE.Quaternion().setFromAxisAngle(n.normalize(), a).multiply(Q);
 }
 // tay tự do không được đi vào thân: coi thân là trụ bầu dục trong hệ ngực, trả độ lệch (hệ Qa, mét chưa chia tỉ lệ) cần cộng vào đích cổ tay
 export function dayKhoiThan(J, X, s) {

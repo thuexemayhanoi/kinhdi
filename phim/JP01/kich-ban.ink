@@ -34,7 +34,7 @@
 @tho YUKI t=20.6 nhip=12 sau=.7
 // ra hành lang, đứng quay lưng với căn phòng
 @xoay YUKI 55 t=21.1 dai=.8
-@di YUKI -.74,.66 t=22.0 qua=-.62,-.85;-.06,-.35;-.10,.30 den=25.9 kieu=cham yaw=-20
+@di YUKI -.74,.66 t=22.0 qua=-.64,-.85;-.30,-.35;-.34,.20 den=25.9 kieu=cham yaw=-20
 @xoay YUKI 20 t=25.95 dai=.8
 @nhin YUKI boi.vuon t=23.0
 @net YUKI binh t=22.5 k=.5

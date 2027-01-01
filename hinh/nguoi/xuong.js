@@ -21,6 +21,8 @@ export const VOC = {
   gia: { hong: [.142, .108], eo: [.124, .098], nguc: [.146, .110], vai: [.132, .086], vx: .154, tay: .85, chan: .88, co: .046 },
 };
 export const DO = { hong: .935, hongNguc: .215, nguCo: .268, canhTay: .285, cangTay: .262, dui: .43, cang: .428, matCa: .085, muiChan: .115 };
+// khớp duỗi gần thẳng: độ nhô của gối, khuỷu tới mức tối thiểu `m` với vận tốc về 0, nên chân duỗi hết tầm không nảy gối. Xương dài thêm chưa tới 2 mm
+const memKhop = (h, l1, l2, m) => { const L = (l1 + l2) * .9985, a = (l1 * l1 - l2 * l2 + L * L) / (2 * L), x = Math.max(0, h * h - (l1 * l1 - a * a)), c = m * m; return Math.sqrt(x + c * c / (x + c)); };
 export class Xuong {
   constructor(hs = {}) { this.hs = hs; this.nu = !!hs.nu; this.k = (hs.cao || (this.nu ? 1.64 : 1.76)) / 1.76; this.v = { ...VOC[hs.voc || (this.nu ? 'nu' : 'nam')], ...(hs.vocO || {}) }; this.J = {}; this.nam = { L: false, R: false }; this.san = null; }
   xuong(P, goc, yaw) {
@@ -53,7 +55,7 @@ export class Xuong {
     return J;
   }
   // IK hai đốt: A gốc, T đích, l1 l2 chiều dài, cuc hướng gập; ghi khớp giữa vào B, khớp cuối vào C
-  ik(A, T, l1, l2, cuc, B, C) { const d = V().copy(T).sub(A); let L = d.length(); d.divideScalar(L || 1); L = cl(L, Math.abs(l1 - l2) + .01, (l1 + l2) * .9985); C.copy(A).addScaledVector(d, L); const a = (l1 * l1 - l2 * l2 + L * L) / (2 * L), h = Math.sqrt(Math.max(0, l1 * l1 - a * a)), n = V().copy(cuc).addScaledVector(d, -cuc.dot(d)); if (n.lengthSq() < 1e-6) n.set(0, 0, 1); n.normalize(); B.copy(A).addScaledVector(d, a).addScaledVector(n, h); }
+  ik(A, T, l1, l2, cuc, B, C) { const d = V().copy(T).sub(A); let L = d.length(); d.divideScalar(L || 1); L = cl(L, Math.abs(l1 - l2) + .01, (l1 + l2) * .9985); C.copy(A).addScaledVector(d, L); const a = (l1 * l1 - l2 * l2 + L * L) / (2 * L), h = Math.sqrt(Math.max(0, l1 * l1 - a * a)), n = V().copy(cuc).addScaledVector(d, -cuc.dot(d)); if (n.lengthSq() < 1e-6) n.set(0, 0, 1); n.normalize(); B.copy(A).addScaledVector(d, a).addScaledVector(n, this.mem ? memKhop(h, l1, l2, this.mem) : h); }
   huongTay(s, P, o = P['o' + s]) {
     if (o && typeof o === 'object') { if (!this.nam[s]) return this.tronTay(s, this.huongTay(s, P, o.a).clone(), this.huongTay(s, P, o.b).clone(), o.t); o = o.b; }
     const J = this.J, f = V().copy(J['co_tay' + s]).sub(J['khuyu' + s]).normalize(), d = s === 'L' ? 1 : -1, X = V(), Y = V(), Z = V(), up = V(0, 1, 0).applyQuaternion(J.Qa), tr = V(0, 0, 1).applyQuaternion(J.Qa), ngang = V(-d, 0, 0).applyQuaternion(J.Qa);

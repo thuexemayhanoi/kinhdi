@@ -1,6 +1,6 @@
 // CHUYỂN ĐỘNG: khớp trong tầm giải phẫu, chân khóa sàn, tay giữ điểm nắm, thứ tự phản xạ, ngồi, nhặt, tựa tường. Đo trên phim thật KD00 và TX01.
 import test from 'node:test'; import assert from 'node:assert/strict'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { bienDich } from '../dong-co/bien-dich.js'; import { doKhop, quaTam, kheDen } from '../hinh/nguoi/khop.js'; import { chup, ngang } from '../qa/do.mjs'; import { V } from '../hinh/nen.js';
+import { bienDich } from '../dong-co/bien-dich.js'; import { doKhop, quaTam, kheDen } from '../hinh/nguoi/khop.js'; import { chup, ngang } from '../qa/do.mjs'; import { doChuyenDong } from '../qa/chuyen-dong.mjs'; import { V } from '../hinh/nen.js';
 const G = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'phim'), KD = (await bienDich(path.join(G, 'KD00'))).CS.C1, TX = (await bienDich(path.join(G, 'TX01'))).CS.C1, A = KD.nguoi.LAN, B = TX.nguoi.LAN;
 const day = (a, b, d) => { const r = []; for (let t = a; t <= b + 1e-9; t += d) r.push(t); return r; }, xa = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), FPS = 1 / 24, duoi = (x, m, ten) => assert.ok(x <= m, `${ten}: ${x.toFixed(4)}, cần ≤ ${m}`);
 // tâm nắm trong lòng bàn tay tới điểm nắm của vật (m)
@@ -25,3 +25,6 @@ test('gây lỗi: cổ tay gập 120° và gối ngược phải bị bắt', ()
 const kheNho = (P, nv) => { let m = 9; const n = P.CS.C1.nguoi[nv]; for (let k = 0; k < P.film.canh.C1.dai * 24; k++) { const s = n.luc(k / 24); for (const [a, o] of [['L', 'R'], ['R', 'L']]) if (s.X.nam[o]) m = Math.min(m, ...kheDen(s.J, s.X, a, o)); } return m; };
 test('đèn pin không cắt vào tay kia ở mọi khung (KD00, US01, TX01)', async () => { for (const [ma, nv] of [['KD00', 'LAN'], ['US01', 'MIA'], ['TX01', 'LAN']]) { const m = kheNho(await bienDich(path.join(G, ma)), nv); assert.ok(m > 0, `${ma}: lấn ${(-m * 100).toFixed(1)} cm`); } });
 test('lỗi cố ý: bỏ phần nhường tay thì đèn cắt vào cẳng tay, phép đo thấy', async () => { const P = await bienDich(path.join(G, 'KD00')); P.CS.C1.nguoi.LAN.ne = { L: new Float64Array(9999), R: new Float64Array(9999) }; assert.ok(kheNho(P, 'LAN') < -.02); });
+
+// phép đo tổng qa/chuyen-dong.mjs: phim thật đạt, bốn lỗi gài đều bị bắt
+test('qa/chuyen-dong: KD00, TX01 đạt mọi ngưỡng; gài trượt chân, tuột tay, nhảy khớp, đèn cắt tay đều bị bắt', async () => { for (const ma of ['KD00', 'TX01']) { const k = doChuyenDong((await bienDich(path.join(G, ma))).film); assert.ok(k.dat, ma + ': ' + JSON.stringify(k.viPham.slice(0, 3))); } const f = (await bienDich(path.join(G, 'KD00'))).film; for (const [loi, loai] of [['truot', 'truot'], ['tuot', 'lechNam'], ['nhay', 'nhay'], ['den', 'denCatTay']]) assert.ok(doChuyenDong(f, { loi }).viPham.some(v => v.loai === loai), 'không bắt được lỗi ' + loi); });
