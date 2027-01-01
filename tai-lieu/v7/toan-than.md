@@ -1,6 +1,6 @@
 # Toàn thân (phiên B): nhóm 01, 06, 07, 14
 
-Chấm trên commit `a9e09ec`. Đã xem ảnh và dải khung, CHƯA NGHE.
+Chấm trên commit `e48e90c`. Đã xem ảnh và dải khung, CHƯA NGHE.
 
 | Nhóm | Điểm | Trạng thái |
 |---|---|---|
@@ -37,8 +37,8 @@ node --test thu/v7-toan-than.test.js
 
 ## Còn lại
 - V705 4,65–4,85 s: đầu lẹm 4 cm vào mép bàn.
-- V714 9,95 s: váy thực thể xuyên người 1,42 cm; 9,6 s gối lộ ngoài váy (phần tóc áo).
+- V714 9,95 s và 10,95 s: váy thực thể xuyên người 1,4–2,1 cm; 9,6 s gối lộ ngoài váy; 14,9 s tóc MIA giãn 8,8 cm lúc ôm đầu (phần tóc áo).
 - `kieu=nghieng` chưa có trong phim thử: cổ tay lún 0,8 cm lúc chống dậy, hông khép 33° trong một khung. `kieu=sap`: mũi chân lún 0,6 cm hai khung.
 - Đỡ dậy từ sàn có hai người: chưa làm.
 
-Sửa nhỏ ở file người khác: `bien-dich.js` (bỏ tiếng bước khi ở trên sàn), `qa/do.mjs`, `qa/chuyen-dong.mjs` (biết đoạn trên sàn), `thu-vien/the.js`, `do-vat/kho.js` (bàn VD29).
+Sửa nhỏ ở file người khác: `qa/v7/mat-dung-yen.mjs` (không coi lúc ngã là đứng yên), `bien-dich.js` (bỏ tiếng bước khi ở trên sàn), `qa/do.mjs`, `qa/chuyen-dong.mjs` (biết đoạn trên sàn), `thu-vien/the.js`, `do-vat/kho.js` (bàn VD29).
