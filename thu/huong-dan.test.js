@@ -1,0 +1,8 @@
+// Ví dụ trong tài liệu phải chạy được: biên dịch đúng đoạn Ink và dòng động tác đang in trong hướng dẫn.
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os';
+import { bienDich, dichLenh } from '../dong-co/bien-dich.js'; import { docTep } from '../thu-vien/doc.js'; import { soat } from '../qa/truoc.mjs'; import { GOC } from '../qa/do.mjs';
+const doc = f => fs.readFileSync(path.join(GOC, 'tai-lieu/huong-dan', f), 'utf8'), khoi = (s, l) => s.match(new RegExp('```' + l + '\\n([\\s\\S]*?)```'))[1];
+test('ví dụ kịch bản biên dịch được và qua soát', async () => { const s = doc('viet-kich-ban.md'), d = fs.mkdtempSync(path.join(os.tmpdir(), 'hd-')); fs.writeFileSync(path.join(d, 'cau-hinh.json'), khoi(s, 'json')); fs.writeFileSync(path.join(d, 'kich-ban.ink'), khoi(s, 'ink')); const { film, tv } = await bienDich(d); assert.equal(film.phanCanh.length, 2); assert.equal(film.thoai.length, 1); assert.deepEqual(soat(film, tv).loi, []); });
+test('mọi lệnh nêu trong bảng đều có trong bộ biên dịch', () => { const ma = fs.readFileSync(path.join(GOC, 'dong-co/bien-dich.js'), 'utf8'); for (const [, l] of doc('viet-kich-ban.md').matchAll(/`@([a-z]+)/g)) assert.ok(ma.includes(`case '${l}'`), '@' + l); });
+test('ví dụ động tác đọc được', () => { const d = doc('them-dong-tac.md').split('\n').find(x => x.startsWith('DT055')), m = docTep(d).DT055; assert.equal(m.k.length, 3); assert.equal(m.dai, 1.4); });
+test('file nêu trong AGENTS.md đều có thật', () => { for (const [, f] of fs.readFileSync(path.join(GOC, 'AGENTS.md'), 'utf8').matchAll(/`([\w./-]+\.(?:md|sh|mjs|py|js))`/g)) assert.ok(fs.existsSync(path.join(GOC, f)), f); });
