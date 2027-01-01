@@ -16,8 +16,8 @@
 @nhin YUKI cuaTruot.tay t=4.7
 @tay YUKI L cuaTruotTrai.tay t=5.1 den=7.95 vao=.7 ra=.5
 @tay YUKI R cuaTruot.tay t=5.2 den=7.95 vao=.7 ra=.5
-@keo cuaTruot.mo 6.1:0 7.9:.40:mem
-@keo cuaTruotTrai.mo 6.15:0 7.85:.40:mem
+@keo cuaTruot.mo 6.1:0 7.9:.40:vao 8.9:.62:ra
+@keo cuaTruotTrai.mo 6.15:0 7.85:.40:vao 8.8:.56:ra
 @nhin YUKI ghe.lung t=6.9
 @net YUKI nghi t=7.4 k=.6
 // vào phòng, ra sau ghế, giữ lại
