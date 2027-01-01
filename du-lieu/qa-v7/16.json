@@ -1,0 +1,42 @@
+{
+ "nhom": "16",
+ "ten": "Chuyển động tóc",
+ "diem": 7.5,
+ "trangThai": "PASS",
+ "nguoiCham": "phiên F",
+ "commit": "6a2e0e6",
+ "bangChung": [
+  {
+   "phim": "V712",
+   "giay": 3.7,
+   "thay": "quay người: tóc buông quất qua mặt rồi dạt ra, không xuyên mặt"
+  },
+  {
+   "phim": "V712",
+   "giay": 5.2,
+   "thay": "chạy: tóc dài bay về sau thành mảng, nảy theo nhịp chân"
+  },
+  {
+   "phim": "V712",
+   "giay": 6.7,
+   "thay": "dừng: tóc đổ về trước vai rồi lắng trong nửa giây"
+  },
+  {
+   "phim": "V712",
+   "giay": 12.3,
+   "thay": "đuôi ngựa văng ngang và cong theo quán tính"
+  },
+  {
+   "phim": "KD00",
+   "giay": 10.0,
+   "thay": "đuôi ngựa của người cũ văng nhẹ khi quay, dáng đầu không đổi"
+  }
+ ],
+ "con": [
+  {
+   "phim": "V712",
+   "giay": 5.9,
+   "loi": "mái ngắn ép lên trán hơi vón khi chạy"
+  }
+ ]
+}

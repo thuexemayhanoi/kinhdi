@@ -1,0 +1,47 @@
+{
+ "nhom": "17",
+ "ten": "Chuyển động quần áo",
+ "diem": 7.5,
+ "trangThai": "PASS",
+ "nguoiCham": "phiên F",
+ "commit": "6a2e0e6",
+ "bangChung": [
+  {
+   "phim": "V712",
+   "giay": 2.0,
+   "thay": "tà áo khoác và ống quần rộng trễ sau bước đi"
+  },
+  {
+   "phim": "V712",
+   "giay": 4.0,
+   "thay": "quay: tà áo xòe rồi quấn lại, khăn văng theo"
+  },
+  {
+   "phim": "V712",
+   "giay": 5.2,
+   "thay": "chạy: tà áo, ống quần, khăn cùng bay, chân không đâm qua"
+  },
+  {
+   "phim": "V712",
+   "giay": 13.0,
+   "thay": "váy ôm gối trước, đuôi váy kéo dài phía sau, tay loe lật theo cẳng tay"
+  },
+  {
+   "phim": "KD00",
+   "giay": 10.0,
+   "thay": "gấu áo len trễ nhẹ theo hông"
+  }
+ ],
+ "con": [
+  {
+   "phim": "V712",
+   "giay": 4.65,
+   "loi": "vệt quần xanh chừng 2 cm lọt qua tà áo ở gối đang nhấc, khoảng hai khung"
+  },
+  {
+   "phim": "V712",
+   "giay": 2.0,
+   "loi": "tay áo khoác và tay áo người cũ chưa có độ trễ riêng, chỉ tay loe là vải thật"
+  }
+ ]
+}
