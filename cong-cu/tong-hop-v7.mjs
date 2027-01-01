@@ -1,0 +1,10 @@
+#!/usr/bin/env node
+// TỔNG HỢP V7: node cong-cu/tong-hop-v7.mjs <thư-mục chứa *.mp4> <ra.mp4> MÃ:từ-đến [MÃ:từ-đến …]
+// Cắt đúng đoạn của từng phim thử rồi nối thành một video xem nhanh, tiếng giữ nguyên, mờ tiếng 60 ms ở mối nối để không lách tách. Không in chữ lên hình.
+import { spawnSync } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path';
+const [dir, ra, ...D] = process.argv.slice(2); if (!D.length) { console.error('node cong-cu/tong-hop-v7.mjs <thư-mục> <ra.mp4> V701:0-6 …'); process.exit(2); }
+const tim = ma => { const r = [], di = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) { if (!/^canh-/.test(e.name)) di(p); } else if (new RegExp(`^${ma}-\\d+\\.mp4$`).test(e.name)) r.push(p); } }; di(dir); if (!r.length) throw Error('không thấy video của ' + ma); return r.sort((a, b) => parseInt(b.match(/-(\d+)\.mp4$/)[1]) - parseInt(a.match(/-(\d+)\.mp4$/)[1]))[0]; };
+const V = D.map(q => { const m = q.match(/^([A-Z]+\d+):([\d.]+)-([\d.]+)$/); if (!m || +m[3] <= +m[2]) throw Error('đoạn viết sai ' + q); return { f: tim(m[1]), a: +m[2], b: +m[3] }; }), L = [], I = [];
+V.forEach((v, i) => { const d = v.b - v.a; I.push('-ss', String(v.a), '-t', String(d), '-i', v.f); L.push(`[${i}:v]fps=24,scale=1280:720:flags=lanczos,setsar=1,setpts=PTS-STARTPTS[v${i}]`, `[${i}:a]aresample=48000,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS,afade=t=in:d=0.06,afade=t=out:st=${(d - .06).toFixed(3)}:d=0.06[a${i}]`); });
+const r = spawnSync('ffmpeg', ['-y', '-v', 'error', ...I, '-filter_complex', L.join(';') + ';' + V.map((_, i) => `[v${i}][a${i}]`).join('') + `concat=n=${V.length}:v=1:a=1[v][a]`, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', ra], { stdio: 'inherit' });
+if (r.status) process.exit(r.status || 1); console.log(`${ra}: ${V.length} đoạn, ${V.reduce((s, v) => s + v.b - v.a, 0).toFixed(1)} giây`);
