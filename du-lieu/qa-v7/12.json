@@ -1,9 +1,9 @@
 {
- "nhom": "12", "ten": "Khẩu hình", "diem": 7.5, "trangThai": "PASS", "nguoiCham": "phiên D (xem ảnh và dải khung, chưa nghe)", "commit": "df01f85",
+ "nhom": "12", "ten": "Khẩu hình", "diem": 7.5, "trangThai": "PASS", "nguoiCham": "phiên D (xem ảnh và dải khung, chưa nghe)", "commit": "88595b4",
  "bangChung": [
   { "phim": "V709", "giay": 2.5, "thay": "bumped the pipe: môi khép kín ở b, mp, p và mở ra ngay khung sau" },
   { "phim": "V709", "giay": 7.8, "thay": "Stop nói to: hàm hạ sâu, thấy lưỡi, rồi khép hẳn ở p" },
-  { "phim": "V709", "giay": 6.5, "thay": "Mom thì thầm: môi khép, a mở hẹp, hàm gần như đứng yên" },
+  { "phim": "V709", "giay": 6.5, "thay": "Mom thì thầm: môi khép, a mở hẹp, rồi ngậm môi và giữ tới hết tiếng" },
   { "phim": "V709", "giay": 11.2, "thay": "bố bảo: o chúm tròn, b khép, a há rộng, ba hình khác hẳn nhau" },
   { "phim": "V709", "giay": 18.5, "thay": "có ma: o tròn, m khép hai khung, a mở" },
   { "phim": "US01", "giay": 13.4, "thay": "There's nothing in here: miệng đổi theo từng âm, hết câu khép về nét mặt" }
