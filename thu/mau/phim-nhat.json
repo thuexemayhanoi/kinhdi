@@ -1,5 +1,5 @@
 { "phienBan": 1, "ma": "THU-NHAT", "ten": "Phim nền thử kỹ thuật, trường phái Nhật", "fps": 24, "seed": 23, "truongPhai": "nhat", "khung": 864, "dai": 36,
-  "vai": {"LAN": {"nguoi": "NG01"}, "MAI": {"nguoi": "NG01", "hs": {"cao": 1.6}}, "BONG": {"nguoi": "NG01", "hs": {"thucThe": 1, "cao": 1.68, "ao": "#c9c6bd", "da": "#b9bcb6"}}},
+  "vai": {"LAN": {"nguoi": "NG01"}, "MAI": {"nguoi": "NG01", "hs": {"cao": 1.6}}, "BONG": {"nguoi": "NG01", "hs": {"thucThe": 1, "cao": 1.68, "ao": "#7f8582", "da": "#b9bcb6"}}},
   "canh": { "C1": { "boi": "BC00", "dai": 36, "khiQuyen": {"mauSac": "nhat"},
     "nguoi": {
       "LAN": {"dat": [0.9, 0.6, 180], "di": [{"t0": 4.0, "den": [0.2, 1.9], "kieu": "cham", "yaw": 185}], "dang": [{"t": 0, "ma": "DT001"}], "nhin": [{"t": 0, "dich": "cua1.khe"}, {"t": 12.0, "dich": "MAI.mat"}, {"t": 20.0, "dich": "cua1.khe"}], "net": [{"t": 0, "ten": "binh"}, {"t": 20.5, "ten": "camlang"}], "tho": [{"t": 0, "nhip": 13, "sau": 0.35}]},

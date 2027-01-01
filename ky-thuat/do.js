@@ -62,6 +62,8 @@ export class Do {
   trongTamMat(film, c, a, dich, t, nua = 60) { return this.lechDau(film, c, a, dich, t) <= nua; }
   trangThaiVat(film, c, id, t) { return this.cs(film, c).trangThaiVat(id, t); }
 
+  // điểm cao nhất của đầu (m)
+  dinhDau(film, c, nv, t) { const s = this.luc(film, c, nv, t), k = this.cs(film, c).nguoi[nv].X.k; return V(0, .125 * k, .01).applyQuaternion(s.J.Qd).add(s.J.dau).y + .115 * k; }
   // tâm lòng bàn tay (chỗ áp vào vật), suy từ cổ tay và hướng bàn tay
   longTay(film, c, nv, ben, t, kieu = 'nam') { const s = this.luc(film, c, nv, t), J = s.J, k = this.cs(film, c).nguoi[nv].X.k, n = kieu === 'nam', o = V((ben === 'R' ? 1 : -1) * (n ? .026 : .020), 0, n ? .070 : .060).multiplyScalar(k).applyQuaternion(J.Qtay[ben]).add(J['co_tay' + ben]); return [o.x, o.y, o.z]; }
   // trục chùm sáng của đèn đang cầm (độ: ngang, đứng)
@@ -80,8 +82,14 @@ export class Do {
   caoNguoi(film, i, nv, t) { const c = film.phanCanh[i].canh, J = this.luc(film, c, nv, t).J, m = this.may(film, i, t), P = V(...m.pos), z = V(...m.target).sub(P).normalize(), D = V().copy(J.nguc).sub(P).dot(z); return D <= .05 ? Infinity : this.cs(film, c).nguoi[nv].X.k * 1.76 / (2 * D * Math.tan(m.fov / 2 / DO)); }
   coCanh(film, i, nv, t) { const h = this.caoNguoi(film, i, nv, t); return h > 7 ? 'dac-ta' : h > 3.2 ? 'can' : h > 1.7 ? 'trung' : h > .75 ? 'toan' : 'rong'; }
   // tia từ máy tới điểm có bị tường đặc của bối cảnh chắn không
-  biChe(film, i, dich, t) { const p = film.phanCanh[i], s = this.cs(film, p.canh); return this.catTuong(s, this.may(film, i, t).pos, this.diem(film, p.canh, dich, t)); }
+  biChe(film, i, dich, t) { const p = film.phanCanh[i], s = this.cs(film, p.canh); const a = this.may(film, i, t).pos, b = this.diem(film, p.canh, dich, t); return this.catTuong(s, a, b) || this.catVat(s, a, b, t); }
   catTuong(s, a, b) { for (const [x0, z0, x1, z1, y0 = 0, y1 = 9] of s.boi.can || []) { let lo = .001, hi = .999, co = true; for (const [u, v, m, n] of [[a[0], b[0], x0, x1], [a[1], b[1], y0, y1], [a[2], b[2], z0, z1]]) { const d = v - u; if (Math.abs(d) < 1e-9) { if (u < m || u > n) co = false; continue; } let p = (m - u) / d, q = (n - u) / d; if (p > q) [p, q] = [q, p]; lo = Math.max(lo, p); hi = Math.min(hi, q); } if (co && lo < hi) return true; } return false; }
+
+  // tia từ a tới b có bị cánh cửa hay đồ đạc chắn không (theo `can` của đạo cụ ở đúng thời điểm t)
+  catVat(s, a, b, t) {
+    for (const id in s.VAT) { const v = s.VAT[id]; if (!v.mod.can) continue; if (v.mod.camTay) continue; const K = s.khungVat(id, t), w = ([x, z]) => { const p = V(x, 0, z).applyQuaternion(K.q).add(K.p); return [p.x, p.z]; };
+      for (const c of v.mod.can(v.ts, v.f(t)) || []) { if (!c?.a) continue; const p = w(c.a), q = w(c.b), rx = b[0] - a[0], rz = b[2] - a[2], sx = q[0] - p[0], sz = q[1] - p[1], D = rx * sz - rz * sx; if (Math.abs(D) < 1e-9) continue; const u = ((p[0] - a[0]) * sz - (p[1] - a[2]) * sx) / D, m = ((p[0] - a[0]) * rz - (p[1] - a[2]) * rx) / D; if (u < .02 || u > .985 || m < 0 || m > 1) continue; const g = cl(((b[0] - p[0]) * sx + (b[2] - p[1]) * sz) / (sx * sx + sz * sz)), xa = Math.hypot(b[0] - p[0] - sx * g, b[2] - p[1] - sz * g); if (xa < (c.day || 0) / 2 + .14) continue; const y = a[1] + (b[1] - a[1]) * u - K.p.y; if (y > (c.y?.[0] ?? 0) && y < (c.y?.[1] ?? 2)) return true; } } return false;
+  }
 
   // —— tiếng —— giờ cảnh
   tieng(film, c, t0 = 0, t1 = 1e9, loc = null) { return (film.canh[c].am || []).filter(a => a.t >= t0 - 1e-6 && a.t <= t1 + 1e-6 && (!loc || loc(a))); }

@@ -2,7 +2,7 @@
 // Ba việc khó làm ở đây: bàn chân khóa vào sàn theo bước đã lập; mắt đi trước đầu, đầu trước vai, vai trước hông; tay bám đúng điểm trên đạo cụ.
 // Chạy được trong Node. Mọi thứ tính sẵn ở nhịp 60 Hz rồi nội suy, nên quay khung nào trước cũng ra cùng kết quả.
 import { THREE, V, PI, TAU, cl, lerp, ss, EASE, nhieu, h1, bam } from '../hinh/nen.js';
-import { Xuong, DUNG, day, tronP, DO } from '../hinh/nguoi/xuong.js';
+import { Xuong, guong, DUNG, day, tronP, DO } from '../hinh/nguoi/xuong.js';
 import { kepThan, gocMatCa, thuCoTay, dayKhoiThan, khopPhu, GIOI_HAN } from '../hinh/nguoi/khop.js';
 import { layNet, tronNet } from '../hinh/nguoi/net.js';
 import { lucKhoa } from '../do-vat/tien-ich.js';
@@ -101,7 +101,7 @@ export class DienXuat {
   // tư thế nửa trên từ các mục `dang`, trộn nối tiếp; không tự về mặc định khi mục không ghi `den`
   tuThe(t) {
     const nen = this.DT[this.ma_ ? 'DT090' : 'DT001']; let P = this.mau(nen, t + this.sd * .01), chan = 0, chanP = null;
-    for (const d of this.dang) { if (t < d.t) break; const m = this.DT[d.ma]; if (!m) continue; const vao = d.tron ?? .35; let w = ss(0, vao, t - d.t) * (d.k ?? 1); if (d.den != null) w *= 1 - ss(d.den, d.den + (d.ra ?? .5), t); if (w <= 0) continue; const q = this.mau(m, (t - d.t) * (d.toc || 1), d.lat); if (q.chan > 0) { const g = s => chanP && chan > 0 ? chanP[s].map((v, i) => lerp(v, q[s][i], w)) : q[s]; chanP = { fL: g('fL'), fR: g('fR') }; } chan = lerp(chan, q.chan, w); P = tronP(P, q, w); }
+    for (const d of this.dang) { if (t < d.t) break; const m = this.DT[d.ma]; if (!m) continue; const vao = d.tron ?? .35; let w = ss(0, vao, t - d.t) * (d.k ?? 1); if (d.den != null) w *= 1 - ss(d.den, d.den + (d.ra ?? .5), t); if (w <= 0) continue; let q = this.mau(m, Math.max(0, (t - d.t) * (d.toc ?? 1) + (d.tu || 0))); if (d.lat) q = { ...guong(q), chan: q.chan }; if (q.chan > 0) { const g = s => chanP && chan > 0 ? chanP[s].map((v, i) => lerp(v, q[s][i], w)) : q[s]; chanP = { fL: g('fL'), fR: g('fR') }; } chan = lerp(chan, q.chan, w); P = tronP(P, q, w); }
     return { P, chan, chanP };
   }
   mau(m, t, lat) { let T = m.lap ? t % m.dai : Math.min(t, m.dai); const K = m.k; let i = 0; while (i < K.length - 1 && T >= K[i + 1].t) i++; const a = K[i], b = K[Math.min(i + 1, K.length - 1)], u = b === a ? 0 : (EASE[b.e] || EASE.mem)(cl((T - a.t) / (b.t - a.t || 1e-6))); const Q = P => { const r = day(P); r.chan = P.chan || 0; return r; }; const A = Q(a.P), B = Q(b.P), r = tronP(A, B, u); r.chan = lerp(A.chan, B.chan, u); if (A.chan !== B.chan) { const c = A.chan ? A : B; r.fL = c.fL; r.fR = c.fR; } return r; }   // chân chuyển dần từ khóa sàn sang thế ngồi, không nhảy
