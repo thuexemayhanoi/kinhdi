@@ -1,0 +1,47 @@
+{
+ "nhom": "15",
+ "ten": "Tương tác hai nhân vật",
+ "diem": 7,
+ "trangThai": "HOLD",
+ "nguoiCham": "phiên E",
+ "commit": "59d500a",
+ "bangChung": [
+  {
+   "phim": "V710",
+   "giay": 3.2,
+   "thay": "nghe gọi: đầu quay trước, thân và chân theo sau"
+  },
+  {
+   "phim": "V710",
+   "giay": 17.8,
+   "thay": "ôm: tay vòng ngoài thân, bàn tay áp lưng"
+  },
+  {
+   "phim": "V711",
+   "giay": 2.3,
+   "thay": "kéo tay: tay căng, người sau chồm theo"
+  },
+  {
+   "phim": "V711",
+   "giay": 12.5,
+   "thay": "dìu: tay vắt qua cầu vai, đầu cúi"
+  },
+  {
+   "phim": "V711",
+   "giay": 17.5,
+   "thay": "kéo đứng dậy khỏi ghế, hai tay không rời"
+  },
+  {
+   "phim": "V713",
+   "giay": 7.6,
+   "thay": "đẩy ngực, người kia ngửa rồi lùi"
+  }
+ ],
+ "con": [
+  {
+   "phim": "V713",
+   "giay": 8.4,
+   "loi": "đuổi nhau mới là đi vội, chờ bộ chạy của phiên A"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "nhom": "09",
+ "ten": "Tương tác đồ vật",
+ "diem": 7.5,
+ "trangThai": "PASS",
+ "nguoiCham": "phiên E",
+ "commit": "59d500a",
+ "bangChung": [
+  {
+   "phim": "V711",
+   "giay": 7.58,
+   "thay": "hai bàn tay nắm hai khúc của đèn rồi người đưa mới mở tay"
+  },
+  {
+   "phim": "V711",
+   "giay": 8.8,
+   "thay": "người nhận thu đèn về, chùm sáng theo tay mới"
+  },
+  {
+   "phim": "V706",
+   "giay": 5.0,
+   "thay": "cửa hé và khép trong khi tay còn giữ núm"
+  }
+ ],
+ "con": []
+}

@@ -1,0 +1,37 @@
+{
+ "nhom": "08",
+ "ten": "Bàn tay và ngón tay",
+ "diem": 7.5,
+ "trangThai": "PASS",
+ "nguoiCham": "phiên E",
+ "commit": "59d500a",
+ "bangChung": [
+  {
+   "phim": "JP01",
+   "giay": 20.5,
+   "thay": "nhấc khỏi lưng ghế, rút về rồi buông dọc thân, không ngửa cổ tay"
+  },
+  {
+   "phim": "V706",
+   "giay": 4.2,
+   "thay": "tay trái nắm và vặn núm, cẳng tay theo cửa"
+  },
+  {
+   "phim": "V706",
+   "giay": 13.3,
+   "thay": "buông lưng ghế, tay hạ về cạnh đùi"
+  },
+  {
+   "phim": "V710",
+   "giay": 13.8,
+   "thay": "bàn tay đặt vai, ngón ôm theo mặt cong"
+  }
+ ],
+ "con": [
+  {
+   "phim": "US02",
+   "giay": 6.6,
+   "loi": "cổ tay phải quá tầm khi áp kính, có từ trước V7"
+  }
+ ]
+}

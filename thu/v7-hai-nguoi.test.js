@@ -1,7 +1,7 @@
 // Hai người và vật: không phụ thuộc thứ tự dựng, trao tay liên tục, tay gặp nhau, buông tay hạ tự nhiên. Mỗi phép đo có một ca gài lỗi.
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { bienDich } from '../dong-co/bien-dich.js'; import { CanhSong } from '../dong-co/canh-song.js'; import { doNhom } from '../qa/v7/hai-nguoi.mjs'; import { doChuyenDong } from '../qa/chuyen-dong.mjs';
-const P = {}; for (const m of ['V706', 'V710', 'V711', 'JP01']) P[m] = await bienDich('phim/' + m);
+const P = {}; for (const m of ['V706', 'V710', 'V711', 'V713', 'JP01']) P[m] = await bienDich('phim/' + m);
 const dung = (film, tv) => Object.fromEntries(Object.keys(film.canh).map(m => [m, new CanhSong(film, m, tv)])), loi = (film, tv) => Object.values(doNhom(film, dung(film, tv))).flatMap(r => r.loi.map(l => l.loai));
 const KHOP = ['hong', 'nguc', 'dau', 'khuyuL', 'khuyuR', 'co_tayL', 'co_tayR', 'goiL', 'goiR'], chup = (S, k, t) => { const L = S.nguoi[k].luc(t); return [...KHOP.flatMap(j => L.J[j].toArray()), ...L.J.Qtay.L.toArray(), ...L.J.Qtay.R.toArray(), ...L.nhin]; };
 
