@@ -1,0 +1,42 @@
+{
+ "nhom": "20",
+ "ten": "Tự nhiên tổng thể",
+ "diem": 7,
+ "trangThai": "PASS",
+ "nguoiCham": "tác nhân dựng phim (phiên chính), không phải chủ kênh",
+ "commit": "5339cb3",
+ "bangChung": [
+  {
+   "phim": "V715",
+   "giay": 16.1,
+   "thay": "ngã có đà, tay chống trước, đèn văng rồi lăn, đứng dậy qua thế quỳ"
+  },
+  {
+   "phim": "V711",
+   "giay": 24.0,
+   "thay": "kéo người dậy: hai bên cùng chịu lực, tay không rời"
+  },
+  {
+   "phim": "US01",
+   "giay": 26.5,
+   "thay": "mắt liếc trước, đầu theo nửa chừng rồi người mới xoay"
+  },
+  {
+   "phim": "JP01",
+   "giay": 21.0,
+   "thay": "buông ghế: ngón nhả, tay hạ cạnh người rồi mới quay đi"
+  }
+ ],
+ "con": [
+  {
+   "phim": "V715",
+   "giay": 17.5,
+   "loi": "chống tay trên sàn gần 3 s ít cử động, đầu chưa ngoái lại tìm cái bóng"
+  },
+  {
+   "phim": "US01",
+   "giay": 13.5,
+   "loi": "mặt nhỏ trong khung lúc nói, khó thấy hết nét"
+  }
+ ]
+}

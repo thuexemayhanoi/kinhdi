@@ -1,6 +1,6 @@
 # Ma trận chuyển động V7
 
-Điểm "trước" do chủ kênh chấm trên video thật; `—` là chưa từng chấm. Điểm "sau" lấy từ `du-lieu/qa-v7/<nhóm>.json`, tổng hợp bằng `node qa/v7.mjs`, không sửa tay ở đây.
+Điểm "trước" do chủ kênh chấm trên video thật; `—` là chưa từng chấm. Điểm "sau" lấy từ `du-lieu/qa-v7/<nhóm>.json`, tổng hợp bằng `node qa/v7.mjs`, không sửa tay ở đây. Kết quả: 20/20 nhóm đạt, xem `bao-cao-chuyen-dong-v7.md`.
 
 | Nhóm | Hạng mục | Trước | Phiên | Phim chứng minh |
 |---|---|---|---|---|

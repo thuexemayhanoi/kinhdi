@@ -1,0 +1,31 @@
+{
+ "nhom": "19",
+ "ten": "Liên tục giữa các cảnh",
+ "diem": 7.5,
+ "trangThai": "PASS",
+ "nguoiCham": "tác nhân dựng phim (phiên chính), không phải chủ kênh",
+ "commit": "5339cb3",
+ "bangChung": [
+  {
+   "phim": "V715",
+   "giay": 15.5,
+   "thay": "cắt giữa lúc chạy sang góc thấp: tay phải đưa trước, đèn tay trái, hướng chạy giữ nguyên"
+  },
+  {
+   "phim": "V715",
+   "giay": 20.8,
+   "thay": "đứng dậy rồi cắt ra toàn: đèn nằm đúng chỗ trên sàn, vệt sáng lên tường đúng bên"
+  },
+  {
+   "phim": "V715",
+   "giay": 27.4,
+   "thay": "bịt miệng nhìn chính diện rồi sau vai: cùng tay, cùng đầu ngoảnh, bóng đã tiến lại gần"
+  },
+  {
+   "phim": "US01",
+   "giay": 22.0,
+   "thay": "tranh rơi xong vẫn nằm dưới sàn ở mọi cú sau; tay vẫn nắm cùng tay cửa"
+  }
+ ],
+ "con": []
+}
