@@ -44,3 +44,4 @@ DT100 | Ôm vật sát ngực bằng hai tay | sợ | 3.00 | 0 thu B:omtim ng3 g
 DT101 | Tự ôm lấy mình, khép vai | sợ | 3.20 | 0 co B:omtay ng5 gat10 vs.8 ; 1.6 co B:omtay ng6 gat12 vs.9 ngh1 @mem ; 3.2 co B:omtay ng5 gat10 vs.8 @mem ; lap
 DT102 | Khom sâu chui qua khung cửa | thực thể | 2.00 | 0 thu B:thaduoi ng52 gat-34 ha.05 ; 2 thu B:thaduoi ng54 gat-36 ha.05 @mem ; lap
 DT103 | Cúi chào | lễ nghi | 2.60 | 0 nghiem B:dogoi ; .8 nghiem B:dogoi ng34 gat16 @mem ; 1.6 nghiem B:dogoi ng35 gat17 @mem ; 2.6 nghiem B:thaduoi @mem
+DT104 | Bò khom sát sàn | thực thể | 1.60 | 0 thu B:doduoi ng68 gat-48 ha.40 vs.6 ; .8 thu B:doduoi ng72 gat-52 ha.42 tw7 vs.6 @mem ; 1.6 thu B:doduoi ng68 gat-48 ha.40 vs.6 @mem ; lap

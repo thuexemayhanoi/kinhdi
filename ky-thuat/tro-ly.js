@@ -39,7 +39,7 @@ export class NguoiTL {
   nhin(t, dich, o = {}) { const { den, ...r } = o; return this._muc('nhin', { t, dich: dich === undefined ? null : dich, ...r }, den, { dich: null }); }
   net(t, ten, k = 1, o = {}) { try { layNet(ten, k); } catch { this.cx.loi('không có nét mặt ' + ten); } const { den, ...r } = o; return this._muc('net', { t, ten, k, ...r }, den, { ten: 'binh', k: 1, dai: o.dai }); }
   tho(t, nhip, sau, o = {}) { return this._muc('tho', { t, nhip, sau }, o.den, { nhip: 13, sau: .35 }); }
-  soi(t, dich, o = {}) { return this._muc('soi', { t, dich, ...(o.dai ? { dai: o.dai } : {}) }); }
+  soi(t, dich, o = {}) { return this._muc('soi', { t, dich, tuTay: 1, ...(o.dai ? { dai: o.dai } : {}) }); }
   xoa(k, t0, t1) { this.T[k] = (this.T[k] || []).filter(q => { const t = q.t ?? q.t0 ?? q; return t < t0 - 1e-6 || t > t1 + 1e-6; }); this.cx.ban(); return this; }
   dang(t, ma, o = {}) { if (!this.cx.tv.DT[ma]) this.cx.loi('không có động tác ' + ma); this._('dang').push({ t: tron6(t), ma, ...o }); return this._xep('dang', theoT); }
   giat(t, k = 1, tu) { const A = this._('giat'); this.T.giat = A.filter(q => Math.abs(q.t - t) > .05); this.T.giat.push({ t: tron6(t), k, ...(tu ? { tu: Array.isArray(tu) ? tu : this.cx.diem(tu, t) } : {}) }); return this._xep('giat', theoT); }
@@ -83,6 +83,8 @@ export class NguoiTL {
   // góc thân cần có để nhìn thẳng vào đích
   yawToi(dich, t) { const [x, z] = this.viTri(t), p = this.cx.diem(dich, t); return Math.atan2(p[0] - x, p[2] - z) * DO; }
   dat(x, z, yaw) { this.T.dat = [tron6(x), tron6(z), tron6(yaw ?? this.T.dat[2] ?? 0)]; this.cx.ban(); return this; }
+  // cả thân đổ quanh bàn chân: khóa [[t, [độ trước, độ bên], kiểu]]
+  nga(K) { new KhoaTL(this.cx, () => this.T.nga, v => { this.T.nga = v; }, [0, 0]).them(K); return this; }
   // nhấc gốc khỏi sàn: khóa [[t, mét, kiểu]]
   cao(K) { return this.cx._khoaNguoi(this, 'cao', K); }
 }
@@ -152,7 +154,7 @@ export class TroLy {
   // kéo dài cảnh: mọi thứ từ giờ t trở đi lùi lại `them` giây, khoảng trống được giữ nguyên trạng thái. Việc đi đứng vắt qua t sẽ bị từ chối
   keoGian(t, them) {
     const s = x => x > t + 1e-6 ? tron6(x + them) : x, sb = x => x >= t - 1e-6 ? tron6(x + them) : x, C = this.C;
-    for (const [nv, T] of Object.entries(C.nguoi || {})) { for (const q of this.nguoi(nv).viec()) if (q.t0 < t - 1e-6 && q.t1 > t + 1e-6) this.loi(`không kéo giãn được tại ${t} s: ${nv} đang bước`); for (const k of ['di', 'xoay', 'tay', 'run']) for (const q of T[k] || []) { q.t0 = sb(q.t0); if (q.t1 != null) q.t1 = s(q.t1); } for (const k of ['dang', 'nhin', 'cam', 'net', 'tho', 'giat', 'dau', 'soi']) for (const q of T[k] || []) { q.t = sb(q.t); if (typeof q.den === 'number') q.den = s(q.den); } T.chop = (T.chop || []).map(q => typeof q === 'number' ? sb(q) : { ...q, t0: sb(q.t0), t1: s(q.t1) }); if (!T.chop.length) delete T.chop; for (const k of ['an', 'cao']) if (T[k]) T[k] = T[k].map(q => [sb(q[0]), ...q.slice(1)]); if (T.gio) T.gio = T.gio.map(q => [sb(q[0]), sb(q[1]), ...q.slice(2)]); }
+    for (const [nv, T] of Object.entries(C.nguoi || {})) { for (const q of this.nguoi(nv).viec()) if (q.t0 < t - 1e-6 && q.t1 > t + 1e-6) this.loi(`không kéo giãn được tại ${t} s: ${nv} đang bước`); for (const k of ['di', 'xoay', 'tay', 'run']) for (const q of T[k] || []) { q.t0 = sb(q.t0); if (q.t1 != null) q.t1 = s(q.t1); } for (const k of ['dang', 'nhin', 'cam', 'net', 'tho', 'giat', 'dau', 'soi']) for (const q of T[k] || []) { q.t = sb(q.t); if (typeof q.den === 'number') q.den = s(q.den); } T.chop = (T.chop || []).map(q => typeof q === 'number' ? sb(q) : { ...q, t0: sb(q.t0), t1: s(q.t1) }); if (!T.chop.length) delete T.chop; for (const k of ['an', 'cao', 'nga']) if (T[k]) T[k] = T[k].map(q => [sb(q[0]), ...q.slice(1)]); if (T.gio) T.gio = T.gio.map(q => [sb(q[0]), sb(q[1]), ...q.slice(2)]); }
     const kh = K => { if (!K?.length) return K; const v = lucKhoa(K, t), r = K.map(k => [sb(k[0]), ...k.slice(1)]); if (K[0][0] < t && K[K.length - 1][0] > t) r.push([t, v, 'mem'], [tron6(t + them), v, 'deu']); return r.sort((a, b) => a[0] - b[0]); };
     for (const v of Object.values(C.vat || {})) for (const k in v.track || {}) v.track[k] = kh(v.track[k]); for (const k in C.den || {}) C.den[k] = kh(C.den[k]);
     for (const k of ['nhay', 'hienTuong', 'nen']) for (const q of C[k] || []) { q.t0 = sb(q.t0); q.t1 = s(q.t1); } for (const k of ['am', 'suKien']) for (const q of C[k] || []) q.t = sb(q.t); for (const l of this.film.thoai || []) if (l.canh === this.maCanh) l.t = sb(l.t);
