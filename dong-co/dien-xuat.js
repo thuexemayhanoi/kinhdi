@@ -144,7 +144,10 @@ export class DienXuat {
       if (q?.d.chay) chayA[j] = ss(q.tB - .05, q.tB + q.d.nhip * 1.6, t) * (1 - ss(q.t1 - q.d.nhip * 1.3, q.t1 + .1, t)) * (q.d.khuyu || 1);
       for (const q of L.xoay) if (t > q.t0 - .1 && t < q.t1 + .2) ha[j] = Math.max(ha[j], q.d.ha * ss(q.t0 - .1, q.t0 + .2, t) * (1 - ss(q.t1 - .15, q.t1 + .2, t)));
     }
-    const wm = lamMuot(wT, .085, cat), yaws = lamMuot(gy, .11, cat); const bx = new Float64Array(n), bz = new Float64Array(n);
+    const wm = lamMuot(wT, .085, cat), yaws = lamMuot(gy, .11, cat);
+    // hông chờ bàn chân: thân quay gấp mà mũi chân chưa kịp xoay theo thì khớp hông vặn quá tầm. Chỗ nào vượt thì hông chậm lại vừa đủ, chỗ khác giữ nguyên từng số
+    if (!this.ma_) for (let lan = 0; lan < 5; lan++) { const LIM = 44 * RAD, bu = new Float64Array(n); let co = 0; for (let j = 0; j < n; j++) { const a = goc(F.L[j].yaw - yaws[j]), b = goc(F.R[j].yaw - yaws[j]), lo = Math.max(a, b) - LIM, hi = Math.min(a, b) + LIM, v = lo > hi ? (lo + hi) / 2 : lo > 0 ? lo : hi < 0 ? hi : 0; if (Math.abs(v) > 1e-4) co = 1; bu[j] = v; } if (!co) break; const m = lamMuot(bu, .07, cat); for (let j = 0; j < n; j++) yaws[j] += m[j]; }
+    const bx = new Float64Array(n), bz = new Float64Array(n);
     for (let j = 0; j < n; j++) { const a = F.L[j], b = F.R[j], w = wm[j]; let x = a.x * w + b.x * (1 - w), z = a.z * w + b.z * (1 - w); const q = dang(j); if (q?.d.thang) { const p = q.taiS(q.tong * cl((j / HZ - q.t0) / (q.t1 - q.t0))); x = p[0]; z = p[1]; } else if (q) { const t = j / HZ, M = q.mocHong; let s = M[M.length - 1][1]; if (t <= M[0][0]) s = 0; else for (let i = 1; i < M.length; i++) if (t < M[i][0]) { s = lerp(M[i - 1][1], M[i][1], (t - M[i - 1][0]) / (M[i][0] - M[i - 1][0])); break; } const p = q.taiS(s), m = q.d.deu * ss(q.tB, q.tB + .3, t) /* vào đường đi dần (sau khi xoay xong), không xóa phần vừa dồn sang chân trụ */, [nx, nz] = xoayXZ(1, 0, gy[j]), lech = (x - p[0]) * nx + (z - p[1]) * nz; x = lerp(x, p[0] + nx * lech * .75, m); z = lerp(z, p[1] + nz * lech * .75, m); } bx[j] = x; bz[j] = z; }
     const gX = lamMuot(bx, .10, cat), gZ = lamMuot(bz, .10, cat);
     // độ cao mặt sàn dưới hông: bằng chân đang chịu lực, lên xuống bậc thì chuyển dần theo trọng lượng

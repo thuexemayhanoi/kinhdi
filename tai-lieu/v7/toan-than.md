@@ -38,6 +38,7 @@ node --test thu/v7-toan-than.test.js
 ```
 - Trên sàn không có chân trụ, nên đo trượt của tay, gối, khuỷu, mũi chân (≤ 3 cm), lún (≤ 0,5 cm), độ hở, gia tốc rơi. Ngưỡng của đoạn đi giữ nguyên.
 - Góc xoay đùi trên sàn đọc từ cẳng chân vì công thức cũ vô nghĩa khi đùi gập ngang: trần 62°, lúc hông sát sàn 95°.
+- `qa/v7/khop-nhay.mjs` đưa nguyên kết quả `qa/chuyen-dong.mjs` (khớp nhảy trên 1 cm, khớp quá tầm, trượt chân) vào nhóm 01, 18, và 06 nếu phim có ngã. Lượt mặc định đo cả TG08.
 - Giật mình đo bằng hiệu hai lần dựng có và không có cú giật. Cú chạm vai nhẹ (k < 0,3) chỉ cần nhúc nhích.
 - Gài lỗi: `--loi truot|lun|noi|gay|saiHuong|yeu`, lỗi nào cũng bị bắt.
 

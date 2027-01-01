@@ -9,6 +9,7 @@ import { lapBuoc } from '../dien-xuat.js';
 import { kepThan } from '../../hinh/nguoi/khop.js';
 import { Dai, KENH, moRong, latKhoa, raThe, quay, RAD } from './san/kenh.js';
 import { THE, CHUYEN, TOI, duong, than } from './san/the-san.js';
+import { DO } from '../../hinh/nguoi/xuong.js';
 import { gocVe, KIEU_BO, keHoach, vietBo } from './san/bo.js';
 import { layThe, tronThe, dungJ, giaiKenh, tachHong, tachE, v3 } from './san/giai.js';
 import { tiepXuc, apDau, chonTayChe } from './san/tiep-xuc.js';
@@ -111,5 +112,9 @@ function sau(dx, s, t) {
   let p = null, d = null; for (const q of dx.T.nhin || []) if (t >= q.t) d = q; if (d?.dich != null) p = Array.isArray(d.dich) ? d.dich : dx.tra(d.dich, t)?.p; if (p) { const v = V(...p).sub(X.mat()).applyQuaternion(J.Qd.clone().invert()).normalize(); s.nhin = [cl(Math.atan2(v.x, Math.max(.05, v.z)) / .62, -1, 1), cl(Math.asin(cl(v.y, -1, 1)) / .5, -1, 1)]; } else s.nhin = s.nhin.map(v => v * (1 - w));
   s.san = w; s.kenh = c; s.caoSan = caoSan(dx, g);
 }
-const giai = (dx, c) => { if (!dx.boQuaSan && !nhomLuc(dx, c.t)) { giatHa(dx, c); tiepXuc(dx, c); } };
+// tay vung quá tầm với: bộ xương cắt cứng ở độ dài tay, khuỷu đang cong bỗng khựng thẳng. Hãm dần trước khi tới tầm
+const hamTay = P => { const LT = DO.canhTay + DO.cangTay, e0 = .975 * LT, em = .010 * LT; for (const b of ['L', 'R']) { const a = P['a' + b], l = Math.hypot(...a), x = (e0 - l) / em; if (x > 12) continue; const h = (e0 - em * (x < -30 ? 0 : Math.log1p(Math.exp(x)))) / l; P['a' + b] = a.map(v => v * h); } };
+// xương chậu vặn thêm theo nhịp bước ngay lúc đang rẽ gấp thì khớp hông quá tầm: bớt phần vặn đó, ngực xoay bù nên vai và hướng nhìn giữ nguyên
+const hamHong = P => { const LIM = 42 * RAD, em = 1.5 * RAD; let bu = 0; for (const b of ['L', 'R']) { const f = P['f' + b]?.[3]; if (f == null) continue; const d = gocVe((P.hr[1] - f) / RAD) * RAD, x = (Math.abs(d) - LIM) / em; if (x < -8 || Math.abs(d) > 1.6) continue; const v = -Math.sign(d) * em * (x > 30 ? x : Math.log1p(Math.exp(x))); if (Math.abs(v) > Math.abs(bu)) bu = v; } if (bu) { P.hr[1] += bu; P.sr[1] -= bu; } };
+const giai = (dx, c) => { if (!dx.ma_) { hamTay(c.P); hamHong(c.P); } if (!dx.boQuaSan && !nhomLuc(dx, c.t)) { giatHa(dx, c); tiepXuc(dx, c); } };
 export default { ten: TEN, lenh, chuanBi, truoc, giai, sau };
