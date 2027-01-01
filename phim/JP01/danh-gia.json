@@ -1,0 +1,24 @@
+{
+ "ban": "380fc6e40e80",
+ "nguoiCham": "tác nhân dựng phim, không phải chủ kênh",
+ "xem": "Đã xem 20 khung trải đều của bản 1280x720",
+ "nghe": "CHƯA NGHE: môi trường không có tai nghe; chỉ có số đo máy",
+ "diem": {
+  "dienXuat": {
+   "so": 7,
+   "canCu": "kéo cửa hai tay, bước vào, giữ ghế cho hết lắc, đi ra. Trừ: buông ghế xong tay treo khoảng nửa giây (21,8 s)"
+  },
+  "hinhAnh": {
+   "so": 7,
+   "canCu": "cửa giấy chia khung, ghế tiền cảnh, bóng ghế dài trên chiếu. Trừ: 27-34 s máy và người gần như đứng yên, có chủ ý"
+  },
+  "anhSang": {
+   "so": 8,
+   "canCu": "trăng qua cửa đổ bóng lan can và ghế, đèn lồng ấm ở mép; bóng búi tóc chỉ có trong bóng đổ. Trừ: mặt Yuki tối"
+  },
+  "keChuyen": {
+   "so": 8,
+   "canCu": "bóng người ngồi hiện trên ghế trống từ 27,4 s, người xem thấy trước nhân vật; không cần lời"
+  }
+ }
+}

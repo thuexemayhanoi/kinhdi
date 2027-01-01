@@ -1,0 +1,24 @@
+{
+ "ban": "117dd3b51202",
+ "nguoiCham": "tác nhân dựng phim, không phải chủ kênh",
+ "xem": "Đã xem chuỗi khung của bản 1280x720: 12-18 s và 23-37 s, cận miệng 12,95-14,4 s; phần 0-12 s xem trên bản dựng trước cùng diễn xuất",
+ "nghe": "CHƯA NGHE: môi trường không có tai nghe; chỉ có số đo máy",
+ "diem": {
+  "dienXuat": {
+   "so": 7,
+   "canCu": "12,3-15 s nói nhìn vào kho, môi khớp; 26 s quay phắt; 31-33 s lùi ba bước. Trừ: 23,7-27 s nét mặt khuất trong tối"
+  },
+  "hinhAnh": {
+   "so": 8,
+   "canCu": "cắt từ toàn, qua vai, trong kho nhìn ra, tới cận núm cửa; S04 bày đủ hai cửa trong một khung"
+  },
+  "anhSang": {
+   "so": 7,
+   "canCu": "đèn bàn, trăng, đèn pin đều có nguồn thật; 29 s núm cửa và bóng rõ. Trừ: mặt nghiêng ở S04a tối hẳn"
+  },
+  "keChuyen": {
+   "so": 8,
+   "canCu": "tranh lệch, kho trống, tiếng gõ từ cửa thứ hai, núm tự xoay, cửa hé; hiểu được khi tắt tiếng"
+  }
+ }
+}

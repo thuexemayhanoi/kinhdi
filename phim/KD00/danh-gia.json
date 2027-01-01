@@ -1,0 +1,24 @@
+{
+ "ban": "5d54c4168a92",
+ "nguoiCham": "tác nhân dựng phim, không phải chủ kênh",
+ "xem": "Đã xem chuỗi khung của bản 854x480: cả phim ở góc 3/4, 16 khung góc ngang, 15 khung cận tay",
+ "nghe": "CHƯA NGHE: môi trường không có tai nghe; chỉ có số đo máy",
+ "diem": {
+  "dienXuat": {
+   "so": 7,
+   "canCu": "0-4 s rón rén hạ trọng tâm; 6,6 s nắm núm; 9,8 s giật mình, mắt và đầu quay trước thân. Trừ: 4-6 s nghe ngóng hơi tĩnh"
+  },
+  "hinhAnh": {
+   "so": 7,
+   "canCu": "toàn thân, bàn chân và cửa luôn trong khung, không cắt người. Trừ: máy đứng yên suốt phim vì là bản đo"
+  },
+  "anhSang": {
+   "so": 7,
+   "canCu": "vệt đèn pin theo cổ tay, ánh hắt làm sáng mặt khi áp cửa (4-6 s). Trừ: lõi vệt sáng trên cửa gần cháy"
+  },
+  "keChuyen": {
+   "so": 7,
+   "canCu": "không lời vẫn hiểu: dò tới cửa, nghe, hé cửa, tiếng phía sau, lùi. Trừ: không có kết, vì là clip thử"
+  }
+ }
+}

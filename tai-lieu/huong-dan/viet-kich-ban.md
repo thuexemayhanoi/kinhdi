@@ -38,6 +38,7 @@ LAN (t=6.6 net=so): Is someone there?
 | Phản ứng trọn gói | `@nghe` · `@do` · `@dodu` · `@xacnhan` · `@giat` · `@hoitinh` |
 | Đồ vật, đèn | `@keo cua1.goc 7:0 8.5:16:mem` · `@den tran 0:1 5:.2` · `@nhay tran t= den= kieu=hong,nen,tat` |
 | Chuyện lạ | `@ht HTxx id t= den= …` · `@kythuat KTxxx t= …` · `@su loại ai gì t=` |
+| Nhịp | `@nhip dauHieu=dap1 loDien=xoay2 phanUng=27.17 duAm=36.1 giu=duAm:36` khai bốn mốc của một cú sợ; `giu` là số khung giữ thêm sau mốc, mọi thứ phía sau tự dời. Cần ít nhất hai mốc, dấu hiệu đứng trước lộ diện. Ví dụ: cuối `phim/US01/kich-ban.ink` |
 | Tiếng | `@am id t= tai= qua= vol= ten=` · `@nhac id t= den=` |
 | Máy | `@quay S01 MQxx tu= den=` hoặc `@quay S01 may khoa=x,y,z,tx,ty,tz,fov>…` |
 
