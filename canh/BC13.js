@@ -3,6 +3,7 @@
 import { THREE, hatGiong, nhieu } from '../hinh/nen.js';
 import { luoi, hop, tru, veVan, son, kimLoai, phatSang } from '../hinh/vat-lieu.js';
 import { bo, goCot, goVan, tuongDat, canhCua, sonDen } from './BC11-chung.js';
+import { donNhom } from './BC01-phu.js';
 const X = 1.45, Z = -2.5, H = 2.35;
 const gach = (khoa, mau, mach, n, lap, nham) => { const map = veVan('BC13-' + khoa, 512, 512, (x, w, h) => { const r = hatGiong(khoa.length * 13 + 5), s = w / n; x.fillStyle = mach; x.fillRect(0, 0, w, h); for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const k = .86 + r() * .2, c = new THREE.Color(mau).multiplyScalar(k); x.fillStyle = '#' + c.getHexString(); x.fillRect(i * s + 2.5, j * s + 2.5, s - 5, s - 5); x.fillStyle = 'rgba(255,255,255,.10)'; x.fillRect(i * s + 3, j * s + 3, s - 6, 2); if (r() > .93) { x.strokeStyle = 'rgba(30,26,20,.55)'; x.lineWidth = 1.3; x.beginPath(); x.moveTo(i * s + r() * s, j * s + 3); x.lineTo(i * s + r() * s, j * s + s * .55); x.lineTo(i * s + r() * s, j * s + s - 3); x.stroke(); } } for (let i = 0; i < 13; i++) { const X0 = r() * w, Y = r() * h, R = 26 + r() * 100, g = x.createRadialGradient(X0, Y, 0, X0, Y, R); g.addColorStop(0, r() > .5 ? 'rgba(84,62,28,.26)' : 'rgba(34,46,34,.26)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); } for (let i = 0; i < 9; i++) { const X0 = r() * w, l = 60 + r() * 200, Y = r() * h * .5, g = x.createLinearGradient(0, Y, 0, Y + l); g.addColorStop(0, 'rgba(88,54,22,.34)'); g.addColorStop(1, 'rgba(88,54,22,0)'); x.fillStyle = g; x.fillRect(X0, Y, 3 + r() * 9, l); } }, { lap }); return new THREE.MeshStandardMaterial({ color: map ? '#e4e4dc' : mau, roughness: nham, map }); };
 // mặt nước: nước trà loãng, phản chiếu ô cửa sổ thành vệt gợn (vẽ sẵn, vì bộ dựng không có phản xạ thật)
@@ -23,6 +24,7 @@ export default {
     cua: { khoa: [[0, -.66, 1.45, 1.12, -.36, .82, -2.0, 48, 0]], e: 'deu', lac: 0 },
     bon: { khoa: [[0, -.35, 1.62, -.95, -.85, .45, -2.0, 46, 0]], e: 'deu', lac: 0 },
   },
+  xoa: donNhom,   // xoa(nhóm do dung() trả về)
   dung() {
     const g = new THREE.Group(), tuong = gach('tuong', '#a9b4a6', '#5d5c50', 8, [2.1, 1], .30), san = gach('san', '#6f8288', '#3b3c38', 12, [2, 1.7], .24), tren = tuongDat('#9aa094', 12, [1.2, .6]), T = (s, p, m = tren) => hop(g, s, m, p), cot = bo(goCot('#4d4338', 61)), go1 = goVan('#8a6c4a', 62), dai = kimLoai('#4b4438', { nham: .5, kim: .75 }), dong = kimLoai('#8a8272', { nham: .3 });
     luoi(g, new THREE.PlaneGeometry(X * 2, -Z).rotateX(-Math.PI / 2), san, [0, 0, Z / 2], null, 0); luoi(g, new THREE.PlaneGeometry(X * 2, 1.25).rotateX(-Math.PI / 2), goVan('#5d4636', 63), [0, .0, .625], null, 0);

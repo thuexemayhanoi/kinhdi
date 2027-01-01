@@ -4,6 +4,7 @@
 import { THREE, hatGiong } from '../hinh/nen.js';
 import { luoi, hop, tru, kimLoai, phatSang, veVan, son } from '../hinh/vat-lieu.js';
 import { bo, goCot, goVan, goMon, chieu, tuongDat, giay, canhCua, sonDen, giayFusuma } from './BC11-chung.js';
+import { donNhom } from './BC01-phu.js';
 const X = 1.82, Z = -2.73, KAMOI = 1.80, TRAN = 2.40, HL = 1.10, D = 4.55, GHE = [.10, 0, -1.72, 112];
 // hướng trăng: mỗi mét đi về phía máy thì hạ .60 m, lệch phải .05 m
 const TR = [.05, -.60, 1], NG = [GHE[0], .62, GHE[2]], XA = 7.2, trang = [NG[0] - TR[0] * XA, NG[1] - TR[1] * XA, NG[2] - TR[2] * XA];
@@ -39,6 +40,14 @@ export default {
     san: { khoa: [[0, .78, 2.25, -2.05, .28, .0, -.12, 48, 0]], e: 'deu', lac: 0 },
     sanNgoai: { khoa: [[0, 1.05, 2.02, 2.15, .30, .0, -.62, 40, 0]], e: 'deu', lac: 0 },
   },
+  // Vùng để QA đo độ rõ của bóng người (JP01, ghế đứng yên). hop: hộp thế giới [x0,y0,z0,x1,y1,z1]; san: đa giác [x,z] trên mặt sàn y = 0.
+  // bong và nen cùng chất liệu, cùng trong mảng trăng: trước khi bóng hiện hai vùng sáng gần bằng nhau, sau đó bong phải tối hẳn. `dau` trên ván, `than` trên chiếu.
+  vungNhin: {
+    ghe: { vat: 'ghe', hop: [-.42, 0, -2.16, .58, 1.1, -1.28] },
+    bong: { dau: { san: [[.12, .18], [.28, .18], [.28, .42], [.12, .42]] }, than: { san: [[.03, -.28], [.15, -.28], [.15, -.10], [.03, -.10]] } },
+    nen: { dau: { san: [[.52, .18], [.68, .18], [.68, .42], [.52, .42]] }, than: { san: [[.34, -.28], [.46, -.28], [.46, -.10], [.34, -.10]] } },
+  },
+  xoa: donNhom,   // xoa(nhóm do dung() trả về)
   dung() {
     const g = new THREE.Group(), cot = bo(goCot('#5b4534', 21)), xa = bo(goCot('#4b382b', 22), 50), tr = bo(goVan('#5d4837', 23), 80), dat = tuongDat('#9a9077', 1, [1.2, .8]), dat2 = tuongDat('#8a8068', 2, [1.5, .8]), T = (s, p, m = dat) => hop(g, s, m, p);
     // —— chiếu sáu tấm, ray cửa, sàn hành lang ——

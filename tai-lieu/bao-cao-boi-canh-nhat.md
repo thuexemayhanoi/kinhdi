@@ -19,10 +19,23 @@
 - Phim mẫu đủ diễn biến 36 giây: `thu/mau/bc11.json`.
 
 ## Cách kiểm
-- `node --test thu/boi-canh-nhat.test.js`: 13 bài. Ghế tất định, năng lượng chỉ giảm khi không đẩy, giữ thì dưới 0,2°, lăn không trượt; chỗ diễn cách vật cản; bóng người lọt đúng ô trăng và đi theo ghế.
+- `node --test thu/boi-canh-nhat.test.js`: 15 bài. Ghế tất định, năng lượng chỉ giảm khi không đẩy, giữ thì dưới 0,2°, lăn không trượt; chỗ diễn cách vật cản; bóng người lọt đúng ô trăng và đi theo ghế.
 - `node qa/truoc.mjs` cho `bc11`, `bc12`, `bc13`: 0 lỗi, còn vài cảnh báo (phần lớn do nối các cú máy thử cạnh nhau).
 - Đã dựng ảnh 854×480 và mở xem ba cảnh, bộ đạo cụ, đoạn bóng hiện dần. Khung 110–280 ms khi chạy một tiến trình, phần lớn dưới 180 ms; khung đầu khoảng 1 giây vì nạp.
 - Hai lượt tác tử AI xem ảnh độc lập, không được báo trước nội dung. Đây không phải người xem thật. Lượt một chê vệt lưng ghế và mảng sáng trên cửa, đã sửa. Lượt hai: nhận ra người búi tóc đang ngồi 85 % ở `san`, 75 % ở `nguoc`, 35 % ở `tinh`.
+
+## Bổ sung V2
+- `BC11.vungNhin = { ghe, bong, nen }`. `ghe.hop` là hộp thế giới. `bong` và `nen` có cặp vùng `dau` (trên ván) và `than` (trên chiếu), ghi bằng đa giác `san: [[x, z]]` ở y = 0, cùng chất liệu, cùng trong mảng trăng. Chiếu lên màn hình bằng `CanhSong.chieu`. Số đo chỉ đúng khi ghế gần như đứng yên.
+- `node thu/do-vung-nhin.mjs` đo trên ảnh thu về 427 px, tỷ lệ sáng nền/bóng (1 = không phân biệt được):
+
+| Máy | Vùng | Trước (24,5 s) | Lúc hiện đủ (26,7 s) | Sau (29 s) |
+|---|---|---|---|---|
+| `nguoc` | đầu | 0,98 | 2,71 | 2,73 |
+| `san` | đầu | 0,99 | 2,77 | 2,75 |
+| `tinh` | đầu | 1,10 | 6,85 | 6,83 |
+
+  Tương phản cao chưa chắc dễ hiểu: `tinh` tương phản nhất nhưng bóng lộn ngược nên người xem vẫn khó nhận ra.
+- `xoa` cho BC11, BC12, BC13, dùng chung `donNhom` của phần B (đã thêm trả vật liệu đổ bóng riêng `customDepthMaterial`). BC11: bộ nhớ từ 248 xuống 1 lưới, 59 xuống 7 vân; dựng lại ra ảnh giống hệt từng điểm.
 
 ## Tự chấm
 | Phần | Điểm | Lý do |
