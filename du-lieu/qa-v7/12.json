@@ -1,5 +1,5 @@
 {
- "nhom": "12", "ten": "Khẩu hình", "diem": 7.5, "trangThai": "PASS", "nguoiCham": "phiên D (xem ảnh và dải khung, chưa nghe)", "commit": "88595b4",
+ "nhom": "12", "ten": "Khẩu hình", "diem": 7.5, "trangThai": "PASS", "nguoiCham": "phiên D (xem ảnh và dải khung, chưa nghe)", "commit": "6d2782d",
  "bangChung": [
   { "phim": "V709", "giay": 2.5, "thay": "bumped the pipe: môi khép kín ở b, mp, p và mở ra ngay khung sau" },
   { "phim": "V709", "giay": 7.8, "thay": "Stop nói to: hàm hạ sâu, thấy lưỡi, rồi khép hẳn ở p" },
