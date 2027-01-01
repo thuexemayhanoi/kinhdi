@@ -21,7 +21,7 @@ Hợp đồng chung giữa các phần. Ai sửa định dạng ở đây thì s
           "dat": [x, z, yaw], "an": [[t, 0|1]],
           "di":   [{ "t0", "t1", "den": [x,z], "qua": [[x,z]], "kieu": "ronren|thuong|lui|voi|ma", "yaw": 90, "don": 0.35 }],   // don: dồn trọng tâm sang chân trụ trước bước đầu bao lâu
           "xoay": [{ "t0", "t1", "yaw": 180 }],
-          "dang": [{ "t", "ma": "DT001", "tron": 0.3, "toc": 1, "k": 1, "den": 5.2 }],
+          "dang": [{ "t", "ma": "DT001", "tron": 0.3, "toc": 1, "k": 1, "den": 5.2, "tu": 0, "lat": 0 }],   // tu: bắt đầu từ giây nào của động tác; toc 0 = đứng hình ở đó; lat: lật trái phải
           "nhin": [{ "t", "dich": [x,y,z] | "cua1.tay" | "MAI.mat" | null, "nhanh": 1, "dau": 1 }],
           "tay":  [{ "ben": "R", "t0", "t1", "dich": "cua1.tay", "kieu": "nam|mo|long", "vao": 0.4, "ra": 0.35 }],
           "cam":  [{ "t", "ben": "R", "vat": "den1" | null }],
