@@ -16,4 +16,5 @@ test('phép đo: đúng giờ thì sạch; môi trễ 4 khung, môi không khép
   const chay = khau => { const l = { ...CAU({ khau }), dai: 1 }; return doCau(l, { wav, dai: 1, gio, khau }, { thoai: [l], luc: t => ({ net: net('binh'), khau: miengLuc([l], t) }) }, D).loi.map(e => e.loai); };
   const trot = d => { const b = bang(0), n = Math.round(d * 60); return b.map((r, i) => [r[0], ...b[Math.max(0, i - n)].slice(1)]); };
   assert.deepEqual(chay(bang(0)), []); assert.ok(chay(trot(.17)).some(e => /moi-(lech-tieng|khong-khep)/.test(e))); assert.ok(chay(bang(0, .3)).includes('moi-khong-khep')); assert.ok(chay(bang(0, 1, .1)).includes('a-khong-mo'));
+  const chum = bang(0).map(r => [r[0], r[1], 0, .8, ...r.slice(4)]), l = { ...CAU({ khau: chum }), dai: 1 }, e = doCau(l, { wav, dai: 1, gio: [['a', 0, .5], ['m', .5, .58], ['i', .58, 1]], khau: chum }, { thoai: [l], luc: t => ({ net: net('binh'), khau: miengLuc([l], t) }) }, D).loi.map(q => q.loai); assert.ok(e.includes('i-khong-be'), 'i chúm suốt phải bị bắt');
 });

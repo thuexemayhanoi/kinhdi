@@ -267,6 +267,9 @@ def thu_khau():
     dat("môi khép ở m, b, p cả khi lấy 24 khung mỗi giây", all(
         min(np.interp(np.arange(int(a * 24), int(b * 24) + 2) / 24, np.array(k)[:, 0], np.array(k)[:, 1])) < .12
         for k, dd in [khau.khau_hinh(gia_giong(1.6, 3), SR, "maybe someone", "en", "mˈeɪbi sˈʌmwʌn", chi_tiet=True)] for c, a, b in dd if c in khau.MOI))
+    y = np.r_[lang(.05), am(850, 1300, .25) * .4, am(250, 900, .2) * .05, lang(.15)]   # "am": m cuối lời phải ngậm tới hết tiếng
+    K = np.array(khau.khau_hinh(y, sr, "am", "en", gio=[("a", .05, .3), ("m", .3, .5)]))
+    dat("m cuối lời: môi ngậm tới khi hết tiếng", np.interp([.34, .42, .49], K[:, 0], K[:, 4]).min() > .95)
     s = khau.viet_srt([(1, 2.5, "Một câu."), (2.6, 9, "Câu này dài nên phải tách làm hai phần cho người xem đọc kịp, chứ để nguyên thì tràn màn hình mất.")])
     dat("phụ đề tách câu dài, không chồng nhau", s.count("-->") == 3 and "00:00:01,000 --> 00:00:02,560" in s)
 

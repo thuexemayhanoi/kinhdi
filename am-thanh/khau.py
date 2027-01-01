@@ -25,7 +25,7 @@ from scipy.ndimage import gaussian_filter1d
 from scipy.signal import resample_poly
 
 MAU_GIAY = 60
-KHAU_PHIEN = 2   # đổi khi cách tính hình miệng đổi: giong.py tính lại từ giờ âm vị đã lưu, không đọc lại giọng
+KHAU_PHIEN = 3   # đổi khi cách tính hình miệng đổi: giong.py tính lại từ giờ âm vị đã lưu, không đọc lại giọng
 LANG = "_"
 
 
@@ -318,8 +318,11 @@ def khep_moi(x, sr, doan):
         giua = (t0 + t1) * 100
         # lần tụt đầu tiên trong tầm của âm, không phải chỗ thấp nhất: "stop" còn một khoảng im nữa sau khi môi đã bật ra
         g = E[p:q] + .03 * np.abs(np.arange(p, q) - giua)
-        m = p + int(np.argmax(g <= g.min() + max(3, .22 * (E[max(0, p - 10):q].max() - g.min()))))
-        while m + 1 < q and g[m + 1 - p] <= g[m - p]:
+        m_cuoi = a == "m" and (i1 + 1 >= len(doan) or doan[i1 + 1][0] == LANG and doan[i1 + 1][2] - doan[i1 + 1][1] > .08)
+        # m cuối lời: đáy là mức của chính tiếng m, không phải khoảng im sau lời
+        day = np.median(g[max(0, int(t0 * 200) - p):max(1, int((t0 + .6 * (t1 - t0)) * 200) - p + 1)]) if m_cuoi else g.min()
+        m = p + int(np.argmax(g <= day + max(3, .22 * (E[max(0, p - 10):q].max() - day))))
+        while m + 1 < q and g[m + 1 - p] <= g[m - p] and (not m_cuoi or g[m - p] > day):
             m += 1
         tr, ph = E[max(0, m - 26):m + 1].max(), E[m:min(n, m + 30)].max()
         c0, c1 = t0, t1
@@ -336,6 +339,8 @@ def khep_moi(x, sr, doan):
         # đáy lan sang chỗ nghỉ hay âm tắc bên cạnh thì tin giờ âm vị ở phía đó
         im = lambda j: not 0 <= j < len(doan) or AM.get(doan[j][0], (0, 0, 0, 0))[3] < .3
         c0, c1 = max(c0, t0 - (.01 if im(i0 - 1) else .05)), min(c1, t1 + (.01 if im(i1 + 1) else .05))
+        if m_cuoi:
+            c1 = max(c1, t1)   # m cuối lời không có tiếng bật: môi ngậm tới khi hết tiếng
         if c1 - c0 < .035:
             c0, c1 = min(c0, c1 - .035), max(c1, c0 + .035)
         ra.append((c0, c1, a in MOI_NHE))

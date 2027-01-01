@@ -28,8 +28,11 @@ node --test thu/v7-khau-hinh.test.js            # có gài lỗi: môi trễ, m�
 ```
 Phép đo so khe môi trên lưới mặt thật với WAV, bằng mã tách riêng với `khau.py`. V709: 45 mốc, lệch giữa 0,22 khung, 90% dưới 1,08, lớn nhất 1,86 (giới hạn 2). Âm M B P nào cũng có ít nhất một khung khép. Câu trong bản trộn lệch 0 ms.
 
+V710 (hai người nói): 7 mốc, lớn nhất 0,48 khung. Đo trên phim này lộ ra M cuối lời ("name", "Mom") lấy nhầm khoảng im sau lời làm đáy, nên môi ngậm trễ hoặc bật ra sớm; đã sửa, môi ngậm tới khi hết tiếng. Phép đo "I phải bè" nay lấy bề ngang lớn nhất trong âm, vì đầu âm còn mang hình chúm của W ("wind"); I chúm suốt vẫn bị bắt, có bài gài lỗi.
+
 ## Còn lại
 - V709 18,9 s: "trong phòng", âm ph dính vào chỗ khép môi của "trong" nên không thấy răng chạm môi.
 - V709 8,5 s và 18,3 s: câu nói to, khe môi đổi tới 18 mm trong một khung, hơi gắt.
 - US01 13,1 s: người ở xa và câu không có M B P, khẩu hình đúng nhưng nhỏ. Phóng to bản 1080 còn một vệt xám ở răng dưới. Cú này mới xem ảnh tĩnh từng âm, chưa dựng lại cả phim.
+- V710: cảnh xa, miệng quá nhỏ để chấm bằng mắt, mới kiểm bằng số đo.
 - Tiếng Nhật lấy được giờ, chưa có phim kiểm hình.
