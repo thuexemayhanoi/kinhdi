@@ -27,7 +27,7 @@ Không có lệnh kịch bản mới: tóc áo tự theo động tác.
 node --test thu/v7-toc-ao.test.js
 node qa/v7/toc-ao.mjs ra/V712/V712-854.phim.json            # --loi xuyen | cung | rung | san để gài lỗi
 node cong-cu/do-vai.mjs ra/V712/V712-854.phim.json 48 0 90  # giá mỗi khung
-node cong-cu/dai-khung.mjs ra/V712/V712-854.phim.json tam/x.jpg 0 84-112:4 4
+node cong-cu/dai-xem.mjs ra/V712/V712-854.phim.json tam/x.jpg 0 84-112:4 4
 ```
 Giá mỗi khung 854x480, trước → sau, máy 4 nhân, đo hai lượt:
 
