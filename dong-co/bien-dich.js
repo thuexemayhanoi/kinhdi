@@ -7,7 +7,7 @@ const so = s => /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s) ? +s : s, cat = s => [...s.ma
 const tach = s => { const o = {}, x = []; for (const w of cat(s)) { const m = w.match(/^([\p{L}_][\p{L}\d_.]*)=(.*)$/su); if (m) o[m[1]] = m[1] === 't' || m[1] === 'den' || m[1] === 'tu' ? m[2].replace(/^"|"$/g, '') : so(m[2].replace(/^"|"$/g, '')); else x.push(w.replace(/^"|"$/g, '')); } return [x, o]; };
 export const maLoi = (nv, chu, giong = '') => createHash('sha1').update(nv + '|' + giong + '|' + chu.normalize('NFC')).digest('hex').slice(0, 12);
 const diemHay = s => /^-?[\d.]+,/.test(String(s)) ? mang(s) : s === 'null' || s === '-' ? null : s;
-const NGUOI0 = () => ({ dat: [0, 0, 0], an: [], di: [], xoay: [], dang: [], nhin: [], tay: [], cam: [], net: [], tho: [], giat: [], run: [], dau: [], soi: [], chop: [] });
+const NGUOI0 = () => ({ dat: [0, 0, 0], an: [], di: [], xoay: [], dang: [], nhin: [], tay: [], cam: [], net: [], tho: [], giat: [], run: [], dau: [], soi: [], chop: [], ngoi: [] });
 export async function docKichBan(dir, C) { const f = path.join(dir, C.nguon || 'kich-ban.ink'), k = path.extname(f); return k === '.ink' ? chayInk(f, C) : k === '.yarn' ? chayYarn(f, C) : fs.readFileSync(f, 'utf8').split('\n'); }
 // dòng lệnh → phim thô (máy quay còn là mã, tiếng đồng bộ chưa sinh)
 export function dichLenh(dong, C, tv) {
@@ -27,6 +27,10 @@ export function dichLenh(dong, C, tv) {
       case 'nhin': { const n = ng(x[0]); t = gio(o.t, x[0]); n.nhin.push({ t, dich: diemHay(x[1]), nhanh: o.nhanh ?? 1, dau: o.dau ?? 1 }); o._t = t; xong(x[0], t, o); break; }
       case 'soi': { const n = ng(x[0]); t = gio(o.t, x[0]); n.soi.push({ t, dich: diemHay(x[1]), dai: o.dai ?? .5 }); o._t = t; xong(x[0], t, o); break; }
       case 'tay': { const n = ng(x[0]); t = gio(o.t, x[0]); const t1 = o.den ? gio(o.den) : t + (o.giu || 1.2), q = { ben: x[1], t0: t, t1, dich: diemHay(x[2]), kieu: o.kieu || 'nam' }; for (const k of ['vao', 'ra', 'ngonLen']) if (o[k] != null) q[k] = o[k]; n.tay.push(q); c.suKien.push({ t: t + (q.vao ?? .42), loai: 'cham', ai: x[0], gi: x[2] }, { t: t1, loai: 'tha', ai: x[0], gi: x[2] }); o._t = t; xong(x[0], t1, o); break; }
+      // @ngoi LAN ghe.ngoi t= dai= den= : ngồi xuống rồi (nếu có den) đứng dậy, bàn chân khóa nguyên chỗ
+      case 'ngoi': { const n = ng(x[0]); t = gio(o.t, x[0]); const q = { t, dich: diemHay(x[1]), dai: o.dai ?? 1.5, len: o.len ?? 1.4 }; if (o.den) q.den = gio(o.den); n.ngoi.push(q); o._t = t; xong(x[0], q.den ? q.den + q.len : t + q.dai, o); break; }
+      // @tua LAN L x,y,z,nx,ny,nz t= den= : áp lòng bàn tay lên tường và dồn bớt trọng lượng vào đó
+      case 'tua': { const n = ng(x[0]), p = mang(x[2]); if (p.length !== 6) throw Error('@tua cần điểm và pháp tuyến: x,y,z,nx,ny,nz'); t = gio(o.t, x[0]); const t1 = o.den ? gio(o.den) : t + 2; n.tay.push({ ben: x[1], t0: t, t1, dich: p, kieu: 'mo', vao: o.vao ?? .55, ra: o.ra ?? .5, ngonLen: 1, tua: o.k ?? 1 }); c.suKien.push({ t: t + (o.vao ?? .55), loai: 'cham', ai: x[0], gi: 'tuong' }); o._t = t; xong(x[0], t1, o); break; }
       case 'cam': case 'tha': { const n = ng(x[0]); t = gio(o.t, x[0]); n.cam.push({ t, ben: x[1], vat: lenh === 'cam' ? x[2] : null }); n._cam = lenh === 'cam' ? x[2] : null; break; }
       case 'net': { const n = ng(x[0]); t = gio(o.t, x[0]); n.net.push({ t, ten: x[1], k: o.k ?? .8, dai: o.dai ?? .45 }); break; }
       case 'tho': { const n = ng(x[0]); t = gio(o.t, x[0]); n.tho.push({ t, nhip: o.nhip ?? 14, sau: o.sau ?? .4 }); break; }

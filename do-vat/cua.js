@@ -3,6 +3,8 @@ import { THREE, V, lerp } from '../hinh/nen.js';
 import { lucKhoa } from './tien-ich.js';
 import { go, son, kimLoai, hop, tru } from '../hinh/vat-lieu.js';
 const RAD = Math.PI / 180, mac = { rong: .86, cao: 2.04, day: .042, mau: '#8d8271', o: 6, mauTay: '#8c7a4e', tayCao: 1.0, chieu: 1, khung: 1 };
+// bán trục núm theo [truc, phap × truc, phap]
+export const HINH_NUM = { loai: 'bau', r: [.0265 * .84, .0265 * 1.45, .0265 * .78] };
 export default {
   ma: 'VD01', ten: 'Cửa bản lề nhà ngoại ô', loai: 'cua', kich: [.9, 2.1, .1],
   dong: (track = {}) => t => ({ goc: lucKhoa(track.goc, t) ?? 0, tay: lucKhoa(track.tay, t) ?? 0 }),
@@ -10,7 +12,7 @@ export default {
   diem(ten, tt, ts) {
     const o = { ...mac, ...ts }, g = tt.goc * RAD * o.chieu, c = Math.cos(g), s = Math.sin(g), q = ([x, y, z]) => [x * c + z * s, y, -x * s + z * c], x = o.rong - .072, r = tt.tay * RAD;
     const truc = k => q([Math.sin(r) * k, Math.cos(r), 0]);
-    switch (ten) { case 'tay': return { p: q([x, o.tayCao, .062]), truc: truc(1), phap: q([0, 0, 1]) }; case 'tay2': return { p: q([x, o.tayCao, -.062 - o.day]), truc: truc(-1), phap: q([0, 0, -1]) };
+    switch (ten) { case 'tay': return { p: q([x, o.tayCao, .062]), truc: truc(1), phap: q([0, 0, 1]), hinh: HINH_NUM }; case 'tay2': return { p: q([x, o.tayCao, -.062 - o.day]), truc: truc(-1), phap: q([0, 0, -1]), hinh: HINH_NUM };
       case 'mep': return { p: q([o.rong, 1.15, -.02]), truc: [0, 1, 0], phap: q([1, 0, 0]) }; case 'matTruoc': return { p: q([x - .16, 1.28, .012]), truc: [0, 1, 0], phap: q([0, 0, 1]) }; case 'khe': return { p: [o.rong * .5, 1.3, 0] }; case 'trong': return { p: [o.rong * .5, 1.2, -.9] }; default: return { p: [o.rong / 2, 1, 0] }; }
   },
   can(ts, tt) { const o = { ...mac, ...ts }, g = tt.goc * RAD * o.chieu; return [{ a: [0, 0], b: [Math.cos(g) * o.rong, -Math.sin(g) * o.rong], day: o.day, y: [0, o.cao] }]; },
