@@ -51,7 +51,7 @@ export function dichLenh(dong, C, tv) {
       case 'su': c.suKien.push({ t: gio(o.t), loai: x[0], ai: x[1], gi: x[2], ...(o.nguyenNhan ? { nguyenNhan: o.nguyenNhan } : {}) }); break;
       case 'moc': moc[x[0]] = gio(x[1]); break;
       case 'quay': { const { tu, den, ...r } = o, luoi = q => Math.round(q * film.fps) / film.fps, a = tu != null ? luoi(gio(tu)) : film.phanCanh.filter(p => p.canh === ma).pop()?.den ?? 0, b = luoi(den != null ? gio(den) : c.dai), may = { ma: x[1], ...r }; if (r.khoa) may.khoa = String(r.khoa).split('>').map((q, k, L) => { const v = mang(q); return [a + (b - a) * (L.length > 1 ? k / (L.length - 1) : 0), ...v.slice(0, 6), v[6] ?? 35, v[7] ?? 0, v[8] ?? null]; }); const hau = {}; for (const k in r) if (k.startsWith('hau.')) { hau[k.slice(4)] = r[k]; delete may[k]; } const kn = may.khongNguoi; delete may.khongNguoi; film.phanCanh.push({ id: x[0], canh: ma, tu: a, den: b, may, hau, ...(kn ? { khongNguoi: 1 } : {}) }); break; }
-      case 'kythuat': { const { ...ts } = o; for (const k of ['t', 'den', 'tu']) if (ts[k] != null) ts[k] = gio(ts[k]); film.kyThuat.push({ id: x[0], canh: ma, ts }); break; }
+      case 'kythuat': { const { ...ts } = o; for (const k of ['t', 'den', 'tu']) if (ts[k] != null && !(k === 'den' && /^[a-z]/i.test(ts[k]) && !(String(ts[k]).split(/[+-]/)[0] in moc))) ts[k] = gio(ts[k]); /* den vừa là giờ kết thúc, vừa là tên đèn */ film.kyThuat.push({ id: x[0], canh: ma, ts }); break; }
       default: throw Error('lệnh lạ @' + lenh);
     }
   } catch (e) { loi.push(`dòng ${i + 1}: ${e.message}  ⟵ ${d.slice(0, 90)}`); } });

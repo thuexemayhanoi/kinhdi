@@ -50,3 +50,7 @@
 @quay S03 boi.tinh tu=22 den=27
 @quay S04 boi.nguoc tu=27 den=34.5
 @quay S05 boi.tinh tu=34.5 den=40
+// kỹ thuật trong thư viện, áp lúc biên dịch: dồn trọng tâm trước bước, nín thở lúc giữ ghế, kết ở chiếc ghế còn lay
+@kythuat KT023 canh=C1
+@kythuat KT022 canh=C1 t=15.6
+@kythuat KT010 canh=C1 vat=ghe

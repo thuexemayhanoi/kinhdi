@@ -73,3 +73,8 @@ MIA (t=13.0 net=longo): There's nothing in here.
 @quay S04 boi.rong tu=21.9 den=29.7
 @quay S05 boi.tayHai tu=29.7 den=31.8 khongNguoi=1
 @quay S06 boi.rong tu=31.8 den=37
+// kỹ thuật trong thư viện, áp lúc biên dịch
+@kythuat KT014 canh=C1
+@kythuat KT023 canh=C1
+@kythuat KT030 canh=C1 t=24
+@kythuat KT140 canh=C1 nv=MIA t=25.8
