@@ -4,7 +4,7 @@ import { THREE, V, cl, lerp, ss, nhieu, h1 } from '../hinh/nen.js';
 import { DienXuat } from './dien-xuat.js';
 import { DO_VAT } from '../do-vat/kho.js';
 import { BOI_CANH } from '../canh/kho.js';
-import { lucKhoa } from '../do-vat/tien-ich.js';
+import { lucKhoa } from '../do-vat/tien-ich.js'; import { diemChung } from './lop/tuong-tac.js';
 const RAD = Math.PI / 180;
 // Bước chân và hướng nhìn chỉ phụ thuộc bối cảnh, đạo cụ, người, vai, lời thoại và hạt giống. Cùng kho và cùng các đầu vào đó thì khỏi tính lại.
 const KHO_TINH = new WeakMap();
@@ -14,28 +14,35 @@ export class CanhSong {
   constructor(film, ma, tv) {
     this.film = film; this.ma = ma; const C = this.C = film.canh[ma]; this.tv = tv; this.loi = []; this.boi = BOI_CANH[C.boi]; if (!this.boi) throw Error(`cảnh ${ma}: không có bối cảnh ${C.boi}`);
     const DV = this.VAT = {}; for (const [id, d] of Object.entries({ ...(this.boi.vat || {}), ...(C.vat || {}) })) { const goc = this.boi.vat?.[id] || {}, v = { ...goc, ...d, ts: { ...(goc.ts || {}), ...(d.ts || {}) }, track: d.track || {} }, mod = DO_VAT[v.loai]; if (!mod) { this.loi.push(`cảnh ${ma}: không có đạo cụ ${v.loai} (${id})`); continue; } DV[id] = { ...v, id, mod, f: mod.dong(v.track, v.ts, C.dai, film.seed) }; }
-    const tra = (ten, t) => this.tra(ten, t); tra.laDen = id => !!DV[id]?.mod.den; tra.nghi = (ten, t) => { const id = ten.split('.')[0], D = this.dangVat ||= new Set(), co = D.has(id); D.add(id); try { return this.tra(ten, t); } finally { if (!co) D.delete(id); } }; tra.hinhVat = id => DV[id]?.mod.diem?.('', DV[id].f(0), DV[id].ts, 0)?.hinh; this.nguoi = {}; this.cho = {}; this.dangTinh = new Set();
+    const tra = (ten, t) => this.tra(ten, t); tra.laDen = id => !!DV[id]?.mod.den; tra.nghi = (ten, t) => { const id = ten.split('.')[0], D = this.dangVat ||= new Set(), co = D.has(id); D.add(id); try { return this.tra(ten, t); } finally { if (!co) D.delete(id); } }; tra.hinhVat = id => DV[id]?.mod.diem?.('', DV[id].f(0), DV[id].ts, 0)?.hinh; this.nguoi = {}; tra.muc = 1; /* lúc dựng bảng chỉ hỏi tư thế thô của người khác */ tra.canh = this; this.goiTra = tra;
     const khoa = JSON.stringify([C.boi, C.dai, C.vat, C.nguoi, film.vai, film.seed, film.thoai]), kho = KHO_TINH.get(tv) || KHO_TINH.set(tv, new Map()).get(tv), san = DienXuat.nguyen() ? kho.get(khoa) : null;
     for (const [k, tr] of Object.entries(C.nguoi || {})) { const vai = film.vai[k]; if (!vai) { this.loi.push(`cảnh ${ma}: vai ${k} chưa khai báo`); continue; } const hs = { ...(tv.nguoi[vai.nguoi] || (this.loi.push(`không có người ${vai.nguoi}`), {})), ...(vai.hs || {}) }; this.nguoi[k] = new DienXuat(tr, hs, tra, { ma: k, san: san?.[k], seed: film.seed, matSan: this.boi.san, dai: C.dai, DT: tv.DT, thoai: (film.thoai || []).filter(l => l.canh === ma && l.nv === k) }); this.loi.push(...this.nguoi[k].loi.map(e => `cảnh ${ma}, ${k}: ${e}`)); }
     // người khai trước chưa thấy người khai sau: tính lại hướng nhìn một lượt khi đã đủ mặt
     if (!san) for (const n of Object.values(this.nguoi)) if ((n.T.nhin || []).some(q => typeof q.dich === 'string' && this.nguoi[q.dich.split('.')[0]])) n.tinhNhin();
+    tra.muc = null;
     if (!san && DienXuat.nguyen()) { kho.set(khoa, Object.fromEntries(Object.entries(this.nguoi))); if (kho.size > 64) kho.delete(kho.keys().next().value); }
   }
   trangThaiVat(id, t) { const v = this.VAT[id]; return v.f(v.gio ? gioVat(v.gio, t) : t); }
   // khung tọa độ của đạo cụ: đang cầm thì theo bàn tay, không thì theo `dat` hoặc track `cho`
   khungVat(id, t) {
     const v = this.VAT[id], d = lucKhoa(v.track.cho, t) || v.dat || [0, 0, 0, 0], nghi = () => ({ p: V(d[0], d[1], d[2]), q: new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), (d[3] || 0) * RAD).multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), (d[4] || 0) * RAD)) /* d[4]: đặt nằm nghiêng quanh trục x, độ */ }); if ((this.dangVat ||= new Set()).has(id)) return nghi();   // tay đang với tới vật mà vật đang hỏi tay: lấy chỗ vật nằm
-    for (const [k, n] of Object.entries(this.nguoi)) for (const c of n.cam) { if (c.vat !== id || t < c.t) continue; const s = c.ben, het = n.cam.find(x => x.ben === s && x.t > c.t && x.vat !== id)?.t ?? 1e9, NOI = .18; if (t > het + NOI) continue;
-      this.dangVat.add(id); let K; try { const J = n.luc(t).J, kk = n.X.k; K = { p: V((s === 'R' ? .018 : -.018), 0, .072).multiplyScalar(kk).applyQuaternion(J.Qtay[s]).add(J['co_tay' + s]), q: J.Qtay[s].clone().multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), J.nghieng?.[s] || 0)), ai: k, tay: s }; } finally { this.dangVat.delete(id); }
+    const m0 = this.goiTra.muc, m = m0 == null ? 2 : Math.max(0, m0 - 1);
+    // trao tay: từ mốc nhận, vật chuyển chủ trong khi hai bàn tay cùng chạm; `lech` là chỗ nắm của người nhận dọc thân vật
+    for (const [k, n] of Object.entries(this.nguoi)) for (const c of n.cam) { if (c.vat !== id || !c.tu || t < c.t || n.cam.some(x => x.ben === c.ben && x.t > c.t && x.t <= t)) continue; if (m0 === 0) return nghi(); this.dangVat.add(id); try { const dai = c.dai ?? .3, B = this.vatTrongTay(n, c.ben, t, m, lerp(c.lech || 0, c.lechSau ?? c.lech ?? 0, ss(.5, 1.5, t - c.t))); /* nhận xong thì nhích tay về chỗ cầm quen */ if (t < c.t + dai) { const a = n.ma === c.tu.ai ? null : this.nguoi[c.tu.ai], u = ss(0, dai, t - c.t); if (a) { const A = this.vatTrongTay(a, c.tu.ben, t, m, c.tu.lech || 0); B.p.lerpVectors(A.p, B.p, u); B.q = A.q.slerp(B.q, u); } } return B; } finally { this.dangVat.delete(id); } }
+    for (const [k, n] of Object.entries(this.nguoi)) for (const c of n.cam) { if (c.vat !== id || t < c.t) continue; const s = c.ben, het = n.cam.find(x => x.ben === s && x.t > c.t && x.vat !== id)?.t ?? 1e9, NOI = .18; if (t > het + NOI || (t >= het && Object.values(this.nguoi).some(x => x.cam.some(y => y.tu && y.vat === id && y.t <= t && y.t >= c.t && !(c.tu && c.t >= y.t))))) continue; if (m0 === 0 && this.goiTra.ai !== k) return nghi();
+      this.dangVat.add(id); let K; try { K = this.vatTrongTay(n, s, t, m, c.lech || 0); } finally { this.dangVat.delete(id); }
       // nhặt lên và đặt xuống: vật chuyển dần giữa chỗ nằm và lòng bàn tay, không nhảy. Vật cầm sẵn từ đầu cảnh thì không cần
       const u = (c.t > 0 ? ss(c.t, c.t + NOI, t) : 1) * (1 - ss(het, het + NOI, t)); if (u < 1) { const N = nghi(); K.p.lerpVectors(N.p, K.p, u); K.q = N.q.slerp(K.q, u); } return K; }
     return nghi();
   }
+  vatTrongTay(n, s, t, m, lech = 0) { const J = n.lucMuc(t, m).J, q = J.Qtay[s].clone().multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), J.nghieng?.[s] || 0)); return { p: V((s === 'R' ? .018 : -.018), 0, .072).multiplyScalar(n.X.k).applyQuaternion(J.Qtay[s]).add(J['co_tay' + s]).addScaledVector(V(0, 1, 0).applyQuaternion(q), -lech), q, ai: n.ma, tay: s }; }
   // tra điểm gọi tên: 'cua1.tay', 'LAN.mat', 'boi.khe', hoặc [x,y,z]
   tra(ten, t) {
     if (Array.isArray(ten)) return ten.length >= 6 ? { p: ten.slice(0, 3), phap: ten.slice(3, 6), truc: Math.abs(ten[4]) < .9 ? [ten[5], 0, -ten[3]] : [1, 0, 0] } : { p: ten }; if (ten && typeof ten === 'object') return ten; const [a, b = ''] = String(ten).split('.');
     if (a === 'boi') { const p = this.boi.diem?.[b]; return p ? Array.isArray(p) ? { p } : p : null; }
-    if (this.nguoi[a]) { const kh = a + t; if (this.dangTinh.has(a)) return this.cho[a] || null; this.dangTinh.add(a); try { const p = this.nguoi[a].diem(b || 'nguc', t); this.cho[a] = { p }; return { p }; } finally { this.dangTinh.delete(a); } }
+    const m0 = this.goiTra.muc;
+    if (a === 'chung') return m0 === 0 ? null : diemChung(this, String(ten).split('.').slice(1), t);   // điểm hẹn của hai bàn tay, tính từ tư thế thô của cả hai
+    if (this.nguoi[a]) { if (m0 === 0) return null; const n = this.nguoi[a], s = n.lucMuc(t, m0 == null ? 2 : m0 - 1), q = n.diemThan(b || 'nguc', s); return q.p ? q : { p: q }; }
     const v = this.VAT[a]; if (!v) return null; const q = v.mod.diem(b, this.trangThaiVat(a, t), v.ts, t), K = this.khungVat(a, t), P = V(...q.p).applyQuaternion(K.q).add(K.p), h = x => x ? V(...x).applyQuaternion(K.q).toArray() : undefined; return { p: P.toArray(), truc: h(q.truc), phap: h(q.phap), ...(q.hinh ? { hinh: q.hinh } : {}) };
   }
   // mức sáng của đèn: track × các đợt nháy. `hong` = bóng lỏng, `nen` = lửa nến, `tat` = tắt hẳn trong đợt
