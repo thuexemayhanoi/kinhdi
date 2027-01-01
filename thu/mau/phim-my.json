@@ -10,7 +10,7 @@
       "cua2": {"loai": "VD01", "dat": [-2.985, 0, 1.9, 90], "ts": {"chieu": -1}},
       "ghe1": {"loai": "VD81", "dat": [-1.7, 0, -0.3, 25]} },
     "den": {"tran": [[0, 0.55]]},
-    "am": [{"t": 3.2, "id": "san-cot-ket", "vol": -6, "tai": "LAN.chan"}, {"t": 8.6, "id": "go-cua-go", "vol": 0, "tai": "cua1"}, {"t": 11.9, "id": "tay-nam-xoay", "vol": -4, "tai": "cua1.tay"}, {"t": 12.3, "id": "cua-ken-ket", "vol": -2, "tai": "cua1"}, {"t": 15.0, "id": "hit-giat-minh", "vol": -3, "tai": "LAN.mat"}, {"t": 20.5, "id": "san-cot-ket", "vol": -3, "tai": [0, 0, -2]}, {"t": 27, "id": "go-cua-go", "vol": -4, "tai": "cua2"}],
+    "am": [{"t": 3.2, "id": "go-gian", "vol": -6, "tai": "LAN.chan"}, {"t": 8.6, "id": "go-cua-go", "vol": 0, "tai": "cua1"}, {"t": 11.9, "id": "tay-nam-xoay", "vol": -4, "tai": "cua1.tay"}, {"t": 12.3, "id": "ban-le-rit", "vol": -2, "tai": "cua1"}, {"t": 15.0, "id": "tho-vao", "vol": -3, "tai": "LAN.mat"}, {"t": 20.5, "id": "go-gian", "vol": -3, "tai": [0, 0, -2]}, {"t": 27, "id": "go-cua-go", "vol": -4, "tai": "cua2"}],
     "nen": [{"t0": 0, "t1": 32, "id": "phong-dem", "vol": -12}],
     "suKien": [{"t": 8.6, "loai": "nghe", "ai": "LAN", "gi": "go-cua-go"}, {"t": 15.0, "loai": "thay", "ai": "LAN", "gi": "BONG"}, {"t": 27, "loai": "nghe", "ai": "LAN", "gi": "go-cua-go"}] } },
   "phanCanh": [
@@ -21,4 +21,4 @@
     {"id": "S05", "canh": "C1", "tu": 19, "den": 24, "n": 120, "k0": 456, "may": {"khoa": [[19, 2.5, 1.7, 2.9, -0.1, 1.0, -0.6, 42, 0]]}},
     {"id": "S06", "canh": "C1", "tu": 24, "den": 32, "n": 192, "k0": 576, "may": {"khoa": [[24, -2.4, 1.5, 2.9, 0.3, 1.1, -0.4, 42, 0]]}}],
   "thoai": [{"id": "L01", "canh": "C1", "t": 9.8, "nv": "LAN", "chu": "Hello?", "ngonNgu": "en", "dai": 0.7, "khau": [[0, 0, 0.5, 0], [0.2, 0.7, 0.5, 0.2], [0.7, 0, 0.5, 0]], "tPhim": 9.8}],
-  "nhac": [{"t0": 0, "t1": 32, "id": "nen-tram", "vol": -14}] }
+  "nhac": [{"t0": 0, "t1": 32, "id": "day-tram", "vol": -14}] }

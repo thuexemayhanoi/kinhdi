@@ -39,3 +39,5 @@ DT091 | Thực thể gập dần về trước | thực thể | 3.00 | 0 nghiem 
 DT092 | Thực thể quay đầu quá góc | thực thể | 2.60 | 0 nghiem B:thaduoi ; 1.2 nghiem B:thaduoi qd70 nd4 @deu ; 2.6 nghiem B:thaduoi qd118 nd12 @deu
 DT093 | Ngồi ghế bất động | thực thể | 6.00 | 0 ngoighe B:dogoi gat14 ; 3 ngoighe B:dogoi gat15 @mem ; 6 ngoighe B:dogoi gat14 @mem ; lap
 DT094 | Ngồi ghế yên | nghỉ | 4.00 | 0 ngoighe B:dogoi ; 2 ngoighe B:dogoi ng2 qd4 @mem ; 4 ngoighe B:dogoi @mem ; lap
+# thêm cho thư viện kỹ thuật
+DT100 | Ôm vật sát ngực bằng hai tay | sợ | 3.00 | 0 thu B:omtim ng3 gat6 vs.35 ; 1.5 thu B:omtim ng4 gat7 vs.45 @mem ; 3 thu B:omtim ng3 gat6 vs.35 @mem ; lap

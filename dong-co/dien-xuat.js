@@ -51,7 +51,7 @@ export function lapBuoc(track, k = 1) {
     // đổi hướng lớn lúc bắt đầu: bước xoay người ngay trong bước đầu
     const hx = (s) => { const u = ss(0, Math.min(tong * .6, .5), s); const q = yaw + lech0 * u + goc(yS(s) - yS(0)) * u; return s > tong - 1e-6 ? yaw + goc(y1 - yaw) : q; };
     const [fx, fz] = xoayXZ(0, 1, yS(0)), tien = f => (f.x - P[0]) * fx * (lui ? -1 : 1) + (f.z - P[1]) * fz * (lui ? -1 : 1); let ben = v.chan || (tien(chan.L) < tien(chan.R) - .01 ? 'L' : 'R'); const nhipN = v.nhip || [], tgN = Array.from({ length: nB }, (_, i) => nhipN[i] || 1).reduce((a, b) => a + b, 0); let t = v.t0; const moc = [[t, 0]];
-    for (let i = 1; i <= nB; i++) { const dt = (t1 - v.t0) * (nhipN[i - 1] || 1) / tgN, s = Math.min(i * L, tong), c = taiS(s), g = hx(s), cuoi = i >= N; const den = chanO(c[0], c[1], g, ben, (cuoi ? .10 : d.rong) * k, i === nB ? (lui ? .02 : -.02) : cuoi ? (lui ? -.02 : .02) : 0); them(ben, t + dt * (1 - d.bay) * .5, t + dt * (1 - d.bay) * .5 + dt * d.bay, den, d, 'di'); t += dt; moc.push([t - dt * .15, Math.min(s, tong)]); ben = ben === 'L' ? 'R' : 'L'; }
+    for (let i = 1; i <= nB; i++) { const dt = (t1 - v.t0) * (nhipN[i - 1] || 1) / tgN, s = Math.min(i * L, tong), c = taiS(s), g = hx(s), cuoi = i >= N; const den = chanO(c[0], c[1], g, ben, (cuoi ? .10 : d.rong) * k, i === nB ? (lui ? .02 : -.02) : cuoi ? (lui ? -.02 : .02) : 0); them(ben, t + dt * (1 - d.bay) * .5, t + dt * (1 - d.bay) * .5 + dt * d.bay, den, d, 'di'); t += dt; moc.push([t - dt * .15, Math.min(s, tong)]); if (i === 1 && v.don) B[B.length - 1].don = v.don; ben = ben === 'L' ? 'R' : 'L'; }
     D.push({ t0: v.t0, t1, moc, taiS, d, tong }); const yA = []; for (let i = 0; i < moc.length; i++) yA.push([moc[i][0], hx(moc[i][1])]); for (let i = 1; i < yA.length; i++) Y.push([yA[i - 1][0], yA[i - 1][1], yA[i][0], yA[i][1]]);
     P = [...v.den]; yaw = yA[yA.length - 1][1]; tc = t1;
   }
@@ -64,6 +64,8 @@ export function lapBuoc(track, k = 1) {
   return { buoc: B, nhay, yaw: Y, yaw0, duong: D, dau, loi, xong: tc, xoayMui };
 }
 
+// bộ xương cho đầu (0.9) và vai tay (0.82) xoay ngược lại phần thân đã vặn; muốn mắt và đèn tới đúng đích thì phải cộng bù phần này
+const buXoan = P => { const x = P.hr[1] + P.sr[1]; return cl(x, -1.1, 1.1) * ss(2.3, 1.3, Math.abs(x)); };
 const moiNguoi = (ma, seed) => bam(ma + '|' + seed) % 1000;
 export class DienXuat {
   // track: mục `nguoi` trong phim.json; hs: hồ sơ người; tra(ten, t) → { p, truc, phap }; o: { ma, seed, dai, DT (thư viện), thoai }
@@ -81,7 +83,7 @@ export class DienXuat {
     for (let j = 0; j < n; j++) {
       const t = j / HZ; yaw = L.yaw0; for (const [a, ya, b, yb] of L.yaw) { if (t >= b) yaw = yb; else if (t > a) { yaw = ya + goc(yb - ya) * EASE.mem((t - a) / (b - a)); break; } else break; } gy[j] = yaw;
       // trọng tâm dồn sang chân trụ trước khi chân kia nhấc
-      let w = .5; for (const b of L.buoc) { const som = Math.min(.24, (b.t1 - b.t0) * .5); if (t > b.t0 - som && t < b.t1) { w = b.ben === 'L' ? .13 : .87; } } wT[j] = w;
+      let w = .5; for (const b of L.buoc) { const som = b.don ?? Math.min(.24, (b.t1 - b.t0) * .5); if (t > b.t0 - som && t < b.t1) { w = b.ben === 'L' ? .13 : .87; } } wT[j] = w;
       const q = dang(j); ha[j] = q ? q.d.ha * ss(q.t0 - .1, q.t0 + .35, t) * (1 - ss(q.t1 - .25, q.t1 + .1, t)) : 0; nga[j] = q ? q.d.nga * ss(q.t0 - .1, q.t0 + .4, t) * (1 - ss(q.t1 - .35, q.t1 + .1, t)) : 0; deuA[j] = q ? q.d.deu : 0; tayV[j] = q ? q.d.tay : 0;
     }
     const wm = lamMuot(wT, .085, cat), yaws = lamMuot(gy, .11, cat); const bx = new Float64Array(n), bz = new Float64Array(n);
@@ -109,8 +111,8 @@ export class DienXuat {
     const n = this.n, A = this.N = { my: new Float64Array(n), mx: new Float64Array(n), dy: new Float64Array(n), dx: new Float64Array(n), vy: new Float64Array(n), hy: new Float64Array(n) }, k = this.X.k; const dY = new Float64Array(n), dX = new Float64Array(n), toc = new Float64Array(n), dauK = new Float64Array(n), G = this.G; this.chopThem = [];
     let d0 = undefined; for (let j = 0; j < n; j++) { const t = j / HZ, [p, d] = this.diemNhin(t); toc[j] = d?.nhanh || 1; dauK[j] = d?.dau ?? 1; if (!p) { dY[j] = G.yaw[j] + .10 * nhieu(t * .33, this.sd) * (this.ma_ ? 0 : 1); dX[j] = .05; } else { const x = p[0] - G.x[j], z = p[2] - G.z[j], y = p[1] - (1.58 - G.ha[j]) * k - (lucKhoa(this.T.cao, t) || 0); dY[j] = Math.atan2(x, z); dX[j] = -Math.atan2(y, Math.hypot(x, z) || .01); } const dm = d ? (d.t + '|' + d.dich) : null; if (dm !== d0) { if (d0 !== undefined && !this.ma_) this.chopThem.push(t + .03); d0 = dm; } }
     for (let j = 1; j < n; j++) dY[j] = dY[j - 1] + goc(dY[j] - dY[j - 1]);
-    // lò xo tắt dần tới hạn
-    const loXo = (x0) => ({ x: x0, v: 0, b(d, w, dt) { const a = w * w * (d - this.x) - 2 * w * this.v; this.v += a * dt; this.x += this.v * dt; return this.x; } }); let mocCat = 0; const tre = (j, s) => cl(Math.round(j - s * HZ), mocCat, n - 1), dt = 1 / HZ; const re0 = goc(dY[0] - G.yaw[0]), S = { m: loXo(re0), mx: loXo(dX[0]), d: loXo(cl(re0 * .8, -1, 1)), dx: loXo(dX[0] * .7), v: loXo(0), h: loXo(0) };
+    // lò xo tắt dần tới hạn, giải đúng theo công thức nên mắt liếc nhanh (nhanh > 1.3) không bị văng qua lại
+    const loXo = (x0) => ({ x: x0, v: 0, b(d, w, dt) { const a = this.x - d, c = this.v + w * a, q = Math.exp(-w * dt); this.x = d + (a + c * dt) * q; this.v = (this.v - w * c * dt) * q; return this.x; } }); let mocCat = 0; const tre = (j, s) => cl(Math.round(j - s * HZ), mocCat, n - 1), dt = 1 / HZ; const re0 = goc(dY[0] - G.yaw[0]), S = { m: loXo(re0), mx: loXo(dX[0]), d: loXo(cl(re0 * .8, -1, 1)), dx: loXo(dX[0] * .7), v: loXo(0), h: loXo(0) };
     for (let j = 0; j < n; j++) { if (this.catCho.includes(j)) { const y = goc(dY[j] - G.yaw[j]); Object.assign(S, { m: loXo(y), mx: loXo(dX[j]), d: loXo(cl(y * .8, -1, 1)), dx: loXo(dX[j] * .7), v: loXo(0), h: loXo(0) }); mocCat = j; } const e = s => { const q = tre(j, s / toc[j]); return [goc(dY[q] - G.yaw[j]), dX[q]]; }; const [y1, x1] = e(0), [y2, x2] = e(this.ma_ ? 0 : .09), [y3] = e(.20), [y4] = e(.30), c = toc[j], kd = dauK[j]; const vD = Math.abs(y3) > .55 ? cl((Math.abs(y3) - .55) * .75, 0, .62) * Math.sign(y3) : 0, hD = Math.abs(y4) > 1.05 ? cl((Math.abs(y4) - 1.05) * .5, 0, .30) * Math.sign(y4) : 0; A.vy[j] = S.v.b(vD * kd, 5.2 * c, dt); A.hy[j] = S.h.b(hD * kd, 4 * c, dt); const than = A.vy[j] + A.hy[j]; A.dy[j] = S.d.b(cl((y2 - than) * (.55 + .33 * kd), -1.18, 1.18) * (kd > 0 ? 1 : 0), 9.5 * c, dt); A.dx[j] = S.dx.b(cl(x2 * .72, -.62, .55) * kd, 8.5 * c, dt); A.my[j] = S.m.b(y1, 42 * c, dt); A.mx[j] = S.mx.b(x1, 42 * c, dt); }
   }
   netLuc(t) { let r = layNet('binh'); for (const q of this.T.net || []) { if (t < q.t) break; r = tronNet(r, layNet(q.ten, q.k ?? 1), ss(0, q.dai ?? .45, t - q.t)); } return r; }
@@ -138,9 +140,9 @@ export class DienXuat {
     // run: biên nhỏ, nhịp 7–9 Hz, bàn tay nhiều hơn thân
     let run = 0; for (const r of T.run || []) run = Math.max(run, (r.k ?? .5) * ss(r.t0, r.t0 + .5, t) * (1 - ss((r.t1 ?? 1e9) - .5, r.t1 ?? 1e9, t))); if (run) { const q = (f, s) => nhieu(t * f, s + this.sd) * run; for (const [s, i] of [['L', 1], ['R', 5]]) { P['a' + s][0] += q(16, i) * .006; P['a' + s][1] += q(18, i + 1) * .007; P['a' + s][2] += q(15, i + 2) * .005; } P.hd[1] += q(15, 9) * .010; P.hd[2] += q(13, 10) * .008; P.vs += q(9, 11) * .10; }
     // nhìn
-    const vy = L(N.vy), hy = L(N.hy), dy = L(N.dy), dxx = L(N.dx), mats = L(N.my), matx = L(N.mx), quayClip = P.hd[1] + P.sr[1] + P.hr[1]; P.sr[1] += vy; P.hr[1] += hy; const coNhin = (T.nhin || []).length ? 1 : .0; P.hd[1] = P.hd[1] * (1 - coNhin) + dy; P.hd[0] = P.hd[0] * (1 - coNhin * .65) + dxx * coNhin; if (!this.ma_) { P.hd[1] += nhieu(t * .5, this.sd + 3) * .012; P.hd[0] += nhieu(t * .43, this.sd + 4) * .010; }
+    const vy = L(N.vy), hy = L(N.hy), dy = L(N.dy), dxx = L(N.dx), mats = L(N.my), matx = L(N.mx), quayClip = P.hd[1] + P.sr[1] + P.hr[1]; P.sr[1] += vy; P.hr[1] += hy; const coNhin = (T.nhin || []).length ? 1 : .0; P.hd[1] = P.hd[1] * (1 - coNhin) + dy + coNhin * .9 * buXoan(P); P.hd[0] = P.hd[0] * (1 - coNhin * .65) + dxx * coNhin; if (!this.ma_) { P.hd[1] += nhieu(t * .5, this.sd + 3) * .012; P.hd[0] += nhieu(t * .43, this.sd + 4) * .010; }
     for (const q of T.dau || []) if (t >= q.t) { const w = ss(0, q.dai ?? .5, t - q.t) * (q.den != null ? 1 - ss(q.den, q.den + .5, t) : 1); P.hd = P.hd.map((v, i) => lerp(v, (q.goc[i] || 0) * RAD, w)); }   // ép góc đầu (thực thể)
-    const daoY = mats - (P.hr[1] + P.sr[1] + P.hd[1]), daoX = matx - (P.hd[0] + (P.hr[0] + P.sr[0]) * .4), nhin = this.ma_ && !coNhin ? [0, 0] : [cl(goc(daoY) / .62, -1, 1), cl(-daoX / .5, -1, 1)];
+    const daoY = mats - (P.hr[1] + P.sr[1] + P.hd[1] - .9 * buXoan(P)), daoX = matx - (P.hd[0] + (P.hr[0] + P.sr[0]) * .4), nhin = this.ma_ && !coNhin ? [0, 0] : [cl(goc(daoY) / .62, -1, 1), cl(-daoX / .5, -1, 1)];
     // ngồi xuống, đứng lên: bàn chân khóa nguyên chỗ, hông lùi rồi hạ xuống mặt ngồi, thân chồm tới để trọng tâm ở trên bàn chân
     // tựa tay vào tường: hông và vai dồn theo hướng ấn, đầu cúi, vai bên chống bị đẩy lên
     for (const q of this.bam(t)) if (q.q.tua && q.d?.phap) { const [lx, lz] = xoayXZ(-q.d.phap[0], -q.d.phap[2], -yaw), w = q.w * q.q.tua; P.hp[0] += lx * .055 * w; P.hp[2] += lz * .055 * w; P.hp[1] -= .012 * w; P.sr[0] += Math.max(0, lz) * .10 * w; P.sr[2] -= lx * .09 * w; P.hd[0] += .10 * w; P.vs += .25 * w; }
@@ -151,7 +153,7 @@ export class DienXuat {
     if (!this.ma_) kepThan(P);
     for (const s of ['L', 'R']) X.nam[s] = !!this.vatCam(s, t);
     // đèn cầm tay: trục chùm sáng đuổi theo hướng nhìn, chậm hơn mắt
-    for (const s of ['L', 'R']) if (X.nam[s] && this.tra.laDen?.(this.vatCam(s, t))) { const c = this.huongDen(t, s), yT = yaw + P.hr[1] + P.sr[1], a = goc(c[0] - yT) , b = c[1] - (P.hr[0] + P.sr[0]) * .9; P['w' + s] = [Math.sin(cl(a, -1.25, 1.25)) * Math.cos(b), -Math.sin(b), Math.cos(cl(a, -1.25, 1.25)) * Math.cos(b)]; }
+    for (const s of ['L', 'R']) if (X.nam[s] && this.tra.laDen?.(this.vatCam(s, t))) { const c = this.huongDen(t, s); if (run) { c[0] += nhieu(t * 13, this.sd + 31) * run * .05; c[1] += nhieu(t * 11, this.sd + 32) * run * .04; } const yT = yaw + P.hr[1] + P.sr[1] - .82 * buXoan(P), a = goc(c[0] - yT) , b = c[1] - (P.hr[0] + P.sr[0]) * .9; P['w' + s] = [Math.sin(cl(a, -1.25, 1.25)) * Math.cos(b), -Math.sin(b), Math.cos(cl(a, -1.25, 1.25)) * Math.cos(b)]; }
     // với tay quá tầm thì người chồm theo
     // lặp vài lần: hông dồn tới, thân nghiêng và vặn vai cho tới khi cổ tay thật sự chạm đích; có trần để không ngã sấp
     const O = this.bam(t), tam = (DO.canhTay + DO.cangTay) * k * .965; for (const q of O) { if (!q.d || q.w < 1e-5) continue; const d = q.ben === 'L' ? -1 : 1; let hong = 0, cui = 0, van = 0; for (let i = 0; i < 7; i++) { const J = X.xuong(P, [x, caoY, z], yaw), v = this.ganTay(q).T.sub(J['vai' + q.ben]), l = v.length(), thua = l - tam; if (thua <= .001) break; const m = thua * q.w, [lx, lz] = xoayXZ(v.x / l, v.z / l, -yaw), h = Math.min(m * .55, .17 - hong), c = Math.min(Math.max(0, lz) * m * .9, .34 - cui), w = Math.min(m * .9, .38 - van); hong += h; cui += c; van += w; P.hp[0] += lx * h / k; P.hp[2] += lz * h / k; P.sr[0] += c * .7; P.hr[0] += c * .3; P.hd[0] -= c * .6; P.sr[1] += d * w; P.hd[1] -= d * w * .8; } }

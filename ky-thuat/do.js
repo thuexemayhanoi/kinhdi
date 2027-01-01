@@ -62,6 +62,11 @@ export class Do {
   trongTamMat(film, c, a, dich, t, nua = 60) { return this.lechDau(film, c, a, dich, t) <= nua; }
   trangThaiVat(film, c, id, t) { return this.cs(film, c).trangThaiVat(id, t); }
 
+  // tâm lòng bàn tay (chỗ áp vào vật), suy từ cổ tay và hướng bàn tay
+  longTay(film, c, nv, ben, t, kieu = 'nam') { const s = this.luc(film, c, nv, t), J = s.J, k = this.cs(film, c).nguoi[nv].X.k, n = kieu === 'nam', o = V((ben === 'R' ? 1 : -1) * (n ? .026 : .020), 0, n ? .070 : .060).multiplyScalar(k).applyQuaternion(J.Qtay[ben]).add(J['co_tay' + ben]); return [o.x, o.y, o.z]; }
+  // trục chùm sáng của đèn đang cầm (độ: ngang, đứng)
+  huongChum(film, c, vat, t) { const y = V(0, 1, 0).applyQuaternion(this.cs(film, c).khungVat(vat, t).q); return [Math.atan2(y.x, y.z) * DO, Math.asin(y.y) * DO]; }
+
   // —— phân cảnh và máy quay —— i là số thứ tự phân cảnh
   pcTai(film, c, t) { return film.phanCanh.findIndex(p => p.canh === c && t >= p.tu - 1e-6 && t < p.den - 1e-6); }
   // mọi phân cảnh của cảnh c có giao với khoảng

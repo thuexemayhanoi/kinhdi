@@ -2,7 +2,7 @@
 import { THREE } from '../hinh/nen.js';
 import { go, son, hop } from '../hinh/vat-lieu.js';
 export default {
-  ma: 'BC00', ten: 'Phòng thử kỹ thuật', nen: 'go', vang: 'phong-khach', kich: [-3, 3, -3.2, 3.4],
+  ma: 'BC00', ten: 'Phòng thử kỹ thuật', nen: 'go', vang: 'phong-khach', kich: [-3, 3, -3.2, 3.4], ho: ['x1', 'z1'],
   den: {
     tran: { loai: 'vom', p: [-.6, 2.5, 1.0], den: [-.6, 0, .8], mau: '#ffd9a8', cuong: 20, tam: 7, goc: 62, mem: .9, bong: 1 },
     trang: { loai: 'huong', p: [4, 4.5, 3.5], den: [0, .6, 0], mau: '#8fb0e8', cuong: .55, bong: 0 },

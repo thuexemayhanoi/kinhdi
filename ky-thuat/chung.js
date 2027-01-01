@@ -42,9 +42,9 @@ export const tamCua = (cx, id, t = 0) => { const p = cx.diem(id + '.khe', t), K 
 // đưa người tới đứng sát một điểm trước giờ t, và để họ đứng đó tới `toi`. Đủ giờ thì đi bộ, không đủ thì đặt sẵn ở đó từ đầu
 export function denGan(cx, n, dich, t, toi, { xa = .5, ben = 'L', lech = .17 } = {}) {
   const d = cx.song().tra(dich, t) || cx.loi('không tra được điểm ' + dich), [px, , pz] = d.p, [hx, hz] = n.viTri(t); let nx, nz; if (d.phap && Math.hypot(d.phap[0], d.phap[2]) > .5) { nx = d.phap[0]; nz = d.phap[2]; } else { nx = hx - px; nz = hz - pz; } const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l;
-  const s = ben === 'L' ? 1 : -1, yaw = Math.atan2(-nx, -nz), cho = [px + nx * xa - Math.cos(yaw) * lech * s, pz + nz * xa + Math.sin(yaw) * lech * s]; if (!cx.trong(...cho, .12)) { const q = cx.choDung(...cho, .15); cho[0] = q[0]; cho[1] = q[1]; } const Y = yaw * DO;
+  const s = ben === 'L' ? 1 : -1; let dao = false; const tinh = () => { const yaw = Math.atan2(-nx, -nz); return [yaw, [px + nx * xa - Math.cos(yaw) * lech * s, pz + nz * xa + Math.sin(yaw) * lech * s]]; }; let [yaw, cho] = tinh(); const toi2 = () => cx.trong(...cho, .15) && cx.thong([cho[0], cho[1]], [hx, hz]); if (!toi2()) { nx = -nx; nz = -nz; [yaw, cho] = tinh(); if (toi2()) dao = true; else { nx = -nx; nz = -nz; [yaw, cho] = tinh(); } } if (!cx.trong(...cho, .12)) { const q = cx.choDung(...cho, .15); cho[0] = q[0]; cho[1] = q[1]; } const Y = yaw * DO;
   const gan = Math.hypot(hx - cho[0], hz - cho[1]) < .12 && Math.abs(gocDo(n.yaw(t) - Y)) < 15 && n.ranh(t, toi); if (!gan) { const p0 = Math.max(0, t - 6), dau = n.viTri(p0), L = Math.hypot(dau[0] - cho[0], dau[1] - cho[1]), can = Math.max(1.2, L / .55 + .8); n.dungChan(0, 1e9); if (t - can < 0) n.dat(...cho, Y); else { const a = n.T.dat.slice(0, 2), L2 = Math.hypot(a[0] - cho[0], a[1] - cho[1]), c2 = Math.max(1.2, L2 / .55 + .8); if (t - c2 < 0) n.dat(...cho, Y); else n.diTrong(t - c2, t - .25, cho, 'cham', { yaw: Y }); } }
-  return { cho, yaw: Y };
+  return { cho, yaw: Y, dao };
 }
 // thực thể có mặt từ t ở chỗ mới. Trước đó ẩn hẳn; động tác mặc định là đứng bất động
 export function hienTai(cx, m, t, x, z, yaw, den) { m.dungChan(0); delete m.T.nhayCho; if (t <= 0) m.dat(x, z, yaw); else m.nhayCho(t, x, z, yaw); delete m.T.an; if (t > 0) m.an(0, 1, t); if (den != null) m.an(den, 1); return m; }
