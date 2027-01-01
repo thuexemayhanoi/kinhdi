@@ -59,6 +59,8 @@ export function khopPhu(J, X, P) {
   }
   return J;
 }
+// góc gập hông (rad), âm là duỗi ra sau
+export const gocHong = (J, s) => { const v = V().copy(J['goi' + s]).sub(J['hg' + s]).applyQuaternion(Qn().copy(J.Qh).invert()); return Math.atan2(v.z, -v.y); };
 // góc giải phẫu của mọi khớp chính, độ. QA so với GIOI_HAN
 export function doKhop(J) {
   const r = {}, E = new THREE.Euler(), rel = (A, B) => { E.setFromQuaternion(Qn().copy(A).invert().multiply(B), 'YXZ'); return [E.x / RAD, E.y / RAD, E.z / RAD]; }, gap = (a, b, c) => 180 - t1.copy(a).sub(b).angleTo(t2.copy(c).sub(b)) / RAD;

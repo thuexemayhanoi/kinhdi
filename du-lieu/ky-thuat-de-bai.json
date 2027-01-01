@@ -50,7 +50,8 @@
   },
   "tacDong": "C.am += {t:t-2*cach, id:'co-nhe', vol:-24, tai:thuc.mat}; C.vat[vat].track.goc += [t-cach,g0],[t-cach+0.5,g0+3]; C.suKien += nghe(t-2*cach) và thay(t-cach), rồi lo-dien(t) có nguyenNhan trỏ về thay; nguoi[thuc].an = [[0,0],[t,1]].",
   "doKiem": "Đếm suKien nghe|thay cùng nguồn trong [t-3*cach, t) ≥ 2; an(thuc) = 0 ở mọi khung trước t và = 1 ở t+1/24.",
-  "viDu": "@kythuat KT001 canh=C1 t=14 thuc=BONG cach=4 vat=cua1"
+  "viDu": "@kythuat KT001 canh=C1 t=14 thuc=BONG cach=4 vat=cua1",
+  "suaDe": "Cửa nhích thêm 3 độ rồi giữ; với vật không có góc thì dời 3 cm."
  },
  {
   "id": "KT002",
@@ -170,7 +171,8 @@
   },
   "tacDong": "C.am += {t:t-som, id:tieng, tai:vat, ngheThay:[mọi nv]}; phanCanh[pc].tu = t (phân cảnh đầu tiên có vat trong khung), phân cảnh trước kéo den = t; may của phân cảnh trước giữ nguyên.",
   "doKiem": "Khung đầu tiên vat nằm trong khung nhìn có giờ ≥ am.t + som - 1/24; trong [am.t, t) vat ngoài khung 100% số khung.",
-  "viDu": "@kythuat KT003 canh=C1 t=8 som=2.5 vat=cua1 pc=S02 tieng=go-cua-go"
+  "viDu": "@kythuat KT003 canh=C1 t=8 som=2.5 vat=cua1 pc=S02 tieng=go-cua-go",
+  "suaDe": "pc không bắt buộc: lấy phân cảnh chứa t. Quãng chờ được quay vào mặt người nghe ở góc không thấy nguồn tiếng."
  },
  {
   "id": "KT004",
@@ -283,7 +285,8 @@
   },
   "tacDong": "phanCanh[pc].may.khoa = bản sao phanCanh[goc].may.khoa (dời giờ); C.vat[vat].track thêm bậc thang tại mốc nằm giữa hai phân cảnh: x += lech, goc += quay, kiểu 'bac'; không thêm am.",
   "doKiem": "Chênh tư thế máy hai phân cảnh < 1 mm và 0.01 độ; đúng 1 đạo cụ có độ dời ≥ 0.9*lech; mốc đổi nằm ngoài mọi cửa sổ [tu, den] của cảnh.",
-  "viDu": "@kythuat KT005 canh=C1 pc=S02 goc=S01 vat=ghe1 lech=0.35 quay=25"
+  "viDu": "@kythuat KT005 canh=C1 pc=S02 goc=S01 vat=ghe1 lech=0.35 quay=25",
+  "suaDe": "Mốc đổi đặt ngay trước nhát cắt vào pc thay vì giữa hai cửa sổ: các phân cảnh liền nhau trong cảnh thì không còn khe nào khác."
  },
  {
   "id": "KT006",
@@ -343,7 +346,8 @@
   },
   "tacDong": "Trong 20 s đầu đặt lan lượt: nguoi[nv].tay chạm vat rồi C.vat[vat].track.goc về goc, mỗi lượt kèm suKien cham; tại t thêm track.goc bậc về 0 khi vat ngoài khung, kèm suKien thay(nv, vat) ở t+1.5.",
   "doKiem": "Số suKien cham trước t ≥ lan; lần đầu < 20 s; sau t góc vat khác goc ≥ 0.8*goc mà không có track tay nào của người chạm trong 3 s trước đó.",
-  "viDu": "@kythuat KT006 canh=C1 t=30 vat=ghe1 goc=180 nv=LAN lan=3"
+  "viDu": "@kythuat KT006 canh=C1 t=30 vat=ghe1 goc=180 nv=LAN lan=3",
+  "suaDe": "Mỗi lần giữ luật là một phân cảnh riêng; ghế về chỗ cũ đúng nhát cắt giữa hai đêm. Tay đẩy tới nửa vòng rồi buông vì tầm tay không theo hết 180 độ."
  },
  {
   "id": "KT007",
@@ -403,7 +407,8 @@
   },
   "tacDong": "nguoi[thuc].di += tới điểm cua + phap*sat, t1=t; nguoi[nv].di sau t cắt mọi đích có đường thẳng đi qua vòng 0.8 m quanh thuc, thay bằng lùi về góc phòng xa cửa nhất. Đạo cụ chịu: C.vat[vat].",
   "doKiem": "Sau t khoảng cách từ thuc tới đoạn thẳng nv–cửa < 0.6 m; d(nv,cửa) > d(thuc,cửa) ở 100% khung trong 3 s.",
-  "viDu": "@kythuat KT007 canh=C1 t=10 vat=cua1 nv=LAN thuc=BONG sat=1.2"
+  "viDu": "@kythuat KT007 canh=C1 t=10 vat=cua1 nv=LAN thuc=BONG sat=1.2",
+  "suaDe": "Người lùi ra xa cửa trước khi thực thể tới, để khoảng cách luôn đúng thứ tự cửa – nó – người."
  },
  {
   "id": "KT008",
@@ -463,7 +468,8 @@
   },
   "tacDong": "Xếp d(nv,thuc) thành bậc 3.6/1.2/0.45 m: nguoi[thuc].di ngoài [t0,t1] bị kẹp để không đổi bậc; trong [t0,t1] thêm di thẳng tới cách nv đúng den mét.",
   "doKiem": "Số lần d(t) đổi bậc trong cảnh = 1, nằm trong [t0,t1]; d(t1) = den ± 0.08 m.",
-  "viDu": "@kythuat KT008 canh=C1 nv=LAN thuc=BONG t0=5 t1=9"
+  "viDu": "@kythuat KT008 canh=C1 nv=LAN thuc=BONG t0=5 t1=9",
+  "suaDe": "Chỉ tính một ranh giới 1.2 m (tầm với); bậc 3.6 m bỏ vì trong một phòng nhỏ người và thực thể luôn ở dưới mức đó."
  },
  {
   "id": "KT009",
@@ -516,7 +522,8 @@
   },
   "tacDong": "Xếp phanCanh sao cho pc đứng liền trước sau; pc.may = cận mặt nv (k sao cho đầu cao 0.35 khung); nguoi[nv].net += {ten:'so',t:pc.den-giu}; nhin.dich = nguyên nhân từ pc.den-giu; sau.tu = pc.den.",
   "doKiem": "Vật nguyên nhân ngoài khung ở mọi khung của pc; net so bắt đầu trước đầu phân cảnh sau ≥ giu - 1/24; chiều cao đầu/khung ≥ 0.3.",
-  "viDu": "@kythuat KT009 canh=C1 pc=S02 sau=S03 nv=LAN giu=1.6"
+  "viDu": "@kythuat KT009 canh=C1 pc=S02 sau=S03 nv=LAN giu=1.6",
+  "suaDe": "Nguyên nhân = điểm máy của phân cảnh `sau` đang nhìn. Bỏ trống pc thì dùng phân cảnh ngay trước `sau`."
  },
  {
   "id": "KT010",
@@ -742,7 +749,8 @@
   },
   "tacDong": "Trước t: mọi khóa di của thuc bị kẹp ngoài vòng r quanh hình chiếu đèn; nguoi[nv].tho trong vòng đặt nhip 13; tại t đặt thuc (hoặc vật của nó) vào trong vòng, an=1; nv.tho nhip 24 từ t+0.5. Đèn chịu: C.den[den].",
   "doKiem": "min d(thuc, tâm) trước t ≥ r; d ở t ≤ 0.8*r; nhịp thở nv trong vòng trước t ≤ 14 và sau t ≥ 22.",
-  "viDu": "@kythuat KT013 canh=C1 den=tran nv=LAN thuc=BONG t=20 r=1.6"
+  "viDu": "@kythuat KT013 canh=C1 den=tran nv=LAN thuc=BONG t=20 r=1.6",
+  "suaDe": "Người được đưa vào trong quầng sáng trước t; thực thể hiện ở mép trong quầng đúng nhát cắt."
  },
  {
   "id": "KT014",
@@ -781,7 +789,8 @@
   },
   "tacDong": "Với mỗi nguoi[nv].di và xoay chưa có suKien đứng trước trong 2.5 s: gắn vào suKien nghe|thay gần nhất trước nó, dời t0 = suKien.t + tre (đẩy cả chuỗi sau nếu chồng) và ghi suKien cham|tha tiếp theo có nguyenNhan = id nguồn.",
   "doKiem": "100% mục di/xoay của nv có suKien nguồn trong [0.2, 2.5] s trước t0; đồ thị nguyenNhan không có vòng và không có id treo.",
-  "viDu": "@kythuat KT014 canh=C1 nv=LAN tre=0.6"
+  "viDu": "@kythuat KT014 canh=C1 nv=LAN tre=0.6",
+  "suaDe": "Việc nào chưa có lý do thì thêm một tiếng khẽ và một cái liếc đứng trước `tre` giây, thay vì dời cả chuỗi hành động (dời sẽ làm lệch lời thoại và cửa)."
  },
  {
   "id": "KT015",
@@ -841,7 +850,8 @@
   },
   "tacDong": "Lặp i=0..lan-1 tại t+i*cach: nguoi[nv].tay {dich:vat, t0, t1:t0+1.6, ra:0.9}; tại t1 thêm nhin về hướng nguồn tiếng trong 1.2 s và am 'co-nhe' vol -28-2i; vat.track.tay chỉ đạt (i+1)/(lan+1) hành trình.",
   "doKiem": "Số lần tay rời vật khi tiến độ vật < 1 = lan; tiến độ vật tăng ngặt; cuối đoạn tiến độ ≤ lan/(lan+1).",
-  "viDu": "@kythuat KT015 canh=C1 nv=LAN vat=cua1 t=4 lan=3 cach=5"
+  "viDu": "@kythuat KT015 canh=C1 nv=LAN vat=cua1 t=4 lan=3 cach=5",
+  "suaDe": "Việc dở dang là đẩy cánh cửa: mỗi lần chạm cửa nhích thêm một nấc. Đạo cụ không có góc thì bị dời từng nấc 6 cm."
  },
  {
   "id": "KT016",
@@ -894,7 +904,8 @@
   },
   "tacDong": "Chia [t0,t1] theo phanCanh: điểm đứng của nv ở phân cảnh i lùi về góc tường sao cho khoảng lưng–tường = lerp(d0, cuoi, i/n); sửa den của di cuối mỗi phân cảnh hoặc thêm di kiểu 'lui'.",
   "doKiem": "Dãy khoảng cách lưng–tường lấy ở giữa từng phân cảnh giảm ngặt; giá trị cuối = cuoi ± 0.05 m; không lần nào < 0.12 m.",
-  "viDu": "@kythuat KT016 canh=C1 nv=LAN t0=4 t1=20"
+  "viDu": "@kythuat KT016 canh=C1 nv=LAN t0=4 t1=20",
+  "suaDe": "Khoảng cách tính từ trục thân tới tường trừ 0.11 m bề dày lưng; lùi dần mỗi phân cảnh một chặng."
  },
  {
   "id": "KT017",
@@ -947,7 +958,8 @@
   },
   "tacDong": "Trong [t0,t1]: xóa di/xoay/giat/run/tay của thuc và đặt dang 'DT090' toc 0; đảm bảo nv có ≥ 2 mục di hoặc xoay, thiếu thì thêm xoay 50 độ rồi lùi 0.5 m.",
   "doKiem": "Quãng hông thuc đi < 0.01 m, của nv ≥ 0.6 m; tỉ số tổng tốc độ khớp nv/thuc ≥ 20.",
-  "viDu": "@kythuat KT017 canh=C1 nv=LAN thuc=BONG t0=6 t1=14"
+  "viDu": "@kythuat KT017 canh=C1 nv=LAN thuc=BONG t0=6 t1=14",
+  "suaDe": "Thực thể đứng yên bằng đồng hồ riêng dừng lại (`gio`), nên cả hơi thở và ngón tay cũng im."
  },
  {
   "id": "KT018",
@@ -993,7 +1005,8 @@
   },
   "tacDong": "Trong [0,t]: xóa hienTuong, nhay, am vol > -18 và nhac; khiQuyen.toi kẹp ≤ 0.5; C.den[den] += [trieu,1],[trieu+0.08,0.55],[trieu+0.3,1]; suKien thay(ai:null).",
   "doKiem": "Số bất thường (hienTuong + nhay + bậc đèn > 20%) trong [0,t] = 1; mức đèn nhỏ nhất trong đoạn 0.5–0.6 kéo dài < 0.35 s.",
-  "viDu": "@kythuat KT018 canh=C1 t=12 trieu=7 den=tran"
+  "viDu": "@kythuat KT018 canh=C1 t=12 trieu=7 den=tran",
+  "suaDe": "Cảnh không có trường `toi` mà bộ dựng đọc, nên phần này chỉ dọn tiếng lớn, nhạc, nháy đèn và hiện tượng, rồi thêm một lần hụt sáng."
  },
  {
   "id": "KT019",
@@ -1099,7 +1112,8 @@
   },
   "tacDong": "phanCanh[pc].may.khoa = bản sao của dau; nguoi[nv].dat (cảnh cuối) = vị trí và yaw thuc có ở dau; nguoi[thuc].an = 0; dang của nv = dang của thuc tại dau với tron 0.",
   "doKiem": "Chênh máy < 1 mm; chênh vị trí nv(cuối) với thuc(đầu) < 0.03 m, yaw < 3 độ; thuc không hiện ở khung nào của pc.",
-  "viDu": "@kythuat KT020 canh=C1 dau=S01 pc=S02 nv=LAN thuc=BONG"
+  "viDu": "@kythuat KT020 canh=C1 dau=S01 pc=S02 nv=LAN thuc=BONG",
+  "suaDe": "Một cảnh chỉ có một bộ xương cho mỗi vai, nên người được dời tới chỗ thực thể đúng nhát cắt vào pc (track `nhayCho`)."
  },
  {
   "id": "KT021",
@@ -1198,7 +1212,8 @@
   },
   "tacDong": "nguoi[nv].tho += {t,nhip:0,sau:0},{t:t+nin,nhip:26,sau:0.95},{t:t+nin+4,nhip:18,sau:0.6}; C.am += {t:t+nin,id:'tho-ra-run',vol:-26,tai:nv+'.mat'}; dang 'DT023' k 0.5 trong khoảng nín.",
   "doKiem": "Biên dời lồng ngực trong [t+0.3,t+nin] < 2 mm; trong 2 s sau đó ≥ 2 lần mức trước t.",
-  "viDu": "@kythuat KT022 canh=C1 nv=LAN t=5 nin=2.6"
+  "viDu": "@kythuat KT022 canh=C1 nv=LAN t=5 nin=2.6",
+  "suaDe": "Nhịp 0 đặt thành 0.01 để pha thở không chạy; tay che miệng chọn bàn tay không cầm đèn."
  },
  {
   "id": "KT023",
@@ -1244,7 +1259,8 @@
   },
   "tacDong": "Với mỗi nguoi[nv].di: t0 += som, chan = chân xa đích hơn; thêm dang 'DT002' {t:t0-som, tron:som, den:t0+0.1}; nếu việc kế bị chồng thì dời theo.",
   "doKiem": "Tại khung chân đầu tiên rời sàn, hông đã lệch về chân trụ ≥ lech; vận tốc hông theo hướng đi trước lúc đó < 0.12 m/s.",
-  "viDu": "@kythuat KT023 canh=C1 nv=LAN som=0.35 lech=0.035"
+  "viDu": "@kythuat KT023 canh=C1 nv=LAN som=0.35 lech=0.035",
+  "suaDe": "Lõi thêm trường `don` của mục đi: trọng tâm dồn sang chân trụ trước bước đầu `som` giây."
  },
  {
   "id": "KT024",
@@ -1516,7 +1532,8 @@
   },
   "tacDong": "Cắt mọi di/xoay tại t (t1=t, đích = vị trí đang có); mọi dang đang chạy đặt toc:0 trong [t,t+dai]; tay đang đưa giữ nguyên điểm dừng; phần còn lại của track dời +dai; tho nhip 0. Người chịu: nguoi[nv].",
   "doKiem": "Trung bình tốc độ các khớp trong [t+0.25,t+dai] ≤ tro × mức 1 s trước t; cổ tay không về tư thế nghỉ (d ≥ 0.15 m).",
-  "viDu": "@kythuat KT028 canh=C1 nv=LAN t=5 dai=1.5 tro=0.15"
+  "viDu": "@kythuat KT028 canh=C1 nv=LAN t=5 dai=1.5 tro=0.15",
+  "suaDe": "Làm bằng đồng hồ riêng của người (`gio`): cả người khựng rồi đuổi kịp dần, nên cửa, tiếng và lời thoại của cảnh không bị dời."
  },
  {
   "id": "KT029",
@@ -1689,7 +1706,8 @@
   },
   "tacDong": "Nếu cam có vat trong [t0,t1]: nguoi[nv].run += {t0,t1,k} dạng ba đoạn 0→k→0.4k; dang 'DT014' k 0.6; tho nhip 24; den gắn cổ tay không đổi mức.",
   "doKiem": "Độ lệch chuẩn hướng chùm sáng trong đoạn giữa 0.4–2.5 độ và ≥ 4 lần trước t0; hông dời < 0.02 m.",
-  "viDu": "@kythuat KT031 canh=C1 nv=LAN t0=6 t1=12 vat=den1"
+  "viDu": "@kythuat KT031 canh=C1 nv=LAN t0=6 t1=12 vat=den1",
+  "suaDe": "Lõi cho bàn tay run làm lệch cả trục chùm sáng (trước đó chỉ cổ tay rung mà vệt sáng đứng yên)."
  },
  {
   "id": "KT032",
@@ -1749,7 +1767,8 @@
   },
   "tacDong": "nguoi[nv].net += {t,ten:'cuoimim',k:0.7,dai}; nhin += {t,dich:nv2+'.mat'},{t:t+0.35,dich:diem,dau:0.1}; nguoi[nv2].nhin += {t,dich:nv+'.mat'}.",
   "doKiem": "Trong [t+0.5,t+dai] khóe miệng ≥ 0.35 đồng thời mắt lệch nv2 ≥ 12 độ và lệch diem < 5 độ; đầu quay khỏi nv2 < 15 độ.",
-  "viDu": "@kythuat KT032 canh=C1 nv=LAN nv2=MAI diem=cua1 t=10 dai=1.8"
+  "viDu": "@kythuat KT032 canh=C1 nv=LAN nv2=MAI diem=cua1 t=10 dai=1.8",
+  "suaDe": "Mắt chỉ liếc được tới 35 độ khỏi trục đầu, nên từ chối nếu người bạn và chỗ đáng sợ cách nhau quá 48 độ."
  },
  {
   "id": "KT033",
@@ -1915,7 +1934,8 @@
   },
   "tacDong": "Khi nv đang di kiểu 'lui': nguoi[nv].tay += {ben,t0:t,t1:t+2.2,dich: điểm tường sau lưng gần nhất ở cao 1.05 m nếu cách ≤ tam, kieu:'mo',vao:0.7}; C.am += {id:'tay-cham-tuong',vol:-28}; suKien cham.",
   "doKiem": "Lúc chạm khoảng cách lòng tay–mặt tường trong [0,0.012] m; góc giữa tia mắt và hướng tường > 110 độ.",
-  "viDu": "@kythuat KT035 canh=C1 nv=LAN t=9 ben=L tam=0.55"
+  "viDu": "@kythuat KT035 canh=C1 nv=LAN t=9 ben=L tam=0.55",
+  "suaDe": "Nếu tường còn xa thì người lùi tới khi lưng cách tường 0.38 m rồi tay mới quờ."
  },
  {
   "id": "KT036",
@@ -2021,7 +2041,8 @@
   },
   "tacDong": "nguoi[nv].dang += {t,ma:'DT034',tron:1.4,toc:0.5,k:1-(thu-0.6)/0.4*0.6,den:t+dai}; di trong khoảng giảm buoc còn 0.7 qua ts.buoc; net 'so' k 0.35.",
   "doKiem": "Bề ngang hộp bao khớp xương (theo trục vai) ≤ thu × lúc trước t; khoảng hai khuỷu giảm ≥ 0.12 m.",
-  "viDu": "@kythuat KT037 canh=C1 nv=LAN t=7 dai=4 thu=0.82"
+  "viDu": "@kythuat KT037 canh=C1 nv=LAN t=7 dai=4 thu=0.82",
+  "suaDe": "Bề ngang nhỏ nhất đo được khi tự ôm là 0.86 lần lúc đứng thường, nên giới hạn 0.6–0.95 của đề đổi thành 0.86–0.97."
  },
  {
   "id": "KT038",
@@ -2127,7 +2148,8 @@
   },
   "tacDong": "Với i<lan: nguoi[nv].nhin += {t:t+i*(giu+0.8),dich:diem,dau:0,nhanh:1.4},{t:…+giu,dich:vật trước mặt,dau:0.3}; xóa xoay trong khoảng; tho sau 0.3.",
   "doKiem": "Khi liếc: mắt lệch khỏi trục đầu ≥ 22 độ, yaw đầu đổi < 4 độ; đúng lan lần.",
-  "viDu": "@kythuat KT039 canh=C1 nv=LAN diem=BONG.mat t=8 lan=2 giu=0.7"
+  "viDu": "@kythuat KT039 canh=C1 nv=LAN diem=BONG.mat t=8 lan=2 giu=0.7",
+  "suaDe": "Mắt liếc tối đa 35 độ, nên thân được xoay trước để điểm cần liếc nằm lệch khoảng 30 độ."
  },
  {
   "id": "KT040",
@@ -2180,7 +2202,8 @@
   },
   "tacDong": "Với mỗi di trong [t0,t1]: u = (t-t0)/(t1-t0); ts.nhip *= 1+(cham-1)u; ts.ha += 0.02u; ts.nga += 0.05u; tho nhip 14+12u, sau 0.4+0.5u; giữa hai di cuối thêm dang 'DT081' 1.2 s. Người chịu: nguoi[nv].",
   "doKiem": "Hồi quy nhịp bước theo thời gian có độ dốc dương, nhịp cuối/nhịp đầu = cham ± 10%; độ cao hông trung bình giảm 1–4 cm.",
-  "viDu": "@kythuat KT040 canh=C1 nv=LAN t0=2 t1=30"
+  "viDu": "@kythuat KT040 canh=C1 nv=LAN t0=2 t1=30",
+  "suaDe": "Nhịp chậm dần tính theo từng bước (mảng `nhip`), chuẩn hóa theo kiểu đi, nên cảnh chỉ có một quãng đi vẫn thấy được."
  },
  {
   "id": "KT041",
@@ -2240,7 +2263,8 @@
   },
   "tacDong": "nguoi[nv].cam += {t,ben,vat}; nguoi[nv].tay += {ben,t0:t,t1:t+dai,dich:nv+'.nguc' + trước 0.16 m,kieu:'long',vao:0.8}; tay kia += cùng đích lệch 0.08 m tại t+0.5; nhin không đổi.",
   "doKiem": "Khoảng vật–ngực ≤ 0.24 m ở ≥ 85% của dai; cả hai cổ tay cách vật < 0.14 m; vật không xuyên thân (khoảng hở ≥ 0).",
-  "viDu": "@kythuat KT041 canh=C1 nv=LAN vat=den1 ben=L t=6 dai=6"
+  "viDu": "@kythuat KT041 canh=C1 nv=LAN vat=den1 ben=L t=6 dai=6",
+  "suaDe": "Ôm bằng động tác mới DT100 (hai tay sát ngực) thay vì ràng buộc tay vào ngực mình; bỏ tham số ben khi vật đang ở tay kia thì giữ nguyên tay."
  },
  {
   "id": "KT042",
@@ -2346,7 +2370,8 @@
   },
   "tacDong": "nguoi[thuc]: tho = [{t:t0,nhip:0,sau:0}]; net = [{t:t0,ten:'lanh',k:0.4,dai:t1-t0}] không mục 'nham'; hồ sơ hs.chop = 0; dang duy nhất 'DT090' toc 0; run rỗng.",
   "doKiem": "Độ mở mắt hằng số (độ lệch < 0.01), dời ngực < 0.5 mm suốt [t0,t1]; trong cùng đoạn người sống có ≥ 3 lần chớp mỗi 20 s.",
-  "viDu": "@kythuat KT043 canh=C1 thuc=BONG t0=0 t1=30"
+  "viDu": "@kythuat KT043 canh=C1 thuc=BONG t0=0 t1=30",
+  "suaDe": "Động tác đứng hình bằng `toc: 0`, hơi thở biên 0. Đầu vẫn được phép đuổi theo đích nhìn."
  },
  {
   "id": "KT044",
@@ -2399,7 +2424,8 @@
   },
   "tacDong": "Tìm mọi khoảng thuc bị vật cản che hoàn toàn khỏi máy (tia máy→mat, nguc, hông); tại giữa lan khoảng đầu: nguoi[thuc] đổi dat bằng cặp an 0/1 và di dài 0 s tới P + (nv-P)*ti; khoảng hở nào không đủ thì bỏ.",
   "doKiem": "Khi thuc nhìn thấy được, tốc độ của nó = 0 ở 100% khung; sau mỗi lần che d(thuc,nv) giảm ti ± 0.03; số lần = lan.",
-  "viDu": "@kythuat KT044 canh=C1 thuc=BONG lan=3 ti=0.27 nv=LAN"
+  "viDu": "@kythuat KT044 canh=C1 thuc=BONG lan=3 ti=0.27 nv=LAN",
+  "suaDe": "Mỗi lần che là một nhát cắt sang mặt người 0.9 giây, vì phòng trống không có cột để che. Thêm tham số t."
  },
  {
   "id": "KT045",
@@ -2452,7 +2478,8 @@
   },
   "tacDong": "Lấy danh sách bước từ lapBuoc(nv); nguoi[thuc].di theo cùng đường lùi lại cach mét, t0/t1 dời tre*nhịp, nhip (mảng) chép của nv; am chân của thuc vol = chân nv - 5 dB, loc 1800 Hz.",
   "doKiem": "Trung vị hiệu thời điểm chạm sàn (thuc sau nv) = tre*nhịp ± 0.06 s; bước cuối thuc kết sau bước cuối nv 0.2–0.9 s.",
-  "viDu": "@kythuat KT045 canh=C1 nv=LAN thuc=BONG tre=0.5 cach=3.2"
+  "viDu": "@kythuat KT045 canh=C1 nv=LAN thuc=BONG tre=0.5 cach=3.2",
+  "suaDe": "Thực thể đi song song đường của người, lệch về phía còn trống (phòng nhỏ không đủ chỗ đi đúng sau lưng). Tiếng chân của nó là tiếng bước nhỏ hơn 5 dB."
  },
  {
   "id": "KT046",
@@ -2512,7 +2539,8 @@
   },
   "tacDong": "Chép nguoi[nv].dang/tay/xoay trong [t0,t1] sang thuc với t += tre, đổi ben L↔R, dich lấy đối xứng qua mặt phẳng giữa hai người, tron × 1.6; xóa dang cũ của thuc trong khoảng đó.",
   "doKiem": "Tương quan chéo góc khuỷu nv–thuc (đã lật bên) cực đại tại trễ = tre ± 0.1 s và ≥ 0.85; tại trễ 0 < 0.5.",
-  "viDu": "@kythuat KT046 canh=C1 nv=LAN thuc=BONG tre=2.4 t0=6"
+  "viDu": "@kythuat KT046 canh=C1 nv=LAN thuc=BONG tre=2.4 t0=6",
+  "suaDe": "Người không có cử động tay nào trong đoạn thì được thêm ba động tác (phân trần, che miệng, tự ôm) để có cái mà bắt chước."
  },
  {
   "id": "KT047",
@@ -2618,7 +2646,8 @@
   },
   "tacDong": "hs của thuc: cao = đà cửa + 0.28 m; nguoi[thuc].di dừng ở ngưỡng tại t; dang += {t,ma:'DT091',tron:1.2,k: sao cho đỉnh đầu = đà cửa - ho,den:t+3}; di tiếp qua cửa với ts.ha giữ nguyên; đứng thẳng lại chỉ khi trần cao hơn. Đạo cụ chịu: C.vat[vat].",
   "doKiem": "Trước t đỉnh đầu cao hơn đà cửa ≥ 0.2 m; khi hông cách mặt cửa < 0.3 m đỉnh đầu ≤ đà - ho + 0.02; không khớp nào cắt đà cửa.",
-  "viDu": "@kythuat KT048 canh=C1 thuc=BONG vat=cua1 t=12 ho=0.06"
+  "viDu": "@kythuat KT048 canh=C1 thuc=BONG vat=cua1 t=12 ho=0.06",
+  "suaDe": "Độ khom được giải theo đúng chiều cao thực thể: thử hệ số động tác DT102 cho tới khi đỉnh đầu lọt dưới đà cửa."
  },
  {
   "id": "KT049",
@@ -2671,7 +2700,8 @@
   },
   "tacDong": "C.hienTuong += {ma:'HT-bong',t0:t-som,t1:t,ts:{mat:'san',nguon:thuc,track:{dai:[[t-som,0.3],[t,2.4]],dam:[[t-som,0],[t-som+0.5,0.8]]}}}; nguoi[thuc].an 0 tới t; từ t an=1, bóng giả tắt khi bóng thật của den khớp hướng.",
   "doKiem": "HT-bong hiện (dam > 0.3) ≥ som-0.6 s trước khung đầu an=1; lúc nối, hướng bóng giả và bóng thật lệch < 8 độ.",
-  "viDu": "@kythuat KT049 canh=C1 thuc=BONG den=tran t=10 som=1.8"
+  "viDu": "@kythuat KT049 canh=C1 thuc=BONG den=tran t=10 som=1.8",
+  "suaDe": "Bóng thật: đặt một ngọn đèn thấp sau lưng thực thể (`denThem`) và hạ đèn phòng, nên bóng luôn đúng dáng và đúng hướng, không cần bóng giả."
  },
  {
   "id": "KT050",
@@ -2724,7 +2754,8 @@
   },
   "tacDong": "Cắt nguoi[thuc].di trong [t0,t1] theo cửa sổ tho.nhip của nv: đoạn nhip=0 thành khoảng đứng (dời phần đường còn lại về sau), đoạn nhip>0 đi với kieu 'ma'; khởi động lại trễ 0.5 s sau hơi thở đầu.",
   "doKiem": "Tốc độ thuc khi nv nín (sau 0.4 s) < 0.02 m/s; khi nv thở ≥ 0.15 m/s ở ≥ 80% thời gian; tổng đường không đổi.",
-  "viDu": "@kythuat KT050 canh=C1 nv=LAN thuc=BONG t0=8 t1=24"
+  "viDu": "@kythuat KT050 canh=C1 nv=LAN thuc=BONG t0=8 t1=24",
+  "suaDe": "Người không nín thở lần nào trong đoạn thì được thêm hai quãng nín 2.4 giây."
  },
  {
   "id": "KT051",
@@ -2777,7 +2808,8 @@
   },
   "tacDong": "Giải E(r)/E(0) = muc theo cuong, tam, mem của den (cộng mọi đèn khác theo track tại t); đặt nguoi[thuc].dat và điểm cuối di tại bán kính r theo hướng xa nv nhất còn trong khung máy, kiểm tia không bị che.",
   "doKiem": "Độ rọi tại ngực thuc / tại tâm vùng sáng = muc ± 0.05; lấy 5 điểm thân, chênh lớn nhất giữa các điểm ≤ 3 lần.",
-  "viDu": "@kythuat KT051 canh=C1 thuc=BONG den=tran muc=0.2 t=0"
+  "viDu": "@kythuat KT051 canh=C1 thuc=BONG den=tran muc=0.2 t=0",
+  "suaDe": "Tâm sáng lấy ở ngang ngực (1.15 m) ngay dưới đèn; cộng cả đèn nền và trăng nên phần sáng thấp nhất phụ thuộc phòng."
  },
  {
   "id": "KT052",
@@ -2876,7 +2908,8 @@
   },
   "tacDong": "nguoi[thuc].dat = ghe.diem ngồi, dang 'DT093', an bật 1 tại giữa hai phân cảnh ngay trước pc; mọi nhin của nv có tia đi qua thuc đổi đích lệch ≥ 15 độ; không thêm am, không suKien thay. Đạo cụ chịu: C.vat[vat].",
   "doKiem": "an đổi 0→1 ngoài mọi cửa sổ phân cảnh; trong pc số người có an=1 = số trước + 1; số suKien thay(·,thuc) = 0.",
-  "viDu": "@kythuat KT053 canh=C1 thuc=BONG vat=ghe1 pc=S02 nv=LAN"
+  "viDu": "@kythuat KT053 canh=C1 thuc=BONG vat=ghe1 pc=S02 nv=LAN",
+  "suaDe": "Ngồi bằng track `ngoi` của lõi; nó hiện đúng nhát cắt vào pc."
  },
  {
   "id": "KT054",
@@ -3035,7 +3068,8 @@
   },
   "tacDong": "Duyệt C.am có ngheThay chứa thuc (hoặc trong 8 m): tại tiếng thứ i: nguoi[thuc].nhin.dich = điểm ở góc mặt hiện tại + buoc về phía nguồn, trễ 0.5 s; ở tiếng thứ lan thêm xoay cả người về nguồn. Người chịu: nguoi[nv].",
   "doKiem": "Góc mặt–nguồn là hàm bậc thang giảm đúng mỗi tiếng ≥ 0.8*buoc; giữa hai tiếng đổi < 3 độ; yaw hông không đổi trước tiếng thứ lan.",
-  "viDu": "@kythuat KT056 canh=C1 thuc=BONG nv=LAN lan=3 buoc=40"
+  "viDu": "@kythuat KT056 canh=C1 thuc=BONG nv=LAN lan=3 buoc=40",
+  "suaDe": "Các tiếng động được đặt sẵn cách nhau 2.2 giây ở chỗ người đứng (ván kêu dưới chân), vì cảnh thường không có đủ số tiếng. Thêm tham số t."
  },
  {
   "id": "KT057",
@@ -3088,7 +3122,8 @@
   },
   "tacDong": "nguoi[thuc].di += {t0:t,t1:t+lau,den: P - huongMat*dai,kieu:'ma',mat:yaw hiện tại}; nhin khóa đích cũ; điểm đến phải có độ rọi ≤ 0.08 lần điểm đầu, không thì đổi hướng lùi trong ±40 độ.",
   "doKiem": "Yaw thân đổi < 3 độ; độ rọi tại ngực giảm đơn điệu và cuối ≤ 0.1 lần đầu; tốc độ ≤ 0.7 m/s, không giật (gia tốc < 0.6 m/s²).",
-  "viDu": "@kythuat KT057 canh=C1 thuc=BONG t=12 dai=2.5 lau=5"
+  "viDu": "@kythuat KT057 canh=C1 thuc=BONG t=12 dai=2.5 lau=5",
+  "suaDe": "Chỗ xuất phát và hướng lùi được tìm trên lưới phòng: bắt đầu chỗ sáng, kết thúc chỗ tối nhất có thể, mặt vẫn hướng về người. Đích đo là còn dưới 45% độ sáng ban đầu vì phòng luôn có đèn nền."
  },
  {
   "id": "KT058",
@@ -3141,7 +3176,8 @@
   },
   "tacDong": "Với mỗi thoai của nv trong cảnh: nguoi[thuc].dang += {t:thoai.t+tre,ma:'DT092',k:min(1,goc*i/45),tron:0.9,den:null}; câu cuối đặt k về 0 trong 0.2 s.",
   "doKiem": "Góc ngả đầu tăng đúng sau mỗi câu, độ trễ tre ± 0.15 s; giữa các câu đổi < 1 độ; sau câu cuối về < 2 độ trong 0.3 s.",
-  "viDu": "@kythuat KT058 canh=C1 thuc=BONG nv=LAN goc=18 tre=0.7"
+  "viDu": "@kythuat KT058 canh=C1 thuc=BONG nv=LAN goc=18 tre=0.7",
+  "suaDe": "Góc ngả đặt thẳng bằng track `dau` để đúng từng độ."
  },
  {
   "id": "KT059",
@@ -3254,7 +3290,8 @@
   },
   "tacDong": "Pose0 = tư thế nv tại t; nguoi[thuc].dat = nv tại t, dang = cùng ma và pha như nv tại t; thuc.an bật 1 tại t+tre với điều kiện máy không thấy ghế trong 0.3 s quanh đó, nếu thấy thì dời tới lần che kế tiếp.",
   "doKiem": "Sai số khớp trung bình giữa thuc(t+tre) và nv(t) < 2 cm; d(nv, chỗ cũ) ≥ 1 m lúc đó; an đổi khi ghế ngoài khung.",
-  "viDu": "@kythuat KT060 canh=C1 nv=LAN thuc=BONG t=9 tre=1.6"
+  "viDu": "@kythuat KT060 canh=C1 nv=LAN thuc=BONG t=9 tre=1.6",
+  "suaDe": "Thực thể mượn nguyên các track động tác của người và một đồng hồ riêng lệch `tre` giây, nên dáng đứng trùng. Lúc nó hiện, máy đang ở cận mặt người."
  },
  {
   "id": "KT061",
@@ -3367,7 +3404,8 @@
   },
   "tacDong": "nguoi[thuc] đặt cùng hàng lưới với những người có an=1 trong pc, sau nv theo trục máy; dang chép của người kế bên lúc đầu, bỏ các mục sau mốc cử động chung đầu tiên; hs áo cùng tông nhóm. Chỗ đứng trong hàng = vi.",
   "doKiem": "Chiều cao trên hình của thuc / người kế ≤ 0.85; trước cử động chung chênh tư thế < 4 cm; sau đó tốc độ khớp thuc = 0 còn nhóm ≥ 0.2 m/s.",
-  "viDu": "@kythuat KT062 canh=C1 thuc=BONG nv=LAN pc=S02 vi=3"
+  "viDu": "@kythuat KT062 canh=C1 thuc=BONG nv=LAN pc=S02 vi=3",
+  "suaDe": "Cảnh thiếu người thì thêm khách cho đủ bốn người sống. Hàng tính từ máy, tối đa bốn hàng cho vừa phòng."
  },
  {
   "id": "KT063",
@@ -3420,7 +3458,8 @@
   },
   "tacDong": "nguoi[thuc].xoay += {t0:t,t1:t+1.2,yaw:y0+goc}; nhin += {t:t-0.05,dich: điểm ở hướng y0 cách 4 m (giữ mặt lại)},{t:t+tre,dich: điểm ở hướng y0+goc,nhanh:0.35}.",
   "doKiem": "Hông đạt 80% góc trước đầu ≥ 0.7*tre giây; lệch đầu–hông cực đại ≥ 60 độ; ở người sống trong cùng cảnh thứ tự ngược lại.",
-  "viDu": "@kythuat KT063 canh=C1 thuc=BONG t=8 goc=150 tre=1.1"
+  "viDu": "@kythuat KT063 canh=C1 thuc=BONG t=8 goc=150 tre=1.1",
+  "suaDe": "Cổ giữ tối đa 118 độ so với ngực; góc quay lớn hơn thì mặt bị kéo theo ở phần cuối."
  },
  {
   "id": "KT064",
@@ -3480,7 +3519,8 @@
   },
   "tacDong": "Chia đường dai mét thành N = floor((t1-t0)*24/khung) nấc: với mỗi nấc nguoi[thuc].di {t0:ti, t1:ti+1/24, den: P0+dir*dai*i/N, kieu:'ma'}; giữa các nấc dang toc 0; người khác trong cảnh vẫn chạy 24 hình/giây.",
   "doKiem": "Tỉ lệ khung thuc có tốc độ 0 = 1-1/khung ± 0.05; số nấc = N; nv trong cùng đoạn không có khung đứng liên tiếp > 2 khi đang đi.",
-  "viDu": "@kythuat KT064 canh=C1 thuc=BONG t0=8 t1=14"
+  "viDu": "@kythuat KT064 canh=C1 thuc=BONG t0=8 t1=14",
+  "suaDe": "Đi bình thường rồi lấy mẫu lại bằng đồng hồ riêng (`gio`, kiểu `giu`), nên dáng chân ở mỗi nấc vẫn là dáng chân thật."
  },
  {
   "id": "KT065",
@@ -3533,7 +3573,8 @@
   },
   "tacDong": "nguoi[thuc].di += {t0:t,t1:t+L/v,den:diem,kieu:'ma',ts:{nhac:0,ha:0,nga:0,deu:1,tay:0}}; máy của phân cảnh đó cắt dưới đầu gối (ty nâng để bàn chân ngoài khung).",
   "doKiem": "Biên dao động dọc của đầu < 4 mm (người thường ≥ 20 mm); bàn chân ngoài khung ở 100% khung thuc đang đi; tốc độ lệch v < 5%.",
-  "viDu": "@kythuat KT065 canh=C1 thuc=BONG t=6 diem=boi.giua v=0.5"
+  "viDu": "@kythuat KT065 canh=C1 thuc=BONG t=6 diem=boi.giua v=0.5",
+  "suaDe": "Chặn 0.9 m trước đích nếu đích ở sát tường."
  },
  {
   "id": "KT066",
@@ -3646,7 +3687,8 @@
   },
   "tacDong": "Cắt mọi khóa track.goc của vat sau t; thêm [t, g(t),'mem'],[t+phanh,goc,'ra'] rồi giữ goc tới hết cảnh; xóa am 'go-ket' của vat sau t; không thêm tiếng chạm.",
   "doKiem": "|goc(t+phanh+1)| ≥ 3 độ (không phải vị trí cân bằng); vận tốc góc về 0 trong ≤ phanh; sau đó đổi < 0.05 độ.",
-  "viDu": "@kythuat KT067 canh=C1 vat=ghe1 t=11 phanh=0.28 goc=5"
+  "viDu": "@kythuat KT067 canh=C1 vat=ghe1 t=11 phanh=0.28 goc=5",
+  "suaDe": "Ghế đang đứng yên thì được cho đung đưa ba chu kỳ trước khi bị giữ. Góc giữ quá nhỏ (dưới 3 độ) bị từ chối vì người xem không phân biệt được với vị trí nghỉ."
  },
  {
   "id": "KT068",
@@ -3699,7 +3741,8 @@
   },
   "tacDong": "Tách động tác dt thành K mốc; nguoi[thuc].dang += các mục {t:t+(dai-tk)/toc,ma:dt,toc:0,tu:tk,tron:khoảng mốc} theo thứ tự tk giảm dần (cần trường tu = pha bắt đầu trong thư viện động tác); tho nhip 0.",
   "doKiem": "Tư thế thuc tại t+τ khớp tư thế bản chạy xuôi tại dai-τ*toc với sai số khớp < 1.5 cm; độ cao hông tăng đơn điệu.",
-  "viDu": "@kythuat KT068 canh=C1 thuc=BONG t=9 dt=DT036 toc=0.9"
+  "viDu": "@kythuat KT068 canh=C1 thuc=BONG t=9 dt=DT036 toc=0.9",
+  "suaDe": "Chạy ngược bằng đồng hồ riêng của thực thể, không cần trường pha trong thư viện động tác."
  },
  {
   "id": "KT069",
@@ -3759,7 +3802,8 @@
   },
   "tacDong": "nguoi[thuc].dat sau cánh cửa cách mép 0.25 m, thân bị cánh che; tay += {ben:'R',t0:t,t1:t+truoc+2,dich: điểm mép cánh cao cao,kieu:'nam',vao:1.1}; di/xoay lộ thân chỉ sau t+truoc; am 'mong-tay-go' vol -30. Đạo cụ chịu: C.vat[vat].",
   "doKiem": "Trong [t,t+truoc] bàn tay thấy được từ máy còn mat và nguc thuc bị che ở 100% khung; ngón cách mép < 1 cm.",
-  "viDu": "@kythuat KT069 canh=C1 thuc=BONG vat=cua1 t=10 cao=1.55 truoc=2"
+  "viDu": "@kythuat KT069 canh=C1 thuc=BONG vat=cua1 t=10 cao=1.55 truoc=2",
+  "suaDe": "Cửa được giữ hé 38 độ để cánh che thân. Tay ôm mép cửa bằng cả bàn tay (bộ xương chưa tách từng ngón theo thời gian)."
  },
  {
   "id": "KT070",
@@ -3865,7 +3909,8 @@
   },
   "tacDong": "nguoi[thuc].di += {t0:t,t1:t+L/v,den:diem,kieu:'ma',ts:{deu:1,nga:0,roi:0}} với cờ ts.thang=1 (không làm mượt hai đầu) và cắt dang ở 'DT090'; am chân chỉ giữ bước đầu và bước cuối.",
   "doKiem": "Tốc độ đạt ≥ 90% v trong ≤ 2 khung và về < 5% trong ≤ 2 khung (người thường cần ≥ 8 khung); thân ngả < 1 độ.",
-  "viDu": "@kythuat KT071 canh=C1 thuc=BONG t=9 diem=boi.giua v=1.6"
+  "viDu": "@kythuat KT071 canh=C1 thuc=BONG t=9 diem=boi.giua v=1.6",
+  "suaDe": "Lõi thêm cờ `ts.thang` cho mục đi: không lấy đà, không hãm."
  },
  {
   "id": "KT072",
@@ -3978,7 +4023,8 @@
   },
   "tacDong": "C.vat[vat].track.cao = [t,h0],[t+sqrt(2(h0-ho)/9.8),ho,'roi'],[…+treo,ho],[…+treo+sqrt(2ho/9.8),0,'roi']; am va chạm chỉ đặt ở lần chạm sàn cuối; suKien thay(nv).",
   "doKiem": "Đoạn rơi có gia tốc 9.8 ± 5%; trong treo |vận tốc| < 1 cm/s ở độ cao ho ± 1 cm; không có am va chạm trước lúc cao = 0.",
-  "viDu": "@kythuat KT073 canh=C1 vat=den1 t=9 ho=0.1 treo=1.4"
+  "viDu": "@kythuat KT073 canh=C1 vat=den1 t=9 ho=0.1 treo=1.4",
+  "suaDe": "Vật đang cầm thì rơi khỏi tay; vật nằm dưới sàn được đặt sẵn ở cao 0.95 m bằng một nhát cắt trước đó. Lõi thêm đường cong `roi` (t²)."
  },
  {
   "id": "KT074",
@@ -4091,7 +4137,8 @@
   },
   "tacDong": "Với mỗi khoảng vat ngoài khung máy ≥ 0.4 s (tối đa lan): C.vat[vat].track.goc += bậc 'bac' tại giữa khoảng, góc mới = quay tối đa goc về hướng nv ở phân cảnh kế; không am.",
   "doKiem": "Khi vat trong khung, vận tốc góc = 0; góc lệch vat–nv giảm sau mỗi lần; cuối cùng < 12 độ hoặc đã dùng hết lan.",
-  "viDu": "@kythuat KT075 canh=C1 vat=ghe1 nv=LAN lan=3 goc=30"
+  "viDu": "@kythuat KT075 canh=C1 vat=ghe1 nv=LAN lan=3 goc=30",
+  "suaDe": "Mỗi bậc quay đặt đúng nhát cắt sang một phân cảnh khác, nên không khung nào bắt được nó quay."
  },
  {
   "id": "KT076",
@@ -4197,7 +4244,8 @@
   },
   "tacDong": "nguoi[thuc].dang += {t,ma:'DT091',k:1,tron:0.9,den:null}; di += {t0:t+0.9,den:diem,kieu:'le',ts:{ha: sao cho đỉnh đầu ≤ cao, nhip:.5}}; đường qua ghép các điểm sau hộp cản cao ≥ 0.6 m.",
   "doKiem": "Đỉnh đầu ≤ cao + 2 cm từ t+1; ≥ 50% quãng đường có vật cản chắn giữa máy và hông; gối không gập quá giới hạn xương.",
-  "viDu": "@kythuat KT077 canh=C1 thuc=BONG diem=boi.giua t=8 cao=0.72"
+  "viDu": "@kythuat KT077 canh=C1 thuc=BONG diem=boi.giua t=8 cao=0.72",
+  "suaDe": "Dáng khom thấp nhất của bộ xương cho đỉnh đầu chừng 0.7 m. Phòng thiếu đồ che thì đặt thêm một ghế sofa (VD25) giữa máy và đường bò."
  },
  {
   "id": "KT078",
@@ -4257,7 +4305,8 @@
   },
   "tacDong": "Với i<lan: nguoi[thuc].tay += {ben:'R',t0:t+i/nhip,t1:t+(i+0.5)/nhip,dich: diem + phap*0.035 xen với diem,kieu:'mo',vao:0.09}; C.am 'go-ngon' vol -27 tại lúc chạm; dang toc 0, tho 0.",
   "doKiem": "Khoảng cách đầu ngón–mặt chạm về < 4 mm đúng lan lần, khoảng cách các lần lệch < 1 khung; hông, đầu dời < 2 mm.",
-  "viDu": "@kythuat KT078 canh=C1 thuc=BONG diem=ghe1.tua t=6 nhip=1.6 lan=9"
+  "viDu": "@kythuat KT078 canh=C1 thuc=BONG diem=ghe1.tua t=6 nhip=1.6 lan=9",
+  "suaDe": "Gõ bằng cả bàn tay đặt trên vật, nhấc 3.5 cm mỗi nhịp; bộ xương chưa điều khiển từng ngón theo thời gian."
  },
  {
   "id": "KT079",
@@ -4317,7 +4366,8 @@
   },
   "tacDong": "C.vat[vat].track.x = lăn chậm dần đều dai mét trong T1 (v0=2dai/T1), giữ dung, rồi tăng dần quay về; track.goc = x/r rad; am 'lan-go' vol tỉ lệ log tốc độ; điểm xuất phát trong vùng độ rọi < 0.1.",
   "doKiem": "Trượt |x - goc*r| < 5 mm; vận tốc đổi dấu đúng một lần; không người nào trong 1 m quanh vat suốt đoạn dừng.",
-  "viDu": "@kythuat KT079 canh=C1 vat=bong1 t=7 dai=1.8 r=0.11"
+  "viDu": "@kythuat KT079 canh=C1 vat=bong1 t=7 dai=1.8 r=0.11",
+  "suaDe": "Bóng lăn bằng track vị trí `cho` cộng góc lăn, nên dùng được cho mọi vật tròn có track góc."
  },
  {
   "id": "KT080",
@@ -4370,7 +4420,8 @@
   },
   "tacDong": "nguoi[thuc].dang += {t,ma:'DT091',k:nga/60,tron:lau,den:null}; khóa di/xoay, hai bàn chân giữ nguyên; nhin khóa nv với dau 1.",
   "doKiem": "Hình chiếu trọng tâm thân vượt mũi chân ≥ 0.25 m trong khi hai chân dời < 3 mm và hông cao không giảm > 5 cm.",
-  "viDu": "@kythuat KT080 canh=C1 thuc=BONG t=10 nga=32 lau=3"
+  "viDu": "@kythuat KT080 canh=C1 thuc=BONG t=10 nga=32 lau=3",
+  "suaDe": "Lõi thêm track `nga`: cả thân đổ quanh bàn chân như một cái cột, bàn chân vẫn áp sàn."
  },
  {
   "id": "KT081",
@@ -8530,7 +8581,8 @@
   },
   "tacDong": "δ = ngung + cuaso*(hatGiong(seed,pc) ∈ [0,1)); mọi mục track/am/suKien của cảnh có giờ ≥ t dời +δ; phanCanh[pc].den += δ và dãy sau dời theo; trong [t,t+δ] chỉ giữ nen, tho, chop.",
   "doKiem": "Biến cố xảy ra tại t+δ với δ ∈ [ngung,ngung+cuaso]; hai phim khác seed có δ lệch ≥ 0.2 s; trong khoảng giữ thêm số am mới = 0.",
-  "viDu": "@kythuat KT154 canh=C1 pc=S02 ngung=4 cuaso=3 t=10"
+  "viDu": "@kythuat KT154 canh=C1 pc=S02 ngung=4 cuaso=3 t=10",
+  "suaDe": "Kéo giãn cả cảnh tại t nên lời thoại, cửa, tiếng đều lùi cùng nhau. Nếu có người đang bước qua t thì dời mốc sang lúc gần nhất mọi người đứng yên."
  },
  {
   "id": "KT155",
@@ -8710,7 +8762,8 @@
   },
   "tacDong": "Chọn lan phân cảnh có cùng khuôn với pc (thiếu thì chèn bản sao 2.5 s giữa các phân cảnh khác); C.vat[vat].track.truot = x0 + buoc*i, bậc đặt giữa hai lần xuất hiện; không am, không suKien thay.",
   "doKiem": "Độ mở hằng trong từng phân cảnh (đổi < 1 mm); dãy độ mở giữa các lần là cấp số cộng buoc ± 2 mm; số lần = lan.",
-  "viDu": "@kythuat KT157 canh=C1 vat=cua-lua1 pc=S02 lan=4 buoc=0.09"
+  "viDu": "@kythuat KT157 canh=C1 vat=cua-lua1 pc=S02 lan=4 buoc=0.09",
+  "suaDe": "Mỗi lần nhìn lại là 1.9 giây nhìn cửa xen 1.3 giây mặt người, bắt đầu từ đầu pc. Cửa bản lề đổi mét thành góc theo bề rộng cánh; cửa trượt dùng track `mo`."
  },
  {
   "id": "KT158",
@@ -8763,7 +8816,8 @@
   },
   "tacDong": "C.vat[vat].track.muc = [[0,1],[t,con,'deu']]; chèn lan phân cảnh cận vat dài 1.2 s tại u = 1/(lan+1)…; C.den của nến ×(0.6+0.4*muc); biến cố kế tiếp của cảnh dời về đúng t.",
   "doKiem": "Mức đọc được ở các cú chen giảm ngặt, hiệu liên tiếp ≥ 0.12; khoảng lúc muc=con tới biến cố ≤ 0.5 s.",
-  "viDu": "@kythuat KT158 canh=C1 vat=nen1 lan=3 con=0.08 t=30"
+  "viDu": "@kythuat KT158 canh=C1 vat=nen1 lan=3 con=0.08 t=30",
+  "suaDe": "Biến cố được đặt luôn là ngọn nến tắt đúng t (không dời biến cố có sẵn vì sẽ lệch thoại)."
  },
  {
   "id": "KT159",
@@ -8830,7 +8884,8 @@
   },
   "tacDong": "thoai += lan lượt gọi của nv cách nhau cho, mỗi lượt 'DT060' rồi 'DT021'; sau lượt cuối C.am += {t:+0.5*cho,id:dap,tai:diem,vol:-29}; các lượt trước không có am nào trong khoảng chờ; nv đứng sững sau tiếng đáp ≥ 1.5 s.",
   "doKiem": "Khoảng lặng sau lan-1 lượt đầu ≥ 0.9*cho không có am; đúng 1 tiếng đáp; diem không có nguoi an=1 trong 2 m.",
-  "viDu": "@kythuat KT159 canh=C1 nv=LAN t=7 lan=3 cho=2.8 diem=hanh-lang.xa dap=nguoi-da"
+  "viDu": "@kythuat KT159 canh=C1 nv=LAN t=7 lan=3 cho=2.8 diem=hanh-lang.xa dap=nguoi-da",
+  "suaDe": "Lời gọi thêm vào chưa có file giọng (trạng thái thieu-giong), bộ giọng phải đọc sau khi áp kỹ thuật. Thêm tham số chu."
  },
  {
   "id": "KT160",
@@ -8890,7 +8945,8 @@
   },
   "tacDong": "nguoi[nv].tay += lan-1 lượt 0.7 s dich = diem + lệch truot (hướng theo hatGiong, mỗi lượt khác), rồi lượt cuối dich = diem; run k 0.5; am 'chia-cham' mỗi lượt trượt vol -20, 'khoa-mo' lượt cuối; nhin xen giữa diem và hướng mối đe dọa.",
   "doKiem": "lan-1 lượt đầu sai lệch truot ± 5 mm, lượt cuối < 4 mm; tổng thời gian ≥ 0.7*lan s; ≥ 1 lần mắt rời diem giữa các lượt.",
-  "viDu": "@kythuat KT160 canh=C1 nv=LAN diem=cua1.khoa t=12 lan=3 truot=0.03"
+  "viDu": "@kythuat KT160 canh=C1 nv=LAN diem=cua1.khoa t=12 lan=3 truot=0.03",
+  "suaDe": "Cửa chưa có điểm ổ khóa riêng nên mặc định dùng cua1.tay; các lượt trượt lệch quanh điểm đó trên mặt cửa."
  },
  {
   "id": "KT161",
@@ -8943,7 +8999,8 @@
   },
   "tacDong": "Chia pc và pc2 thành 2*cap mảnh xen kẽ, mảnh i dài L0*rut^i (L0 sao cho tổng giữ nguyên, tối thiểu 0.5 s); mỗi mảnh giữ giờ cảnh riêng chạy tiếp; am của bên kia nghe xuyên vol -12 dB.",
   "doKiem": "Độ dài mảnh theo cấp số rut ± 1 khung; không nhảy giờ trong từng dòng (mảnh sau nối mảnh trước ± 1 khung); mảnh cuối ≥ 0.5 s.",
-  "viDu": "@kythuat KT161 canh=C1 pc=S02 pc2=S03 cap=4 rut=0.72"
+  "viDu": "@kythuat KT161 canh=C1 pc=S02 pc2=S03 cap=4 rut=0.72",
+  "suaDe": "Hai dòng cùng rút ngắn nên phần đuôi của mỗi phân cảnh bị cắt bỏ; phim ngắn lại một chút."
  },
  {
   "id": "KT162",
@@ -9010,7 +9067,8 @@
   },
   "tacDong": "nguoi[nv].dang 'DT050' tại t, am 'go-cua-go' ×lan cách 0.45 s; sau cho: am 'go-cua-go' ×lan tại vat phía trong, cùng khoảng cách, loc 900 Hz, vol -6 dB; rồi sau 1.7 s thêm du tiếng; nv lùi 0.4 m.",
   "doKiem": "Số tiếng đáp = lan + du; khoảng cách các tiếng đáp đầu lệch < 20 ms so với bản gõ; nguồn đáp ở phía bên kia mặt cửa.",
-  "viDu": "@kythuat KT162 canh=C1 nv=LAN vat=cua1 t=8 lan=2 du=1"
+  "viDu": "@kythuat KT162 canh=C1 nv=LAN vat=cua1 t=8 lan=2 du=1",
+  "suaDe": "Cửa được khép lại trước khi gõ. Tiếng đáp dùng mã go-cua-trong, đặt 0.15 m phía sau cánh cửa."
  },
  {
   "id": "KT163",
@@ -9123,7 +9181,8 @@
   },
   "tacDong": "nv.nhin và tay cầm đèn lần lượt tới các góc (trừ chua góc cuối theo hatGiong) mỗi moi giây; góc bị chừa nằm trong khung máy; sau đó nv hạ đèn 'DT013', dang 'DT080'. Danh sách góc lấy từ goc.",
   "doKiem": "Mỗi góc được soi có E ≥ 5 lần nền trong ≥ 0.5 s; góc chừa không bao giờ > 1.5 lần nền; góc chừa trong khung ≥ 70% thời gian.",
-  "viDu": "@kythuat KT164 canh=C1 nv=LAN goc=boi.goc1,boi.goc2,boi.goc3,boi.goc4 t=7 moi=1.3 chua=1"
+  "viDu": "@kythuat KT164 canh=C1 nv=LAN goc=boi.goc1,boi.goc2,boi.goc3,boi.goc4 t=7 moi=1.3 chua=1",
+  "suaDe": "Góc bị chừa là góc nằm trong khung máy lâu nhất; máy được đặt để luôn thấy góc đó."
  },
  {
   "id": "KT165",
@@ -9183,7 +9242,8 @@
   },
   "tacDong": "C.hienTuong += lan mục {ma:'HT-hoi',ts:{loai:dau,mat:'san',dat: điểm trên đường cửa→nv ở cự ly lerp(dau_xa,cuoi,i/(lan-1))}}, t0 mỗi mục = giữa hai phân cảnh liên tiếp; không mục nào sinh khi chỗ đó trong khung.",
   "doKiem": "Cự ly dấu–nv giảm ngặt dau_xa → cuoi; số dấu mới mỗi phân cảnh = 1; t0 ngoài mọi cửa sổ có chỗ đó trong khung.",
-  "viDu": "@kythuat KT165 canh=C1 dau=ban-chan-uot nv=LAN lan=4 dau_xa=5"
+  "viDu": "@kythuat KT165 canh=C1 dau=ban-chan-uot nv=LAN lan=4 dau_xa=5",
+  "suaDe": "Dấu vết là đạo cụ VD87 (bàn chân ướt) hiện đúng nhát cắt đầu mỗi phân cảnh. Bỏ tham số dau vì mới có một loại dấu."
  },
  {
   "id": "KT166",
@@ -9236,7 +9296,8 @@
   },
   "tacDong": "Với di đầu tiên của nv cắt mặt phẳng cửa: tách tại điểm trước ngưỡng mep; đứng giu giây: dang 'DT020', nhin vào trong phòng 1.2 s rồi xuống ngưỡng; am nen phòng trong lẫn vào +6 dB từ lúc đứng; đoạn sau dời +giu, bước đầu ts.nhip 1.2. Đạo cụ chịu: C.vat[vat].",
   "doKiem": "Hông nv cách mặt ngưỡng = mep+0.1 ± 0.1 m trong ≥ 0.9*giu; không bàn chân nào qua vạch trước đó; tổng đường không đổi.",
-  "viDu": "@kythuat KT166 canh=C1 nv=LAN vat=cua1 giu=2.6 mep=0.18"
+  "viDu": "@kythuat KT166 canh=C1 nv=LAN vat=cua1 giu=2.6 mep=0.18",
+  "suaDe": "Cảnh không có quãng đi qua cửa thì tạo một quãng: tới ngưỡng lúc t, đứng, rồi bước qua. Thêm tham số t."
  },
  {
   "id": "KT167",
@@ -9296,7 +9357,8 @@
   },
   "tacDong": "Chuỗi phân cảnh bao quãng di tới diem kể từ t0: cho giờ cảnh chồng lặp, mỗi phân cảnh mới lùi lại (lau-1)/lau phần độ dài phân cảnh trước, góc máy luân phiên trước/sau/chân; n tính lại theo cửa sổ; nv.tho 26. Phạm vi: phanCanh[pc].",
   "doKiem": "Tổng thời lượng phim của quãng / thời gian thật của di = lau ± 0.08; mỗi phân cảnh nv vẫn tiến về diem; hai phân cảnh liền nhau đổi hướng máy ≥ 90 độ.",
-  "viDu": "@kythuat KT167 canh=C1 nv=LAN diem=cua1 t0=10 lau=1.6 pc=S02"
+  "viDu": "@kythuat KT167 canh=C1 nv=LAN diem=cua1 t0=10 lau=1.6 pc=S02",
+  "suaDe": "Bốn hoặc năm phân cảnh chồng giờ nhau; không có quãng đi tới đích thì tạo một quãng đi chậm."
  },
  {
   "id": "KT168",
@@ -9363,7 +9425,8 @@
   },
   "tacDong": "Ba thay đổi tại t, t+cach, t+2cach trên ba đạo cụ khác nhau: độ lớn chuẩn hóa m_i = 0.05*tang^(i*2) (so với bề ngang khung), vat.track.x, vat2.track.truot, vat3.track.goc; đều xảy ra khi khung khác đang chiếu; nv chỉ nhìn cái thứ ba.",
   "doKiem": "Độ dời trên khung của ba lần tăng với tỉ số liên tiếp ≥ tang; mỗi lần một đạo cụ; suKien thay(nv) chỉ gắn với lần ba.",
-  "viDu": "@kythuat KT168 canh=C1 vat=ghe1 vat2=cua-lua1 vat3=tranh1 t=6 cach=6 tang=1.8"
+  "viDu": "@kythuat KT168 canh=C1 vat=ghe1 vat2=cua-lua1 vat3=tranh1 t=6 cach=6 tang=1.8",
+  "suaDe": "Ba lần đổi đặt ở nhát cắt gần nhất với t, t+cach, t+2cach. Độ lớn đo bằng mét mép vật dời đi."
  },
  {
   "id": "KT169",
@@ -9423,7 +9486,8 @@
   },
   "tacDong": "C.am += hoi mục 'chuong' cách 3 s, tai:diem, loc 750 Hz, vol -14 dB so với không che; hồi cuối bị cắt giữa chừng (ts.dai 0.4) kèm 'nhac-may' vol -30; cửa vat khóa (goc 0); nv đi tới cửa 'ronren' từ hồi 2, tay lên cửa ở hồi 3.",
   "doKiem": "Năng lượng > 1.5 kHz của chuông thấp hơn bản không che ≥ 15 dB; hồi cuối ngắn hơn ≥ 50%; d(nv,cửa) giảm qua từng hồi.",
-  "viDu": "@kythuat KT169 canh=C1 vat=cua1 diem=phong2.giua t=8 hoi=4 nv=LAN"
+  "viDu": "@kythuat KT169 canh=C1 vat=cua1 diem=phong2.giua t=8 hoi=4 nv=LAN",
+  "suaDe": "Tiếng chuông dùng mã chuong-cua đặt sau cửa đóng; bộ trộn tiếng tự làm nghẹt vì có cửa ở giữa."
  },
  {
   "id": "KT170",
@@ -9469,7 +9533,8 @@
   },
   "tacDong": "Trong [t-dai-0.5,t-0.5]: xóa am bất thường, nhay, hienTuong mới; nv.tho 13, net 'binh', một việc nhà có tay; máy lùi cỡ một nấc; nhac lui -12 dB; điểm căng tính theo (tiếng 0.25, chuyển động 0.25, mới lạ 0.5) phải tụt.",
   "doKiem": "Điểm căng trung bình trong thung lũng ≤ 0.6 lần 6 s trước đó và ≤ 0.4 lần đỉnh tại t; dài ≥ 0.9*dai.",
-  "viDu": "@kythuat KT170 canh=C1 t=24 dai=4.5 nv=LAN"
+  "viDu": "@kythuat KT170 canh=C1 t=24 dai=4.5 nv=LAN",
+  "suaDe": "Điểm căng tính lại từ dữ liệu: tiếng, tổng chuyển động khớp, và số biến cố mỗi giây. Đỉnh được nhấn bằng một tiếng trầm và cú giật nếu ở đó chưa có gì."
  },
  {
   "id": "KT171",
@@ -10631,7 +10696,8 @@
   },
   "tacDong": "Lượt một tại t: nv.tay chạm vat.tay, track.tay vặn, goc=0, am 'khoa-dong'; lượt hai tại t+cach: nv.di trở lại; C.vat[vat].track.goc bậc 0→lech tại thời điểm vat ngoài khung giữa hai lượt, không am; nv sững 1.2 s rồi nhìn tay mình.",
   "doKiem": "Lượt một goc=0 sau khi chạm; lượt hai goc=lech trước khi nv chạm; trong khoảng giữa không suKien cham nào vào vat.",
-  "viDu": "@kythuat KT191 canh=C1 nv=LAN vat=cua1 t=6 cach=9 lech=14"
+  "viDu": "@kythuat KT191 canh=C1 nv=LAN vat=cua1 t=6 cach=9 lech=14",
+  "suaDe": "Hai lượt cách nhau ít nhất 7.5 giây để người kịp đi ra rồi quay lại."
  },
  {
   "id": "KT192",
@@ -10691,7 +10757,8 @@
   },
   "tacDong": "Tại t: am tieng tai:vat, nv nhìn, 'DT080', net 'cuoimim'; tại lat: nv.tay kéo C.vat[vat].track.keo 0→1 trong 0.6 s, cảnh ngoài cửa trống; tieng vang đúng lúc rèm đã mở, tai: mặt kính phía trong; net 'kinhhoang'.",
   "doKiem": "Lần một có phản ứng hạ (nhịp thở ≤ 16) trong 1.5 s; lần hai tiếng phát khi rèm ≥ 0.95 mở và không vật nào cách kính < 0.3 m phía ngoài.",
-  "viDu": "@kythuat KT192 canh=C1 nv=LAN vat=rem1 tieng=go-kinh t=5 lat=16"
+  "viDu": "@kythuat KT192 canh=C1 nv=LAN vat=rem1 tieng=go-kinh t=5 lat=16",
+  "suaDe": "Kho chưa có rèm cửa sổ nên lời giải thích là \"gió lay cửa\": lần sau cô mở hẳn cánh cửa, ngoài đó trống không, và tiếng gõ vang lên ngay trên mặt cánh đang mở."
  },
  {
   "id": "KT193",
@@ -10751,7 +10818,8 @@
   },
   "tacDong": "nv: xóa di trong [t,t+dai]; nhin khóa diem; dang 'DT060' k = nga/0.2 hướng diem; tay += {dich: điểm về phía diem 0.5 m,kieu:'mo'}; run {k:0.5}; bàn chân giữ nguyên (không lapBuoc).",
   "doKiem": "Ngực dời về diem ≥ 0.8*nga trong khi hai bàn chân dời < 3 mm; góc mắt–diem < 5 độ ≥ 80% đoạn.",
-  "viDu": "@kythuat KT193 canh=C1 nv=LAN diem=cua1 t=10 dai=3 nga=0.14"
+  "viDu": "@kythuat KT193 canh=C1 nv=LAN diem=cua1 t=10 dai=3 nga=0.14",
+  "suaDe": "Thân ngả bằng track `nga` của lõi, bàn chân khóa nguyên chỗ."
  },
  {
   "id": "KT194",
@@ -10804,7 +10872,8 @@
   },
   "tacDong": "Tách pc tại t; chèn phanCanh {canh:canhCu,n:khung,may: bản sao tư thế máy pc tại t,hau: hạt +0.6}; am của canhCu chỉ một tiếng cười vol -26 ngân qua mốc cắt; đoạn sau pc nối tiếp đúng giờ cảnh.",
   "doKiem": "Chênh tư thế máy hai bên < 1 mm; độ sáng trung bình chênh ≥ 25 L*; đúng một lần chen, dài khung; giờ cảnh của pc không mất khung nào.",
-  "viDu": "@kythuat KT194 canh=C1 pc=S02 canhCu=C2 t=12 khung=14"
+  "viDu": "@kythuat KT194 canh=C1 pc=S02 canhCu=C2 t=12 khung=14",
+  "suaDe": "Không chỉ ra cảnh cũ thì tự dựng cảnh hồi ức: cùng căn phòng, nắng ban ngày, người đứng mỉm cười, không có thực thể. Tiếng ngân qua nhát cắt là chuông gió."
  },
  {
   "id": "KT195",
@@ -10857,7 +10926,8 @@
   },
   "tacDong": "nv: dang nằm/ngồi toc 0, xóa di/xoay/tay/giat trong [t0,t1]; nhin += thuc.mat mỗi 0.4 s với dau:0; tho nhip 24 sau 0.25; thuc.di vòng quanh nv bán kính 1.4 m nửa vòng; t1: giat k 1 và mọi kênh trở lại.",
   "doKiem": "Tốc độ mọi khớp nv (trừ mắt, ngực) < 1 cm/s trong [t0,t1]; con ngươi quét ≥ 40 độ, tương quan với phương vị thuc ≥ 0.9.",
-  "viDu": "@kythuat KT195 canh=C1 nv=LAN thuc=BONG t0=6 t1=18"
+  "viDu": "@kythuat KT195 canh=C1 nv=LAN thuc=BONG t0=6 t1=18",
+  "suaDe": "Người đứng cứng thay vì nằm (chưa có giường). Nó đi cung tròn trước mặt trong tầm con ngươi với tới, khoảng ±34 độ."
  },
  {
   "id": "KT196",
@@ -10977,7 +11047,8 @@
   },
   "tacDong": "s(t) = mức sợ của nv (0–1, lên nhanh 0.4 s, xuống 5 s, kích bởi giat và suKien thay); may.khoa của pc lấy mẫu 6 lần/giây: fov -= siet*s; hau.toiGoc += toi*s trung bình của pc; máy không dời.",
   "doKiem": "Tương quan fov với -s ≥ 0.95; fov giảm tối đa siet ± 0.3 độ; rìa khung tối hơn tâm thêm ≥ 0.15 dừng sáng khi s = 1; vị trí máy dời 0.",
-  "viDu": "@kythuat KT197 canh=C1 nv=LAN pc=S02 siet=9 toi=0.8"
+  "viDu": "@kythuat KT197 canh=C1 nv=LAN pc=S02 siet=9 toi=0.8",
+  "suaDe": "Tối rìa đặt theo mức sợ cao nhất của phân cảnh vì hậu kỳ nhận một giá trị cho mỗi phân cảnh."
  },
  {
   "id": "KT198",
@@ -11037,7 +11108,8 @@
   },
   "tacDong": "nv.di += 3 lần dịch nhỏ trong [t0,t1], mỗi lần ngay sau một thoai của nv2, lùi/ngang them/3 mét ra xa nv2 và về phía lối ra; nhin về nv2 giữ khi nghe, cụp khi nói; nv2 không di.",
   "doKiem": "d(nv,nv2) tăng bậc 3 lần, tổng them ± 0.1 m; mỗi bậc bắt đầu 0.3–1.2 s sau hết câu của nv2; d(nv,cửa) giảm.",
-  "viDu": "@kythuat KT198 canh=C1 nv=LAN nv2=MAI t0=6 t1=24"
+  "viDu": "@kythuat KT198 canh=C1 nv=LAN nv2=MAI t0=6 t1=24",
+  "suaDe": "Người kia nói chưa đủ ba câu thì các lần dịch rải đều trong đoạn. Hướng dịch là hướng xa người kia còn trống, ưu tiên phía cửa."
  },
  {
   "id": "KT199",
@@ -11083,7 +11155,8 @@
   },
   "tacDong": "Trước t: mọi nhin.dich của nv có tia lệch vat < 12 độ bị dời ra 20 độ; quỹ đạo quét đi qua vat bị tách nhanh (nhanh 2.2); vat đặt trong khung ≥ 3 phân cảnh; tại t: nhin = vat, giữ 3 s, tho 0, chân bước lại 0.6 m.",
   "doKiem": "Trước t thời gian mắt ở trong 8 độ quanh vat = 0 s dù vat trong khung ≥ 10 s; sau t ≥ 2.5 s liên tục.",
-  "viDu": "@kythuat KT199 canh=C1 nv=LAN vat=anh-tho t=40"
+  "viDu": "@kythuat KT199 canh=C1 nv=LAN vat=anh-tho t=40",
+  "suaDe": "Trước t thêm hai lần quét mắt né qua vật (dừng hai bên, lướt nhanh qua giữa), vì nếu không thì người xem không biết cô đang né."
  },
  {
   "id": "KT200",
@@ -11143,7 +11216,8 @@
   },
   "tacDong": "thoai của nv: lan câu cách nhau (dài câu + nghe*(0.8+0.4h)); nhin khóa điểm mắt người ngồi trên vat; giữa các câu: net đổi nhẹ tại 60% khoảng chờ, 'gật' qua dang 'DT061' k 0.25; không am nào trong khoảng chờ; vat đứng yên.",
   "doKiem": "Khoảng chờ trung bình = nghe ± 15% và không bằng nhau (độ lệch ≥ 8%); có đổi net trong từng khoảng; 0 người ngồi trên vat.",
-  "viDu": "@kythuat KT200 canh=C1 nv=LAN vat=ghe1 t=6 lan=3 nghe=2.3"
+  "viDu": "@kythuat KT200 canh=C1 nv=LAN vat=ghe1 t=6 lan=3 nghe=2.3",
+  "suaDe": "Lời thêm vào chưa có file giọng, bộ giọng đọc sau khi áp. Thêm tham số chu."
  },
  {
   "id": "KT201",
@@ -11203,7 +11277,8 @@
   },
   "tacDong": "vai[thuc].hs = sao chép vai[nv].hs; thuc.dat = nv + huongNhin*xa, yaw = yaw nv (thấy gáy); mọi dang/xoay/tay của nv trong [t,t+4] chép sang thuc trễ 0 s; thuc.an = 1 từ trước t 1 s; khi nv giơ tay, thuc dừng bắt chước. Phạm vi: phanCanh[pc].",
   "doKiem": "Tham số ngoại hình hai vai giống 100%; sai số khớp (bỏ vị trí) < 1 cm trong đoạn đồng bộ; góc mặt thuc–máy > 120 độ.",
-  "viDu": "@kythuat KT201 canh=C1 nv=LAN thuc=BONG pc=S02 t=11 xa=4.5"
+  "viDu": "@kythuat KT201 canh=C1 nv=LAN thuc=BONG pc=S02 t=11 xa=4.5",
+  "suaDe": "Đồng bộ trong 3.6 giây; sau đó người đưa tay lên miệng còn bản sao đứng im."
  },
  {
   "id": "KT202",
@@ -11263,7 +11338,8 @@
   },
   "tacDong": "Tách pc tại t (giữa cái chớp, net 'nham' 0.15 s): phần sau dùng cùng may, cùng tư thế nv (dang cùng ma, pha), C.den[den] bậc 1→0.08, den2 bậc 0→0.9, khiQuyen.mauSac 'lanh', track.kim đồng hồ +6 giờ; nen đổi 'phong-ngay'→'phong-dem'.",
   "doKiem": "Chênh tư thế khớp nv qua mốc < 1 cm, máy < 1 mm; hướng sáng chính đổi ≥ 60 độ; đồng hồ nhảy đúng 180 độ kim giờ; độ trễ nhận ra (nhin cửa sổ) 0.8–2 s.",
-  "viDu": "@kythuat KT202 canh=C1 pc=S02 nv=LAN den=cua-so-1 den2=tran t=14"
+  "viDu": "@kythuat KT202 canh=C1 pc=S02 nv=LAN den=cua-so-1 den2=tran t=14",
+  "suaDe": "Đèn trước và sau đặt theo đèn có trong cảnh. Đồng hồ nhảy 6 giờ nếu cảnh có đồng hồ kim (track `kim`)."
  },
  {
   "id": "KT203",
@@ -11309,7 +11385,8 @@
   },
   "tacDong": "Tính s(t) từ mọi suKien (thấy 1, chạm 0.8, nghe 0.45) và giat: ds = (kích - s)/len khi lên, -s/xuong khi xuống; viết lại tho {nhip:13+15s,sau:0.35+0.6s}, run {k:0.5*max(0,s-0.35)}, net 'so' k s mỗi 0.5 s; không ghi đè mục do người viết đặt tay. Người chịu: nguoi[nv].",
   "doKiem": "Sau mỗi kích: s đạt 63% trong len ± 20%, giảm một nửa ở 0.69*xuong ± 20%; tương quan nhịp thở–s ≥ 0.98.",
-  "viDu": "@kythuat KT203 canh=C1 nv=LAN len=0.35 xuong=7"
+  "viDu": "@kythuat KT203 canh=C1 nv=LAN len=0.35 xuong=7",
+  "suaDe": "Chỉ viết lại nhịp thở, run và nét mặt trong các quãng có sợ (mức trên 0.05)."
  },
  {
   "id": "KT204",
@@ -11429,7 +11506,8 @@
   },
   "tacDong": "Mỗi lượt: nv.tay gõ vat moi lần cách 0.28 s, am 'go-ngon'; các lượt cách 6–9 s; ở lượt lan+1 chỉ moi-1 cái: tay dừng lơ lửng trên mặt vat 1.8 s (kiểu 'mo', hở 3 cm), am có nguồn khác ở xa gõ nốt cái cuối trễ 2.2 s.",
   "doKiem": "Số chạm mỗi lượt đầu = moi; lượt cuối moi-1; tiếng thứ moi có nguồn cách tay nv ≥ 2 m; tay giữ cao 2–5 cm trong ≥ 1.5 s.",
-  "viDu": "@kythuat KT205 canh=C1 nv=LAN vat=hop1 t=5 moi=4 lan=3"
+  "viDu": "@kythuat KT205 canh=C1 nv=LAN vat=hop1 t=5 moi=4 lan=3",
+  "suaDe": "Nghi thức gõ lên cánh cửa đã khép trước khi đi ngủ (chưa có hộp gỗ trong kho). Các lượt cách nhau 6.2 giây."
  },
  {
   "id": "KT206",
@@ -11489,7 +11567,8 @@
   },
   "tacDong": "thuc.an theo cửa sổ nhìn của nv2: 1 khi góc mắt nv2–diem > 45 độ, 0 trong lúc ≤ 45 độ (đổi khi diem ngoài khung hoặc bị nv2 che); nv tay chỉ diem tại t; nv2.nhin diem [t+0.8,t+2.8], net 'nghi', rồi quay lại nv.",
   "doKiem": "Số khung thuc.an=1 khi nv2 nhìn diem = 0; an=1 trước t ≥ 2 s và trở lại ≤ 1.5 s sau khi nv2 quay đi; không lần đổi an nào lộ trong khung.",
-  "viDu": "@kythuat KT206 canh=C1 nv=LAN nv2=MAI thuc=BONG diem=boi.goc t=9"
+  "viDu": "@kythuat KT206 canh=C1 nv=LAN nv2=MAI thuc=BONG diem=boi.goc t=9",
+  "suaDe": "Năm phân cảnh ngắn: toàn cảnh có nó – mặt người kia quay – góc trống – mặt cô – toàn cảnh lại có nó. Nó đổi trạng thái đúng lúc máy ở cận mặt."
  },
  {
   "id": "KT207",

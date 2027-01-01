@@ -16,7 +16,7 @@ Mọi bước đều chạy lại được. Không có trạng thái nào chỉ 
    ```
 3. Dựng dở: gọi lại đúng lệnh cũ. Mỗi phân cảnh lưu thành file tên theo mã băm nội dung và mã nguồn dựng. File đủ khung được dùng lại, file hỏng bị xóa và quay lại.
    Muốn chia máy: `node kinhdi.mjs lam US01 --khuc 2/4`, rồi chạy không `--khuc` để ghép.
-4. Dựng trên GitHub: sửa `phim/_yeu-cau.json` (tăng `lan` nếu các ô khác giữ nguyên), commit, đẩy. Workflow `dung` chia khúc, ghép, đo, để kết quả ở artifact 14 ngày. Khi `dung.yml` đã có ở nhánh mặc định thì dùng được nút Run workflow.
+4. Dựng trên GitHub: sửa `phim/_yeu-cau.json` (tăng `lan` nếu các ô khác giữ nguyên), commit, đẩy. `ma` nhận một phim hoặc danh sách phim. Workflow `dung` cài giọng, chia khúc, ghép, đo, để kết quả ở artifact 14 ngày. Khi `dung.yml` đã có ở nhánh mặc định thì dùng được nút Run workflow.
 5. Mục nào trong matrix tụt từ TESTED về BUILT nghĩa là mã của nó vừa đổi: `node qa/kiem-ke.mjs --thu` thử lại đúng những mục đó rồi commit `du-lieu/bang-chung.json`.
 
 Sự cố hay gặp:
