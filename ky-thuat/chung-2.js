@@ -4,7 +4,7 @@ import { gop } from './chung.js'; import { dungMay, kiemMay, biChe as biCheMay, 
 export * from './chung.js'; export { dungMay, kiemMay, ngam, hienLuc, beBong, V, THREE };
 const RAD = Math.PI / 180;
 // như `gop`, nhưng thử trên phim nền `phong` (đủ đèn, gương, ghế, hai cảnh). `mau` ở đây là tham số mẫu cho phim đó
-export const gop2 = (nhom, MA) => gop(nhom, Object.fromEntries(Object.entries(MA).map(([id, m]) => [id, { phimThu: 'phong', ...m, mau: { phong: m.mau || {}, my: m.mau || {}, nhat: m.mau || {} } }])));
+export const gop2 = (nhom, MA) => gop(nhom, Object.fromEntries(Object.entries(MA).map(([id, m]) => [id, { phimThu: 'phong', ...m, mau: { [m.phimThu || 'phong']: m.mau || {}, phong: m.mau || {}, my: m.mau || {}, nhat: m.mau || {} } }])));
 export const TC = { tuyChon: 1, macDinh: undefined };   // tham số tùy chọn: bỏ mặc định của đề, kỹ thuật tự tìm
 
 // ——— nguồn sáng đang bật ở t ———
