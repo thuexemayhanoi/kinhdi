@@ -74,7 +74,7 @@ Nguồn điểm: `du-lieu/qa-v7/<nhóm>.json`, mỗi phiếu ghi phim, giây và
 Chưa làm được: bò qua chỗ sàn đổi độ cao (máy báo lỗi lúc dựng), ngã khi đang ôm vật bằng hai tay.
 
 ## Kiểm
-- `npm run thu` 606 đạt, 0 trượt; bốn bài Python, `kiem` mọi phim, kiểm kê 330/330 mục: đạt ở `5339cb3`.
+- `npm run thu` 606 đạt, 0 trượt; bốn bài Python, `kiem` mọi phim, kiểm kê 330/330 mục, cổng V7 20/20: đạt ở `915c93a`. Bảng điểm cũng nằm ở trang "CHUYỂN ĐỘNG V7" của MASTER-MATRIX.
 - `qa/chuyen-dong.mjs`: 25 phim đạt, khớp nhảy dưới 1 cm, dựng ngược thứ tự lệch 0.
 - Không nới ngưỡng nào. Hai phép đo được sửa vì đo sai chỗ: cổng V7 trước đó không đọc phép đo khớp nhảy; kiểm kê hiệu ứng chỉ nhìn cú máy đầu.
 - Lỗi chỉ thấy khi xem hình: tay bịt miệng cách mặt vài cm nhìn từ sau vai. Đã sửa và thêm phép đo `qa/v7/ap-mat.mjs`.

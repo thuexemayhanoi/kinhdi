@@ -118,6 +118,10 @@ if n_:
     w = W['TIẾN ĐỘ']; w.append([]); w.append(['TÍCH HỢP NGUỒN NGOÀI', 'Số dòng']); w.cell(w.max_row, 1).font = Font(bold=True)
     for ten, cot in (('Đã đọc', 'K'), ('Đã nhập', 'L'), ('Đã gọi khi chạy', 'M'), ('Đã kiểm chứng', 'N')): w.append([ten, f"=COUNTIF(NGUON_TICH_HOP!${cot}$2:${cot}${n_ + 1},\"có\")"])
     for k in ('BỎ', 'HOLD', 'CHƯA TÍCH HỢP'): w.append([k, f"=COUNTIF(NGUON_TICH_HOP!$O$2:$O${n_ + 1},\"{k}\")"])
+# 20 nhóm chuyển động: đọc thẳng phiếu chấm, máy đo do qa/v7.mjs giữ cổng
+V7 = [json.load(open(f, encoding='utf8')) for f in sorted(glob.glob(os.path.join(GOC, 'du-lieu/qa-v7/*.json')))]
+trang('CHUYỂN ĐỘNG V7', ['Nhóm', 'Tên', 'Điểm', 'Phiếu', 'Người chấm', 'Commit', 'Bằng chứng đã xem', 'Còn lỗi', 'Chủ kênh duyệt'], [8, 32, 8, 12, 44, 10, 90, 70, 16],
+      [[p['nhom'], p['ten'], p.get('diem'), p['trangThai'], p.get('nguoiCham', ''), p.get('commit', ''), '; '.join(f"{b['phim']} {b['giay']}s {b['thay']}" for b in p.get('bangChung', [])), '; '.join(f"{c['phim']} {c['giay']}s {c['loi']}" if isinstance(c, dict) else str(c) for c in p.get('con', [])), None] for p in V7])
 LOI = [[m, 'nguồn', 'LỖI', e] for m, e in LECH] + [[f['ma'], 'phim', m, e] for f in PHIM for m, E in (('LỖI', f.get('loi', []) + ([f['hong']] if f.get('hong') else [])), ('cảnh báo', f.get('canhBao', []))) for e in E] + [[k, MUC[k]['loai'], 'LỖI', e] for k, b in sorted(BC.items()) if k in MUC and not b['dat'] and b['bam'] == MUC[k]['bam'] for e in b.get('loi', [])]
 trang('LỖI', ['Chỗ', 'Loại', 'Mức', 'Lỗi'], [12, 16, 11, 130], LOI or [['', '', '', 'Không có lỗi máy đo được']])
 trang('QA', ['Mục', 'Loại', 'Phép thử', 'Kết quả', 'Bản đã thử', 'Bản hiện tại', 'Còn hiệu lực', 'Số đo', 'Xem bởi', 'Nhận xét'], [16, 16, 50, 10, 13, 13, 12, 60, 18, 50], [[k, MUC[k]['loai'], b['phep'], 'đạt' if b['dat'] else 'TRƯỢT', b['bam'], MUC[k]['bam'], 'có' if b['bam'] == MUC[k]['bam'] else 'HẾT', b.get('so'), XEM.get(k, {}).get('ai', ''), XEM.get(k, {}).get('nhanXet', '')] for k, b in sorted(BC.items()) if k in MUC])
