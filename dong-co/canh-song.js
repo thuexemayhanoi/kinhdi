@@ -22,7 +22,7 @@ export class CanhSong {
   trangThaiVat(id, t) { return this.VAT[id].f(t); }
   // khung tọa độ của đạo cụ: đang cầm thì theo bàn tay, không thì theo `dat` hoặc track `cho`
   khungVat(id, t) {
-    const v = this.VAT[id], d = lucKhoa(v.track.cho, t) || v.dat || [0, 0, 0, 0], nghi = () => ({ p: V(d[0], d[1], d[2]), q: new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), (d[3] || 0) * RAD) }); if ((this.dangVat ||= new Set()).has(id)) return nghi();   // tay đang với tới vật mà vật đang hỏi tay: lấy chỗ vật nằm
+    const v = this.VAT[id], d = lucKhoa(v.track.cho, t) || v.dat || [0, 0, 0, 0], nghi = () => ({ p: V(d[0], d[1], d[2]), q: new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), (d[3] || 0) * RAD).multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), (d[4] || 0) * RAD)) /* d[4]: đặt nằm nghiêng quanh trục x, độ */ }); if ((this.dangVat ||= new Set()).has(id)) return nghi();   // tay đang với tới vật mà vật đang hỏi tay: lấy chỗ vật nằm
     for (const [k, n] of Object.entries(this.nguoi)) for (const c of n.cam) { if (c.vat !== id || t < c.t) continue; const s = c.ben, het = n.cam.find(x => x.ben === s && x.t > c.t && x.vat !== id)?.t ?? 1e9, NOI = .18; if (t > het + NOI) continue;
       this.dangVat.add(id); let K; try { const J = n.luc(t).J, kk = n.X.k; K = { p: V((s === 'R' ? .018 : -.018), 0, .072).multiplyScalar(kk).applyQuaternion(J.Qtay[s]).add(J['co_tay' + s]), q: J.Qtay[s].clone().multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), J.nghieng?.[s] || 0)), ai: k, tay: s }; } finally { this.dangVat.delete(id); }
       // nhặt lên và đặt xuống: vật chuyển dần giữa chỗ nằm và lòng bàn tay, không nhảy. Vật cầm sẵn từ đầu cảnh thì không cần

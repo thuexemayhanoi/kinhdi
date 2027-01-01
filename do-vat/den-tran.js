@@ -9,6 +9,8 @@ export default {
   // lac: góc đung đưa (độ) của bóng treo; đèn treo dao động như con lắc đơn dài `dai`
   dong: (track = {}) => t => ({ sang: lucKhoa(track.sang, t) ?? 1, lac: lucKhoa(track.lac, t) ?? 0 }),
   diem(ten, tt, ts) { const o = { ...mac, ...ts }; return { p: ten === 'day' ? [.05, -o.dai - .52, 0] : [0, o.kieu === 'day' ? -o.dai - .07 : -.1, 0], truc: [0, 1, 0], phap: [0, 0, 1] }; },
+  // bóng treo lắc thì nguồn sáng đi theo bóng
+  denLech(tt, ts) { const o = { ...mac, ...ts }; if (o.kieu !== 'day' || !tt.lac) return null; const L = o.dai + .05, a = tt.lac * Math.PI / 180; return [Math.sin(a) * L, L - Math.cos(a) * L, 0]; },
   den: ts => { const o = { ...mac, ...ts }; return { loai: 'vom', p: [0, o.kieu === 'day' ? -o.dai - .05 : -.10, 0], huong: [o.nghX || 0, -1, o.nghZ || 0], mau: o.mau, cuong: o.cuong, tam: o.tam, goc: o.goc, mem: o.mem, bong: o.bong ?? 1, boBong: o.boBong ?? 2048, mep: 2.5, lechBong: -.0022, lechPhap: .035 }; },
   dung(S, ts) {
     const o = { ...mac, ...ts }, g = new THREE.Group(), q = new THREE.Group(), dong = kimLoai('#7d6a45', { nham: .45 }), kinh = new THREE.MeshBasicMaterial({ color: '#ffe2b8', toneMapped: false }), goc = kinh.color.clone(); g.add(q);

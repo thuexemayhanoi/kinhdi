@@ -74,7 +74,7 @@ const PHAN_TINH = ['L', 'n', 'catCho', 'F', 'G', 'N'];
 export class DienXuat {
   // track: mục `nguoi` trong phim.json; hs: hồ sơ người; tra(ten, t) → { p, truc, phap }; o: { ma, seed, dai, DT (thư viện), thoai }
   constructor(track, hs, tra, o = {}) {
-    this.T = track; this.hs = hs; this.tra = tra || (() => null); this.DT = o.DT || {}; this.ma = o.ma || 'X'; this.dai = (o.dai || 12) + .5; this.sd = moiNguoi(this.ma, o.seed || 1); this.thoai = o.thoai || []; this.X = new Xuong(hs); this.loi = []; this.ma_ = !!hs.thucThe; this.X.cheo = !this.ma_;
+    this.T = track; this.hs = hs; this.tra = tra || (() => null); this.DT = o.DT || {}; this.ma = o.ma || 'X'; this.dai = (o.dai || 12) + .5; this.sd = moiNguoi(hs.nhipCua || this.ma, o.seed || 1); /* nhipCua: bóng hay ảnh gương là bản sao của ai thì run, thở, đung đưa cùng nhịp với người đó */ this.thoai = o.thoai || []; this.X = new Xuong(hs); this.loi = []; this.ma_ = !!hs.thucThe; this.X.cheo = !this.ma_;
     this.cam = [...(track.cam || [])].sort((a, b) => a.t - b.t); this.dang = [...(track.dang || [])].sort((a, b) => a.t - b.t); for (const d of this.dang) if (!this.DT[d.ma]) this.loi.push(`không có động tác ${d.ma}`);
     if (o.san && DienXuat.nguyen()) { const q = o.san; for (const k of PHAN_TINH) this[k] = q[k]; this.chopThem = [...q.chopThem]; this.loi.push(...q.loiChan); this.loiChan = q.loiChan; return; } /* đầu vào y hệt lần trước: dùng lại mảng đã tính, chỉ đọc */
     const n0 = this.loi.length; this.tinhChan(); this.loiChan = this.loi.slice(n0); this.tinhNhin();

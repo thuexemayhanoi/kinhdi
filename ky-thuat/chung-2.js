@@ -10,7 +10,7 @@ export const TC = { tuyChon: 1, macDinh: undefined };   // tham số tùy chọn
 // ——— nguồn sáng đang bật ở t ———
 export function nguon(s, t) {
   const C = s.C, r = []; for (const [id, d0] of Object.entries({ ...s.boi.den, ...(C.denThem || {}) })) { const d = { ...d0, ...(C.denTs?.[id] || {}) }, k = s.mucDen(id, t); if (k <= .002) continue; const P = d.p ? V(...d.p) : null; r.push({ id, d, k, P, H: d.den && P ? V(...d.den).sub(P).normalize() : V(...(d.huong || [0, -1, 0])).normalize(), I: (d.cuong ?? 1) * k, mau: new THREE.Color(d.mau || '#fff') }); }
-  for (const id in s.VAT) { const v = s.VAT[id]; if (!v.mod.den) continue; const d = v.mod.den(v.ts), k = (s.trangThaiVat(id, t).sang ?? 1) * s.mucDen(id, t); if (k <= .002) continue; const K = s.khungVat(id, t); r.push({ id, d, k, vat: 1, cam: K.ai, P: V(...d.p).applyQuaternion(K.q).add(K.p), H: V(...(d.huong || [0, 1, 0])).applyQuaternion(K.q).normalize(), I: (d.cuong ?? 1) * k, mau: new THREE.Color(d.mau || '#fff') }); } return r;
+  for (const id in s.VAT) { const v = s.VAT[id]; if (!v.mod.den) continue; const d = v.mod.den(v.ts), k = (s.trangThaiVat(id, t).sang ?? 1) * s.mucDen(id, t); if (k <= .002) continue; const K = s.khungVat(id, t); r.push({ id, d, k, vat: 1, cam: K.ai, P: V(...d.p).add(V(...(v.mod.denLech?.(s.trangThaiVat(id, t), v.ts) || [0, 0, 0]))).applyQuaternion(K.q).add(K.p), H: V(...(d.huong || [0, 1, 0])).applyQuaternion(K.q).normalize(), I: (d.cuong ?? 1) * k, mau: new THREE.Color(d.mau || '#fff') }); } return r;
 }
 // độ rọi tại điểm p: { r, g, b, e, theo: {đèn: phần góp} }. n = pháp tuyến mặt nhận; che = tính bóng tường và đồ đạc cho đèn có đổ bóng
 export function roi(s, p, t, { n = null, bo = [], chi = null, che = 1, boNguoi = [] } = {}) {
