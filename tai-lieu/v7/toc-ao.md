@@ -35,8 +35,22 @@ Giá mỗi khung 854x480, trước → sau, máy 4 nhân, đo hai lượt:
 |---|---|---|---|
 | KD00, một người | 328 / 342 | 335 / 342 | 0,7 → 1,1 |
 | JP01, một người | 283 / 282 | 285 / 276 | 3,0 → 4,2 |
-| Bốn người cũ cùng cảnh | 361 | 380 (+5%) | 18 → 26 |
-| V712, áo khoác + khăn + quần rộng | chưa có | 226 | 17 (8% khung) |
+| Bốn người cũ cùng cảnh | 363 / 364 | 378 / 371 (+2…4%) | 19 → 10 |
+| V712, áo khoác + khăn + quần rộng | chưa có | 216 | 10 (5% khung) |
 
 Trang mới mở vào giữa cảnh phải chạy từ đầu cảnh tới đó: chừng 0,2 s cho mỗi giây cảnh với người mặc nhiều vải nhất, 0,05 s với người cũ; chỉ tốn một lần cho mỗi luồng.
 
+## Điểm (người chấm: tác nhân dựng phần F, đã mở hình xem)
+- **16 tóc: 7,5.** V712 3,5–4,2 s tóc buông quất qua mặt rồi dạt ra sau khi quay; 4,8–6,2 s bay theo đà chạy; 6,3–7 s dừng thì đổ về trước, lắng trong nửa giây. 11,9–14 s đuôi ngựa văng, nảy theo nhịp chân.
+- **17 quần áo: 7,5.** V712 1–3 s tà áo và váy lê sau bước; 4,8–6,2 s tà áo, ống quần, khăn cùng bay; 12–14 s váy ôm gối trước, đuôi váy kéo dài phía sau. Thử thêm ngồi ghế, ngã ngồi chống tay, khom bò, ngồi thụp: vải nằm trên đùi, trải ra sàn, không lọt.
+
+## Còn lại
+| Phim, giây | Lỗi |
+|---|---|
+| V712 4,65 | một vệt quần xanh chừng 2 cm lọt qua tà áo ở gối đang nhấc, khoảng hai khung |
+| V712 5,8–6,1 | mái ngắn bị gió ép cuộn lên trán hơi vón khi chạy |
+| V712 1–3 | tay áo khoác là lưới gắn da, chỉ tay loe của NG27 mới là vải thật |
+| Mọi phim | áo len, sơ mi cũ chỉ có gấu trễ; ống tay cũ chưa có độ trễ riêng |
+| Chưa thử | nằm hẳn, trườn và bò tay–gối của phiên B; chuyện đó cần xem lại khi B đẩy lên |
+
+Vải không chạm đồ đạc (ghế, tường) và không chạm người khác.
