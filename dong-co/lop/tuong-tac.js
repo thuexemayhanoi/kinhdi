@@ -1,7 +1,7 @@
 // TƯƠNG TÁC: hai người và vật dùng chung (phiên E)
 // Hai người không bao giờ hỏi vòng: điểm hẹn của hai bàn tay tính từ tư thế thô (mức 0) của cả hai, mỗi người tự đưa tay tới đó. Xem DienXuat.lucMuc.
 // Lệnh ở đây chỉ đổi thành track sẵn có (nhin, tay, di, cam…) và ba track riêng: nghieng (nghiêng thân có chủ ý), nen `buong` và `cam.tu`, nên bộ soát và máy quay đọc được như lệnh thường.
-import { V, cl, lerp, ss } from '../../hinh/nen.js';
+import { THREE, V, cl, lerp, ss } from '../../hinh/nen.js';
 const RAD = Math.PI / 180, goc = a => Math.atan2(Math.sin(a), Math.cos(a)), TREN = V(0, 1, 0);
 
 // ——— điểm hẹn: 'chung.<kiểu>.<tôi>.<tay tôi>.<người kia>.<tay người kia>[.<thứ tự>.<vật>.<lệch mm>]' ———
@@ -92,4 +92,8 @@ export default {
     for (const q of dx.T.nghieng || []) { if (t < q.t || t > q.den + q.ra) continue; const w = ss(0, q.vao, t - q.t) * (1 - ss(q.den, q.den + q.ra, t)); for (const k in q.P) P[k] = P[k].map((v, i) => v + q.P[k][i] * w); }
     tranhThan(dx, c);
   },
+  // bàn tay buông: lòng hướng vào đùi và hơi ra sau, ngón cái ra trước. Bộ xương gốc để lòng vuông góc với thân nên khi vung tay trông như ngửa ra trước
+  sau(dx, s) { if (dx.ma_ || !s.J?.Qtay) return; for (const b of ['L', 'R']) { const x = xuoi(s.P['o' + b]); if (s.X.nam[b] || !x) continue; const J = s.J, w = x * (1 - (s.bam?.[b]?.w || 0)) * ss(.22, .40, (J['vai' + b].y - J['co_tay' + b].y) / s.X.k); if (w > 0) J.Qtay[b].multiply(QS.setFromAxisAngle(TRUC_NGON, (b === 'R' ? 1 : -1) * SAP * w)); } },
 };
+const xuoi = o => o && typeof o === 'object' ? lerp(xuoi(o.a), xuoi(o.b), o.t) : o === 'xuoi' || o == null ? 1 : 0;   // phần đang ở hướng buông khi hai động tác trộn nhau
+const SAP = -32 * RAD, TRUC_NGON = V(0, 0, 1), QS = new THREE.Quaternion();
