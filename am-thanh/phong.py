@@ -58,6 +58,8 @@ def xung(ma):
     ra = loc(ra, cao=110)
     ra[-480:] *= np.linspace(1, 0, 480)[:, None]
     ra *= 10 ** (p["uot"] / 20) / np.sqrt((ra ** 2).sum() / 2)
+    if p.get("tre"):   # khoảng chờ trước phản xạ đầu, tính bằng ms: phòng lớn thì chờ lâu
+        ra = np.pad(ra, ((mau(p["tre"] / 1000), 0), (0, 0)))
     _kho[ma] = ra
     return ra
 

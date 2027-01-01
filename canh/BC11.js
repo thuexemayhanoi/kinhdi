@@ -14,13 +14,15 @@ export default {
   ma: 'BC11', ten: 'Nhà Nhật cũ ban đêm', nen: 'go', vang: 'nha-go-nhat', kich: [-D, D, Z, HL], truongPhai: 'nhat',
   nenVung: [[-X, Z, X, -.05, 'chieu'], [-D, -.05, D, HL, 'go']],
   den: {
-    trang: { loai: 'chum', p: trang, den: NG, mau: '#a9c6f2', cuong: 20, tam: 14, giam: 0, canGan: 5, goc: 15.5, mem: .25, bong: 1, boBong: 2048, lechBong: -.0008, lechPhap: .006, mep: 2.4 },
-    vuon: { loai: 'huong', p: [-3, 5, 7], den: [0, 0, 0], mau: '#7d9cc9', cuong: 1.1 },
-    nen: { loai: 'bau', mau: '#566a88', dat: '#3b352c', cuong: 3.1 },
+    trang: { loai: 'chum', p: trang, den: NG, mau: '#a9c6f2', cuong: 11, tam: 14, giam: 0, canGan: 5, goc: 15.5, mem: .25, bong: 1, boBong: 2048, lechBong: -.0008, lechPhap: .006, mep: 2.4 },
+    vuon: { loai: 'huong', p: [-3, 1.5, 7], den: [0, .4, 0], mau: '#7d9cc9', cuong: 1.1 },
+    nen: { loai: 'bau', mau: '#3f4e66', dat: '#5f5a50', cuong: 2.7 },
+    // ánh trăng dội từ mảng chiếu sáng lên mặt người đứng cạnh; chiếu ngược lên nên không làm nhạt bóng trên sàn
+    doi: { loai: 'chum', p: [.05, .03, -.95], den: [-.25, 2, -1.15], mau: '#b9c6b0', cuong: .9, tam: 3.4, giam: 1.2, goc: 80, mem: 1 },
   },
   vat: {
-    cuaTruot: { loai: 'VD31', dat: [0, 0, .018, 0], ts: { kieu: 'shoji', seed: 3, mo: .87 } },
-    cuaTruotTrai: { loai: 'VD31', dat: [0, 0, .018, 0], ts: { kieu: 'shoji', seed: 4, chieu: -1, mo: .87 } },
+    cuaTruot: { loai: 'VD31', dat: [0, 0, .018, 0], ts: { kieu: 'shoji', seed: 3, koshi: .58, mo: .87 } },
+    cuaTruotTrai: { loai: 'VD31', dat: [0, 0, .018, 0], ts: { kieu: 'shoji', seed: 4, koshi: .58, chieu: -1, mo: .87 } },
     ghe: { loai: 'VD30', dat: GHE },
     andon: { loai: 'VD32', dat: [2.45, 0, .27, 8] }, furin: { loai: 'VD36', dat: [-1.05, 1.98, 1.04, 0] }, guoc: { loai: 'VD42', dat: [-.12, -.24, 1.40, 186] }, hoanh: { loai: 'VD44', dat: [.9, 2.02, -2.665, 0] },
   },
@@ -36,16 +38,16 @@ export default {
   may: {
     tinh: { khoa: [[0, 1.55, 1.62, 4.95, -.02, .68, -.9, 31, 0]], e: 'deu', lac: 0 },
     hanhLang: { khoa: [[0, -3.9, 1.5, .85, .9, .45, .0, 36, 0]], e: 'deu', lac: 0 },
-    nguoc: { khoa: [[0, .92, 1.84, -2.62, .16, .38, .1, 50, 0]], e: 'deu', lac: 0 },
+    nguoc: { khoa: [[0, .86, 1.9, -2.66, .13, .46, .08, 46.5, 0]], e: 'deu', lac: 0 },
     san: { khoa: [[0, .78, 2.25, -2.05, .28, .0, -.12, 48, 0]], e: 'deu', lac: 0 },
     sanNgoai: { khoa: [[0, 1.05, 2.02, 2.15, .30, .0, -.62, 40, 0]], e: 'deu', lac: 0 },
   },
   // Vùng để QA đo độ rõ của bóng người (JP01, ghế đứng yên). hop: hộp thế giới [x0,y0,z0,x1,y1,z1]; san: đa giác [x,z] trên mặt sàn y = 0.
   // bong và nen cùng chất liệu, cùng trong mảng trăng: trước khi bóng hiện hai vùng sáng gần bằng nhau, sau đó bong phải tối hẳn. `dau` trên ván, `than` trên chiếu.
   vungNhin: {
-    ghe: { vat: 'ghe', hop: [-.42, 0, -2.16, .58, 1.1, -1.28] },
-    bong: { dau: { san: [[.12, .18], [.28, .18], [.28, .42], [.12, .42]] }, than: { san: [[.03, -.28], [.15, -.28], [.15, -.10], [.03, -.10]] } },
-    nen: { dau: { san: [[.52, .18], [.68, .18], [.68, .42], [.52, .42]] }, than: { san: [[.34, -.28], [.46, -.28], [.46, -.10], [.34, -.10]] } },
+    ghe: { vat: 'ghe', diem: ['lungL', 'lungR', 'tayVinL', 'tayVinR', 'ngoi'], hop: [-.42, 0, -2.16, .58, 1.1, -1.28] },
+    bong: { dau: { san: [[.13, .23], [.29, .23], [.29, .47], [.13, .47]] }, than: { san: [[.03, -.28], [.15, -.28], [.15, -.10], [.03, -.10]] } },
+    nen: { dau: { san: [[.36, .23], [.52, .23], [.52, .47], [.36, .47]] }, than: { san: [[.34, -.28], [.46, -.28], [.46, -.10], [.34, -.10]] } },
   },
   xoa: donNhom,   // xoa(nhóm do dung() trả về)
   dung() {
@@ -70,7 +72,7 @@ export default {
     // ranma trên cửa: khung giấy thấp
     T([.98, .44, .06], [-1.33, 2.19, 0]); T([.98, .44, .06], [1.33, 2.19, 0]); { const c = canhCua({ loai: 'shoji', rong: 1.68, cao: .40, koshi: 0, cot: 14, hang: 2, seed: 9, mau: '#4f3c2e' }); c.position.set(0, 2.0, 0); g.add(c); } xa.them([X * 2, .05, .10], [0, 2.43, 0]);
     // —— cửa trước: hai cánh ngoài đứng yên (hai cánh giữa là đạo cụ) ——
-    for (const s of [-1, 1]) { const c = canhCua({ loai: 'shoji', rong: .91, cao: KAMOI, seed: 6 + s }); c.position.set(s * 1.365, 0, -.018); g.add(c); }
+    for (const s of [-1, 1]) { const c = canhCua({ loai: 'shoji', rong: .91, cao: KAMOI, koshi: .58, seed: 6 + s }); c.position.set(s * 1.365, 0, -.018); g.add(c); }
     // —— hành lang: vách hai bên, phòng kế bên đóng kín, trần, đầu hồi ——
     for (let i = 0; i < 3; i++) { const c = canhCua({ loai: 'shoji', rong: .90, cao: KAMOI, seed: 11 + i }); c.position.set(-X - .50 - i * .90, 0, (i % 2) * .034 - .018); g.add(c); } T([2.73, .62, .07], [-X - 1.365, 2.11, 0]); hop(g, [2.73, 1.9, .03], sonDen(), [-X - 1.365, .95, -.12]); xa.them([2.73, .055, .10], [-X - 1.365, KAMOI + .028, 0]);
     T([2.73, TRAN, .07], [X + 1.365, TRAN / 2, -.005], tuongDat('#948a70', 3, [1.3, 1])); const lam = bo(goVan('#4c382a', 24), 120); for (let i = 0; i < 11; i++) lam.them([.243, .78, .012], [X + .18 + i * .248, .39, .036 + (i % 2) * .004]); xa.them([2.73, .045, .035], [X + 1.365, .80, .045]); lam.xong(g);

@@ -26,16 +26,22 @@
 
 ## Bổ sung V2
 - `BC11.vungNhin = { ghe, bong, nen }`. `ghe.hop` là hộp thế giới. `bong` và `nen` có cặp vùng `dau` (trên ván) và `than` (trên chiếu), ghi bằng đa giác `san: [[x, z]]` ở y = 0, cùng chất liệu, cùng trong mảng trăng. Chiếu lên màn hình bằng `CanhSong.chieu`. Số đo chỉ đúng khi ghế gần như đứng yên.
-- `node thu/do-vung-nhin.mjs` đo trên ảnh thu về 427 px, tỷ lệ sáng nền/bóng (1 = không phân biệt được):
+- Số đo mới nhất ở mục "Ánh sáng và hình của JP01" bên dưới.
+- `xoa` cho BC11, BC12, BC13, dùng chung `donNhom` của phần B (đã thêm trả vật liệu đổ bóng riêng `customDepthMaterial`). BC11: bộ nhớ từ 248 xuống 1 lưới, 59 xuống 7 vân; dựng lại ra ảnh giống hệt. Với phim JP01, lần dựng lại đầu lệch đúng 1 điểm ảnh, các lần sau trùng hẳn; phép đo cho phép tối đa 4 điểm.
 
-| Máy | Vùng | Trước (24,5 s) | Lúc hiện đủ (26,7 s) | Sau (29 s) |
-|---|---|---|---|---|
-| `nguoc` | đầu | 0,98 | 2,71 | 2,73 |
-| `san` | đầu | 0,99 | 2,77 | 2,75 |
-| `tinh` | đầu | 1,10 | 6,85 | 6,83 |
+## Ánh sáng và hình của JP01 (kịch bản thật, 40 giây)
+1. **Da, tay, áo cháy trắng ở S02.** Trăng quá mạnh so với chiếu và ván quá tối. Đã hạ trăng 20 → 11, tăng độ phản xạ của chiếu và ván, hướng ánh vườn nằm ngang để không làm nhạt bóng, thêm đèn `doi` (trăng dội từ chiếu lên mặt, không bóng). BC11 giờ đúng 5 đèn. Đo ở 16 s và 19,1 s: vùng tay sáng nhất 226/255, không điểm nào quá 245; thấy vân len và khớp ngón.
+2. **S04 đọc ra không.** Góc `nguoc` siết 50° → 46,5°, cổ bóng dài thêm 3 cm cho rõ đầu và vai. Tác tử AI xem ảnh 427 px, không biết trước: thấy đầu búi tóc 80 %, người ngồi trên ghế 75 %, nói rõ không phải bóng người đứng, 7/10. Đầu và lưng ghế không bị che; phần chân bóng khuất sau ghế thật. Ý "ghế trống mà bóng có người" có thể cần hơn 2 giây, nên giữ nguyên độ dài cú. Không đổi giờ kịch bản.
+3. **Ba khung trước, đúng lúc, sau** của S04, tỷ lệ sáng nền/bóng ở 427 px:
 
-  Tương phản cao chưa chắc dễ hiểu: `tinh` tương phản nhất nhưng bóng lộn ngược nên người xem vẫn khó nhận ra.
-- `xoa` cho BC11, BC12, BC13, dùng chung `donNhom` của phần B (đã thêm trả vật liệu đổ bóng riêng `customDepthMaterial`). BC11: bộ nhớ từ 248 xuống 1 lưới, 59 xuống 7 vân; dựng lại ra ảnh giống hệt từng điểm.
+| Vùng | Trước (27,1 s) | Đúng lúc (28,9 s) | Sau (31 s) |
+|---|---|---|---|
+| Đầu (trên ván) | 0,99 | 2,96 | 2,97 |
+| Thân (trên chiếu) | 0,86 | 2,97 | 2,98 |
+
+   Lấy ảnh kèm khung ghế, bóng, nền: biên dịch JP01 ra `<phim.json>` rồi chạy `node thu/do-vung-nhin.mjs <phim.json> 27.1,28.9,31 <thư mục ảnh>`.
+   Trên phim thử `bc11.json`, vùng đầu lúc hiện: `nguoc` 2,96, `san` 3,01, `tinh` 5,21. Ở `tinh` bóng lộn ngược nên tương phản cao mà vẫn khó nhận ra.
+4. **Mảng trắng trên nẹp cửa.** Ván chân cửa nâng 34 → 58 cm để trăng rơi lên gỗ thay vì giấy. Hết mảng trắng, còn vệt gỗ sáng dịu.
 
 ## Tự chấm
 | Phần | Điểm | Lý do |
@@ -50,8 +56,8 @@
 
 ## Còn lại
 - Lúc bóng người đang mờ dần còn hạt nhẹ trong khoảng 1,5 giây.
-- Tia trăng hắt một mảng sáng nhỏ lên nẹp cửa hai bên khi nhìn từ trong phòng.
 - Dáng `dua-tay` đọc rất rõ ở `san`. Dáng `dung` và tóc xõa đã xem; tóc xõa khó nhận ra hơn búi tóc.
 - CHƯA XEM: `ts.phu: 0` của gương; ngăn kéo tủ lúc mở; clip chạy liên tục (mới xem khung rời).
-- Người trong ảnh thử là lưới tạm của phần A. Cần xem lại chỗ tay nắm lưng ghế khi có lưới thật.
+- Tay người thật (NG02) đặt lên lưng ghế đã xem ở khung rời, đúng chỗ. Bộ soát còn lưu ý cổ tay lún 1,6 cm vào ghế lúc 21 giây, khi cô buông tay.
+- Khi có người thật, khung JP01 đo được 245–410 ms lúc máy chạy nhiều việc cùng lúc, vượt mức 250 ms.
 - BC12: nhấp nháy đèn gần thì phải đặt cùng đợt cho `gan` và `longDen1`. BC13: cho `bong` và `hat`.
