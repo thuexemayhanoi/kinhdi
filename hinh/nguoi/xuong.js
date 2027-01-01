@@ -7,7 +7,9 @@ const Qn = () => new THREE.Quaternion(), E0 = new THREE.Euler(), M4 = new THREE.
 const QX = (e, q) => q.setFromEuler(E0.set(e[0], e[1], e[2], 'YXZ'));
 export const DUNG = { hp: [0, 0, 0], hr: [0, 0, 0], sr: [0, 0, 0], hd: [0, 0, 0], aL: [.09, -.50, .06], aR: [-.09, -.50, .06], eL: [.45, -.25, -1], eR: [-.45, -.25, -1], fL: [.10, 0, .02, .22, 0], fR: [-.10, 0, -.02, -.22, 0], wL: [.1, .2, 1], wR: [-.1, .2, 1], kL: 'long', kR: 'long', oL: 'xuoi', oR: 'xuoi', vs: 0 };
 export const day = P => { const r = { ...DUNG, ...P }; for (const k of ['fL', 'fR']) if (r[k].length < 5) r[k] = [...r[k], ...DUNG[k].slice(r[k].length)]; return r; };
-export const tronP = (a, b, t) => { const r = {}; for (const k in DUNG) { const x = a[k], y = b[k]; r[k] = Array.isArray(x) ? x.map((v, i) => lerp(v, y[i], t)) : typeof x === 'number' ? lerp(x, y, t) : t < .5 ? x : y; } return r; };
+// hướng lòng bàn tay là tên chứ không phải số: giữ cả hai tên và độ trộn, `huongTay` xoay dần giữa hai hướng (trước đây tay lật 20 cm trong một khung)
+const tronO = (a, b, t) => a === b || t >= 1 ? b : t <= 0 ? a : { a, b, t };
+export const tronP = (a, b, t) => { const r = {}; for (const k in DUNG) { const x = a[k], y = b[k]; r[k] = Array.isArray(x) ? x.map((v, i) => lerp(v, y[i], t)) : typeof x === 'number' ? lerp(x, y, t) : k[0] === 'o' ? tronO(x, y, t) : t < .5 ? x : y; } return r; };
 export const guong = P => { const m = v => [-v[0], ...v.slice(1)], r = { ...P }; const doi = (a, b, f) => { const x = P[a], y = P[b]; if (y !== undefined) r[a] = f(y); else delete r[a]; if (x !== undefined) r[b] = f(x); else delete r[b]; }; doi('aL', 'aR', m); doi('eL', 'eR', m); doi('wL', 'wR', m); doi('fL', 'fR', v => [-v[0], v[1], v[2], -(v[3] ?? 0), v[4] ?? 0]); doi('kL', 'kR', v => v); doi('oL', 'oR', v => v); if (P.hp) r.hp = m(P.hp); for (const k of ['hr', 'sr', 'hd']) if (P[k]) r[k] = [P[k][0], -P[k][1], -P[k][2]]; return r; };
 // vóc người: nửa bề rộng và nửa bề dày ở hông, eo, ngực, vai; vx = nửa khoảng cách hai khớp vai
 export const VOC = {
@@ -52,11 +54,20 @@ export class Xuong {
   }
   // IK hai đốt: A gốc, T đích, l1 l2 chiều dài, cuc hướng gập; ghi khớp giữa vào B, khớp cuối vào C
   ik(A, T, l1, l2, cuc, B, C) { const d = V().copy(T).sub(A); let L = d.length(); d.divideScalar(L || 1); L = cl(L, Math.abs(l1 - l2) + .01, (l1 + l2) * .9985); C.copy(A).addScaledVector(d, L); const a = (l1 * l1 - l2 * l2 + L * L) / (2 * L), h = Math.sqrt(Math.max(0, l1 * l1 - a * a)), n = V().copy(cuc).addScaledVector(d, -cuc.dot(d)); if (n.lengthSq() < 1e-6) n.set(0, 0, 1); n.normalize(); B.copy(A).addScaledVector(d, a).addScaledVector(n, h); }
-  huongTay(s, P) {
-    const J = this.J, f = V().copy(J['co_tay' + s]).sub(J['khuyu' + s]).normalize(), d = s === 'L' ? 1 : -1, X = V(), Y = V(), Z = V(), up = V(0, 1, 0).applyQuaternion(J.Qa), tr = V(0, 0, 1).applyQuaternion(J.Qa), ngang = V(-d, 0, 0).applyQuaternion(J.Qa), o = P['o' + s];
+  huongTay(s, P, o = P['o' + s]) {
+    if (o && typeof o === 'object') { if (!this.nam[s]) return this.tronTay(s, this.huongTay(s, P, o.a).clone(), this.huongTay(s, P, o.b).clone(), o.t); o = o.b; }
+    const J = this.J, f = V().copy(J['co_tay' + s]).sub(J['khuyu' + s]).normalize(), d = s === 'L' ? 1 : -1, X = V(), Y = V(), Z = V(), up = V(0, 1, 0).applyQuaternion(J.Qa), tr = V(0, 0, 1).applyQuaternion(J.Qa), ngang = V(-d, 0, 0).applyQuaternion(J.Qa);
     if (this.nam[s]) { Y.set(...P['w' + s]).applyQuaternion(J.Qa).normalize(); Z.copy(f).addScaledVector(Y, -f.dot(Y)); if (Z.lengthSq() < .04) Z.copy(up).addScaledVector(Y, -up.dot(Y)).multiplyScalar(-1); Z.normalize(); X.crossVectors(Y, Z); }
     else { const n = V().copy(ngang); Z.copy(f); if (o === 'chuong') { Z.copy(up).addScaledVector(f, -up.dot(f) + .05).normalize(); n.copy(f); } else if (o === 'chuongngang') { Z.copy(ngang).addScaledVector(f, -ngang.dot(f) + .1).normalize(); n.copy(f); } else if (o === 'up') n.copy(up).negate(); else if (o === 'ngua') n.copy(up); else if (o === 'truoc') n.copy(tr); else if (o === 'chao') { Z.set(-d * .75, .62, .2).applyQuaternion(J.Qc).normalize(); n.set(0, 0, -1).applyQuaternion(J.Qc); } else if (o === 'bung') { Z.set(-d, .1, .2).applyQuaternion(J.Qc).normalize(); n.copy(tr).negate(); } n.addScaledVector(Z, -n.dot(Z)); if (n.lengthSq() < 1e-4) n.copy(up); n.normalize(); X.copy(n).multiplyScalar(s === 'R' ? 1 : -1); Y.crossVectors(Z, X); }
-    M4.makeBasis(X, Y, Z); J.Qtay[s].setFromRotationMatrix(M4);
+    M4.makeBasis(X, Y, Z); return J.Qtay[s].setFromRotationMatrix(M4);
+  }
+  // trộn hai hướng bàn tay như cổ tay thật: hướng ngón nghiêng dần, còn góc sấp ngửa quanh cẳng tay là một số nằm trong tầm −100°…260°
+  // nên không bao giờ đi vòng qua phía khớp không quay tới và không lật đột ngột như nội suy quaternion ở gần 180°
+  tronTay(s, A, B, t) {
+    const J = this.J, f = V().copy(J['co_tay' + s]).sub(J['khuyu' + s]).normalize(), c = V().copy(J['cuc' + s]); c.addScaledVector(f, -c.dot(f)).normalize(); const S = Qn(), L = s === 'L';
+    const tach = Q => { const Z = V(0, 0, 1).applyQuaternion(Q), x = V(1, 0, 0).applyQuaternion(Q), q = V().copy(c).applyQuaternion(S.setFromUnitVectors(f, Z)), y = V().crossVectors(Z, q); let g = Math.atan2(x.dot(y), x.dot(q)); if (L) g = Math.PI - g; g -= Math.floor((g + 1.75) / (2 * Math.PI)) * 2 * Math.PI; return [Z, g]; };
+    const [Za, ga] = tach(A), [Zb, gb] = tach(B), Z = Za.lerp(Zb, t).normalize(); let g = lerp(ga, gb, t); if (L) g = Math.PI - g; const q = V().copy(c).applyQuaternion(S.setFromUnitVectors(f, Z)), y = V().crossVectors(Z, q), X = q.multiplyScalar(Math.cos(g)).addScaledVector(y, Math.sin(g));
+    return J.Qtay[s].setFromRotationMatrix(M4.makeBasis(X, V().crossVectors(Z, X), Z));
   }
   // đặt cổ tay vào điểm thế giới (chạm tay nắm, giữ ghế). w = độ bám 0..1, Q = hướng bàn tay mong muốn
   bamTay(s, T, Q, w) { const J = this.J, k = this.k, D = V().lerpVectors(J['co_tay' + s], T, w); this.ik(J['vai' + s], D, DO.canhTay * k, DO.cangTay * k, J['cuc' + s], J['khuyu' + s], J['co_tay' + s]); if (Q) J.Qtay[s].slerp(Q, w); J['hutTay' + s] = w > .98 ? J['co_tay' + s].distanceTo(T) : 0; }
