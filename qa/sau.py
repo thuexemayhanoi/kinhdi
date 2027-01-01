@@ -6,7 +6,7 @@ import argparse, json, math, os, re, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NGUONG = dict(den_tb=5, den_p99=14, chet=45, chay=6, toi_tb=7, dung_giay=1.0, chop=3, lufs=(-17, -11), tp=-1.0, lech=0.08, im_nguoi=1.25, dong_nguoi=.0035)
+NGUONG = dict(den_tb=5, den_p99=14, chet=45, chay=6, toi_tb=7, dung_giay=1.0, chop=3, lufs=(-20, -11), lufs_lang=(-32, -11), cu_dong=8, tp=-1.0, lech=0.08, im_nguoi=1.25, dong_nguoi=.0035)
 def chay(c, **k): return subprocess.run(c, capture_output=True, **k)
 def do_dinh_dang(f):
     r = chay(['ffprobe', '-v', 'error', '-count_packets', '-show_streams', '-show_format', '-of', 'json', f])
@@ -68,9 +68,12 @@ def dong_vung(a, b, m):
         o = o2
     return float((nho[o][1] > 6 + .06 * B).mean())
 def do_tieng(f, film, o):
-    r = chay(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], text=True).stderr; lay = lambda m: (lambda x: float(x[-1]) if x and x[-1] not in ('-inf', 'nan') else None)(re.findall(m, r.split('Summary:')[-1])); so = dict(lufs=lay(r'I:\s+(-?[\d.]+|-inf|nan) LUFS'), lra=lay(r'LRA:\s+(-?[\d.]+) LU'), tp=lay(r'Peak:\s+(-?[\d.]+|-inf) dBFS'))
+    r = chay(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-vn', '-af', 'ebur128=peak=true:framelog=info', '-f', 'null', '-'], text=True).stderr; lay = lambda m: (lambda x: float(x[-1]) if x and x[-1] not in ('-inf', 'nan') else None)(re.findall(m, r.split('Summary:')[-1])); so = dict(lufs=lay(r'I:\s+(-?[\d.]+|-inf|nan) LUFS'), lra=lay(r'LRA:\s+(-?[\d.]+) LU'), tp=lay(r'Peak:\s+(-?[\d.]+|-inf) dBFS'))
     HZ = 48000; x = np.frombuffer(chay(['ffmpeg', '-v', 'error', '-i', f, '-vn', '-ac', '2', '-ar', str(HZ), '-f', 'f32le', '-']).stdout, np.float32).reshape(-1, 2); so['giay'] = len(x) / HZ
     if not len(x): return so, x
+    # bước chân so với chỗ to nhất phim, đo trên chính MP4: cử động mà to gần bằng cú nhấn là trộn sai
+    M = [float(v) for v in re.findall(r'\bM:\s*(-?[\d.]+|nan)', r.split('Summary:')[0]) if v != 'nan']; B = [max(M[int(q['t'] * 10):int(q['t'] * 10) + 6], default=-99) for q in film.get('am', []) if str(q.get('id', '')).startswith('buoc') and 'pc' in q]
+    if len(M) > 10 and len(B) >= 3: so.update(buoc_giua=round(float(np.median(B)), 1), to_nhat=round(max(M), 1))
     a = np.abs(x); dinh = float(a.max()); so['dinh'] = dinh
     # méo: nhiều mẫu liền nhau bẹt ở cùng một đỉnh. Cắt rồi hạ âm lượng hay nén AAC vẫn để lại đỉnh bẹt nên so với đỉnh của từng đoạn 10 ms
     # sóng sin sạch có 35% mẫu trên 0,85 đỉnh; bị cắt thì quá nửa. Đòi cả hai phía âm dương để tiếng rền trầm không bị tính oan
@@ -180,7 +183,10 @@ def kiem(f, film, hop=None, nhap=False, bang=None):
         t, _ = do_tieng(f, film, {}); so['tieng'] = t
         if t['lufs'] is None or t['lufs'] < -60: loi.append('[im-lang] tiếng gần như không có gì')
         else:
-            if not N_['lufs'][0] <= t['lufs'] <= N_['lufs'][1]: (cb if nhap else loi).append(f"[do-to] {t['lufs']} LUFS, cần {N_['lufs'][0]}…{N_['lufs'][1]}")
+            # phim có lời phải đủ nghe; phim không lời được phép lặng, vì kéo cho to thì thứ to lên là bước chân
+            d0, d1 = N_['lufs' if film.get('thoai') else 'lufs_lang']
+            if not d0 <= t['lufs'] <= d1: (cb if nhap else loi).append(f"[do-to] {t['lufs']} LUFS, cần {d0}…{d1}")
+            if 'buoc_giua' in t and t['buoc_giua'] > t['to_nhat'] - N_['cu_dong']: loi.append(f"[cu-dong-to] bước chân {t['buoc_giua']} LUFS, chỗ to nhất phim {t['to_nhat']}, phải cách ít nhất {N_['cu_dong']} dB")
             if t['tp'] is not None and t['tp'] > N_['tp'] + .3: loi.append(f"[dinh] true peak {t['tp']} dBTP, quá {N_['tp']}")
             if t['doan_bet'] > 2 or t['mau_cham_tran'] > 20: loi.append(f"[cat-dinh] {t['doan_bet']} đoạn 10 ms bị bẹt đỉnh, {t['mau_cham_tran']} mẫu chạm trần")
         if t.get('lech_tin', 0) > 5 and abs(t['lech_uoc']) > N_['lech']: loi.append(f"[lech-tieng-hinh] tiếng {'trễ' if t['lech_uoc'] > 0 else 'sớm'} {abs(t['lech_uoc']) * 1000:.0f} ms so với {t['so_moc']} mốc trong phim")

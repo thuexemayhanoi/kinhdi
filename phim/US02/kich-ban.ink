@@ -16,7 +16,7 @@
 @am tay-cham t=7.1 tai=guong1.mat vol=-6
 @net MIA nghi t=7.9 k=.6
 // tiếng sàn phía sau lưng; cô nhìn qua gương ra sau mình
-@am go-ket t=11.6 tai=-.3,0,2.1 vol=-2 ten=ket
+@am go-ket t=11.6 tai=-.3,0,2.1 vol=-5 ten=ket
 @net MIA binh t=ket+.3 k=1
 // người trong gương không chớp mắt khi nhìn ra
 @chop MIA t=12.2 den=13.7 kieu=mo
@@ -26,8 +26,10 @@
 @nhin MIA -6.6,1.4,.7 t=16.0
 @di MIA -5.3,.68 t=15.2 qua=-2.4,.95;-4.0,.72 kieu=thuong yaw=270
 // cô đã ra hẳn: cửa bếp khép lại ở ngoài khung
+// dây trầm vào đúng lúc khán giả thấy người trong gương còn đứng lại
+@nhac day-tram t=15.8 den=30 vol=-11
 @am cua-khep t=22.4 tai=-6.2,1.2,.7 vol=-3
-@am tho-sat-kinh t=28.3 tai=guong1.mat vol=-4
+@am tho-sat-kinh t=28.3 tai=guong1.mat vol=-8
 @ht HT04 tre t=0 nv=MIA tre=0:0;6.0:0;7.0:.45;8.7:.55;9.8:1.25;11.2:1.25;24.4:13.2:deu;26.4:13.4:deu;30:16.6:deu
 @quay S01 boi.rong tu=0 den=5.4
 @quay S02 may tu=5.4 den=11.2 khoa=-.28,1.56,1.70,.42,1.44,0,34

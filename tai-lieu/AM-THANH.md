@@ -80,8 +80,22 @@ Số -28 là độ to tự nhiên; thư viện tự cân mức, bỏ thành ph�
 
 Phần GPL chạy ở tiến trình riêng và không được phát hành kèm repo; đừng chép vào repo. Model VieNeu không công bố rõ người cho giọng mẫu là ai, nên cân nhắc trước khi dùng giọng Việt để kiếm tiền. Âm thanh do AI đọc cần được ghi nhãn khi phát hành.
 
+## Tiếng nào được to tới đâu
+
+Chủ kênh chê bước chân quá to (01/2027). Nguyên nhân: cả phim bị nâng 22 đến 28 dB cho đủ -14 LUFS nên bước chân to ngang cú gõ cửa. Từ đó mỗi hạng tiếng có trần nâng riêng trong `tron.py`:
+
+| Hạng | Trần nâng | Độ to điển hình trong bản cuối |
+|---|---|---|
+| Cú do người viết đặt, nhạc | 20 dB, hơn nếu còn dư đỉnh | -10 đến -20 LUFS |
+| Lời thoại | 9 dB | khoảng -11 đến -14 LUFS |
+| Cửa, tay nắm, ghế tự sinh | như trên, đặt thấp hơn 8 dB | -17 đến -25 LUFS |
+| Bước chân, vải, hơi thở | 7 dB | -34 đến -44 LUFS |
+| Nền | tới -36 LUFS | -36 LUFS |
+
+Bước chân còn đổi theo mặt sàn (`nenTai` của bối cảnh), giày và cách đi (`mucBuoc` trong `bien-dich.js`). Muốn một bước thật to có chủ ý thì viết `@am` riêng. `tron.json` mục `cuDong` ghi độ to đo được; `qa/sau.py` báo `[cu-dong-to]` nếu bước chân cách chỗ to nhất phim dưới 8 dB.
+
 ## Giới hạn
 
-- Phim rất lặng được nâng khoảng 20 dB để đạt -14 LUFS, nên các cú to nhất bị giữ đỉnh và gần bằng nhau.
+- Phim không lời thì thấp hơn -14 LUFS, có chủ ý. YouTube không tự vặn to phim nhỏ.
 - Phim 8 phút trộn mất khoảng 2 phút và cần chừng 4 GB RAM.
 - Cửa là mô hình đơn giản: truyền qua cánh, lọt khe, và phần mở. Không tính hình phòng hay đường vòng qua phòng khác.

@@ -12,7 +12,7 @@ export const CUA_KHO = [-1.70, 0, .02, 0], CUA_HAI = [-.10, 0, .02, 0];
 const X0 = -4.6, X1 = 3.3, Z1 = 2.5, ZK = 5.0;       // đầu hành lang, tường phải, mặt tường đối diện, vách sau phòng khách
 const C0 = -1.75, C1 = -.82, CH = 2.07;              // lỗ cửa kho
 export default {
-  ma: 'BC01', ten: 'Hành lang nhà ngoại ô Mỹ ban đêm', nen: 'go', vang: 'hanh-lang', kich: [X0, X1, KHO[2], ZK],
+  ma: 'BC01', ten: 'Hành lang nhà ngoại ô Mỹ ban đêm', nen: 'go', nenTai: (x, z) => x > -4.15 && x < 1.45 && z > .59 && z < 1.37 ? 'tham' : 'go', vang: 'hanh-lang', kich: [X0, X1, KHO[2], ZK],
   // nguồn nhìn thấy được: đèn trần, đèn bàn (đạo cụ), cửa sổ bếp có trăng. `bau` là sáng nền yếu giữ chi tiết vùng tối.
   den: {
     trang: { loai: 'vom', p: [-10.4, 3.25, -1.55], den: [-3.4, -.02, .85], mau: '#9dbcf0', cuong: 46, tam: 16, goc: 13, mem: .35, bong: 1, mep: 2 },

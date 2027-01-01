@@ -9,7 +9,7 @@ Ra phim.wav: bản tổng ghi đúng tên đó, phần còn lại thành phim.tr
 
 Độ to (`vol`, dB): từ -11 trở lên là lệch so với mức tự nhiên của mã, 0 là tự nhiên. Từ -12 trở xuống là mức thật, theo thước
 của kho kỹ thuật (-12 cửa đập, -20 kẹt gỗ, -28 tay chạm tường), vì tiếng nhẹ thì mức tự nhiên đã thấp sẵn rồi. Tiếng bộ biên dịch tự
-sinh từ chân, cửa, hơi thở luôn là mức thật, xem THANG_MAY. Nền: từ -20 trở xuống là LUFS thật. Muốn rõ ràng thì ghi `muc`.
+sinh từ chân, cửa, hơi thở luôn là mức thật, xem THANG_MAY. Bước chân, vải, hơi thở có trần nâng riêng, xem TRAN_MAY. Nền: từ -20 trở xuống là LUFS thật. Muốn rõ ràng thì ghi `muc`.
 
 Vật cản (`can`, hoặc `ts.can`): 0..1, 1 là bị cửa đóng che hoàn toàn; [[giây phim, can], ...] khi cửa mở dần;
 hoặc mã cửa ("cua1") để tự lấy góc mở của cửa đó trong cảnh.
@@ -17,6 +17,7 @@ hoặc mã cửa ("cua1") để tự lấy góc mở của cửa đó trong cả
 Mã thoát: 0 xong, 2 xong nhưng có mã tiếng lạ hoặc thiếu file WAV đã khai, 1 lỗi chạy.
 """
 import json
+import math
 import pathlib
 import sys
 
@@ -36,12 +37,17 @@ GOC = pathlib.Path(__file__).resolve().parents[1]
 STEM = ("thoai", "moi-truong", "dong-bo", "hieu-ung", "nhac")
 MUC_LOI = -20.0          # LUFS của mỗi câu trước khi đưa cả phim về chuẩn
 TRAN_LOI = 9.0           # dB, câu thoại chỉ được nâng tới khoảng -11 LUFS; phim còn nhỏ thì nâng phần khác, không ép giọng bẹt ra
+# Phim lặng thì để lặng. Trước đây cả phim bị nâng 22-28 dB cho đủ -14 LUFS, nên bước chân, vải, hơi thở to ngang cú đập cửa.
+TRAN_NANG = 20.0         # dB, tiếng kể chuyện (người viết đặt) và nhạc; được hơn khi còn dư đỉnh, tức là nâng mà không phải nén
+TRAN_MAY = 7.0           # dB, tiếng cơ thể: bước chân, vải, hơi thở
 HON_NEN = 9.0            # dB, lời phải to hơn mọi thứ khác cộng lại ít nhất chừng này trong suốt câu
 TRAN_NEN = -36.0         # nền lặp không được vượt mức này trong bản cuối, kẻo khoảng lặng ù lên
 HA_KHI_NOI = {"nhac": 9.0, "moi-truong": 5.0, "dong-bo": 3.0, "hieu-ung": 2.0}   # dB
 THANG_KT = -6.0          # `vol` tuyệt đối của kho kỹ thuật đổi sang thước `muc` (kẹt gỗ -20 ↔ -26, tay chạm -28 ↔ -34)
 THANG_MAY = -15.0        # `vol` tuyệt đối của bộ biên dịch trừ 15 dB thì trùng thước `muc` trong tieng.py (bước -16 ↔ -31, tay nắm -15 ↔ -30)
 DICH, TRAN = -14.0, 0.80  # trần 0,80 = -1,9 dBTP, chừa chỗ cho AAC làm đỉnh nhô lên
+# tiếng cơ thể: dù ai đặt cũng chịu trần của tiếng cử động. Hơi thở kề tai, sau cửa, trên kính là của thực thể nên không tính.
+CO_THE = {"vai", "vai-cham", "vai-co-vach", "tho-vao", "tho-ra", "tho-gap", "tho-ra-run", "nin-tho", "nuot-khan", "hoi-tac"}
 KHO_TIENG = {"tim", "u-tai", "ha-thanh", "cu-trieu", "hut-gio", "day-cang"}   # nằm trong đầu nhân vật hoặc là nhạc: không vang phòng
 
 
@@ -64,6 +70,7 @@ class BanTron:
         self.n = mau(self.dai)
         self.stem = {k: np.zeros((self.n, 2), np.float32) for k in STEM}
         self.nen = np.zeros((self.n, 2), np.float32)
+        self.may = {k: np.zeros((self.n, 2), np.float32) for k in STEM}   # phần tự sinh của từng nhóm, có trần nâng riêng
         self.trong = np.zeros((self.n, 2), np.float32)   # tiếng trong đầu nhân vật, không chịu `bus`
         self.gui = {}            # (stem, phòng) → tín hiệu gửi vang, chập một lần cho cả phim
         self.canh_bao = []
@@ -84,7 +91,7 @@ class BanTron:
         return (s["n"] / self.fps) / max(1e-6, s["den"] - s["tu"])
 
     # ——— đặt tiếng ———
-    def dat(self, stem, x, t, db=0.0, pan=0.0, xa=None, phong=MAC_DINH, uot=1.0, can=0.0):
+    def dat(self, stem, x, t, db=0.0, pan=0.0, xa=None, phong=MAC_DINH, uot=1.0, can=0.0, may=False):
         """Đặt một tiếng mono hoặc stereo vào không gian.
 
         xa: mét tới máy quay. Xa thì nhỏ đi (dịu hơn vật lý để người xem còn nghe), tối đi, và vang chiếm nhiều hơn.
@@ -106,9 +113,9 @@ class BanTron:
         m = min(len(y) - bo, self.n - i)
         if m <= 0:
             return
-        (self.trong if stem == "trong" else self.stem[stem])[i:i + m] += (y[bo:bo + m] * thang).astype(np.float32)
+        (self.trong if stem == "trong" else (self.may if may else self.stem)[stem])[i:i + m] += (y[bo:bo + m] * thang).astype(np.float32)
         if phong and uot > 0:
-            g = self.gui.setdefault((stem, phong), np.zeros((self.n, 2), np.float32))
+            g = self.gui.setdefault((stem, phong, may), np.zeros((self.n, 2), np.float32))
             # phòng trộn đều hướng: phần gửi vang chỉ giữ một nửa độ lệch trái phải
             giua = y[bo:bo + m].mean(1, keepdims=True)
             g[i:i + m] += ((.5 * y[bo:bo + m] + .5 * giua) * uot * min(1.0, (1.5 / xa) ** .25)).astype(np.float32)
@@ -178,8 +185,10 @@ class BanTron:
                 continue
             vol = so(e.get("vol"), 0)
             # có `pc` là do bộ biên dịch ghi; không khớp danh sách người đặt thì là tiếng tự sinh
-            may = "pc" in e and (e.get("canh"), ma, round(e.get("tCanh", -1), 2), round(vol, 2)) not in nguoi
-            muc = vol + THANG_MAY if may else vol + THANG_KT if vol <= -12 else None
+            tu_sinh = "pc" in e and (e.get("canh"), ma, round(e.get("tCanh", -1), 2), round(vol, 2)) not in nguoi
+            may = ma in CO_THE or ma.startswith("buoc-") and tu_sinh
+            # đồ vật bị người chạm (cửa, tay nắm, ghế) là tiếng kể chuyện, nhưng đặt thấp hơn cú do người viết đặt
+            muc = vol + THANG_MAY - (0 if may else 8) if tu_sinh else vol + THANG_KT if vol <= -12 else None
             if e.get("muc") is not None:
                 muc = float(e["muc"])
             dau = e["t"] - (0 if (e.get("xl") or {}).get("nguoc") else T.moc_cham(ma, ts))
@@ -193,12 +202,12 @@ class BanTron:
             x = T.tao(ma, ts, hat(self.P.get("seed", 1), i), muc)
             nhom = T.KHO[ma]["nhom"]
             phong = None if ma in KHO_TIENG else self._phong(e.get("vang"), f"am {ma}")
-            uot = .5 if ma.startswith(("tho-", "nin-", "nuot-", "vai")) else 1.0
+            uot = .5 if ma.startswith(("tho-", "nin-", "nuot-", "vai", "buoc-")) else 1.0
             xl, pan, xa = e.get("xl") or {}, so(e.get("pan"), 0), e.get("xa")
             x, tu_huong = xu_ly.ap(x, xl, lambda y: vang(y, "phong-trong"), pan)
             if tu_huong:
                 pan, xa = 0, 1.5
-            self.dat("trong" if xl.get("trong") else nhom, x, dau, vol if muc is None else 0, pan, xa, None if xl.get("trong") else phong, uot, 0 if can is None else can)
+            self.dat("trong" if xl.get("trong") else nhom, x, dau, vol if muc is None else 0, pan, xa, None if xl.get("trong") else phong, uot, 0 if can is None else can, may)
             self.so_tieng += 1
 
     def dat_lai_cau(self, e):
@@ -223,7 +232,7 @@ class BanTron:
                 if t is not None:
                     B.append((t, t + b["t1"] - b["t0"], float(b.get("giam", 20)), b.get("loc"), float(b.get("vao", .4)), float(b.get("ra", .5))))
         if B:
-            for x in (*self.stem.values(), *self.gui.values(), self.nen):
+            for x in (*self.stem.values(), *self.may.values(), *self.gui.values(), self.nen):
                 xu_ly.ap_bus(x, B)
         self.stem["hieu-ung"] += self.trong
 
@@ -334,7 +343,8 @@ class BanTron:
             g[i] = v
         g = np.interp(np.arange(self.n), (np.arange(k) + .5) * h, g)[:, None]
         for ten, db in HA_KHI_NOI.items():
-            self.stem[ten] *= (10 ** (-db * g / 20)).astype(np.float32)
+            for s in (self.stem, self.may):
+                s[ten] *= (10 ** (-db * g / 20)).astype(np.float32)
         self.nen *= (10 ** (-HA_KHI_NOI["moi-truong"] * g / 20)).astype(np.float32)
 
     def giu_ro_loi(self, tho):
@@ -364,17 +374,20 @@ class BanTron:
     def chuan(self):
         """Tìm một mức chung cho cả phim. Tiếng va chạm được giữ đỉnh riêng bằng cửa sổ ngắn, nên cú gõ không kéo nền tụt theo."""
         while self.gui:
-            (stem, phong), x = self.gui.popitem()
-            self.stem[stem] += vang(x, phong)[:self.n].astype(np.float32)
+            (stem, phong, may), x = self.gui.popitem()
+            (self.may if may else self.stem)[stem] += vang(x, phong)[:self.n].astype(np.float32)
         duoi = mau(min(.25, self.dai / 4))
         tat = np.linspace(1, 0, duoi)[:, None] ** 1.5
         dau = np.linspace(0, 1, mau(.005))[:, None]
-        for x in (*self.stem.values(), self.nen):
+        for x in (*self.stem.values(), *self.may.values(), self.nen):
             x[-duoi:] *= tat
             x[:len(dau)] *= dau
         muc = {k: dict(tran=TRAN * .97, cua=.06 if k in ("nhac", "thoai") else .016) for k in STEM if k != "moi-truong"}
         dinh = {k: bien_dinh(self.stem[k]) for k in muc}
+        dinh_may = {k: bien_dinh(v) for k, v in self.may.items() if v.any()}
         nen90 = np.percentile(Do.tuc_thoi(self.nen), 90) if self.ma_nen else -99.0
+
+        self.tho_may = {}
 
         def dung(db):
             """Bản trộn ở mức nâng db: nền có trần riêng, lời có trần riêng, từng nhóm được giữ đỉnh."""
@@ -392,10 +405,15 @@ class BanTron:
                         hs = he_so_tu_dinh(d, **muc[k])
                     hs = hs[:, None]
                 ra[k] = self.stem[k] * np.float32(g[k]) * hs
+                if k in dinh_may:
+                    gm = 10 ** (min(db, TRAN_MAY) / 20)
+                    self.tho_may[k] = self.may[k] * np.float32(gm) * he_so_tu_dinh(dinh_may[k] * gm, TRAN * .97, .016)[:, None]
+                    ra[k] = ra[k] + self.tho_may[k]
             ra["moi-truong"] = ra["moi-truong"] + self.nen * np.float32(10 ** (min(db, TRAN_NEN - nen90) / 20))
             return self.giu_ro_loi(ra), g
 
-        db = DICH - max(-60.0, Do.lufs(sum(self.stem.values()) + self.nen))
+        nang = max(TRAN_NANG, 20 * math.log10(TRAN * .9 / max(1e-6, *(float(v.max()) for v in dinh.values()))))
+        db = min(nang, DICH - max(-60.0, Do.lufs(sum(self.stem.values()) + sum(self.may.values()) + self.nen)))
         cu = None
         for lan in range(14):
             tho = tong = None   # nhả bản cũ trước khi dựng bản mới
@@ -403,15 +421,12 @@ class BanTron:
             tong = sum(tho.values())
             # lúc dò chỉ nhìn đỉnh mẫu cho nhanh; bản chốt bên dưới mới nội suy tìm đỉnh thật
             I = Do.lufs(tong * he_so_tu_dinh(np.abs(tong).max(1), TRAN * .99)[:, None])
-            if abs(I - DICH) < .1:
-                break
-            if db > 45:
-                self.canh_bao.append("phim gần như không có tiếng, không đạt được độ to chuẩn")
+            if abs(I - DICH) < .1 or (db >= nang and I < DICH):   # phim lặng: dừng ở trần nâng, không ép tới -14
                 break
             # càng ép đỉnh thì nâng 1 dB càng được ít; đoán bước sau theo độ dốc vừa đo
             doc = np.clip((I - cu[1]) / (db - cu[0]), .25, 1) if cu and abs(db - cu[0]) > .05 else .85
             cu = (db, I)
-            db += float(np.clip((DICH - I) / doc, -12, 12))
+            db = min(nang, db + float(np.clip((DICH - I) / doc, -12, 12)))
         hs = he_so_ham(tong, TRAN)[:, None]
         giam_nen = min(0.0, TRAN_NEN - nen90 - db) if self.ma_nen else 0.0
         truoc = {k: dinh[k].max() * g[k] for k in muc}
@@ -421,6 +436,17 @@ class BanTron:
                             giuDinhTong=round(float(-20 * np.log10(hs.min())), 1),
                             giuDinhStem={k: round(float(20 * np.log10(max(1, truoc[k] / (TRAN * .97)))), 1) for k in truoc},
                             meoTong=round(max(meo(tong[i:i + 30 * SR, 0].astype(float), self.tong[i:i + 30 * SR, 0].astype(float)) for i in range(0, max(1, self.n - SR), 30 * SR)), 1) if hs.min() < .999 and self.n > SR else None)
+
+    def do_cu_dong(self):
+        """Độ to 400 ms của từng bước chân, tiếng vải, hơi thở trong bản cuối, đo riêng phần cử động nên không lẫn tiếng khác."""
+        T_, ra = Do.tuc_thoi(sum(self.tho_may.values())) if self.tho_may else [], {}
+        nhip = len(T_) / max(self.dai, 1e-6)
+        for e in self.P.get("am") or []:
+            k = "buoc" if e["id"].startswith("buoc") else "vai" if e["id"].startswith("vai") else "tho" if e["id"] in CO_THE else None
+            if k and len(T_):
+                i = int(e["t"] * nhip)
+                ra.setdefault(k, []).append(float(np.max(T_[max(0, i - 1):i + int(.45 * nhip) + 1], initial=-99)))
+        return {k: dict(n=len(v), giua=round(float(np.median(v)), 1), toNhat=round(max(v), 1)) for k, v in ra.items()}
 
     def chay(self):
         self.dat_thoai()
@@ -458,7 +484,7 @@ class BanTron:
             i, j = mau(max(t, 1e-9)), min(self.n, mau(t + d))
             if j - i > 480:
                 cau.append(dict(id=c["id"], tPhim=round(t, 3), dai=round(d, 3), honNen=round(rms(self.tho["thoai"][i:j]) - rms(con[i:j]), 1)))
-        r = dict(ma=self.P.get("ma"), giay=round(self.n / SR, 3), **b, **self.so_lieu, soTieng=self.so_tieng, nen=self.ma_nen,
+        r = dict(ma=self.P.get("ma"), giay=round(self.n / SR, 3), **b, **self.so_lieu, soTieng=self.so_tieng, cuDong=self.do_cu_dong(), nen=self.ma_nen,
                  imLang=[[round(a, 2), round(b_, 2)] for a, b_, _ in self.im], thoai=cau,
                  cauKhoNghe=[c["id"] for c in cau if c["honNen"] < 6], thieuGiong=self.thieu_giong,
                  maLa=sorted(set(self.ma_la)), canhBao=self.canh_bao, nghe="CHƯA NGHE")

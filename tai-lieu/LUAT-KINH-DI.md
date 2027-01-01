@@ -20,7 +20,8 @@ Từ dùng chung: *dấu hiệu* là `suKien` loại `nghe`, `thay` hoặc `cham
 | LC05 | Sau mỗi lần lộ diện có khoảng hậu quả | cú tiếp theo còn mặt hoặc thân nhân vật ≥ 1,2 s, không có `suKien` mới | cảnh báo | chưa | đọc DIR-01 |
 | LC06 | Đèn đổi mạnh tối đa 3 lần trong một giây bất kỳ | đổi quá 35% mức đèn, hoặc đổi sáng toàn khung trên MP4 | lỗi | `qa/truoc.mjs`, `qa/sau.py` | yêu cầu dự án |
 | LC07 | Không dùng tiếng to đột ngột thay diễn xuất | mức đỉnh ngắn hạn trong 0,5 s sau lộ diện ≤ mức thoại + 6 dB; không có bước tăng âm lượng trên bản trộn | lỗi | chưa | yêu cầu dự án |
-| LC08 | Bản tổng −14 ± 1 LUFS, đỉnh thật ≤ −1 dBTP | đo trên MP4 đã mã hóa | lỗi | `am-thanh/do.py`. `qa/sau.py` chỉ chặn ngoài −17…−11 | yêu cầu dự án |
+| LC08 | Bản tổng nhắm −14 LUFS nhưng không ép: có lời −20…−11, không lời −32…−11; đỉnh thật ≤ −1 dBTP | đo trên MP4 đã mã hóa | lỗi | `qa/sau.py` `[do-to]`, `[dinh]` | chủ kênh chê bước chân quá to do ép đủ −14 |
+| LC08b | Bước chân thấp hơn chỗ to nhất phim ít nhất 8 dB; vải, hơi thở cùng hạng với bước chân | độ to 400 ms trên MP4 | lỗi | `qa/sau.py` `[cu-dong-to]`, `tron.json` `cuDong` | chủ kênh |
 | LC09 | Tối nhưng vẫn đọc được | trong khung có lộ diện, vùng mối đe dọa chênh nền ≥ 8 bậc L*, khung thu về rộng 360 điểm ảnh | lỗi | chưa. `qa/sau.py` mới đo độ sáng cả khung | đọc AFS-01, AFS-03, ngưỡng đặt |
 | LC10 | Mọi đèn có nguồn trong cảnh | mỗi đèn của bối cảnh gắn một đạo cụ, cửa sổ hoặc khe; đèn `vom` ≤ 0,12 | cảnh báo | chưa | đọc DIR-08, ngưỡng đặt |
 | LC11 | Người không đứng hình khi nền đang động | xem ngưỡng `nangLuong`, `nin` | lỗi | `qa/truoc.mjs`, `qa/sau.py` | đọc MV6-01 |

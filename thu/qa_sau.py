@@ -39,6 +39,9 @@ class QASau(unittest.TestCase):
     def test_cat_dinh(self): self.co(do('cat', am=tieng(he=6)), 'cat-dinh')
     def test_cat_dinh_roi_ha_nho(self): self.co(do('cat2', am=tieng(he=6) * .6), 'cat-dinh')
     def test_tieng_tre(self): self.co(do('tre', am=tieng(tre=.2)), 'lech-tieng-hinh')
+    def test_buoc_chan_to_bang_cu_nhan(self):   # chủ kênh chê bước chân quá to: cùng một file, khai là bước chân thì phải bị bắt
+        buoc = dict(FILM, am=[dict(t=t, id='buoc-go', vol=-18, pc='S01') for t in MOC]); self.co(do('buoc-to', film=buoc), 'cu-dong-to')
+        self.assertFalse(any('[cu-dong-to]' in e for e in do('buoc-khong', film=FILM)['loi']))
     def test_im_lang(self): self.co(do('im', am=np.zeros(N * HZ // FPS)), 'im-lang')
     def bong(self, dam, som=False):   # mảng sàn có bóng hiện dần từ giây 2, cạnh mảng nền cùng chất liệu
         h = []

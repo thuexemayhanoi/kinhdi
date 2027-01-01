@@ -209,6 +209,30 @@ def thu_tron(tam):
     dat("ghi được thẳng ra tên .wav", (tam / "la.wav").exists() and (tam / "la.tron.json").exists())
 
 
+def thu_cu_dong():
+    """Chủ kênh chê bước chân quá to: tiếng cử động phải đứng sau tiếng kể chuyện, kể cả khi phim rất lặng."""
+    import tron
+    may = lambda t, ma, vol: dict(t=t, id=ma, vol=vol, xa=2, vang="nha-go", pc="S1", canh="C1", tCanh=t, ts=dict(seed=int(t * 10)))
+    def chay(am):
+        b = BanTron(phim(am=am, canh={"C1": {}, "C2": {}}))
+        b.cu_dong = b.chay().do_cu_dong()
+        return b
+    buoc = [may(1 + .7 * i, "buoc-go", -18.5) for i in range(8)] + [may(7.5, "vai", -31), may(8.5, "tho-ra", -24)]
+    go = [dict(t=12, id="go-cua-trong", vol=0, pan=0, xa=3, vang="nha-go", ts=dict(so=2))]
+    b = chay(buoc + go)
+    dinh = float(Do.tuc_thoi(b.tong).max())
+    cd = b.cu_dong
+    dat("phim lặng: bước chân dưới -30 LUFS, thấp hơn tiếng gõ ít nhất 12 dB", cd["buoc"]["giua"] < -30 and dinh - cd["buoc"]["toNhat"] >= 12, f"bước {cd['buoc']}, to nhất phim {dinh:.1f}")
+    dat("vải và hơi thở không to hơn bước chân quá 6 dB", max(cd["vai"]["toNhat"], cd["tho"]["toNhat"]) <= cd["buoc"]["toNhat"] + 6, f"vải {cd['vai']['toNhat']}, thở {cd['tho']['toNhat']}")
+    dat("chỉ có tiếng đi lại thì phim vẫn nhỏ, không bị kéo lên -14", Do.lufs(chay(buoc).tong) < -28)
+    cu, tron.TRAN_MAY = tron.TRAN_MAY, 40.0   # cài lại lỗi cũ: cho tiếng cử động nâng chung với cả phim
+    try:
+        b = chay(buoc + go)
+        dat("cài lại lỗi cũ thì phép đo này bắt được", float(Do.tuc_thoi(b.tong).max()) - b.cu_dong["buoc"]["toNhat"] < 12, b.cu_dong["buoc"])
+    finally:
+        tron.TRAN_MAY = cu
+
+
 def thu_muc():
     """Ba cách ghi độ to: lệch so với tự nhiên, mức thật (vol ≤ -12), và `muc`."""
     def dinh(**kw):
@@ -269,7 +293,7 @@ def main(a):
     t = time.time()
     with tempfile.TemporaryDirectory() as d:
         tam = pathlib.Path(d)
-        for ham_thu in (thu_ma, thu_vong, lambda: thu_bat_loi(tam), thu_vat_can, thu_muc, thu_khau, lambda: thu_tron(tam), lambda: thu_giong(tam, "--kem-giong" in a)):
+        for ham_thu in (thu_ma, thu_vong, lambda: thu_bat_loi(tam), thu_vat_can, thu_cu_dong, thu_muc, thu_khau, lambda: thu_tron(tam), lambda: thu_giong(tam, "--kem-giong" in a)):
             try:
                 ham_thu()
             except Exception as e:   # một phần hỏng không che các phần sau
