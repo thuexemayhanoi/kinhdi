@@ -7,7 +7,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
 import { CanhSong, mayLuc } from '../dong-co/canh-song.js';
 import { DO_VAT } from '../do-vat/kho.js'; import { BOI_CANH } from '../canh/kho.js'; import { HIEN_TUONG } from '../hien-tuong/kho.js'; import { NET } from '../hinh/nguoi/net.js'; import { DANG_DI } from '../dong-co/dien-xuat.js';
-import { GOC, taiThuVien, chup, gap, cach, ngang, tru3, cham3, dai3, tron3, hopBoi, hopVat, cachHop, catHop, cachHaiDoan, thanKhoi, chieuMay, hopNguoi, TEN_NHAY } from './do.mjs';
+import { GOC, taiThuVien, chup, gap, cach, ngang, tru3, cham3, dai3, tron3, hopBoi, hopVat, cachHop, catHop, cachHaiDoan, thanKhoi, chieuMay, hopNguoi, TEN_NHAY } from './do.mjs'; import { soatLuat } from './luat.mjs';
 // mọi ngưỡng ở một chỗ: [cảnh báo, lỗi]
 export const NGUONG = {
   truot: [.008, .02],        // m, mũi chân trụ trôi khỏi chỗ đặt trong một lần đứng
@@ -108,7 +108,7 @@ export function soat(film, tv = taiThuVien(), o = {}) {
     for (const id of coDen) { const v = c.VAT[id], f = t => (v ? v.f(t).sang ?? 1 : 1) * c.mucDen(id, t); let moc = f(0), huong = 0; const doi = []; for (let t = 0; t <= C.dai; t += 1 / fps) { const x = f(t); if (huong >= 0 && x > moc) moc = huong ? x : moc; if (Math.abs(x - moc) > .35) { const h = x > moc ? 1 : -1; if (h !== huong) { doi.push(t); huong = h; } moc = x; } else if (huong > 0 ? x > moc : x < moc) moc = x; } for (let i = 0; i < doi.length; i++) { const n = doi.filter(t => t >= doi[i] && t < doi[i] + 1).length; if (n > NGUONG.chop * 2) { loi('chop-don-dap', `${ma}/đèn ${id}`, doi[i], `${n} lần đổi sáng mạnh trong 1 s (quá ${NGUONG.chop} chớp/giây)`, n); break; } } }
   }
   // ——— 4. qua các cú cắt ———
-  if (!o.nhanh) catNoi(film, tv, { loi, cb, tile, so });
+  if (!o.nhanh) { catNoi(film, tv, { loi, cb, tile, so }); if (!o.khongLuat) try { for (const x of soatLuat(film, tv, { tile })) cb(x.ma, x.noi, x.t, x.mo); } catch (e) { cb('luat-hong', 'phim', null, e.message); } }
   return xong();
 }
 // So hai phân cảnh kề nhau: trục 180°, cắt nhảy, đạo cụ, đèn, tay cầm, vị trí người

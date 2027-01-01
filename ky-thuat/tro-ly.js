@@ -15,10 +15,10 @@ export class KhoaTL {
   constructor(cx, lay, ghi, mac) { Object.assign(this, { cx, lay, ghi, mac }); }
   giaTri(t) { return lucKhoa(this.lay(), t) ?? this.mac; }
   // chèn khóa: giá trị trước khóa đầu được giữ nguyên bằng một khóa neo, khóa cũ nằm trong khoảng bị thay
-  them(K) { K = K.map(k => [tron6(k[0]), ...k.slice(1)]).sort((a, b) => a[0] - b[0]); if (!K.length) return this; const a = K[0][0], b = K[K.length - 1][0], cu = this.lay() || [], v = this.giaTri(a), sau = this.giaTri(b), moi = cu.filter(k => k[0] < a - 1e-6); if (a > 0) moi.push([tron6(Math.max(0, a - 1e-3)), v, moi.length ? 'mem' : 'deu']); moi.push(...K); const con = cu.filter(k => k[0] > b + 1e-6); if (con.length && con[0][0] > b + .1) { /* giữ đường cũ: về giá trị cũ rồi đi tiếp */ } moi.push(...con); this.ghi(moi); this.cx.ban(); return this; }
+  them(K) { K = K.map(k => [tron6(k[0]), ...k.slice(1)]).sort((a, b) => a[0] - b[0]); if (!K.length) return this; const a = K[0][0], b = K[K.length - 1][0], cu = this.lay() || [], v = this.giaTri(a), sau = this.giaTri(b), moi = cu.filter(k => k[0] < a - 1e-6); if (a > 0) moi.push([tron6(Math.max(0, a - 1e-3)), v, moi.length ? 'mem' : 'deu']); moi.push(...K); const con = cu.filter(k => k[0] > b + 1e-6); if (con.length && con[0][0] > b + .1) { /* giữ đường cũ: về giá trị cũ rồi đi tiếp */ } moi.push(...con); this.ghi(moi); if (!this.nhe) this.cx.ban(); return this; }
   // đổi tạm trong [t0, t1] rồi trả về đúng đường cũ. K: [[t, giá trị hoặc hàm(giá trị cũ), kiểu]]
-  doan(t0, t1, K) { const cu = this.lay() || [], f = t => lucKhoa(cu, t) ?? this.mac, moi = cu.filter(k => k[0] < t0 - 1e-6); moi.push([tron6(t0), f(t0), 'mem']); for (const [t, v, e] of K) moi.push([tron6(cl(t, t0, t1)), typeof v === 'function' ? v(f(t)) : v, e || 'mem']); moi.push([tron6(t1), f(t1), 'mem'], ...cu.filter(k => k[0] > t1 + 1e-6)); this.ghi(moi); this.cx.ban(); return this; }
-  xoa(t0, t1) { this.ghi((this.lay() || []).filter(k => k[0] < t0 || k[0] > t1)); this.cx.ban(); return this; }
+  doan(t0, t1, K) { const cu = this.lay() || [], f = t => lucKhoa(cu, t) ?? this.mac, moi = cu.filter(k => k[0] < t0 - 1e-6); moi.push([tron6(t0), f(t0), 'mem']); for (const [t, v, e] of K) moi.push([tron6(cl(t, t0, t1)), typeof v === 'function' ? v(f(t)) : v, e || 'mem']); moi.push([tron6(t1), f(t1), 'mem'], ...cu.filter(k => k[0] > t1 + 1e-6)); this.ghi(moi); if (!this.nhe) this.cx.ban(); return this; }
+  xoa(t0, t1) { this.ghi((this.lay() || []).filter(k => k[0] < t0 || k[0] > t1)); if (!this.nhe) this.cx.ban(); return this; }
 }
 
 // —— một người ——
@@ -102,7 +102,7 @@ export class TroLy {
   diem(dich, t) { const d = this.song().tra(dich, t); if (!d) this.loi('không tra được điểm ' + dich); return d.p; }
   thucDen(id) { return !!(this.song().boi.den[id] || this.C.denThem?.[id] || this.song().VAT[id]); }
   cacDen(bo = ['bau']) { return Object.entries({ ...this.song().boi.den, ...(this.C.denThem || {}) }).filter(([, d]) => !bo.includes(d.loai)).map(x => x[0]); }
-  den(id) { if (!this.thucDen(id)) this.loi('không có đèn ' + id); return new KhoaTL(this, () => this.C.den?.[id], K => { (this.C.den ||= {})[id] = K; }, 1); }
+  den(id) { if (!this.thucDen(id)) this.loi('không có đèn ' + id); const k = new KhoaTL(this, () => this.C.den?.[id], K => { (this.C.den ||= {})[id] = K; }, 1); k.nhe = 1; /* CanhSong đọc track đèn trực tiếp, không cần dựng lại người */ return k; }
   themDen(id, def) { if (this.thucDen(id)) this.loi('đã có đèn ' + id); (this.C.denThem ||= {})[id] = def; return this.ban(); }
   nhay(den, t0, t1, kieu = 'hong', k = .6) { if (!this.thucDen(den)) this.loi('không có đèn ' + den); (this.C.nhay ||= []).push({ den, t0: tron6(t0), t1: tron6(t1), kieu, k }); this.C.nhay.sort(theoT0); return this.ban(); }
   // đạo cụ: vat('cua1').khoa('goc', 0).them([[3, 0], [5, 20]])
