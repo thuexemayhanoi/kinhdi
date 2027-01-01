@@ -1,7 +1,7 @@
 // Xuất bảng hình người: node xem/nguoi.mjs <bảng|all> [NG01,NG02] [thư mục ra]
 import fs from 'node:fs';
 import { mo, luu } from '../cong-cu/trinh-duyet.mjs';
-const RON = JSON.parse(fs.readFileSync(new URL('../thu/mau/ron-ren.json', import.meta.url), 'utf8')), NET8 = ['binh', 'longo', 'so', 'kinhhoang', 'ngac', 'nghi', 'cuoimim', 'nhanmat'], DS = ['NG01', 'NG02', 'NG03', 'NG04', 'TT01', 'TT02'];
+const RON = JSON.parse(fs.readFileSync(new URL('../thu/mau/ron-ren.json', import.meta.url), 'utf8')), NET8 = ['binh', 'longo', 'so', 'kinhhoang', 'ngac', 'nghi', 'cuoimim', 'nhanmat'], NET24 = ['binh', 'tomo', 'nghi', 'longo', 'batan', 'sonhe', 'so', 'kinhhoang', 'hoangloan', 'banghoang', 'buon', 'sapkhoc', 'khoc', 'gian', 'met', 'kietsuc', 'ninhtho', 'langnghe', 'nhenhom', 'vocam', 'cuoiguong', 'cuoibihiem', 'trongrong', 'thucthe'], DS = ['NG01', 'NG02', 'NG03', 'NG04', 'TT01', 'TT02'];
 const than = id => [0, 40, 90, 180].map(goc => ({ id, cam: { goc, xa: 4.6, y: .86, fov: 23 }, ten: id + ' ' + goc }));
 export const BANG = {
   than: { W: 300, H: 560, cot: 4, f: ids => ids.flatMap(than) },
@@ -11,6 +11,9 @@ export const BANG = {
   khauhinh: { W: 420, H: 480, cot: 5, f: ids => ids.flatMap(id => [['a', 1, .2, 0], ['e', .5, 1, 0], ['i', .2, 1, 0], ['o', .6, 0, .8], ['u', .2, 0, 1]].map(([ten, mo, rong, tron]) => ({ id, net: 'binh', khau: { mo, rong, tron }, cam: { nhin: 'mat', goc: 15, xa: 1.1, fov: 15 }, ten: id + ' ' + ten }))) },
   the: { W: 340, H: 400, cot: 6, f: ids => ids.flatMap(id => (process.env.DT || 'DT010').split(',').map(ma => ({ id, t: 2, track: { dang: [{ t: +(process.env.T0 ?? .4), ma }] }, cam: { goc: +(process.env.GOC ?? 45), xa: 4.6, y: +(process.env.CAO ?? .7), fov: +(process.env.FOV ?? 22) }, ten: id + ' ' + ma }))) },
   net: { W: 420, H: 480, cot: 4, f: ids => ids.flatMap(id => NET8.map(net => ({ id, net, cam: { nhin: 'mat', goc: 18, xa: 1.1, fov: 17 }, ten: id + ' ' + net }))) },
+  net24: { W: 330, H: 380, cot: 6, f: ids => ids.flatMap(id => NET24.map(net => ({ id, net, k: +(process.env.K ?? 1), cam: { nhin: 'mat', goc: +(process.env.GOC ?? 12), xa: 1.1, fov: 15 }, ten: net }))) },
+  netcan: { W: 620, H: 700, cot: 3, f: ids => ids.flatMap(id => (process.env.NET || 'binh,longo,nghi,so,kinhhoang,nhenhom').split(',').map(net => ({ id, net, k: +(process.env.K ?? 1), cam: { nhin: 'mat', goc: +(process.env.GOC ?? 10), xa: 1.3, fov: 11.5 }, ten: net }))) },
+  moi: { W: 420, H: 400, cot: 4, f: ids => ids.flatMap(id => [['nghỉ', {}], ['khép M', { khep: 1, ham: .25 }], ['F', { duoiLen: 1, ham: .12 }], ['A', { mo: 1 }], ['E', { mo: .5, rong: .6 }], ['I', { mo: .24, rong: 1 }], ['O', { mo: .55, tron: .8 }], ['U', { mo: .22, tron: 1 }]].map(([ten, khau]) => ({ id, net: 'binh', khau: { mo: 0, rong: 0, tron: 0, ...khau }, cam: { nhin: 'mat', goc: +(process.env.GOC ?? 15), xa: 1.1, fov: 7, dy: -.055 }, ten }))) },
   tay: { W: 420, H: 420, cot: 5, f: ids => ids.flatMap(id => [100, -80].flatMap(goc => ['long', 'mo', 'nam', 'trao', 'xoe'].map(tay => ({ id, tay, track: { dang: [{ t: 0, ma: 'DT001' }] }, cam: { nhin: 'tayL', goc, xa: .8, fov: 20 }, ten: tay })))) },
   lop: { W: 330, H: 560, cot: 6, f: () => DS.map(id => ({ id, cam: { goc: 20, xa: 4.6, y: .86, fov: 23 }, ten: id })) },
   matlop: { W: 400, H: 470, cot: 6, f: () => DS.map(id => ({ id, net: 'binh', cam: { nhin: 'mat', goc: 22, xa: 1.1, fov: 20 }, ten: id })) },
