@@ -1,7 +1,7 @@
 // CẢNH SỐNG: trạng thái của một cảnh ở thời điểm t (người, đạo cụ, đèn, điểm gọi tên), không cần WebGL.
 // Bộ dựng hình, bộ biên dịch, máy quay và QA cùng đọc lớp này, nên chúng không thể nói khác nhau.
 import { THREE, V, cl, lerp, ss, nhieu, h1 } from '../hinh/nen.js';
-import { DienXuat } from './dien-xuat.js'; import { omVat } from './lop/buoc-chan.js';
+import { DienXuat } from './dien-xuat.js'; import { omVat } from './lop/buoc-chan.js'; import { dungRoi } from './lop/san/roi-vat.js';
 import { DO_VAT } from '../do-vat/kho.js';
 import { BOI_CANH } from '../canh/kho.js';
 import { lucKhoa } from '../do-vat/tien-ich.js'; import { diemChung } from './lop/tuong-tac.js';
@@ -25,16 +25,25 @@ export class CanhSong {
   trangThaiVat(id, t) { const v = this.VAT[id]; return v.f(v.gio ? gioVat(v.gio, t) : t); }
   // khung tọa độ của đạo cụ: đang cầm thì theo bàn tay, không thì theo `dat` hoặc track `cho`
   khungVat(id, t) {
-    const v = this.VAT[id], d = lucKhoa(v.track.cho, t) || v.dat || [0, 0, 0, 0], nghi = () => ({ p: V(d[0], d[1], d[2]), q: new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), (d[3] || 0) * RAD).multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), (d[4] || 0) * RAD)) /* d[4]: đặt nằm nghiêng quanh trục x, độ */ }); if ((this.dangVat ||= new Set()).has(id)) return nghi();   // tay đang với tới vật mà vật đang hỏi tay: lấy chỗ vật nằm
+    const v = this.VAT[id], d = lucKhoa(v.track.cho, t) || v.dat || [0, 0, 0, 0], nghi = () => this.roiLuc(id, t)?.tai(t) || ({ p: V(d[0], d[1], d[2]), q: new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), (d[3] || 0) * RAD).multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), (d[4] || 0) * RAD)) /* d[4]: đặt nằm nghiêng quanh trục x, độ */ }); if ((this.dangVat ||= new Set()).has(id)) return nghi();   // tay đang với tới vật mà vật đang hỏi tay: lấy chỗ vật nằm
     const m0 = this.goiTra.muc, m = m0 == null ? 2 : Math.max(0, m0 - 1);
     // trao tay: từ mốc nhận, vật chuyển chủ trong khi hai bàn tay cùng chạm; `lech` là chỗ nắm của người nhận dọc thân vật
     for (const [k, n] of Object.entries(this.nguoi)) if (omVat(n, id, t)) { this.dangVat.add(id); try { const J = n.luc(t).J; return { p: V(0, -.12, .07).applyQuaternion(J.Qa).add(V().addVectors(J.co_tayL, J.co_tayR).multiplyScalar(.5)), q: J.Qa.clone(), ai: k, tay: 'LR' }; } finally { this.dangVat.delete(id); } }   // ôm hai tay: theo điểm giữa hai cổ tay
     for (const [k, n] of Object.entries(this.nguoi)) for (const c of n.cam) { if (c.vat !== id || !c.tu || t < c.t || n.cam.some(x => x.ben === c.ben && x.t > c.t && x.t <= t)) continue; if (m0 === 0) return nghi(); this.dangVat.add(id); try { const dai = c.dai ?? .3, B = this.vatTrongTay(n, c.ben, t, m, lerp(c.lech || 0, c.lechSau ?? c.lech ?? 0, ss(.5, 1.5, t - c.t))); /* nhận xong thì nhích tay về chỗ cầm quen */ if (t < c.t + dai) { const a = n.ma === c.tu.ai ? null : this.nguoi[c.tu.ai], u = ss(0, dai, t - c.t); if (a) { const A = this.vatTrongTay(a, c.tu.ben, t, m, c.tu.lech || 0); B.p.lerpVectors(A.p, B.p, u); B.q = A.q.slerp(B.q, u); } } return B; } finally { this.dangVat.delete(id); } }
-    for (const [k, n] of Object.entries(this.nguoi)) for (const c of n.cam) { if (c.vat !== id || t < c.t) continue; const s = c.ben, het = n.cam.find(x => x.ben === s && x.t > c.t && x.vat !== id)?.t ?? 1e9, NOI = .18; if (t > het + NOI || (t >= het && Object.values(this.nguoi).some(x => x.cam.some(y => y.tu && y.vat === id && y.t <= t && y.t >= c.t && !(c.tu && c.t >= y.t))))) continue; if (m0 === 0 && this.goiTra.ai !== k) return nghi();
+    for (const [k, n] of Object.entries(this.nguoi)) for (const c of n.cam) { if (c.vat !== id || t < c.t) continue; const s = c.ben, het = n.cam.find(x => x.ben === s && x.t > c.t && x.vat !== id)?.t ?? 1e9, NOI = .18; if (t >= het && this.roiLuc(id, t)?.t0 === het) continue; /* buông giữa không trung: vật rơi, không bay về chỗ nằm */ if (t > het + NOI || (t >= het && Object.values(this.nguoi).some(x => x.cam.some(y => y.tu && y.vat === id && y.t <= t && y.t >= c.t && !(c.tu && c.t >= y.t))))) continue; if (m0 === 0 && this.goiTra.ai !== k) return nghi();
       this.dangVat.add(id); let K; try { K = this.vatTrongTay(n, s, t, m, c.lech || 0); } finally { this.dangVat.delete(id); }
       // nhặt lên và đặt xuống: vật chuyển dần giữa chỗ nằm và lòng bàn tay, không nhảy. Vật cầm sẵn từ đầu cảnh thì không cần
       const u = (c.t > 0 ? ss(c.t, c.t + NOI, t) : 1) * (1 - ss(het, het + NOI, t)); if (u < 1) { const N = nghi(); K.p.lerpVectors(N.p, K.p, u); K.q = N.q.slerp(K.q, u); } return K; }
     return nghi();
+  }
+  // các lần vật bị buông giữa không trung, và lần gần nhất trước t. Chỗ nằm đã khai (`cho`, hay `dat` ngay dưới tay) thì là ĐẶT xuống, không phải rơi
+  roiLuc(id, t) {
+    const v = this.VAT[id]; if (!this.nguoi || v.track.cho?.length) return null; let R = (this.khoRoi ||= {})[id];
+    if (!R) { const L = Object.values(this.nguoi).flatMap(n => (n.cam || []).filter(c => c.vat === id).map(c => ({ n, c, het: n.cam.find(x => x.ben === c.ben && x.t > c.t && x.vat !== id) }))).filter(q => q.het && !Object.values(this.nguoi).some(x => x.cam.some(y => y.vat === id && y.t <= q.het.t && y.t > q.c.t))); if (!L.length) { this.khoRoi[id] = []; return null; } if (!L.some(q => q.het.t <= t)) return null; if (this.dangRoi) return null;
+      this.dangRoi = 1; const m0 = this.goiTra.muc, co = this.dangVat.has(id); this.goiTra.muc = null; this.dangVat.add(id); R = []; const dt = 1 / 60;
+      try { for (const { n, c, het } of L) { const T = het.t, K1 = this.vatTrongTay(n, c.ben, T - 1e-6, 2, c.lech || 0), K0 = this.vatTrongTay(n, c.ben, T - dt, 2, c.lech || 0), d = v.dat; if (d && Math.hypot(d[0] - K1.p.x, d[1] - K1.p.y, d[2] - K1.p.z) < .35) continue; let w = [0, 0, 0]; if (het.hat) { const y = n.lay(n.G.yaw, T), g = c.ben === 'L' ? 1 : -1, x = g * het.hat[0], z = het.hat[2]; w = [x * Math.cos(y) + z * Math.sin(y), het.hat[1], -x * Math.sin(y) + z * Math.cos(y)]; } R.push(dungRoi(this, id, T, K1, K0, dt, w)); } } finally { this.dangRoi = 0; this.goiTra.muc = m0; if (!co) this.dangVat.delete(id); }
+      R.sort((a, b) => a.t0 - b.t0); this.khoRoi[id] = R; }
+    let r = null; for (const q of R) if (q.t0 <= t) r = q; return r;
   }
   vatTrongTay(n, s, t, m, lech = 0) { const J = n.lucMuc(t, m).J, q = J.Qtay[s].clone().multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), J.nghieng?.[s] || 0)); return { p: V((s === 'R' ? .018 : -.018), 0, .072).multiplyScalar(n.X.k).applyQuaternion(J.Qtay[s]).add(J['co_tay' + s]).addScaledVector(V(0, 1, 0).applyQuaternion(q), -lech), q, ai: n.ma, tay: s }; }
   // tra điểm gọi tên: 'cua1.tay', 'LAN.mat', 'boi.khe', hoặc [x,y,z]

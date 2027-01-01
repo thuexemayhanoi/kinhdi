@@ -27,6 +27,10 @@ Chấm trên commit `e48e90c`. Đã xem ảnh và dải khung, CHƯA NGHE.
 
 - `DT023` (che miệng): tay áp theo đầu thật, tự dùng tay bên kia hướng nhìn. Quay lưng hẳn lại điểm đang nhìn trong lúc che thì tay hở miệng khoảng 6 cm lúc đang xoay.
 
+- Rời thế đứng (`@nga`, `@bo`) khi tay còn cầm đồ: tay mở ra để chống, vật rơi xuống sàn theo đà tay, nảy nhỏ, lăn rồi nằm yên. Đèn vẫn sáng. Sau đó tay trống, muốn có lại thì `@cam` sau khi với tới `den1`.
+- `@tha` giữa không trung: vật rơi như trên. Chỗ nằm (`dat`) cách tay dưới 35 cm, hoặc vật có track `cho`, thì hiểu là đặt xuống như cũ.
+- Sàn có thềm, bậc: cả đoạn lấy độ cao chỗ người đáp xuống. Bò qua chỗ sàn đổi độ cao chưa làm, lúc dựng sẽ báo lỗi.
+
 ## Cách kiểm
 ```
 node qa/v7.mjs --phim V704,V705,V714

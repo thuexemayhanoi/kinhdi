@@ -3,7 +3,7 @@ import { THREE } from '../hinh/nen.js';
 import { lucKhoa } from './tien-ich.js';
 import { kimLoai, tru, phatSang } from '../hinh/vat-lieu.js';
 export default {
-  ma: 'VD02', ten: 'Đèn pin kim loại', loai: 'den', camTay: 1, kich: [.04, .2, .04],
+  ma: 'VD02', ten: 'Đèn pin kim loại', loai: 'den', camTay: 1, kich: [.04, .2, .04], roi: { nua: [.075, .121], r: .0262 },
   dong: (track = {}) => t => ({ sang: lucKhoa(track.sang, t) ?? 1 }),
   diem(ten) { return { p: ten === 'dau' ? [0, .13, 0] : [0, 0, 0], truc: [0, 1, 0], phap: [0, 0, 1], hinh: { loai: 'tru', r: .0150, dai: .13, tuDo: 1 } }; },
   // tâm sáng lùi .42 m sau đầu đèn: soi sát cửa vẫn là một vầng rộng, không cháy thành đốm (ý từ Emp021/pov-horror-shorts flashlight.tsx, MIT, tự viết lại); `gan` để tay và thân đèn không tự che

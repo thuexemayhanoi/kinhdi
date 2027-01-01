@@ -3,7 +3,7 @@ import { THREE } from '../hinh/nen.js';
 import { son, hop, kimLoai } from '../hinh/vat-lieu.js';
 const mac = { rong: .40, cao: .30, day: .19, mau: '#4d4a3c' };
 export default {
-  ma: 'VD88', ten: 'Túi vải bố nặng', loai: 'tui', kich: [.19, .40, .36],
+  ma: 'VD88', ten: 'Túi vải bố nặng', loai: 'tui', kich: [.19, .40, .36], roi: { xuong: [0, 0, 1], cao: .395 },
   dong: () => () => ({ goc: 0 }),
   diem: () => ({ p: [0, 0, 0], truc: [0, 1, 0], phap: [1, 0, 0] }),
   can: () => [],
