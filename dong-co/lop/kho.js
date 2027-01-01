@@ -11,8 +11,10 @@ import dungYen from './dung-yen.js';
 import matSong from './mat-song.js';
 import khau from './khau.js';
 import tuongTac from './tuong-tac.js';
-export const LOP = [buocChan, toanThan, dungYen, tuongTac, matSong, khau];
-export const LENH_LOP = Object.assign({}, ...LOP.map(l => l.lenh || {}));
-const co = k => LOP.filter(l => l[k]);
-const B = { chuanBi: co('chuanBi'), truoc: co('truoc'), giai: co('giai'), sau: co('sau') };
-export const chayLop = (k, dx, c, t) => { for (const l of B[k]) l[k](dx, c, t); return c; };
+// Lập danh sách ở lần gọi đầu, không lập lúc nạp file: toan-than.js cần lapBuoc của dien-xuat.js, mà dien-xuat.js lại nạp file này.
+// Ai nạp toan-than.js trước thì lúc nạp file này các lớp còn chưa sẵn sàng.
+let B, LENH;
+const LOP = () => [buocChan, toanThan, dungYen, tuongTac, matSong, khau];
+export const lenhLop = ten => (LENH ||= Object.assign(Object.create(null), ...LOP().map(l => l.lenh || {})))[ten];
+const lap = () => Object.fromEntries(['chuanBi', 'truoc', 'giai', 'sau'].map(k => [k, LOP().filter(l => l[k])]));
+export const chayLop = (k, dx, c, t) => { for (const l of (B ||= lap())[k]) l[k](dx, c, t); return c; };
