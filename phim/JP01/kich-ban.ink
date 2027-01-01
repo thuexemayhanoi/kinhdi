@@ -38,6 +38,8 @@
 @xoay YUKI 20 t=25.95 dai=.8
 @nhin YUKI boi.vuon t=23.0
 @net YUKI binh t=22.5 k=.5
+// đứng im có chủ ý: khán giả nhìn bóng trên sàn, Yuki không được nhúc nhích
+@yen YUKI t=26.6 den=35.4 kieu=im
 // bóng người ngồi hiện trên sàn: người xem thấy trước
 @ht HT02 bong t=27.2 dang=ngoi cho=boi.bongDau hien=27.2:0;28.8:1
 // gỗ nhúc nhích một lần

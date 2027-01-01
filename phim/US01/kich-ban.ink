@@ -48,14 +48,20 @@ MIA (t=13.0 net=longo): There's nothing in here.
 @tho MIA t=24.6 nhip=15 sau=.7
 @net MIA camlang t=21.6 k=.6
 @net MIA met t=24.4 k=.5 dai=1.2
+// ánh đèn pin dội từ mặt cửa sơn trắng lên má, chỉ trong cú cận: đủ thấy mắt và miệng, phòng vẫn tối
+@denphu hatMat -2.05,1.22,-.02 -1.12,1.45,.52 tu=23.7 den=27.03 cuong=1.25 mau=#dcc09a goc=34 tam=2
 // cánh cửa thứ hai đã ở đó từ đầu cú máy; núm của nó xoay đúng lúc tay Mia rời núm thật
 @ht HT01 cua2 t=21.9 dat=-.10,0,.02,0 cuaNhu=cuaKho tay=27.0:0;27.75:52;28.7:52;29.1:0;29.9:0;30.7:60;33.9:60;34.3:0 goc=32.4:0;34.2:7
 @keo tranh.cho 21.8,.34,1.56,0,0 21.85,1.0,1.56,0,0
 @keo tranh.roi 21.8:0 21.85:1:giu
 @am tay-nam-xoay t=27.02 tai=boi.tayHai vol=-4 dai=.7 ten=xoay2
 @nghe MIA t=xoay2+.15 tu=boi.tayHai muc=.95 dau=.55
-@dang MIA DT010 t=27.5 tron=.6
+// không quay ngay: khựng, mắt liếc trước, đầu theo nửa chừng; biết chắc rồi người mới xoay, tay rút về ngực
+@net MIA sonhe t=28.0 k=1 dai=.5
+@dang MIA DT010 t=27.9 tron=.8
 @nhin MIA boi.tayHai t=28.35 nhanh=.5
+@xoay MIA 138 t=28.75 dai=1.15
+@net MIA so t=29.0 k=1 dai=.5
 @soi MIA boi.tayHai t=28.8 dai=1.1
 @am tay-nam-xoay t=29.92 tai=boi.tayHai vol=-2 dai=.8
 @net MIA kinhhoang t=30.6 k=.7 dai=.9

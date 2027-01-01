@@ -1,0 +1,11 @@
+{
+ "ma": "V707",
+ "ten": "Đứng yên: nghe, nín thở, run",
+ "nguon": "kich-ban.ink",
+ "seed": 41,
+ "fps": 24,
+ "truongPhai": "my",
+ "ngonNgu": "en",
+ "vai": { "MIA": { "nguoi": "NG01" } },
+ "khai": { "loai": "ban-ky-thuat", "tatNhac": true, "noiDungAI": true }
+}

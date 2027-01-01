@@ -1,0 +1,11 @@
+{
+ "ma": "V708",
+ "ten": "Cận mặt: sáu cảm xúc",
+ "nguon": "kich-ban.ink",
+ "seed": 43,
+ "fps": 24,
+ "truongPhai": "my",
+ "ngonNgu": "en",
+ "vai": { "MIA": { "nguoi": "NG01" } },
+ "khai": { "loai": "ban-ky-thuat", "tatNhac": true, "noiDungAI": true }
+}

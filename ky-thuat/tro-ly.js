@@ -47,6 +47,7 @@ export class NguoiTL {
   // ép góc đầu: goc = [cúi, quay trái, nghiêng] theo độ, so với ngực
   dau(t, goc, o = {}) { this._('dau').push({ t: tron6(t), goc, ...o }); return this._xep('dau', theoT); }
   chop(t) { this._('chop').push(tron6(t)); this.cx.ban(); return this; }
+  yen(t, kieu, den) { const L = this._('yen'); L.push({ t: tron6(t), kieu, ...(den != null ? { den: tron6(den) } : {}) }); L.sort((a, b) => a.t - b.t); this.cx.ban(); return this; }
   // không chớp mắt trong khoảng
   moMat(t0, t1) { this._('chop').push({ t0: tron6(t0), t1: tron6(t1), kieu: 'mo', k: 0 }); this.cx.ban(); return this; }
   nhamMat(t0, t1) { this._('chop').push({ t0: tron6(t0), t1: tron6(t1), k: 1 }); this.cx.ban(); return this; }
@@ -157,7 +158,7 @@ export class TroLy {
     const C = this.C, f = this.film, raw = (ten, K) => K.map(k => ten === 'day' ? [b(k[0]), ...k.slice(1)] : [b(k[0]), e(k[1]), ...k.slice(2)]), den = q => { if (typeof q.den === 'number') q.den = e(q.den); };
     for (const T of Object.values(C.nguoi || {})) {
       for (const k of ['di', 'xoay', 'tay', 'run']) for (const q of T[k] || []) { q.t0 = b(q.t0); if (q.t1 != null) q.t1 = e(q.t1); }
-      for (const k of ['dang', 'nhin', 'cam', 'net', 'tho', 'giat', 'dau', 'soi', 'ngoi', 'nhayCho']) for (const q of T[k] || []) { q.t = b(q.t); den(q); }
+      for (const k of ['dang', 'nhin', 'cam', 'net', 'tho', 'giat', 'dau', 'soi', 'ngoi', 'nhayCho', 'yen']) for (const q of T[k] || []) { q.t = b(q.t); den(q); }
       if (T.chop) { T.chop = T.chop.map(q => typeof q === 'number' ? b(q) : { ...q, t0: b(q.t0), t1: e(q.t1) }); if (!T.chop.length) delete T.chop; }
       for (const k of ['an', 'cao', 'nga']) if (T[k]) T[k] = T[k].map(q => [b(q[0]), ...q.slice(1)]); if (T.gio) T.gio = T.gio.map(q => [b(q[0]), b(q[1]), ...q.slice(2)]);
     }

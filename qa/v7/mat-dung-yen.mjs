@@ -1,0 +1,20 @@
+// NHÓM 10 BIỂU CẢM, 11 ÁNH MẮT, 13 ĐỨNG YÊN. Chỉ bắt lỗi khán giả thấy được; đẹp hay không do người xem chấm.
+import { V } from '../../hinh/nen.js';
+import { trangThai } from '../../dong-co/lop/dung-yen.js';
+const HZ = 24, NET = ['ma', 'mc', 'ni', 'ke', 'mi', 'cang', 'mim', 'duoi'];
+export const cangMat = n => Math.abs(n.mo - 1) + Math.abs(n.ma) + Math.abs(n.mc) * .6 + n.ni * .6 + Math.abs(n.ke) * .6 + n.mi + n.cang + n.mim * .5;
+export function doNhom(film, CS) {
+  const A = { so: { netDoi: 0 }, loi: [] }, B = { so: { chopMoiPhut: 0 }, loi: [] }, C = { so: { giayDung: 0, dongTac: 0 }, loi: [] }; let giay = 0, chop = 0;
+  for (const p of film.phanCanh) { const c = CS[p.canh], g0 = p.k0 / film.fps, N = Math.round((p.den - p.tu) * HZ);
+    for (const [nv, d] of Object.entries(c.nguoi)) { if (d.ma_) continue; let tr = null, loA = -9, loB = -9, loC = -9, tron = 0, kinM = 0, dungT = 0, ben = 0; const bao = (R, k, loai, o = {}) => R.loi.push({ loai, nv, giay: +(g0 + k / HZ).toFixed(2), khung: p.k0 + Math.round(k * film.fps / HZ), ...o });
+      for (let k = 0; k < N; k++) { const t = p.tu + (k + .5) / HZ, s = d.luc(t); if (s.an) { tr = null; continue; } const n = { ...s.net }, mat = [...s.nhin], J = { h: s.J.hong.clone(), q: s.J.Qd.clone(), v: s.J.dau.clone(), L: s.J.co_tayL.clone(), R: s.J.co_tayR.clone(), bL: s.J.banL.clone(), bR: s.J.banR.clone() }; giay += 1 / HZ;
+        const giat = (d.T.giat || []).some(g => t > g.t - .05 && t < g.t + .6), cat = (d.T.nhayCho || []).some(q => Math.abs(q.t - t) < .1);
+        // 10: nét nhảy trong một khung (không phải giật mình), mặt vô cảm khi thân đang run mạnh
+        if (tr && !giat && !cat) { const e = Math.max(...NET.map(q => Math.abs(n[q] - tr.n[q]))); A.so.netDoi = Math.max(A.so.netDoi, +e.toFixed(2)); if (e > .55 && t - loA > .5) { loA = t; bao(A, k, 'netNhay'); } } if (s.run > .3 && cangMat(n) < .45 && t - loA > 1) { loA = t; bao(A, k, 'matVoCamKhiThanRun'); }
+        // 11: trợn mắt suốt, không chớp quá 11 giây (trừ khi kịch bản bắt mở), mắt kẹt ở khóe
+        const ep = (d.T.chop || []).some(q => typeof q !== 'number' && t >= q.t0 && t <= q.t1); if (s.chop > .6) { if (!(tr?.ch > .6)) chop++; kinM = 0; } else if (!ep) kinM += 1 / HZ; if (kinM > 11) { bao(B, k, 'khongChop'); kinM = 0; } if (n.mo > 1.45) tron += 1 / HZ; else tron = 0; if (tron > 3.5) { bao(B, k, 'tronMatSuot'); tron = 0; } if (Math.abs(mat[0]) > .97) ben += 1 / HZ; else ben = 0; if (ben > 1.6) { bao(B, k, 'matKetKhoe'); ben = 0; }
+        // 13: đứng yên thật (không bước): không lắc lư, không trượt chân, im thì phải im
+        if (tr && !giat && !cat) { const buoc = (d.L.buoc || []).some(b => t > b.t0 - .5 && t < b.t1 + .8), viec = [...(d.T.tay || []).map(q => [q.t0, q.t1 + .6]), ...(d.T.ngoi || []).map(q => [q.t, (q.den ?? 1e9) + 2]), ...(d.T.dang || []).map(q => [q.t, q.t + 1.2])].some(q => t > q[0] - .1 && t < q[1]); if (!buoc && !viec) { dungT += 1 / HZ; C.so.giayDung += 1 / HZ; const vh = J.h.distanceTo(tr.J.h) * HZ * 100, vd = J.v.distanceTo(tr.J.v) * HZ * 100, im = trangThai(d, t) === 'im' && !s.run; C.so.hongNhanh = Math.max(C.so.hongNhanh || 0, +vh.toFixed(1)); if (vh > 14 && t - loC > 1) { loC = t; bao(C, k, 'hongLacLu', { cm: +vh.toFixed(1) }); } const ch = Math.max(J.bL.distanceTo(tr.J.bL), J.bR.distanceTo(tr.J.bR)) * 100; if (ch > .3 && t - loC > 1) { loC = t; bao(C, k, 'chanDoiKhiDung', { cm: +ch.toFixed(2) }); } const moiNhin = (d.T.nhin || []).some(q => t > q.t && t < q.t + 1.6), moiTT = (d.T.yen || []).some(q => t > q.t && t < q.t + 1.6) || (d.T.tho || []).some(q => t > q.t - .1 && t < q.t + 1.6) || (d.T.net || []).some(q => t > q.t && t < q.t + 1.6); if (im && !moiNhin && !moiTT && Math.max(vh, vd * .6) > 5 && t - loC > 1) { loC = t; bao(C, k, 'phaImLang', { cm: +Math.max(vh, vd).toFixed(1) }); } } }
+        tr = { n, J, ch: s.chop }; } d.luc(p.tu); C.so.dongTac += (d._yen?.C || []).filter(q => q.t >= p.tu && q.t < p.den).length; } }
+  B.so.chopMoiPhut = giay ? +(chop / giay * 60).toFixed(1) : 0; C.so.giayDung = +C.so.giayDung.toFixed(1); return { 10: A, 11: B, 13: C };
+}
