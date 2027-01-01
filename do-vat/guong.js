@@ -1,5 +1,5 @@
 // GƯƠNG TREO TƯỜNG. Gốc ở tâm mặt gương, mặt phản chiếu nhìn về +z. Ảnh trong gương là cảnh thật dựng lại từ phía sau gương, ở độ phân giải thấp.
-// `truoc`/`sau`: móc để hiện tượng HT04 thay người trong gương bằng bản trễ nhịp.
+// S.mocGuong: các hàm gọi trước (1) và sau (0) mỗi lần dựng ảnh gương, để ảnh trong gương khác ngoài phòng (xem hinh/hien.js, HT04).
 import { THREE, V } from '../hinh/nen.js';
 import { lucKhoa } from './tien-ich.js';
 import { go, hop } from '../hinh/vat-lieu.js';
@@ -13,14 +13,14 @@ export default {
   dung(S, ts) {
     const W = ts.rong ?? .56, H = ts.cao ?? .86, g = new THREE.Group(), k = ts.net ?? 384, rt = new THREE.WebGLRenderTarget(Math.round(k * W / H), k, { type: THREE.HalfFloatType, samples: 2 }), tm = new THREE.Matrix4(), cam = new THREE.PerspectiveCamera(), un = { t0: { value: rt.texture }, tm: { value: tm }, suong: { value: 0 }, cu: { value: ts.cu ?? .6 } }, m = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: un })); g.add(m);
     const v = go(ts.mau || '#4a3424', { seed: 12 }), d = .045; for (const s of [-1, 1]) { hop(g, [d, H + d * 2, .035], v, [s * (W / 2 + d / 2), 0, -.005]); hop(g, [W, d, .035], v, [0, s * (H / 2 + d / 2), -.005]); } hop(g, [W + d, H + d, .01], v, [0, 0, -.018]);
-    const P = V(), N = V(), C = V(), X = V(), Yv = V(), E = V(), pa = V(), pb = V(), pc = V(), pe = V(), n = .05, f = 30, q = {}; let dang = false;
+    const P = V(), N = V(), C = V(), X = V(), Yv = V(), E = V(), pa = V(), pb = V(), pc = V(), pe = V(), f = 30, q = {}; let dang = false;
     // máy ảo đối xứng qua gương, khung nhìn chỉ vừa mặt gương (chiếu lệch trục), nên mọi điểm ảnh đều được dùng
     m.onBeforeRender = (r, sc, c0) => {
       if (dang || c0.isOrthographicCamera) return; P.setFromMatrixPosition(m.matrixWorld); N.set(0, 0, 1).transformDirection(m.matrixWorld); C.setFromMatrixPosition(c0.matrixWorld); const h = C.clone().sub(P).dot(N); if (h < .01) return; dang = true;
       E.copy(C).addScaledVector(N, -2 * h); X.set(-1, 0, 0).transformDirection(m.matrixWorld); Yv.set(0, 1, 0).transformDirection(m.matrixWorld); pa.set(W / 2, -H / 2, 0).applyMatrix4(m.matrixWorld).sub(E); pb.set(-W / 2, -H / 2, 0).applyMatrix4(m.matrixWorld).sub(E); pc.set(W / 2, H / 2, 0).applyMatrix4(m.matrixWorld).sub(E);
-      const k2 = n / h; cam.matrixAutoUpdate = false; cam.matrixWorldAutoUpdate = false; pe.copy(N).negate(); cam.matrixWorld.makeBasis(X, Yv, pe).setPosition(E); cam.matrix.copy(cam.matrixWorld); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); const gan = h * 1.0 + .004; const kg = gan / h; void k2; cam.projectionMatrix.makePerspective(X.dot(pa) * kg, X.dot(pb) * kg, Yv.dot(pc) * kg, Yv.dot(pa) * kg, gan, f); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+      cam.matrixAutoUpdate = false; cam.matrixWorldAutoUpdate = false; pe.copy(N).negate(); cam.matrixWorld.makeBasis(X, Yv, pe).setPosition(E); cam.matrix.copy(cam.matrixWorld); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); const gan = h + .004, kg = gan / h; cam.projectionMatrix.makePerspective(X.dot(pa) * kg, X.dot(pb) * kg, Yv.dot(pc) * kg, Yv.dot(pa) * kg, gan, f); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
       tm.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse).multiply(m.matrixWorld);
-      const t = r.getRenderTarget(), bg = g.visible; g.visible = false; q.truoc?.(); r.setRenderTarget(rt); r.clear(); r.render(sc, cam); q.sau?.(); g.visible = bg; r.setRenderTarget(t); dang = false;
+      const t = r.getRenderTarget(), bg = g.visible; g.visible = false; const tu = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false; /* dùng bóng của lượt chính */ for (const f of S.mocGuong || []) f(1, ts); r.setRenderTarget(rt); r.clear(); r.render(sc, cam); for (const f of S.mocGuong || []) f(0, ts); r.shadowMap.autoUpdate = tu; g.visible = bg; r.setRenderTarget(t); dang = false;
     };
     return Object.assign(q, { g, cap(tt) { un.suong.value = tt.suong; } });
   },

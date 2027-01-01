@@ -1,0 +1,14 @@
+// HT10 — HƠI THỞ LẠNH: mỗi lần thở ra có một cụm hơi trước miệng, tan dần. Nhịp lấy thẳng từ nhịp thở của nhân vật, nên nín thở thì không có hơi.
+// ts: { nv: 'LAN', k: 1 | [[t, 0..1]] độ lạnh, diem: [x,y,z] hơi thở không thuộc về ai (thay cho nv; cần nhip) , nhip: 12, huong: [x,y,z] }
+import { THREE, V, cl, ss, hatGiong } from '../hinh/nen.js';
+import { lucKhoa } from '../do-vat/tien-ich.js';
+import { veVan } from '../hinh/vat-lieu.js';
+// các lần thở ra bắt đầu trong 2.2 s trước t: [{ t, sau }]. thoLuc: pha 0..1, thở ra bắt đầu ở .42
+export const lanTho = (n, t, ts = {}) => { const r = []; if (!n) { const c = 60 / (ts.nhip || 12); for (let i = Math.floor(t / c); i >= 0 && t - i * c < 2.2; i--) r.push({ t: i * c, sau: .6 }); return r; } let tr = null; for (let x = Math.max(0, t - 2.2); x <= t + 1e-6; x += 1 / 30) { const q = n.thoLuc(x), ra = q.pha >= .42; if (tr === false && ra && q.nhip > 1) r.push({ t: x, sau: q.sau }); tr = ra; } return r; };
+export default {
+  ma: 'HT10', ten: 'Hơi thở lạnh', phamVi: 'nguoi', doVao: ['k'], lanTho,
+  dung(S, ts, cx) {
+    const n = ts.nv ? cx.canh.nguoi[ts.nv] : null; if (ts.nv && !n) throw Error('HT10: không có người ' + ts.nv); const map = veVan('hoi', 128, 128, (x, w, h) => { const r = hatGiong(5); x.clearRect(0, 0, w, h); for (let i = 0; i < 26; i++) { const a = r() * 7, d = r() * w * .22, R = w * (.08 + r() * .17), X = w / 2 + Math.cos(a) * d, Y = h / 2 + Math.sin(a) * d, g = x.createRadialGradient(X, Y, 0, X, Y, R); g.addColorStop(0, 'rgba(255,255,255,.20)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); } }), G = new THREE.Group(), M = Array.from({ length: 16 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map, color: '#6f7d8a', transparent: true, depthWrite: false, opacity: 0, fog: false })); s.renderOrder = 5; G.add(s); return s; });
+    return { g: G, cap(u, t, co) { for (const s of M) s.visible = false; if (!co) return; let i = 0; for (const l of lanTho(n, t, ts)) { const k = Array.isArray(ts.k) ? lucKhoa(ts.k, l.t) ?? 1 : ts.k ?? 1; let P, H; if (n) { const q = n.luc(l.t), J = q.J; H = V(0, -.16, 1).applyQuaternion(J.Qd).normalize(); P = n.X.mat().clone().add(V(0, -.075 * n.X.k, .045).applyQuaternion(J.Qd)); } else { P = V(...ts.diem); H = V(...(ts.huong || [0, -.1, 1])).normalize(); } for (let j = 0; j < 5 && i < 16; j++) { const a = t - l.t - j * .13; if (a < 0 || a > 1.7) continue; const s = M[i++], v = (.34 + .10 * l.sau) * (1 - Math.exp(-a * 2.2)) * (1 - j * .1), r = hatGiong(Math.round(l.t * 97) + j * 13); s.visible = true; s.position.copy(P).addScaledVector(H, v * .62).add(V((r() - .5) * .05 * a, .05 * a * a + (r() - .5) * .03 * a, (r() - .5) * .05 * a)); const d = .05 + .17 * (1 - Math.exp(-a * 1.9)); s.scale.set(d, d, 1); s.material.rotation = r() * 6 + a * .25; s.material.opacity = cl(k * (.35 + l.sau * .7)) * ss(0, .12, a) * (1 - ss(.35, 1.7, a)) * .42; } } } };
+  },
+};

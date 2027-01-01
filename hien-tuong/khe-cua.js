@@ -1,0 +1,19 @@
+// HT08 — ÁNH ĐÈN DƯỚI KHE CỬA, CÓ BÓNG CHÂN: vệt sáng bò ra sàn từ khe dưới cửa, hai khoảng tối là hai bàn chân đứng phía bên kia.
+// ts: { cua: 'cua1' | dat: [x,y,z,yaw], rong: .82, phia: 1 | -1 (mặt cửa có vệt sáng), mau, cuong: [[t,0..1]], chan: [[t, x|null]] tâm hai chân dọc khe (m, từ giữa cửa), rongChan: .09, cachChan: .20, xa: .55, hut: [[t, mét]] chân lùi xa khe }
+import { THREE, V } from '../hinh/nen.js';
+import { lucKhoa } from '../do-vat/tien-ich.js';
+const mac = { rong: .80, phia: 1, mau: '#ffc98a', rongChan: .095, cachChan: .20, xa: .6, sang: 1.5 };
+export const luc = (t, ts = {}) => { const C = ts.chan; let x = null; if (C?.length && t >= C[0][0]) { let i = 0; while (i < C.length - 1 && t >= C[i + 1][0]) i++; const a = C[i], b = C[i + 1]; x = a[1] == null ? null : b && b[1] != null ? lucKhoa([a, b], t) : a[1]; } return { cuong: lucKhoa(ts.cuong, t) ?? 1, chan: x, hut: lucKhoa(ts.hut, t) ?? .03 }; };
+// độ sáng 0..1 dọc khe tại x (m từ giữa cửa): dùng chung cho shader và phép đo
+export const sangTai = (x, s, ts = {}) => { const o = { ...mac, ...ts }; let k = Math.abs(x) < o.rong / 2 ? 1 : 0; if (s.chan != null) for (const d of [-1, 1]) { const q = Math.abs(x - s.chan - d * o.cachChan / 2), m = .006 + s.hut * .25; k *= Math.min(1, Math.max(.06, .06 + .94 * (q - o.rongChan / 2 + m) / (2 * m))); } return k * s.cuong; };
+export default {
+  ma: 'HT08', ten: 'Ánh đèn dưới khe cửa có bóng chân', phamVi: 'san', doVao: ['cuong', 'chan'], luc, sangTai,
+  dung(S, ts, cx) {
+    const o = { ...mac, ...ts }, g = new THREE.Group(), v = ts.cua ? cx.canh.VAT[ts.cua] : null, W = ts.rong ?? (v ? (v.ts.rong ?? .86) - .03 : mac.rong); if (ts.cua && !v) throw Error('HT08: không có cửa ' + ts.cua); if (v) { const K = cx.canh.khungVat(ts.cua, cx.h.t0), c = V(((v.ts.rong ?? .86)) / 2, 0, o.phia > 0 ? .002 : -(v.ts.day ?? .042) - .002).applyQuaternion(K.q).add(K.p); g.position.copy(c); g.quaternion.copy(K.q); } else { g.position.set(...ts.dat.slice(0, 3)); g.rotation.y = (ts.dat[3] || 0) * Math.PI / 180; }
+    const u = { mau: { value: new THREE.Color(o.mau) }, k: { value: 1 }, c: { value: new THREE.Vector4(0, o.cachChan / 2, o.rongChan / 2, 0) }, W: { value: W }, xa: { value: o.xa }, hut: { value: .03 } }, chung = `varying vec2 p; uniform vec3 mau; uniform float k, W, xa, hut; uniform vec4 c; float khe(float x, float m){ float s = smoothstep(W * .5 + m, W * .5 - m, abs(x)); if (c.w > .5) for (int i = 0; i < 2; i++) { float q = abs(x - c.x - (i == 0 ? -c.y : c.y)); s *= mix(.05, 1., smoothstep(c.z - m, c.z + m, q)); } return s; }`, vl = fs => new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, vertexShader: 'varying vec2 p; void main(){ p = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: chung + fs });
+    // vệt trên sàn: càng xa khe càng nhòe, tắt theo bình phương; khe sáng: dải 9 mm sát mép dưới cửa
+    const san = new THREE.Mesh(new THREE.PlaneGeometry(W * 2.2, o.xa), vl(`void main(){ float d = (xa * .5 - p.y), m = .006 + hut * .25 + d * .22, x = p.x / (1. + d * .7); float s = khe(x, m) * .022 / (.022 + d * d * 1.6 + d * .12) * smoothstep(xa, xa * .5, d); gl_FragColor = vec4(mau * k * s * .9, 1.); }`)); san.rotation.x = -Math.PI / 2; san.position.set(0, .004, o.phia * o.xa / 2); if (o.phia < 0) { san.rotation.z = Math.PI; } san.renderOrder = 3; g.add(san);
+    const khe = new THREE.Mesh(new THREE.PlaneGeometry(W, .010), vl(`void main(){ gl_FragColor = vec4(mau * k * khe(p.x, .006 + hut * .1) * 2.6, 1.); }`)); khe.position.set(0, .006, o.phia * .006); khe.renderOrder = 3; g.add(khe); if (o.phia < 0) u.c.value.x = 0;
+    return { g, cap(uu, t, co) { if (!co) return; const s = luc(t, ts); u.k.value = s.cuong * o.sang; u.c.value.x = (s.chan ?? 0); u.c.value.w = s.chan == null ? 0 : 1; u.hut.value = s.hut; g.visible = s.cuong > .002; return s; } };
+  },
+};
