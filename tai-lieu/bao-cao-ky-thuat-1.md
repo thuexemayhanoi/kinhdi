@@ -21,6 +21,13 @@ Cả 116 kỹ thuật của sáu nhóm đều có mã chạy được và qua b�
 - **Lỗi lõi đã sửa:** mắt rung khi liếc nhanh, mắt và đèn pin lệch đích khi thân xoắn, người khai trước không nhìn thấy người khai sau, đùi duỗi quá tầm khi rẽ gắt lúc đang bước (lộ ra khi KT023 áp vào JP01).
 - **Bảy đồ vật mới** VD81–VD87: ghế, bóng, chuông, đồng hồ, nến, tranh, vết chân.
 
+## Bổ sung V2
+- **Lập nhịp `@nhip`** (`ky-thuat/nhip.js`): khai dấu hiệu, phản ứng, lộ diện, dư âm và số khung giữ sau mỗi mốc; mọi tín hiệu phía sau dời cùng nhau. Đã thử trên KD00, US01, JP01, cả kéo dài lẫn rút ngắn (`thu/nhip.test.js`). Ba clip chưa dùng lệnh này, ai giữ clip thì quyết độ dài.
+- **Lỗi kéo giãn cảnh đã sửa:** trước đây ngồi, dời chỗ tức thì, khóa của hiện tượng (cửa thứ hai, bóng người), lực đẩy ghế và luật sửa tiếng đứng yên khi cảnh đổi độ dài.
+- **Mã kỹ thuật sai** báo lỗi ngay, liệt kê mọi mã sai cùng lúc.
+- **Bật/tắt cùng seed:** từng kỹ thuật đã có phép thử áp và chưa áp trên cùng phim mẫu; thêm phép thử cả phim US01.
+- **KT132:** máy chọn bên theo hướng hông dời thật, kể cả nhịp dồn hông lúc dừng. Ngưỡng đo giữ nguyên.
+
 ## Cách kiểm
 ```
 node --test thu/ky-thuat-1.test.js thu/ky-thuat-1-*.test.js

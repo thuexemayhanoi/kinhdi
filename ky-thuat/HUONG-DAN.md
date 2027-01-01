@@ -28,3 +28,14 @@ Xem bằng mắt: `node cong-cu/to-anh.mjs tam/x.jpg thu/mau/phim-my.json "@kyth
 Ghi kết quả vào `ky-thuat/bang-chung.json`.
 
 Việc nhỏ trên người (mắt, tay, chân) cần nằm trong khung mới có tác dụng: thêm `xem(ts, cx) → { nv, phan: 'mat|tay|nguoi|chan', thay: [điểm], t0, t1 }`. Máy đang có không thấy rõ thì `chung.js` tự chèn một góc máy, và phép đo đòi người xem thấy việc đó ít nhất 60% thời gian. Đạo diễn tắt bằng `gocMay=giu`.
+
+## Lập nhịp cho cả cảnh: `@nhip`
+```
+@nhip dauHieu=dap1 loDien=27.02 phanUng=27.17 duAm=36.1 giu=dauHieu:300;phanUng:240
+```
+- Bốn mốc: `dauHieu`, `phanUng`, `loDien`, `duAm`. Giá trị là giờ hoặc tên mốc đang có trong kịch bản. Dấu hiệu phải đến trước lộ diện. Lộ diện trước phản ứng nghĩa là khán giả biết trước nhân vật.
+- `giu` là số khung từ mốc đó tới mốc kế tiếp (hoặc tới hết cảnh). Khoảng chờ chính là `giu=dauHieu:…`.
+- Máy chèn hoặc rút ở đoạn lặng giữa hai mốc, không cắt ngang bước chân, lời nói, lúc với tay. Người, tiếng, đèn, đạo cụ, hiện tượng, máy quay, nhạc và giờ ảnh bìa phía sau dời cùng nhau.
+- Áp sau mọi `@kythuat`, nên giờ ghi trong kỹ thuật vẫn là giờ gốc.
+- Không đủ chỗ lặng để rút, mốc không trùng tín hiệu nào, hay thứ tự sai thì báo lỗi.
+- Trường mang giờ mới trong phim phải thêm vào `moiGio` của `tro-ly.js`, nếu không nó sẽ đứng yên khi cảnh đổi độ dài.
