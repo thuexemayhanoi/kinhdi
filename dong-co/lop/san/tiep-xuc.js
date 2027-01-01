@@ -3,15 +3,15 @@ import { V, cl, lerp, ss, PI } from '../../../hinh/nen.js';
 import { quay } from './kenh.js'; import { THREE } from '../../../hinh/nen.js'; import { DO } from '../../../hinh/nguoi/xuong.js'; import { thuCoTay, khopPhu } from '../../../hinh/nguoi/khop.js';
 const mem = t => t * t * (3 - 2 * t), tron = (P, k, dich, w) => { P[k] = P[k].map((v, i) => lerp(v, dich[i], w)); };
 export function tiepXuc(dx, c) {
-  if (dx.ma_) return; const { P, t, O, yaw } = c, tuDo = s => !dx.vatCam(s, t) && !(O || []).some(q => q.ben === s && q.w > .001);
+  if (dx.ma_) return; const { P, t, O, yaw } = c, giuTay = s => Math.max(0, ...(O || []).filter(q => q.ben === s).map(q => cl(q.w))), doHo = Math.max(giuTay('L'), giuTay('R'));   // có người đỡ hay đang vịn: bớt tự chồm, và phần đè của tay nhả dần theo mức nắm, không tắt phụt
   for (const q of dx.T.ngoi || []) {
     const d = q.dai ?? 1.5, l = q.len ?? 1.4, den = q.den ?? 1e9; if (t < q.t - .05 || t > den + l + .1) continue; const len = t > den, v = len ? cl((t - den) / l) : cl((t - q.t) / d), u = len ? 1 - mem(v) : mem(v);
     // chồm thêm cho trọng tâm nằm trên bàn chân: lúc ngồi xuống giữ tới gần chạm ghế, lúc đứng lên chồm trước rồi mới nhấc hông
-    const chom = len ? ss(0, .30, v) * (1 - ss(.45, .95, v)) : ss(.05, .45, v) * (1 - ss(.72, 1, v)); P.hr[0] += .20 * chom; P.sr[0] += (len ? .26 : .14) * chom; P.hd[0] -= (len ? .34 : .20) * chom;
+    const chom = len ? ss(0, .30, v) * (1 - ss(.45, .95, v)) : ss(.05, .45, v) * (1 - ss(.72, 1, v)); const cm = chom * (1 - doHo); P.hr[0] += .20 * cm; P.sr[0] += (len ? .26 : .14) * cm; P.hd[0] -= (len ? .34 : .20) * cm;
     // chạm ghế: hông lún nhẹ, ngực còn đà dồn xuống rồi bật lại; sau đó lưng thả ra
     { const tc = t - q.t - d * .84, con = len ? 1 - ss(0, .4, v) : 1; if (tc > 0 && con > 0) { const e = Math.exp(-tc / .22) * con; P.sr[0] += .13 * Math.sin(tc * 2 * PI * 1.5) * e; P.hd[0] += .10 * Math.sin((tc - .07) * 2 * PI * 1.5) * e * ss(0, .07, tc); P.vs -= .35 * Math.sin(Math.min(1, tc / .5) * PI) * Math.exp(-tc / .6) * con; P.sr[0] += .05 * ss(.25, .9, tc) * con; } }
     // tay: vịn đùi khi hạ người, đặt yên trên đùi khi ngồi, chống gối đẩy khi đứng lên rồi mới buông
-    const tayW = len ? 1 - ss(.38, .72, v) : ss(.25, .8, v); if (tayW > 0) for (const s of ['L', 'R']) { if (!tuDo(s)) continue; const k = s === 'L' ? 1 : -1, xa = len ? ss(0, .3, v) : 0, tre = s === 'L' ? 1 : .96; tron(P, 'a' + s, [k * (-.035 - .01 * xa), lerp(-.415, -.36, xa) + .05 * chom, lerp(.235, .30, xa) + (s === 'L' ? .015 : 0)], tayW * tre); tron(P, 'e' + s, [k * .75, -.25, -.65], tayW); P['o' + s] = tayW > .5 ? 'up' : P['o' + s]; P['k' + s] = tayW > .4 ? 'mo' : P['k' + s]; }
+    const tayW = len ? 1 - ss(.38, .72, v) : ss(.25, .8, v); if (tayW > 0) for (const s of ['L', 'R']) { if (dx.vatCam(s, t)) continue; const k = s === 'L' ? 1 : -1, xa = len ? ss(0, .3, v) : 0, tre = s === 'L' ? 1 : .96; tron(P, 'a' + s, [k * (-.035 - .01 * xa), lerp(-.415, -.36, xa) + .05 * chom, lerp(.235, .30, xa) + (s === 'L' ? .015 : 0)], tayW * tre); tron(P, 'e' + s, [k * .75, -.25, -.65], tayW * (1 - giuTay(s))); P['o' + s] = tayW > .5 && giuTay(s) < .5 ? 'up' : P['o' + s]; P['k' + s] = tayW > .4 && giuTay(s) < .5 ? 'mo' : P['k' + s]; }
     P.hr[2] += .012 * Math.sin(t * .9) * u;
   }
   // tựa tường: cả người đổ về phía tay chống, hông theo, một chân gánh ít đi, đầu gục giữa vai, nhịp thở đẩy khuỷu

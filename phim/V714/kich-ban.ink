@@ -19,7 +19,7 @@
 @giat MIA t=6.0 k=.9 tu=-2.35,1.4,1.15
 @phan MIA kieu=chemieng t=6.5 tu=MA.dau dai=1.7 muc=.9
 @thuc MA kieu=khung t=6.3 den=8.6
-@bo MA -.15,1.45 t=8.5 kieu=ma vao=1.5
+@bo MA -.15,1.45 t=8.5 kieu=ma vao=0.9
 @nhin MA MIA.dau t=8.6 nhanh=.6
 @phan MIA kieu=lui t=9.3 tu=MA.dau xa=.7 muc=1
 @nhin MIA 3.1,1.2,2.9 t=11.5 nhanh=1.6
