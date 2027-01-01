@@ -1,11 +1,13 @@
 // KHUNG DA: đổi khớp J thành ma trận cho từng xương gắn da. Dùng chung một hàm cho tư thế nghỉ và tư thế đang diễn, nên lưới luôn khớp xương.
 import { THREE, V, PI, TAU, cl } from '../nen.js';
 import { Xuong, day, DO } from './xuong.js';
+import { khopPhu } from './khop.js';
 // số hiệu xương. Mỗi bên 13 xương thân rồi 15 đốt ngón
 export const X = { hong: 0, giua: 1, nguc: 2, co: 3, dau: 4 };
 const TEN = ['vai', 'canhA', 'canhM', 'canhB', 'cangA', 'cangM', 'cangB', 'tay', 'duiA', 'duiB', 'cang', 'ban', 'mui'];
 for (const [i, s] of ['L', 'R'].entries()) { TEN.forEach((t, j) => X[t + s] = 5 + i * 28 + j); for (let n = 0; n < 5; n++) for (let d = 0; d < 3; d++) X['ng' + s + n + d] = 5 + i * 28 + 13 + n * 3 + d; }
-export const SO_XUONG = 5 + 56;
+X.lung = 61;
+export const SO_XUONG = 62;
 const q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), qv = new THREE.Quaternion(), M4 = new THREE.Matrix4(), MOT = V(1, 1, 1), a = V(), b = V(), c = V(), d = V(), e = V(), u = V();
 const goc2 = x => ((x + PI) % TAU + TAU) % TAU - PI;
 // góc từ trục x của khung Q tới vectơ w, quay quanh trục `truc`
@@ -36,19 +38,19 @@ export class KhungDa {
   constructor(hs, pNghi = {}) {
     this.X = new Xuong(hs); this.k = this.X.k; this.M = Array.from({ length: SO_XUONG }, () => new THREE.Matrix4()); this.nghi = null; this.kt = hs.coTay ?? (this.X.nu ? .95 : 1.05);
     const P = day({ aL: [.345, -.415, .02], aR: [-.345, -.415, .02], eL: [.1, .3, -1], eR: [-.1, .3, -1], fL: [.105, 0, 0, .10, 0], fR: [-.105, 0, 0, -.10, 0], ...pNghi });
-    this.J0 = this.X.xuong(P, [0, 0, 0], 0); this.r = {}; this.tinh(this.J0, { L: phangDang(NGHI), R: phangDang(NGHI) }); this.M0 = this.M.map(m => m.clone()); this.Mn = this.M.map(m => m.clone().invert()); this.nghi = true;
+    this.J0 = this.X.xuong(P, [0, 0, 0], 0); khopPhu(this.J0, this.X, P); this.r = {}; this.tinh(this.J0, { L: phangDang(NGHI), R: phangDang(NGHI) }); this.M0 = this.M.map(m => m.clone()); this.Mn = this.M.map(m => m.clone().invert()); this.nghi = true;
     this.bones = this.M.map(m => { const o = new THREE.Bone(); o.matrixAutoUpdate = false; o.matrixWorld = m; return o; }); this.skel = new THREE.Skeleton(this.bones, this.Mn);
   }
   // J → ma trận thế giới của mọi xương
   tinh(J, D) {
     const M = this.M, k = this.k, r = this.r, dat = (n, O, Qq) => M[X[n]].compose(O, Qq, MOT), lan = !this.nghi;
-    dat('hong', J.hong, J.Qh); dat('giua', a.copy(J.hong).lerp(J.nguc, .55), q0.copy(J.Qh).slerp(J.Qc, .5)); dat('nguc', J.nguc, J.Qc); dat('co', J.co, q0.copy(J.Qc).slerp(J.Qd, .45)); dat('dau', J.dau, J.Qd);
+    dat('hong', J.hong, J.Qh); const eo = J.eo || a.copy(J.hong).lerp(J.nguc, .48); dat('giua', eo, J.Qeo || q0.copy(J.Qh).slerp(J.Qc, .34)); dat('lung', b.copy(eo).lerp(J.nguc, .6), J.Qlung || q0.copy(J.Qh).slerp(J.Qc, .72)); dat('nguc', J.nguc, J.Qc); dat('co', J.co, J.Qco || q0.copy(J.Qc).slerp(J.Qd, .45)); dat('dau', J.dau, J.Qd);
     for (const s of ['L', 'R']) {
-      const A = J['vai' + s], B = J['khuyu' + s], C = J['co_tay' + s], R = r[s] ||= {}, truc = V(), N = V();
+      const A = J['vai' + s], B = J['khuyu' + s], C = V((s === 'R' ? -1 : 1) * (D[s][28] || 0), 0, 0).applyQuaternion(J.Qtay[s]).add(J['co_tay' + s]), R = r[s] ||= {}, truc = V(), N = V();
       // xương xoay không xoắn: từ khung cha Q, hướng nghỉ `luu` tới hướng hiện tại; góc xoắn còn lại tính riêng và chia dần dọc chi
       const chi = (ten, Qcha, O, D1, n, ra) => { truc.copy(D1).normalize(); u.copy(truc).applyQuaternion(qv.copy(Qcha).invert()); if (lan) R[ten] = u.clone(); ra.copy(Qcha).multiply(q1.setFromUnitVectors(R[ten], u)); const g = gocQuanh(ra, truc, n); if (lan) R[ten + 'g'] = g; return goc2(g - R[ten + 'g']); }, xoan = (Qa, g, ra) => ra.copy(q1.setFromAxisAngle(truc, g)).multiply(Qa), Qa = new THREE.Quaternion(), Qx = new THREE.Quaternion();
       N.copy(C).sub(A).cross(J['cuc' + s]); if (N.lengthSq() < 1e-7) N.set(1, 0, 0).applyQuaternion(J.Qc); N.normalize();
-      let g = chi('canh', J.Qc, A, a.copy(B).sub(A), N, Qa); dat('vai' + s, A, q0.copy(J.Qc).slerp(Qa, .38)); dat('canhA' + s, A, Qa); dat('canhM' + s, a.copy(A).lerp(B, .5), xoan(Qa, g * .5, Qx)); dat('canhB' + s, B, xoan(Qa, g, Qx));
+      let g = chi('canh', J.Qc, A, a.copy(B).sub(A), N, Qa); dat('vai' + s, A, q0.copy(J.Qdon?.[s] || J.Qc).slerp(Qa, .38)); dat('canhA' + s, A, Qa); dat('canhM' + s, a.copy(A).lerp(B, .5), xoan(Qa, g * .5, Qx)); dat('canhB' + s, B, xoan(Qa, g, Qx));
       // cẳng tay: gập quanh bản lề khuỷu từ khung cánh tay dưới
       const Qk = Qx.clone(); truc.copy(C).sub(B).normalize(); u.copy(truc).applyQuaternion(qv.copy(Qk).invert()); if (lan) R.cangu = u.clone(); Qa.copy(Qk).multiply(q1.setFromUnitVectors(R.cangu, u)); const Xt = V(1, 0, 0).applyQuaternion(J.Qtay[s]); g = gocQuanh(Qa, truc, Xt); if (lan) R.cangg = g; g = goc2(g - R.cangg); R.xoan = g; dat('cangA' + s, B, Qa); dat('cangM' + s, a.copy(B).lerp(C, .5), xoan(Qa, g * .5, Qx)); dat('cangB' + s, C, xoan(Qa, g, Qx)); dat('tay' + s, C, J.Qtay[s]);
       khungNgon(s, D[s], M[X['tay' + s]], k * this.kt, M);
@@ -56,7 +58,7 @@ export class KhungDa {
       const H = J['hg' + s], F = J['mc2' + s], G = this.goi(s, J); N.copy(F).sub(H).cross(J['cg' + s]); if (N.lengthSq() < 1e-7) N.set(1, 0, 0).applyQuaternion(J.Qh); N.normalize();
       g = chi('dui', J.Qh, H, a.copy(G).sub(H), N, Qa); dat('duiA' + s, H, Qa); dat('duiB' + s, G, xoan(Qa, g, Qx)); const Qg = Qx.clone(); truc.copy(F).sub(G).normalize(); u.copy(truc).applyQuaternion(qv.copy(Qg).invert()); if (lan) R.ongu = u.clone(); dat('cang' + s, G, Qa.copy(Qg).multiply(q1.setFromUnitVectors(R.ongu, u)));
       // bàn chân: khi nhấc gót, mũi chân gập ngược lại để đế mũi vẫn nằm trên sàn
-      const Qf = J['Qf' + s], O = J['ban' + s]; dat('ban' + s, O, Qf); b.set(0, 0, 1).applyQuaternion(Qf); const ng = Math.asin(cl(-b.y, -1, 1)), cao = J['mui' + s].y - (J.sanY || 0), can = Math.asin(cl(Math.max(0, cao) / (.062 * k), 0, 1)), gap = Math.max(0, ng - can); R.mui = gap; dat('mui' + s, J['mui' + s], q0.copy(Qf).multiply(q1.setFromAxisAngle(EX, -gap)));
+      const Qf = J['Qf' + s], O = J['ban' + s]; dat('ban' + s, O, Qf); b.set(0, 0, 1).applyQuaternion(Qf); const ng = Math.asin(cl(-b.y, -1, 1)), cao = J['mui' + s].y - (J.sanY || 0), can = Math.asin(cl(Math.max(0, cao) / (.062 * k), 0, 1)), gap = J.gapMui ? J.gapMui[s] : Math.max(0, ng - can); R.mui = gap; dat('mui' + s, J['mui' + s], q0.copy(Qf).multiply(q1.setFromAxisAngle(EX, -gap)));
     }
     this.nghi && 0; return M;
   }

@@ -1,6 +1,7 @@
 // NGƯỜI: ghép đầu, tóc, bàn tay, quần áo lên bộ xương. Giao diện giữ nguyên: new Nguoi(S, hoSo, id); dung(dx, t, tDau) → trạng thái; xoa().
 import { THREE, V, cl, lerp, ss, nhieu } from '../nen.js';
 import { KhungDa, X, DANG_TAY, phangDang } from './khung-da.js';
+import { lucNgon, tronNgon, DON } from './ngon.js';
 import { Phom, lamAo, lamQuan, lamChan } from './than.js';
 import { hinhTay } from './tay.js';
 import { Dau, NHAC } from './dau.js';
@@ -22,13 +23,15 @@ export class Nguoi {
     if (a.ta) this.vai.push(new VaiRu(K, this.g, vaiMat('len', a.mau, { haiMat: 1 }), { ten: 'ta', y: F.H - .045 * kk, dai: a.ta, xoe: .05, hang: 9, cot: 21, ho: .30, le: .03, leThu: .0, mat: AO.goc, trong: F.trongAo, hoRa: .008, nep: .003, soNep: 6, nang: 9 }));
     const mg = tronMat(hs.toi || hs.mong || '#e9bfae', hs.toi ? 1 : .34, { side: THREE.DoubleSide }); for (const s of ['L', 'R']) { const h = hinhTay(K, s, hs.tay || {}); this.luoi['tay' + s] = them(h.da, this.da, 'tay' + s); this.luoi['mong' + s] = them(h.mong, mg, 'mong' + s); this.luoi['mong' + s].castShadow = false; }
     this.dau = new Dau(hs, K); this.g.add(this.dau.g); this.dau.g.matrixAutoUpdate = false; this.Mn0 = new THREE.Matrix4(); this.tiLe = new THREE.Matrix4().makeScale(this.dau.sc, this.dau.sc, this.dau.sc).setPosition(0, NHAC * K.k, .004 * K.k);
-    this.toc = new Toc(hs, this.dau, this.g); this.tay = { L: phangDang(DANG_TAY.long), R: phangDang(DANG_TAY.long) }; this.tay0 = { L: [...this.tay.L], R: [...this.tay.R] };
+    this.toc = new Toc(hs, this.dau, this.g); this.tay = { L: [...phangDang(DANG_TAY.long), 0], R: [...phangDang(DANG_TAY.long), 0] }; this.tay0 = { L: [...this.tay.L], R: [...this.tay.R] };
   }
   datXuong(J, D) { const M = this.K.tinh(J, D), g = this.dau.g; g.matrix.copy(M[X.dau]).multiply(this.tiLe); // cổ: phần dưới bám theo ngực, tính trong hệ đầu
     this.Mn0.copy(g.matrix).invert().multiply(M[X.nguc]).multiply(this.K.Mn[X.nguc]).multiply(this.K.M0[X.dau]).multiply(this.tiLe); }
+  // dáng tay đích (28 số + độ lùi bàn tay): đang nắm vật có hình thì khép từng đốt theo vật, còn lại lấy bảng dáng
+  dangTay(dx, s, b, t) { const q = s.bam?.[b]; if (q?.hinh && q.kieu === 'nam' && q.w > .02) { if (q.w < .8) return [[...DON, 0], q.w * .5]; const cam = !!s.X?.nam?.[b]; let phap; const d = !cam && dx.tra ? dx.tra(q.dich, t) : null; if (d?.phap) phap = V(...d.phap).applyQuaternion(s.J.Qtay[b].clone().invert()).toArray(); const r = lucNgon({ ...q, phap }, b, this.K.k, { kt: this.K.kt, cam }); if (r) return [tronNgon(r, q.w), q.w]; } return [[...phangDang(DANG_TAY[s.P['k' + b]] || DANG_TAY.long), 0], 0]; }
   // một bước mô phỏng 1/60 s tại giờ t
   buoc(dx, t, dau) {
-    const s = dx.luc(t), J = s.J, dt = 1 / 60; for (const b of ['L', 'R']) { const D = phangDang(DANG_TAY[s.P['k' + b]] || DANG_TAY.long), A = this.tay[b], k = dau ? 1 : 1 - Math.exp(-dt * (s.P['k' + b] === 'nam' ? 15 : 9)); this.tay0[b] = [...A]; for (let i = 0; i < A.length; i++) A[i] += (D[i] - A[i]) * k; }
+    const s = dx.luc(t), J = s.J, dt = 1 / 60; for (const b of ['L', 'R']) { const [D, w] = this.dangTay(dx, s, b, t), A = this.tay[b], k = dau ? 1 : 1 - Math.exp(-dt * (w ? lerp(10, 38, w) : s.P['k' + b] === 'nam' ? 15 : 9)); this.bamW ||= {}; this.bamW[b] = w; this.tay0[b] = [...A]; for (let i = 0; i < A.length; i++) A[i] += (D[i] - A[i]) * k; }
     this.datXuong(J, this.tay); const M = this.dau.g.matrix, gio = (this.S.gioNen || [0, 0, 0]).map((g, i) => g + (i === 1 ? 0 : .12 * nhieu(t * .7, i * 9))); if (dau) this.toc.khoiDong(M, J.Qd); this.toc.buoc(dt, M, J.Qd, this.vatCanToc(M), gio, t);
     if (this.vai.length) { const vc = this.vatCanChan(J); for (const v of this.vai) { if (dau) v.khoiDong(J); v.buoc(dt, vc, gio, J); } }
     if (this.nguoi0) { for (const e of this.toc.day) e.v.O.set(e.v.X); for (const v of this.vai) v.v.O.set(v.v.X); } // lúc khởi động: triệt vận tốc để tóc, vải nằm yên đúng chỗ
@@ -42,7 +45,7 @@ export class Nguoi {
   chay(dx, t, tDau) { const H = 60; if (this.dx !== dx || this.bd !== tDau || this.n == null || t < tDau + (this.n - 1) / H - 1e-9) { this.dx = dx; this.bd = tDau; const t0 = Math.max(0, tDau - .5), m = Math.round((tDau - t0) * H); this.nguoi0 = 1; for (let i = 0; i < 45; i++) this.buoc(dx, t0 + 1e-4, i === 0); this.nguoi0 = 0; for (let i = 1; i <= m; i++) this.buoc(dx, t0 + i / H, 0); this.n = 0; } while (tDau + this.n / H < t - 1e-9) { this.n++; this.buoc(dx, tDau + this.n / H, 0); } return cl(1 - (tDau + this.n / H - t) * H); }
   dung(dx, t, tDau = 0) {
     const al = this.chay(dx, t, tDau), s = dx.luc(t), J = s.J; this.g.visible = !s.an; if (s.an) return s;
-    const D = {}; for (const b of ['L', 'R']) { const a = this.tay0[b], c = this.tay[b], d = D[b] = a.map((v, i) => lerp(v, c[i], al)); for (let n = 0; n < 4; n++) { d[n * 4] += .020 * nhieu(t * .45 + n * 3.1, n + (b === 'L' ? 20 : 30)) + (s.run || 0) * .05 * nhieu(t * 11, n + (b === 'L' ? 50 : 60)); d[n * 4 + 2] += .025 * nhieu(t * .4 + n * 1.7, n + 70); } }
+    const D = {}; for (const b of ['L', 'R']) { const a = this.tay0[b], c = this.tay[b], d = D[b] = a.map((v, i) => lerp(v, c[i], al)), tu = 1 - (this.bamW?.[b] || 0); for (let n = 0; n < 4; n++) { d[n * 4] += tu * .020 * nhieu(t * .45 + n * 3.1, n + (b === 'L' ? 20 : 30)) + tu * (s.run || 0) * .05 * nhieu(t * 11, n + (b === 'L' ? 50 : 60)); d[n * 4 + 2] += tu * .025 * nhieu(t * .4 + n * 1.7, n + 70); } }
     this.datXuong(J, D); this.dau.dat(s.net, s.nhin, s.chop, s.khau, t, this.Mn0); this.toc.ve(this.dau.g.matrix, J.Qd, al); for (const v of this.vai) v.ve(al); this.dau.uM.uSang.value = this.sangMat(J); return s;
   }
   // mức sáng quanh mặt, để điểm phản quang trong mắt không sáng rực khi người đứng trong tối

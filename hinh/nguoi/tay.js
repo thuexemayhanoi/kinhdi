@@ -6,12 +6,17 @@ import { X, NGON, CAI, NGHI } from './khung-da.js';
 const diemNgon = () => { const D = []; NGON.forEach((N, n) => { const sp = NGHI.n[n][1]; let [x, y, z] = N.g; const q = [[x, y, z]]; for (const l of N.l) { y -= Math.sin(sp) * l; z += Math.cos(sp) * l; q.push([x, y, z]); } D.push(q); }); let p = [...CAI.g]; const q = [p]; CAI.l.forEach((l, j) => { const c = NGHI.c[j]; p = p.map((v, i) => v + c[i] * l); q.push(p); }); D.push(q); return D; };
 export const KHOP = diemNgon();
 const g1 = (x, w) => Math.exp(-(x * x) / (w * w));
-export function truongTay(o = {}) {
-  const to = o.to ?? 1, gay = o.gay ?? 0, [A, B, C, D, E] = KHOP, R = NGON.map(n => n.r * to);
-  return (x, y, z) => {
+// riêng lòng và mu bàn tay, không kể ngón: bộ khép ngón dùng để biết vật tì tới đâu
+export function longBan(x, y, z, to = 1) {
     let p = 1; for (let n = 0; n < 4; n++) { const K = KHOP[n][0]; p = smin(p, non(x, y, z, [-.001, K[1] * .52, .004], [K[0] - .0005, K[1], K[2] - .004], .0118 * to, .0102 * to), .016); }
     p = smin(p, bau(x, y, z, .0075, .0205, .036, .0135 * to, .0125, .027), .014); p = smin(p, bau(x, y, z, .0065, -.0215, .036, .0115 * to, .0095, .029), .012);   // mô cái, mô út
     p = smax(p, -bau(x, y, z, .0235, .001, .050, .0105, .014, .026), .012);   // lòng bàn tay lõm
+    return p;
+}
+export function truongTay(o = {}) {
+  const to = o.to ?? 1, gay = o.gay ?? 0, [A, B, C, D, E] = KHOP, R = NGON.map(n => n.r * to);
+  return (x, y, z) => {
+    let p = longBan(x, y, z, to);
     const w = bau(x, y, z, 0, 0, -.03, .0168 * to, .0245 * to, .060); p = smin(p, w, .018);
     let f = 1; for (let n = 0; n < 4; n++) { const K = KHOP[n], r = R[n]; if (z < .06) break; let d = smin(non(x, y, z, K[0], K[1], r * 1.02, r * .93), non(x, y, z, K[1], K[2], r * .95, r * .86), .003); d = smin(d, non(x, y, z, K[2], [K[3][0] + .0005, K[3][1], K[3][2] - r * .72], r * .88, r * .80), .003); d = smin(d, bau(x, y, z, K[1][0] - .001, K[1][1], K[1][2], r * .97, r * .99, r * .8), .006); const t1 = z - K[1][2], t2 = z - K[2][2]; d += (x < 0 ? .00055 : .0007) * (g1(t1, .0016) + .7 * g1(t2, .0014) + (x < 0 ? .6 * g1(t1 - .004, .0014) + .6 * g1(t1 + .004, .0014) : 0)); d -= gay * .0009 * g1(t1, .006); f = Math.min(f, d); }
     const K = E, r = CAI.r.map(v => v * to); let c = smin(non(x, y, z, K[0], K[1], r[0], r[1]), non(x, y, z, K[1], K[2], r[1] * .97, r[2] * 1.02), .004); c = smin(c, non(x, y, z, K[2], [lerp(K[2][0], K[3][0], .74), lerp(K[2][1], K[3][1], .74), lerp(K[2][2], K[3][2], .74)], r[2] * 1.03, r[2] * .84), .004);
