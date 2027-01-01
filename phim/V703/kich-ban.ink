@@ -5,6 +5,7 @@
 @nhin LAN 6,1.35,.9 t=0
 @tho LAN t=0 nhip=26 sau=.8
 @di LAN 1.9,.9 t=.5 kieu=chay yaw=90
+@tho LAN t=3.0 nhip=44 sau=1
 @nhin LAN -6,1.3,.9 t=3.9
 @xoay LAN -80 t=4.4 dai=1.2
 @net LAN kinhhoang t=4.3 k=.8

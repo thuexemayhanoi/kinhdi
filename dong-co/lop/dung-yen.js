@@ -33,6 +33,9 @@ function bang(dx) {
     let t = a + (sau ? 1.9 : .6) + n0 * (.38 + .22 * h1(m * 5.9 + sd)) /* người vừa đứng yên thì yên thật một lúc đã */, i = 0; while (t < Math.min(b, dx.dai)) { const h = q => h1(m * 17.3 + i * q + sd); let l = y.lam[Math.floor(h(6.7) * y.lam.length)], giu = 2.2 + 2.6 * h(4.9), d = l === 'chan' ? 4.8 + giu : DAI[l]; if (t + d > b - .9) { l = y.lam.find(x => x !== 'chan' && t + DAI[x] <= b - .9); if (!l) break; d = DAI[l]; } C.push({ t, l, ben: h(2.3) > .5 ? 1 : -1, d, m: .75 + .5 * h(4.3) }); t += d + lerp(n0, n1, h(3.9)) * (.55 + .6 * h(8.1)); i++; } });
   C.sort((a, b) => a.t - b.t); return dx._yen = { S, ban, C };
 }
+// ——— thở dốc sau khi chạy ——— chạy càng lâu càng dốc, tắt dần trong vài giây; bắt đầu ngay lúc hãm, không đợi đứng hẳn
+const thoDoc = (dx, t) => { let m = 0; for (const q of dx.L?.duong || []) { if (!dx._chay) dx._chay = new Map(); let c = dx._chay.get(q); if (c == null) dx._chay.set(q, c = laChay(q) ? cl((q.t1 - q.t0) / 1.6) : 0); if (c && t > q.t1 - .35) m = Math.max(m, c * ss(q.t1 - .35, q.t1 + .15, t) * Math.exp(-Math.max(0, t - q.t1 - .6) / 2.6)); } return m; };
+const laChay = q => !!q.d?.chay;
 const vongCung = (u, a = .25, b = .6) => ss(0, a, u) * (1 - ss(b, 1, u));
 function tinh(dx, t) {
   const { S, ban, C } = bang(dx); let r = { ...K0 }; S.forEach((s, i) => { if (s.k === 'nin' && i) return; const w = i ? ss(0, YEN[s.k].doi || s.k === 'im' ? 1.3 : .8, t - s.t) : 1; if (w > 0) for (const k in K0) r[k] = lerp(r[k], YEN[s.k][k], w); });
@@ -54,8 +57,9 @@ export default {
     if (dx.ma_) return; const { t, P } = c, { r, e, x, o } = tinh(dx, t), giu = 1 - Math.max(...['L', 'R'].map(s => tayBan(dx, s, t, 1))); /* tay đang nắm thứ gì cố định thì thân bớt tự do, không kéo tay tuột ra */ dx.yenLuc = { r, e, x, o }; const w = e * giu * (1 - .75 * clip(dx, t)) * (1 - cl(c.chan)), than = .35 + .65 * e, v = than * giu * (1 - .8 * clip(dx, t)) * (1 - cl(c.chan)), th = (c.tho.v - .45) * c.tho.sau;
     P.hp = [...P.hp]; const dx0 = x * r.doi * w; P.hp[0] += dx0; P.hp[1] -= (r.ha + Math.abs(dx0) * .16 + .010 * o.co) * w; P.hr[2] -= dx0 * 2.0; P.sr[2] += dx0 * 2.6;   // dồn chân: hông lệch và nghiêng, vai nghiêng ngược để đầu ở lại trên bàn chân
     P.vs += v * (r.vs + .45 * o.co + .35 * o.vai - .25 * o.sup) + v * th * r.tho * .5; P.sr[0] += v * (r.cui + .035 * o.co + .05 * o.sup) + v * th * r.nguc; /* sợ thì thở nông bằng vai, kiệt sức thì cả ngực phập phồng */ P.sr[1] += w * o.quet * .05;
+    const doc = thoDoc(dx, t) * (1 - cl(c.chan)); if (doc > .01) { const h = c.tho.v - .42; P.vs += doc * (.25 + 1.25 * h); P.sr[0] += doc * (.07 - .13 * h); P.hp[1] -= doc * .008 * (1 - c.tho.v); } dx.docLuc = doc;
     for (const s of ['L', 'R']) { const d = s === 'L' ? 1 : -1, i = d > 0 ? 0 : 1, k = (.5 + .5 * e) * (1 - .75 * clip(dx, t)) * (1 - cl(c.chan)) * (1 - tayBan(dx, s, t)), f = o.tay[i] + .7 * o.siet; if (k < .01) continue; P['a' + s] = [P['a' + s][0] - d * k * (r.khep + .012 * f), P['a' + s][1] + k * (r.nang + .030 * o.tay[i] + .014 * o.siet + .02 * o.co), P['a' + s][2] + k * (r.ra + .030 * o.tay[i] + .02 * o.co)]; }
   },
   // đầu cộng sau khi đã tính hướng nhìn; mắt tính sau cùng nên vẫn giữ đúng điểm nhìn
-  giai(dx, c) { if (dx.ma_ || !dx.yenLuc) return; const { P, t } = c, { r, e, o } = dx.yenLuc, v = (.3 + .7 * e) * (1 - .6 * clip(dx, t)), yen = dx._dauPhia ||= h1(dx.sd * 4.4) > .5 ? 1 : -1; P.hd = [P.hd[0] + v * (r.dau + .05 * o.sup - .06 * o.co - .07 * o.len - r.cui * .55), P.hd[1] + v * o.quet * .16, P.hd[2] + v * (r.nghieng * yen + .07 * o.nghieng)]; },
+  giai(dx, c) { if (dx.ma_ || !dx.yenLuc) return; const { P, t } = c, { r, e, o } = dx.yenLuc, v = (.3 + .7 * e) * (1 - .6 * clip(dx, t)), yen = dx._dauPhia ||= h1(dx.sd * 4.4) > .5 ? 1 : -1; P.hd = [P.hd[0] + v * (r.dau + .05 * o.sup - .06 * o.co - .07 * o.len - r.cui * .55) + (dx.docLuc || 0) * (.07 * (c.tho.v - .42) - .03), P.hd[1] + v * o.quet * .16, P.hd[2] + v * (r.nghieng * yen + .07 * o.nghieng)]; },
 };
