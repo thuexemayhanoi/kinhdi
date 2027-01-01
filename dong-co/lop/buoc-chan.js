@@ -11,6 +11,7 @@ export function duongChan(b, u, k, san) {
   let y, ng; if (d.chay) { // chạy: gót cuộn lên gần mông ở nửa đầu, rồi cẳng chân vung ra trước và hạ xuống
     y = d.nhac * k * Math.pow(Math.sin(PI * Math.pow(u, .78)), 1.35); ng = d.roi * ss(-.16, .22, u) * (1 - ss(.38, .84, u)) + d.dat * ss(.62, .90, u);
   } else { y = (d.nhac + bac) * k * Math.pow(Math.sin(PI * Math.pow(u, .80)), 1.1); ng = d.roi * (1 - ss(.04, .56, u)) * ss(-.34, .14, u) + d.dat * ss(.52, .88, u); }
+  if (bac) y *= lerp(.35, 1, ss(0, .20, u)) * ss(-.03, .10, u);   // qua bậc phải nhấc cao trong ít giờ: bàn chân tăng tốc rời sàn, không bật lên ngay khung đầu
   return { x, z, yaw, y: nen + y, nen: lerp(h0, h1, e), ng, tru: 0 };
 }
 

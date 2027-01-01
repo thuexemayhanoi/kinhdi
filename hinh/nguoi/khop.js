@@ -28,13 +28,14 @@ export function thuCoTay(J, s, Q, tu, tran) {
 }
 // tay tự do không được đi vào thân: coi thân là trụ bầu dục trong hệ ngực, trả độ lệch (hệ Qa, mét chưa chia tỉ lệ) cần cộng vào đích cổ tay
 export function dayKhoiThan(J, X, s) {
-  const k = X.k, v = X.v, d = s === 'L' ? 1 : -1, iq = q1.copy(J.Qc).invert(), ra = V(); let xau = 0;
+  const k = X.k, v = X.v, d = s === 'L' ? 1 : -1, iq = q1.copy(J.Qc).invert(), ra = V(), gom = V(); let tong = 0;
   for (const [u, r] of [[1.28, .040], [1, .034], [.62, .038], [.30, .042]]) {   // đầu bàn tay, cổ tay, giữa cẳng tay, gần khuỷu
     const p = u > 1 ? t1.set(0, 0, .085 * k).applyQuaternion(J.Qtay[s]).add(J['co_tay' + s]) : t1.copy(J['khuyu' + s]).lerp(J['co_tay' + s], u), q = t2.copy(p).sub(J.nguc).applyQuaternion(iq).divideScalar(k); if (q.y > .24 || q.y < -.36) continue;
     const w = q.y > 0 ? 1 : cl(1 + q.y / .215), a = lerp(v.hong[0], v.nguc[0], w) + r * v.tay, b = lerp(v.hong[1], v.nguc[1], w) + r * v.tay, e = Math.hypot(q.x / a, q.z / b); if (e >= 1) continue;
-    const bien = ss(.24, .20, q.y) * ss(-.36, -.30, q.y), sau = (1 - e) * bien; if (e < .05) { ra.x += d * .06 * bien; continue; } const g = Math.hypot(q.x, q.z) * (1 / e - 1) * bien; if (g > xau) { xau = g; ra.set(q.x, 0, Math.max(q.z, -.02)).normalize().multiplyScalar(g * (u < .7 ? 1.25 : 1)); }
+    const bien = ss(.24, .20, q.y) * ss(-.36, -.30, q.y), sau = (1 - e) * bien; if (e < .05) { ra.x += d * .06 * bien; continue; } const g = Math.hypot(q.x, q.z) * (1 / e - 1) * bien; if (g > 0) { const w4 = g ** 4; tong += w4; gom.addScaledVector(t1.set(q.x, 0, Math.max(q.z, -.02)).normalize(), w4 * g * (u < .7 ? 1.25 : 1)); }
   }
-  return xau || ra.x ? ra : null;
+  if (tong > 1e-20) ra.add(gom.divideScalar(tong));   // điểm lún sâu nhất quyết định, nhưng đổi điểm thì đổi dần chứ không bật
+  return tong > 1e-20 || ra.x ? ra : null;
 }
 // hai đoạn thẳng gần nhau nhất: trả [khoảng cách, u trên AB, v trên CD, vectơ từ AB sang CD]
 export function ganNhat(A, B, C, D) {
