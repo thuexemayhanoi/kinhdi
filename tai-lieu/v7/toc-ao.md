@@ -4,7 +4,7 @@
 - **Mô phỏng liền mạch cả cảnh.** Trước đây mỗi phân cảnh khởi động lại dây và vải từ nửa giây trước chỗ cắt: cùng khung thì dựng thứ tự nào cũng ra như nhau, nhưng cắt máy là tóc và váy mất đà. Nay bước 60 Hz luôn tính từ đầu cảnh (hoặc từ lần `nhayCho` gần nhất), cất mốc mỗi nửa giây. Dựng xuôi, ngược, lẻ, chia luồng ra y hệt từng đỉnh; cắt máy giữa lúc chạy tóc và váy vẫn đang bay.
 - **Khởi động rủ hẳn nếp** (170 bước hãm dần), hết cảnh váy xẹp xuống trong nửa giây đầu.
 - **Tóc** (`hinh/nguoi/chum-toc.js`): sợi dẫn Verlet, mỗi sợi kéo 3–4 lọn con mảnh, sợi kề níu nhau nên tóc đi thành mảng. Một chùm là một lưới. Tóc buông mọc từ đường rẽ, che hết chân tóc; `mai` = tóc mái; `phu` = phủ mặt; đuôi ngựa dày và dài tùy ý.
-- **Vật cản bám đúng áo thật** (`hinh/nguoi/vat-can.js`): dò mặt trước, mặt sau, ngực của chính chiếc áo lúc nghỉ rồi gắn theo xương. Cúi, ngồi, bò, nằm vẫn đúng chỗ. Có sàn, lấy theo độ cao chân người (`J.R.y` hoặc `X.san`).
+- **Vật cản bám đúng áo thật** (`hinh/nguoi/vat-can.js`): dò mặt trước, mặt sau, ngực của chính chiếc áo lúc nghỉ rồi gắn theo xương. Cúi, ngồi, bò, nằm vẫn đúng chỗ. Có sàn, lấy theo chỗ thấp nhất dưới hai bàn chân (`san` của bối cảnh, không có thì `J.R.y`).
 - **Vải** (`hinh/nguoi/vai-ao.js`): một lớp `VaiRu` dùng cho váy, tà áo khoác, ống quần rộng, tay loe, khăn quàng. Mỗi nút có dây giữ: gần đường may thì sát, xuống gấu thì thả rộng; ngồi hoặc bò thì thu ngắn lại nên vải không lọt qua đùi, không trượt khỏi gối. Bàn tay luôn ở ngoài tà áo.
 - **Gấu áo thường** (len, sơ mi, áo phông của mọi người mẫu cũ): xương `gau` trễ theo hông, lệch tối đa 1,2 cm, xoắn tối đa 9°. Không phải khai gì.
 
