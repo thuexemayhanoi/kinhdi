@@ -29,7 +29,7 @@ export default {
     ...[-3.64, -X, X, 3.64].map(x => [x - .055, HL - .11, x + .055, HL, 0, TRAN]), [2.33, .15, 2.57, .39, 0, .47],
   ],
   diem: {
-    cua: [0, 1.2, 0], vaoCua: [-.35, 0, -.35], sauGhe: [-.67, 0, -1.42], ngoaiCua: [-.30, 0, .55], hlTrai: [-3.3, 0, .60], hlPhai: [3.2, 0, .68], giuaPhong: [.1, .8, -1.5], bongDau: [.5, 0, .25], cuaSo: [0, 1.25, Z], tokonoma: [-2.3, 1.2, -1.8], andon: [2.45, .3, .27], vuon: [0, 1.2, 4],
+    cua: [0, 1.2, 0], vaoCua: [-.35, 0, -.35], sauGhe: [-.67, 0, -1.42], ngoaiCua: [-.74, 0, .66], hlTrai: [-3.3, 0, .60], hlPhai: [3.2, 0, .68], giuaPhong: [.1, .8, -1.5], bongDau: [.5, 0, .25], cuaSo: [0, 1.25, Z], tokonoma: [-2.3, 1.2, -1.8], andon: [2.45, .3, .27], vuon: [0, 1.2, 4],
   },
   // nguoc, san: nhìn từ trong phòng ra, bóng đứng thẳng nên người xem đọc ra người ngồi ngay; tinh, sanNgoai: bóng lộn ngược, đọc chậm hơn
   may: {
