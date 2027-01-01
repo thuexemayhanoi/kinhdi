@@ -2,7 +2,7 @@
 // Chuyển thể từ hoathinh/modules/wuxia/cong-cu/quay.mjs; thêm kiểm số khung của file cũ trước khi tin nó.
 import { mo, GOC } from './trinh-duyet.mjs'; import { spawn, execFileSync } from 'node:child_process'; import { once } from 'node:events'; import { createHash } from 'node:crypto'; import fs from 'node:fs'; import path from 'node:path';
 const bam = s => createHash('sha1').update(s).digest('hex'), quet = d => !fs.existsSync(d) ? [] : fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? quet(path.join(d, e.name)) : [path.join(d, e.name)]).sort();
-export const PHAN_MAY = ['hinh', 'canh', 'do-vat', 'hien-tuong', 'thu-vien', 'du-lieu/nguoi.json', 'dong-co/canh-song.js', 'dong-co/dien-xuat.js', 'package-lock.json'];
+export const PHAN_MAY = ['hinh', 'canh', 'do-vat', 'hien-tuong', 'thu-vien', 'du-lieu/nguoi.json', 'dong-co/canh-song.js', 'dong-co/dien-xuat.js', 'dong-co/lop', 'package-lock.json'];
 export const bamMay = () => bam(PHAN_MAY.flatMap(p => { const f = path.join(GOC, p); return fs.existsSync(f) && fs.statSync(f).isFile() ? [f] : quet(f); }).map(f => path.relative(GOC, f) + bam(fs.readFileSync(f))).join('|')).slice(0, 12);
 export function lapKhoa(film, { W, H, ms = 4, may = bamMay() }) { return film.phanCanh.map((p, i) => ({ i, id: p.id, n: p.n, canh: p.canh, khoa: `${p.id}-${bam(JSON.stringify([{ ...p, k0: 0 }, film.canh[p.canh], film.vai, (film.thoai || []).filter(l => l.canh === p.canh), film.seed, film.fps, film.truongPhai, W, H, ms, may])).slice(0, 12)}` })); }
 export function chiaKhuc(K, k, n) { const tong = K.reduce((a, x) => a + x.n + 14, 0); let c = 0; return K.filter(x => { const g = Math.min(n - 1, Math.floor((c + (x.n + 14) / 2) / tong * n)); c += x.n + 14; return g === k - 1; }); }

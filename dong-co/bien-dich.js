@@ -1,6 +1,6 @@
 // BIÊN DỊCH KỊCH BẢN: Ink/Yarn → dòng lệnh → phim.json. Mọi lỗi báo kèm số dòng, không đoán ý.
 import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto'; import { fileURLToPath } from 'node:url';
-import { docTep } from '../thu-vien/doc.js'; import { CanhSong, mayLuc } from './canh-song.js'; import { HANH_VI } from './hanh-vi.js'; import { chayInk } from './noi/ink.js'; import { chayYarn } from './noi/yarn.js'; import { lucKhoa } from '../do-vat/tien-ich.js'; import { V, cl, hatGiong } from '../hinh/nen.js';
+import { docTep } from '../thu-vien/doc.js'; import { CanhSong, mayLuc } from './canh-song.js'; import { HANH_VI } from './hanh-vi.js'; import { LENH_LOP } from './lop/kho.js'; import { chayInk } from './noi/ink.js'; import { chayYarn } from './noi/yarn.js'; import { lucKhoa } from '../do-vat/tien-ich.js'; import { V, cl, hatGiong } from '../hinh/nen.js';
 export const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); const doc = f => fs.readFileSync(path.join(GOC, f), 'utf8');
 export const napThuVien = () => ({ DT: docTep(doc('thu-vien/dong-tac.txt')), nguoi: JSON.parse(doc('du-lieu/nguoi.json')) });
 const so = s => /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s) ? +s : s, cat = s => [...s.matchAll(/([^\s="]+="[^"]*"|"[^"]*"|\S+)/g)].map(m => m[1]), mang = s => String(s).split(',').map(q => { const v = q.trim() === '' ? NaN : +q; if (Number.isNaN(v)) throw Error(`cần số, gặp "${q}" trong "${s}"`); return v; });
@@ -54,7 +54,8 @@ export function dichLenh(dong, C, tv) {
       case 'kythuat': { const { ...ts } = o; for (const k of ['t', 'den', 'tu']) if (ts[k] != null && !(k === 'den' && /^[a-z]/i.test(ts[k]) && !(String(ts[k]).split(/[+-]/)[0] in moc))) ts[k] = gio(ts[k]); /* den vừa là giờ kết thúc, vừa là tên đèn */ film.kyThuat.push({ id: x[0], canh: ma, ts }); break; }
       // @nhip dauHieu=dap1 phanUng=15.7 loDien=27 duAm=30.7 giu=dauHieu:36;loDien:48 : số khung giữ sau mỗi mốc, mọi tín hiệu phía sau dời theo (ky-thuat/nhip.js)
       case 'nhip': { const { giu, ...m } = o; (film.nhip ||= []).push({ canh: ma, moc: Object.fromEntries(Object.entries(m).map(([k, v]) => [k, gio(v)])), giu: Object.fromEntries(String(giu || '').split(';').filter(Boolean).map(q => { const [k, v] = q.split(':'); return [k, +v]; })) }); break; }
-      default: throw Error('lệnh lạ @' + lenh);
+      // lệnh do các lớp diễn xuất khai (dong-co/lop/*.js): luôn bắt đầu bằng tên người
+      default: { const f = LENH_LOP[lenh]; if (!f) throw Error('lệnh lạ @' + lenh); const n = ng(x[0]); t = gio(o.t, x[0]); const e = f(n, { x, o, t }, { c, film, seed: film.seed, gio: s => gio(s, x[0]), dich: diemHay, su: q => c.suKien.push(q), nguoi: ng }); o._t = t; xong(x[0], e ?? t, o); break; }
     }
   } catch (e) { loi.push(`dòng ${i + 1}: ${e.message}  ⟵ ${d.slice(0, 90)}`); } });
   for (const k in film.canh) for (const n of Object.values(film.canh[k].nguoi)) { delete n._cam; for (const q of ['di', 'xoay']) n[q].sort((a, b) => a.t0 - b.t0); for (const q of ['dang', 'nhin', 'net', 'tho', 'giat', 'cam', 'soi', 'dau']) n[q].sort((a, b) => a.t - b.t); for (const q of Object.keys(n)) if (Array.isArray(n[q]) && !n[q].length && q !== 'dat') delete n[q]; }

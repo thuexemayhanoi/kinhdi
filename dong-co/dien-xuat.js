@@ -1,6 +1,7 @@
 // DIỄN XUẤT: đổi track của một người (đi, xoay, nhìn, chạm, sợ…) thành tư thế xương ở mọi thời điểm.
 // Ba việc khó làm ở đây: bàn chân khóa vào sàn theo bước đã lập; mắt đi trước đầu, đầu trước vai, vai trước hông; tay bám đúng điểm trên đạo cụ.
 // Chạy được trong Node. Mọi thứ tính sẵn ở nhịp 60 Hz rồi nội suy, nên quay khung nào trước cũng ra cùng kết quả.
+import { chayLop } from './lop/kho.js';
 import { THREE, V, PI, TAU, cl, lerp, ss, EASE, nhieu, h1, bam } from '../hinh/nen.js';
 import { Xuong, guong, DUNG, day, tronP, DO } from '../hinh/nguoi/xuong.js';
 import { kepThan, gocMatCa, gocHong, thuCoTay, dayKhoiThan, kheDen, khopPhu, GIOI_HAN } from '../hinh/nguoi/khop.js';
@@ -76,8 +77,8 @@ export class DienXuat {
   constructor(track, hs, tra, o = {}) {
     this.T = track; this.hs = hs; this.tra = tra || (() => null); this.DT = o.DT || {}; this.ma = o.ma || 'X'; this.dai = (o.dai || 12) + .5; this.sd = moiNguoi(hs.nhipCua || this.ma, o.seed || 1); /* nhipCua: bóng hay ảnh gương là bản sao của ai thì run, thở, đung đưa cùng nhịp với người đó */ this.thoai = o.thoai || []; this.X = new Xuong(hs); this.loi = []; this.ma_ = !!hs.thucThe; this.X.cheo = !this.ma_; this.X.mem = this.ma_ ? 0 : .042;
     this.cam = [...(track.cam || [])].sort((a, b) => a.t - b.t); this.dang = [...(track.dang || [])].sort((a, b) => a.t - b.t); for (const d of this.dang) if (!this.DT[d.ma]) this.loi.push(`không có động tác ${d.ma}`);
-    if (o.san && DienXuat.nguyen()) { const q = o.san; for (const k of PHAN_TINH) this[k] = q[k]; this.chopThem = [...q.chopThem]; this.loi.push(...q.loiChan); this.loiChan = q.loiChan; return; } /* đầu vào y hệt lần trước: dùng lại mảng đã tính, chỉ đọc */
-    const n0 = this.loi.length; this.tinhChan(); this.loiChan = this.loi.slice(n0); this.tinhNhin();
+    if (o.san && DienXuat.nguyen()) { const q = o.san; for (const k of PHAN_TINH) this[k] = q[k]; this.chopThem = [...q.chopThem]; this.loi.push(...q.loiChan); this.loiChan = q.loiChan; this.bo = {}; chayLop('chuanBi', this); return; } /* đầu vào y hệt lần trước: dùng lại mảng đã tính, chỉ đọc */
+    const n0 = this.loi.length; this.tinhChan(); this.loiChan = this.loi.slice(n0); this.tinhNhin(); this.bo = {}; chayLop('chuanBi', this);
   }
   // vật đang cầm ở tay s lúc t
   vatCam(s, t) { let v = null; for (const c of this.cam) if (c.ben === s && t >= c.t) v = c.vat; return v; }
@@ -137,8 +138,9 @@ export class DienXuat {
   lucGoc(t) {
     if (!this.ma_ && !this.ne && !this.dangNe && !this.doLat && (this.T.cam || []).length) for (const b of ['L', 'R']) this.neDen(b);   // tính bảng nhường tay trước, vì nó dùng chung bộ nhớ khớp J
     if (!this.daChot) this.chotTay();
-    const caoY = lucKhoa(this.T.cao, t) || 0, G = this.G, N = this.N, X = this.X, k = X.k, T = this.T, { P, chan, chanP } = this.tuThe(t), L = A => this.lay(A, t), tho = this.thoLuc(t), x = L(G.x), z = L(G.z), yaw = L(G.yaw), tv = L(G.tay), pha = L(G.pha);
+    const G = this.G, N = this.N, X = this.X, k = X.k, T = this.T, { P, chan: chan0, chanP: chanP0 } = this.tuThe(t), L = A => this.lay(A, t), tho = this.thoLuc(t), tv = L(G.tay), pha = L(G.pha);
     P.hp = [...P.hp]; P.sr = [...P.sr]; P.hr = [...P.hr]; P.hd = [...P.hd]; P.aL = [...P.aL]; P.aR = [...P.aR];
+    const lop = chayLop('truoc', this, { t, P, x: L(G.x), z: L(G.z), yaw: L(G.yaw), caoY: lucKhoa(T.cao, t) || 0, chan: chan0, chanP: chanP0, tho }), { x, z, yaw, caoY, chan, chanP } = lop;
     P.hp[1] = -Math.max(-P.hp[1], L(G.ha)) - (this.ma_ ? 0 : .004 * (1 - tho.v)); const nga = L(G.nga); P.sr[0] += nga * .7; P.hr[0] += nga * .3;
     // hông xoay và nghiêng theo bước, vai xoay ngược
     const buocM = tv > .001 || Math.abs(nga) > .01 ? 1 : 0; P.hr[1] += -pha * .10 * buocM * Math.min(1, tv * 6 + .3); P.sr[1] += pha * .16 * Math.min(1, tv * 5); P.hr[2] += (L(G.w) - .5) * .07 * buocM; P.sr[2] -= (L(G.w) - .5) * .06 * buocM;
@@ -173,6 +175,7 @@ export class DienXuat {
     // với tay quá tầm thì người chồm theo
     // lặp vài lần: hông dồn tới, thân nghiêng và vặn vai cho tới khi cổ tay thật sự chạm đích; có trần để không ngã sấp
     const O = this.bam(t), tam = (DO.canhTay + DO.cangTay) * k * .965; for (const q of O) { if (!q.d || q.w < 1e-5) continue; const d = q.ben === 'L' ? -1 : 1; let hong = 0, cui = 0, van = 0, xuong = 0; const P0 = { hp: [...P.hp], sr: [...P.sr], hr: [...P.hr], hd: [...P.hd] }; const thapDo = this.ma_ ? 0 : ss(.80, .15, q.d.p[1] / k), tCui = .34 + .72 * thapDo, tXuong = .52 * thapDo; /* đích thấp: khuỵu gối và gập hông, không với suông */ for (let i = 0; i < 7 + Math.round(8 * thapDo); i++) { const J = X.xuong(P, [x, caoY, z], yaw), v = this.ganTay(q).T.sub(J['vai' + q.ben]), l = v.length(), thua = l - tam; if (thua <= .001) break; const m = thua, [lx, lz] = xoayXZ(v.x / l, v.z / l, -yaw), h = Math.min(m * .55, .17 - hong), c = Math.min(Math.max(0, lz) * m * .9 + thapDo * m * .8, tCui - cui), e = Math.min(m * .8 * thapDo, tXuong - xuong), w = Math.min(m * .9, .38 - van); hong += h; cui += c; van += w; xuong += e; P.hp[1] -= e / k; P.hp[2] -= (c * .10 + e * .22) * thapDo / k; P.hp[0] += lx * h / k; P.hp[2] += lz * h / k; P.sr[0] += c * lerp(.7, .72, thapDo); P.hr[0] += c * lerp(.3, .28, thapDo); P.hd[0] -= c * .6; P.sr[1] += d * w; P.hd[1] -= d * w * .8; } for (const o in P0) P[o] = P[o].map((v, i) => lerp(P0[o][i], v, q.w)); /* giải đủ tầm rồi mới lấy theo độ bám: thân vào ra đều, không sập xuống ở cuối */ }
+    lop.O = O; chayLop('giai', this, lop);
     let J = X.xuong(P, [x, caoY, z], yaw); if (!this.ma_) {
       for (let i = 0; i < 3; i++) { const c = gotThem.L + gotThem.R; kepMatCa(J); if (gotThem.L + gotThem.R === c) break; J = X.xuong(P, [x, caoY, z], yaw); }
       // chân sau duỗi sát tầm khớp hông (rẽ gắt khi đang bước): xương chậu đổ ra trước phần còn thiếu, thân trên bù lại nên vai và đầu giữ nguyên
@@ -192,8 +195,9 @@ export class DienXuat {
     if (!this.ma_ && coNhin) { const y = yaw + mats, v = V(Math.sin(y) * Math.cos(matx), -Math.sin(matx), Math.cos(y) * Math.cos(matx)), [p, d] = this.nhinThat(t, J), e = this.X.mat();
       // khi người đã chồm hay cúi, hướng tính từ tư thế đứng bị lệch thị sai: mắt liếc xong (chừng 0,3 s) thì bám đúng điểm nhìn từ vị trí mắt thật
       if (p) { const h = V(...p).sub(e); if (h.length() > .08) v.lerp(h.normalize(), ss(.06, .32, t - d.t)).normalize(); } v.applyQuaternion(J.Qd.clone().invert()); nhin[0] = cl(Math.atan2(v.x, v.z) / .62, -1, 1); nhin[1] = cl(Math.asin(cl(v.y, -1, 1)) / .5, -1, 1); }
-    return { P, goc: [x, caoY, z], yaw, J, X, bam: bamRa, ngoi: ngoi ? ngoi.u : 0, net: this.netLuc(t), nhin, chop: this.chopLuc(t), tho: { v: tho.v, sau: tho.sau }, khau: this.khauLuc(t), run, an: this.anLuc(t), t };
+    return this.ketQua({ P, goc: [x, caoY, z], yaw, J, X, bam: bamRa, ngoi: ngoi ? ngoi.u : 0, net: this.netLuc(t), nhin, chop: this.chopLuc(t), tho: { v: tho.v, sau: tho.sau }, khau: this.khauLuc(t), run, an: this.anLuc(t), t });
   }
+  ketQua(s) { chayLop('sau', this, s, s.t); return s; }
   // hạ tay o xuống và dạt ra h mét, chỉ giải lại riêng cánh tay đó
   haTay(P, J, o, h) { const k = this.X.k, d = o === 'L' ? 1 : -1, T = V(P['a' + o][0] + d * .55 * h, P['a' + o][1] - .80 * h, P['a' + o][2] - .10 * h).multiplyScalar(k).applyQuaternion(J.Qa).add(J['vai' + o]); this.X.ik(J['vai' + o], T, DO.canhTay * k, DO.cangTay * k, J['cuc' + o], J['khuyu' + o], J['co_tay' + o]); this.X.huongTay(o, P); }
   // mức hạ tay cầm đèn theo thời gian: mỗi mốc lấy mức mà từ đó trở lên luôn đủ hở, nới rộng ±NOI giây rồi làm mượt, nên tay đèn nhường trước khi tay kia tới và không nhảy giữa hai phía
