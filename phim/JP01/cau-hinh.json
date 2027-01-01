@@ -1,0 +1,18 @@
+{
+ "ma": "JP01",
+ "ten": "Chiếc ghế trong phòng trống",
+ "nguon": "kich-ban.ink",
+ "seed": 7,
+ "fps": 24,
+ "truongPhai": "nhat",
+ "ngonNgu": "ja",
+ "vai": { "YUKI": { "nguoi": "NG02" } },
+ "khai": {
+  "noiDungAI": true,
+  "tieuDe": "空の椅子 | The Empty Chair",
+  "moTa": "She stops a chair that was rocking by itself. Then the moon shows who is still sitting in it.",
+  "hashtag": ["#jhorror", "#shortfilm", "#horror"],
+  "tuKhoa": ["japanese horror", "rocking chair horror", "empty chair", "j-horror short film", "3d horror animation"],
+  "bia": 31
+ }
+}
