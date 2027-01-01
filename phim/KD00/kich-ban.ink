@@ -20,7 +20,6 @@
 @net LAN longo t=7.4 k=.9
 // 9–12: tiếng chân sau lưng
 @am buoc-go-cu t=9.0 tai=-.07,1.0,4.2 vol=-4 ten=sau1
-@nhin LAN -.07,1.0,4.2 t=sau1+.10
 @giat LAN t=sau1 k=.75 tu=-.07,1.0,4.2
 @xoay LAN 14 t=9.5 dai=1.1
 @net LAN so t=10.2 k=.75

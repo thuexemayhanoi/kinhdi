@@ -26,3 +26,5 @@ Hàm dùng chung cho nhiều nhóm để ở `ky-thuat/chung.js`.
 
 Xem bằng mắt: `node cong-cu/to-anh.mjs tam/x.jpg thu/mau/phim-my.json "@kythuat KT001 t=4" 3,4,5` ra tờ ảnh trước/sau.
 Ghi kết quả vào `ky-thuat/bang-chung.json`.
+
+Việc nhỏ trên người (mắt, tay, chân) cần nằm trong khung mới có tác dụng: thêm `xem(ts, cx) → { nv, phan: 'mat|tay|nguoi|chan', thay: [điểm], t0, t1 }`. Máy đang có không thấy rõ thì `chung.js` tự chèn một góc máy, và phép đo đòi người xem thấy việc đó ít nhất 60% thời gian. Đạo diễn tắt bằng `gocMay=giu`.

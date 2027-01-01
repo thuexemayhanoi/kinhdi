@@ -1,6 +1,6 @@
 // Phần dùng chung khi viết kỹ thuật: ghép mã với đề bài, gom lỗi đo, và vài việc hay lặp lại (đưa người tới gần vật, cho thực thể hiện ở chỗ mới).
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { cl, lerp } from '../hinh/nen.js'; import { gocDo } from './do.js';
+import { cl, lerp } from '../hinh/nen.js'; import { gocDo } from './do.js'; import { TroLy } from './tro-ly.js';
 const DO = 180 / Math.PI, DE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../du-lieu/ky-thuat-de-bai.json');
 export const DE_BAI = Object.fromEntries(JSON.parse(fs.readFileSync(DE, 'utf8')).map(x => [x.id, x]));
 export const CHUA_CO_MA = [];
@@ -13,9 +13,16 @@ export function gop(nhom, MA) {
     for (const [k, p] of Object.entries(m.thamSo || {})) if (p === null) delete thamSo[k]; else thamSo[k] = { ...(thamSo[k] || {}), ...p };
     // ví dụ sinh từ tham số mẫu nên luôn chạy được trên phim nền
     const M = m.mau?.[d.truongPhai === 'nhat' ? 'nhat' : 'my'] || m.mau?.nhat || {}, viDu = `@kythuat ${d.id} canh=C1` + Object.entries(M).map(([k, v]) => ` ${k}=${v}`).join('');
-    const { thamSo: _, ...r } = m; ra.push({ id: d.id, ten: d.ten, truongPhai: d.truongPhai, nhom, moTa: d.moTa, nguon: d.nguon, viDu, ...(m.mau && !m.mau.my && d.truongPhai !== 'nhat' ? { phimThu: 'nhat' } : m.mau && !m.mau.nhat && d.truongPhai !== 'my' ? { phimThu: 'my' } : {}), ...r, thamSo }); }
+    if (m.xem) thamSo.gocMay = { kieu: 'chon', macDinh: 'tu-dong', chon: ['tu-dong', 'giu'], moTa: 'tu-dong: máy đang có không thấy rõ thì chèn góc máy; giu: không đụng máy' };
+    const { thamSo: _, ...r } = m; if (m.xem) { const ap0 = m.ap, kiem0 = m.kiem; r.ap = (cx, ts) => { ap0(cx, ts); if (ts.gocMay !== 'giu') datGocMay(cx, m.xem(ts, cx)); }; r.kiem = (a, b, ts, D) => { const L = kiem0(a, b, ts, D); if (ts.gocMay !== 'giu') { const o = m.xem(ts, new TroLy(b, D.tv, { canh: ts.canh })), v = thayDuoc(D, b, ts.canh, { ...o, t0: Math.max(0, o.t0), t1: Math.min(b.canh[ts.canh].dai, o.t1) }); if (v < .6) L.push(`người xem chỉ thấy việc này ${(v * 100).toFixed(0)}% thời gian`); } return L; }; }
+    ra.push({ id: d.id, ten: d.ten, truongPhai: d.truongPhai, nhom, moTa: d.moTa, nguon: d.nguon, viDu, ...(m.mau && !m.mau.my && d.truongPhai !== 'nhat' ? { phimThu: 'nhat' } : m.mau && !m.mau.nhat && d.truongPhai !== 'my' ? { phimThu: 'my' } : {}), ...r, thamSo }); }
   return ra;
 }
+// Việc nhỏ trên người (mắt, tay, chân) phải nằm trong khung mới có tác dụng. Máy đang có mà thấy rõ thì giữ, không thì chèn một góc máy.
+// phan: 'mat' cần thấy mặt, 'tay' và 'nguoi' chỉ cần thấy điểm đó đủ lớn
+const COCANH = { mat: { cach: [1.15, 1.4, 1.7, 2.1], fov: 34, cao: [1.5, 1.35, 1.65], lon: 1.5 }, tay: { cach: [1.2, 1.5, 1.9, 2.3], fov: 36, cao: [1.45, 1.25, 1.65], lon: 1.1 }, nguoi: { cach: [2.3, 2.7, 3.1, 1.9], fov: 42, cao: [1.45, 1.2, 1.7], lon: .7 }, chan: { cach: [1.6, 2, 2.4], fov: 38, cao: [.55, .8, 1.1], lon: 1 } };
+export function thayDuoc(d, film, c, { nv, dich, phan = 'nguoi', t0, t1, thay = [] }) { const K = khungTu(film, c, t0, t1, 4), D = dich || nv + { mat: '.mat', tay: '.nguc', nguoi: '.nguc', chan: '.chan' }[phan]; return tiLe(K, ([i, t]) => { const co = [D, ...thay].every(x => d.trenMan(film, i, x, t).co && !d.biChe(film, i, x, t)); if (!co || d.caoNguoi(film, i, nv, t) < COCANH[phan].lon * .72) return false; if (phan !== 'mat') return true; const m = d.diem(film, c, nv + '.mat', t), C = d.may(film, i, t).pos; return Math.abs(gocDo(Math.atan2(C[0] - m[0], C[2] - m[2]) * DO - d.yawDau(film, c, nv, t))) < 100; }); }
+export function datGocMay(cx, o) { const q = { thay: [], phan: 'nguoi', ...o }, c = cx.maCanh; q.t0 = Math.max(0, q.t0); q.t1 = Math.min(cx.C.dai, q.t1); if (q.t1 - q.t0 < .5 || thayDuoc(cx.do, cx.film, c, q) >= .8) return; const k = COCANH[q.phan], g = (q.t0 + q.t1) / 2, n = cx.nguoi(q.nv), yaw = q.phan === 'mat' ? cx.do.yawDau(cx.film, c, q.nv, g) : n.yaw(g), D = q.dich || q.nv + { mat: '.mat', tay: '.nguc', nguoi: '.nguc', chan: '.goi' }[q.phan]; const tim = x => cx.timMay({ t0: q.t0, t1: q.t1, dich: D === q.nv + '.goi' ? n.diem('chan', g).map((v, j) => j === 1 ? .25 : v) : D, thay: q.thay, cach: k.cach, fov: k.fov, cao: k.cao, huong: yaw + (q.lech ?? (q.phan === 'mat' ? 30 : 48)), rong: q.phan === 'mat' ? 88 : 180, xa: .26, mep: .88, thu: 1, ...x }); const may = tim({}) || tim({ fov: 52, cach: [1.5, 2, 2.6, 1], cao: [1.5, 1.2, 1.8, .9] }) || tim({ fov: 58, thay: [], rong: 180 }); if (may) cx.phanCanh.phu(q.t0, q.t1, may); }
 // gom lỗi trong kiem: const k = soat(); k(điều kiện, 'lời báo'); return k.loi
 export const soat = () => { const loi = [], f = (ok, m) => { if (!ok) loi.push(m); return ok; }; f.loi = loi; f.gan = (a, b, e, m) => f(Math.abs(a - b) <= e, `${m}: ${so(a)}, cần ${so(b)} ± ${e}`); f.it = (a, b, m) => f(a >= b, `${m}: ${so(a)}, cần ít nhất ${so(b)}`); f.nhieu = (a, b, m) => f(a <= b, `${m}: ${so(a)}, cần nhiều nhất ${so(b)}`); return f; };
 const so = x => typeof x === 'number' ? +x.toFixed(3) : x;
