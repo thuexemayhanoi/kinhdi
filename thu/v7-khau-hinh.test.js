@@ -1,6 +1,6 @@
 // Khẩu hình V7: bảng cũ 4 cột vẫn chạy, môi khép thật ở M B P, O U chúm, A há, hết câu về nét mặt; phép đo bắt được lỗi gài.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
-import { miengLuc, tra, GANG } from '../dong-co/lop/khau.js'; import { layNet } from '../hinh/nguoi/net.js'; import { doMieng, dauCua, doCau } from '../qa/v7/khau-hinh.mjs';
+import { miengLuc, tra, GANG } from '../dong-co/lop/khau.js'; import { layNet } from '../hinh/nguoi/net.js'; import { doMieng, dauCua, doCau, layGiong } from '../qa/v7/khau-hinh.mjs';
 const D = dauCua('NG01'), net = k => layNet(k), hang = (t, mo, rong, tron, khep = 0, rang = 0, luoi = 0, ham = mo * .8) => [t, mo, rong, tron, khep, rang, luoi, ham];
 const CAU = (them = {}) => ({ id: 'x', nv: 'A', t: 1, dai: 1, kieu: null, khau: [hang(0, 0, 0, 0), hang(.3, .9, .1, 0), hang(.5, 0, 0, 0, 1), hang(.6, 0, 0, 0, 1), hang(.8, .25, 0, 1), hang(1, 0, 0, 0)], ...them });
 const tai = (l, t, n = 'binh', id = 'NG01') => doMieng(dauCua(id), net(n), miengLuc([l], t));
@@ -18,3 +18,4 @@ test('phép đo: đúng giờ thì sạch; môi trễ 4 khung, môi không khép
   assert.deepEqual(chay(bang(0)), []); assert.ok(chay(trot(.17)).some(e => /moi-(lech-tieng|khong-khep)/.test(e))); assert.ok(chay(bang(0, .3)).includes('moi-khong-khep')); assert.ok(chay(bang(0, 1, .1)).includes('a-khong-mo'));
   const chum = bang(0).map(r => [r[0], r[1], 0, .8, ...r.slice(4)]), l = { ...CAU({ khau: chum }), dai: 1 }, e = doCau(l, { wav, dai: 1, gio: [['a', 0, .5], ['m', .5, .58], ['i', .58, 1]], khau: chum }, { thoai: [l], luc: t => ({ net: net('binh'), khau: miengLuc([l], t) }) }, D).loi.map(q => q.loai); assert.ok(e.includes('i-khong-be'), 'i chúm suốt phải bị bắt');
 });
+test('cổng không đo trên giong.json của bản khau.py cũ', () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'kh-')), cu = process.env.KINHDI_RA, film = { ma: 'X', thoai: [{ id: 'a', chu: '', ngonNgu: 'xx' }] }, ghi = v => { fs.mkdirSync(d + '/X', { recursive: true }); fs.writeFileSync(d + '/X/giong.json', JSON.stringify({ a: { gio: [], khauPhien: v } })); }, p = +fs.readFileSync(new URL('../am-thanh/khau.py', import.meta.url), 'utf8').match(/^KHAU_PHIEN = (\d+)/m)[1]; process.env.KINHDI_RA = d; try { ghi(p); assert.ok(layGiong(film).a); ghi(p - 1); assert.ok(!layGiong(film).a); } finally { if (cu == null) delete process.env.KINHDI_RA; else process.env.KINHDI_RA = cu; } });
