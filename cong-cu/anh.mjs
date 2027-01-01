@@ -1,0 +1,4 @@
+// Chụp vài khung của một phim.json: node cong-cu/anh.mjs <phim.json> <tệp ra không đuôi> <W> <H> <phân cảnh:khung> …
+import { mo, luu, GOC } from './trinh-duyet.mjs'; import path from 'node:path';
+const [f, ra, W, H, ...K] = process.argv.slice(2), { pg, loi, dong } = await mo([+W, +H]);
+try { await pg.evaluate(async ([f, W, H]) => { const M = await nap('/hinh/phim.js'); window.P = await M.taoPhim(await (await fetch(f)).json(), { W, H }); }, ['/' + path.relative(GOC, path.resolve(f)), +W, +H]); for (const k of K) { const [i, j] = k.split(':').map(Number), t = Date.now(), u = await pg.evaluate(async ([i, j]) => (await P.khung(i, j)).toDataURL('image/jpeg', .93), [i, j]); luu(u, `${ra}-${i}-${String(j).padStart(4, '0')}.jpg`); console.log(k, Date.now() - t, 'ms'); } } finally { if (loi.length) console.error([...new Set(loi)].join('\n')); await dong(); }

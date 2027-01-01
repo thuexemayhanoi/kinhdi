@@ -1,0 +1,41 @@
+# ĐỘNG TÁC (DT) cho người thường. Cột: mã | tên | nhóm | giây | khóa… ; nguồn ghi ở cột ghi chú của du-lieu/dong-tac.json
+# Chân không ghi ở đây (trừ thế quỳ/ngồi): bộ lập bước khóa chân vào sàn. `lap` = lặp lại.
+DT001 | Đứng tự nhiên | nghỉ | 5.00 | 0 dung B:nhien ; 2.5 dung B:nhien ngh.8 tw1 @mem ; 5 dung B:nhien @mem ; lap
+DT002 | Đứng mỏi, dồn một chân | nghỉ | 6.00 | 0 dung B:nhien ngh2 gat3 ; 3 dung B:nhien ngh3 gat5 tw-2 @mem ; 6 dung B:nhien ngh2 gat3 @mem ; lap
+DT003 | Khoanh tay chờ | nghỉ | 4.00 | 0 dung B:khoanh ; 2 dung B:khoanh ngh1 gat2 @mem ; 4 dung B:khoanh @mem ; lap
+DT010 | Cầm đèn đi dò | cầm đèn | 4.00 | 0 thu R:den L:nhien ng4 ; 2 thu R:den L:nhien ng5 ngh.8 @mem ; 4 thu R:den L:nhien ng4 @mem ; lap
+DT011 | Cầm đèn rón rén, tay trái giữ thăng bằng | cầm đèn | 3.20 | 0 thu R:den L:dangthap ng9 gat-3 ; 1.6 thu R:den L:dotim ng10 gat-3 @mem ; 3.2 thu R:den L:dangthap ng9 gat-3 @mem ; lap
+DT012 | Nâng đèn soi cao | cầm đèn | 1.20 | 0 thu R:den L:nhien ng2 ; .55 dung R:dencao L:nhien ng0 @mem ; 1.2 dung R:dencao L:nhien
+DT013 | Hạ đèn xuống sàn | cầm đèn | 1.20 | 0 dung R:den L:nhien ; .6 dung R:denthap L:nhien ng4 gat8 @mem ; 1.2 dung R:denthap L:nhien ng4 gat8
+DT014 | Đèn run trước ngực | cầm đèn | 2.00 | 0 thu R:denrun L:nemvai ng-2 vs.5 ; 1 thu R:denrun L:nemvai ng-3 vs.7 @mem ; 2 thu R:denrun L:nemvai ng-2 vs.5 @mem ; lap
+DT015 | Cầm đèn, tay trái đưa tới cửa | cầm đèn | .90 | 0 thu R:den L:nhien ng5 ; .9 thu R:den L:dotim ng6 tw-8 @mem
+DT020 | Dừng khựng lắng nghe | nghe | 2.40 | 0 dung B:nhien ; .18 thu B:nhien vs.5 gat-2 @nhanh ; .9 thu B:nhien vs.35 nd6 qd6 @mem ; 2.4 thu B:nhien vs.3 nd7 qd8 @mem
+DT021 | Nghiêng tai về phía tiếng | nghe | 1.60 | 0 thu B:nhien ; .7 nep B:nhien ngh8 nd10 qd-14 ng5 @mem ; 1.6 nep B:nhien ngh9 nd11 qd-16 ng6 @mem
+DT022 | Áp tai vào cửa | nghe | 1.80 | 0 thu R:nhien L:dotim ng4 ; .9 nep R:nhien L:chuong ng10 ngh10 nd12 @mem ; 1.8 nep R:nhien L:chuong ng11 ngh11 nd13 @mem
+DT023 | Nín thở, tay che miệng | nghe | 2.00 | 0 dung B:nhien ; .55 thu R:bitmieng L:omvai vs.6 ng4 @mem ; 2 thu R:bitmieng L:omvai vs.5 ng5 @mem
+DT024 | Một tay che miệng | nghe | 1.60 | 0 dung B:nhien ; .5 thu L:bitmieng R:nhien vs.4 @mem ; 1.6 thu L:bitmieng R:nhien vs.35 @mem
+DT030 | Giật mình tại chỗ | sợ | 1.20 | 0 dung B:nhien ; .12 thu B:nghi vs1.2 gat-5 ng-5 @nhanh ; .5 thu B:ganmep vs.8 ng-3 @mem ; 1.2 thu B:ganmep vs.5 @mem
+DT031 | Giơ tay che người lùi | sợ | 1.40 | 0 dung B:nhien ; .16 thu B:thuchuong ng-9 gat-6 vs.9 @nhanh ; .7 thu B:thuchuong ng-8 vs.7 @ra ; 1.4 thu B:nemvai ng-6 vs.6 @mem
+DT032 | Co rúm đứng | sợ | 2.40 | 0 co B:omvai vs1 gat8 ; 1.2 co B:omvai vs1.1 gat9 ngh1 @mem ; 2.4 co B:omvai vs1 gat8 @mem ; lap
+DT033 | Há hốc nhìn lên | sợ | 1.60 | 0 dung B:nhien ; .45 thu B:nghi gat-20 ng-5 @mem ; 1.6 thu B:nghi gat-24 ng-7 @mem
+DT034 | Ôm mình, hai tay lên vai | sợ | 2.40 | 0 dung B:omvai ng3 vs.4 ; 1.2 dung B:omvai ng5 vs.5 @mem ; 2.4 dung B:omvai ng3 vs.4 @mem ; lap
+DT035 | Ngồi thụp ôm đầu | sợ | 2.00 | 0 dung B:nhien ; .7 xom B:chongtran gat20 vs1 @vao ; 2 xom B:chongtran gat24 vs1 @mem
+DT036 | Ngã ngồi chống tay | sợ | 1.60 | 0 dung B:nhien ; .5 nuanam B:dansau @vao ; 1.6 nuanam B:dansau gat6 @mem
+DT040 | Quay đầu nhìn lại, vai theo sau | quay | 1.00 | 0 dung B:nhien ; .2 dung B:nhien qd30 vs.5 @ra ; 1 thu B:nhien qd34 tw24 vs.4 @mem
+DT041 | Lùi dần, hai tay thủ trước bụng | quay | 1.80 | 0 thu B:nhien vs.4 ; .6 thu B:nguc ng-5 vs.7 @mem ; 1.8 thu B:nguc ng-7 vs.6 @mem
+DT050 | Đưa tay gõ cửa | tương tác | 1.30 | 0 dung B:nhien ; .35 dung R:giat L:nhien @mem ; .47 dung R:damcao L:nhien !cach @nhanh ; .6 dung R:giat L:nhien ; .72 dung R:damcao L:nhien !cach @nhanh ; .86 dung R:giat L:nhien ; 1.3 dung B:nhien @mem
+DT051 | Đẩy cửa bằng vai và tay | tương tác | 1.20 | 0 thu B:nhien ; .5 thu L:chuong R:nhien ng10 tw8 @mem ; 1.2 thu L:chuong R:nhien ng12 tw12 @mem
+DT052 | Cúi nhặt vật | tương tác | 2.20 | 0 dung B:nhien ; .8 xom R:doduoi L:dogoi ng22 gat10 @mem ; 1.3 xom R:doduoi L:dogoi ng24 gat12 !nam ; 2.2 dung R:nang L:nhien gat12 @mem
+DT053 | Cúi người giữ lưng ghế | tương tác | 1.40 | 0 dung B:nhien ; .6 thu R:dam L:nhien ng9 gat10 @mem ; 1.4 thu R:dam L:nhien ng10 gat12 @mem
+DT054 | Buông tay lơ lửng | tương tác | 1.20 | 0 thu R:dam L:nhien ng8 ; .4 thu R:dotim L:nhien ng4 @mem ; 1.2 dung R:nang L:nhien ng1 @mem
+DT060 | Gọi khẽ, người hơi chồm | nói | 1.60 | 0 thu B:nhien ng3 ; .35 thu B:nhien ng8 gat-4 @mem ; 1.6 thu B:nhien ng6 gat-3 @mem
+DT061 | Nói một tay phân trần | nói | 2.00 | 0 dung B:nhien ; .45 dung R:choxem L:nhien tw-4 @mem ; 1.1 dung R:nang L:nhien @mem ; 2 dung B:nhien @mem
+DT070 | Ló nhìn qua mép | nấp | 2.60 | 0 nep B:ep ngh-8 ; .9 nep B:ep ngh12 nd6 qd10 @mem ; 1.9 nep B:ep ngh13 nd7 qd13 @mem ; 2.6 nep B:ep ngh-8 @mem
+DT071 | Ép lưng vào tường | nấp | 2.00 | 0 thu B:dangthap ng-6 vs.5 ; 1 thu B:dangthap ng-7 vs.6 gat-3 @mem ; 2 thu B:dangthap ng-6 vs.5 @mem ; lap
+DT080 | Thở ra, vai buông | hồi tĩnh | 2.40 | 0 dung B:nhien vs.6 ; .8 dung B:nhien vs.8 gat-3 @mem ; 1.7 dung B:nhien vs-.6 gat9 ng4 @mem ; 2.4 dung B:nhien vs-.2 gat5 ng2 @mem
+DT081 | Chống gối thở | hồi tĩnh | 2.40 | 0 co B:doduoi ng20 gat-8 ; 1.2 co B:doduoi ng17 gat-11 vs.5 @mem ; 2.4 co B:doduoi ng20 gat-8 @mem ; lap
+DT090 | Thực thể đứng bất động, đầu lệch | thực thể | 6.00 | 0 nghiem B:thaduoi nd14 gat6 ; 3 nghiem B:thaduoi nd15 gat7 @mem ; 6 nghiem B:thaduoi nd14 gat6 @mem ; lap
+DT091 | Thực thể gập dần về trước | thực thể | 3.00 | 0 nghiem B:thaduoi gat10 ; 1.4 nghiem B:thaduoi ng26 gat24 @deu ; 1.5 nghiem B:thaduoi ng27 gat-30 @giat ; 3 nghiem B:thaduoi ng30 gat-32 @deu
+DT092 | Thực thể quay đầu quá góc | thực thể | 2.60 | 0 nghiem B:thaduoi ; 1.2 nghiem B:thaduoi qd70 nd4 @deu ; 2.6 nghiem B:thaduoi qd118 nd12 @deu
+DT093 | Ngồi ghế bất động | thực thể | 6.00 | 0 ngoighe B:dogoi gat14 ; 3 ngoighe B:dogoi gat15 @mem ; 6 ngoighe B:dogoi gat14 @mem ; lap
+DT094 | Ngồi ghế yên | nghỉ | 4.00 | 0 ngoighe B:dogoi ; 2 ngoighe B:dogoi ng2 qd4 @mem ; 4 ngoighe B:dogoi @mem ; lap

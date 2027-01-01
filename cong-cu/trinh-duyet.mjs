@@ -1,0 +1,12 @@
+// Mở Chromium không giao diện, WebGL bằng CPU, phục vụ file trong repo này. Chuyển thể từ hoathinh/phim/may/trinh-duyet.mjs.
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
+export const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); const LOAI = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2' };
+export const timChrome = () => [process.env.KINHDI_CHROME, '/opt/pw-browsers/chromium', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find(f => f && fs.existsSync(f));
+export async function mo([W, H] = [854, 480], trang = 'xem/trang.html') {
+  const { chromium } = createRequire(import.meta.url)('playwright-core'), exe = timChrome(); if (!exe) throw Error('Không thấy Chromium. Chạy: bash cai-dat.sh');
+  const srv = http.createServer((q, s) => { const f = path.join(GOC, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(GOC + path.sep)) { s.writeHead(403); return s.end(); } fs.readFile(f, (e, d) => { if (e) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': LOAI[path.extname(f)] || 'application/octet-stream' }); s.end(d); }); }); await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const b = await chromium.launch({ executablePath: exe, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox', '--disable-dev-shm-usage'] }), pg = await b.newPage({ viewport: { width: W, height: H } }), loi = []; pg.setDefaultTimeout(0);
+  pg.on('pageerror', e => loi.push(String(e.stack || e).slice(0, 1200))); pg.on('console', m => { const s = m.text(); if ((m.type() === 'error' || /THREE\.WebGL|Shader Error/.test(s)) && !/favicon|404/.test(s)) loi.push(s.slice(0, 1600)); }); pg.on('response', r => { if (r.status() === 404 && !/favicon/.test(r.url())) loi.push('thiếu file ' + new URL(r.url()).pathname); });
+  await pg.goto(`http://127.0.0.1:${srv.address().port}/${trang}`); await pg.waitForFunction('window.san===true', null, { timeout: 90000 }); return { pg, loi, dong: async () => { await b.close(); srv.close(); } };
+}
+export const luu = (u, f) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, Buffer.from(u.slice(u.indexOf(',') + 1), 'base64')); };

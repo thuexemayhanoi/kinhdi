@@ -1,0 +1,35 @@
+// CẢNH SỐNG: trạng thái của một cảnh ở thời điểm t (người, đạo cụ, đèn, điểm gọi tên), không cần WebGL.
+// Bộ dựng hình, bộ biên dịch, máy quay và QA cùng đọc lớp này, nên chúng không thể nói khác nhau.
+import { THREE, V, cl, lerp, ss, nhieu, h1 } from '../hinh/nen.js';
+import { DienXuat } from './dien-xuat.js';
+import { DO_VAT } from '../do-vat/kho.js';
+import { BOI_CANH } from '../canh/kho.js';
+import { lucKhoa } from '../do-vat/tien-ich.js';
+const RAD = Math.PI / 180;
+export class CanhSong {
+  constructor(film, ma, tv) {
+    this.film = film; this.ma = ma; const C = this.C = film.canh[ma]; this.tv = tv; this.loi = []; this.boi = BOI_CANH[C.boi]; if (!this.boi) throw Error(`cảnh ${ma}: không có bối cảnh ${C.boi}`);
+    const DV = this.VAT = {}; for (const [id, d] of Object.entries({ ...(this.boi.vat || {}), ...(C.vat || {}) })) { const goc = this.boi.vat?.[id] || {}, v = { ...goc, ...d, ts: { ...(goc.ts || {}), ...(d.ts || {}) }, track: d.track || {} }, mod = DO_VAT[v.loai]; if (!mod) { this.loi.push(`cảnh ${ma}: không có đạo cụ ${v.loai} (${id})`); continue; } DV[id] = { ...v, id, mod, f: mod.dong(v.track, v.ts, C.dai, film.seed) }; }
+    const tra = (ten, t) => this.tra(ten, t); tra.laDen = id => !!DV[id]?.mod.den; this.nguoi = {}; this.cho = {}; this.dangTinh = new Set();
+    for (const [k, tr] of Object.entries(C.nguoi || {})) { const vai = film.vai[k]; if (!vai) { this.loi.push(`cảnh ${ma}: vai ${k} chưa khai báo`); continue; } const hs = { ...(tv.nguoi[vai.nguoi] || (this.loi.push(`không có người ${vai.nguoi}`), {})), ...(vai.hs || {}) }; this.nguoi[k] = new DienXuat(tr, hs, tra, { ma: k, seed: film.seed, dai: C.dai, DT: tv.DT, thoai: (film.thoai || []).filter(l => l.canh === ma && l.nv === k) }); this.loi.push(...this.nguoi[k].loi.map(e => `cảnh ${ma}, ${k}: ${e}`)); }
+  }
+  trangThaiVat(id, t) { return this.VAT[id].f(t); }
+  // khung tọa độ của đạo cụ: đang cầm thì theo bàn tay, không thì theo `dat` hoặc track `cho`
+  khungVat(id, t) {
+    const v = this.VAT[id]; for (const [k, n] of Object.entries(this.nguoi)) for (const s of ['L', 'R']) if (n.vatCam(s, t) === id) { const J = n.luc(t).J, kk = n.X.k; return { p: V((s === 'R' ? .018 : -.018), 0, .072).multiplyScalar(kk).applyQuaternion(J.Qtay[s]).add(J['co_tay' + s]), q: J.Qtay[s].clone(), ai: k, tay: s }; }
+    const d = lucKhoa(v.track.cho, t) || v.dat || [0, 0, 0, 0]; return { p: V(d[0], d[1], d[2]), q: new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), (d[3] || 0) * RAD) };
+  }
+  // tra điểm gọi tên: 'cua1.tay', 'LAN.mat', 'boi.khe', hoặc [x,y,z]
+  tra(ten, t) {
+    if (Array.isArray(ten)) return { p: ten }; const [a, b = ''] = String(ten).split('.');
+    if (a === 'boi') { const p = this.boi.diem?.[b]; return p ? Array.isArray(p) ? { p } : p : null; }
+    if (this.nguoi[a]) { const kh = a + t; if (this.dangTinh.has(a)) return this.cho[a] || null; this.dangTinh.add(a); try { const p = this.nguoi[a].diem(b || 'nguc', t); this.cho[a] = { p }; return { p }; } finally { this.dangTinh.delete(a); } }
+    const v = this.VAT[a]; if (!v) return null; const q = v.mod.diem(b, v.f(t), v.ts, t), K = this.khungVat(a, t), P = V(...q.p).applyQuaternion(K.q).add(K.p), h = x => x ? V(...x).applyQuaternion(K.q).toArray() : undefined; return { p: P.toArray(), truc: h(q.truc), phap: h(q.phap) };
+  }
+  // mức sáng của đèn: track × các đợt nháy. `hong` = bóng lỏng, `nen` = lửa nến, `tat` = tắt hẳn trong đợt
+  mucDen(id, t) { let k = lucKhoa(this.C.den?.[id], t) ?? 1; for (const n of this.C.nhay || []) if (n.den === id && t >= n.t0 && t <= n.t1) { const a = n.k ?? .6, bao = ss(n.t0, n.t0 + .05, t) * (1 - ss(n.t1 - .08, n.t1, t)), sd = this.film.seed + n.t0 * 7; if (n.kieu === 'tat') k *= 1 - a * bao; else if (n.kieu === 'nen') k *= 1 - a * bao * (.35 + .35 * nhieu(t * 7, sd) + .2 * nhieu(t * 13, sd + 1)); else { const o = Math.floor(t * 5.5), c = h1(o * 3.7 + sd); k *= 1 - a * bao * (c > .58 ? ss(0, .05, t * 5.5 - o) * (1 - ss(.55, .9, t * 5.5 - o)) : 0) - .06 * a * bao * (nhieu(t * 40, sd) * .5 + .5); } } return Math.max(0, k); }
+  // điểm chiếu lên màn hình: [x, y] trong −1..1, z > 0 là trước máy
+  static chieu(p, may, tile = 16 / 9) { const P = V(...may.pos), z = V(...may.target).sub(P).normalize(), x = V().crossVectors(z, V(0, 1, 0)).normalize(), y = V().crossVectors(x, z), d = V(...p).sub(P), D = d.dot(z), h = Math.tan(may.fov * RAD / 2); return [d.dot(x) / (D * h * tile), d.dot(y) / (D * h), D]; }
+}
+// máy quay: khóa [t, px,py,pz, tx,ty,tz, fov, nghiêng, nét], nội suy theo `e`, thêm nhịp cầm tay rất nhỏ nếu `lac` > 0
+export function mayLuc(may, t) { const K = may.khoa; let i = 0; while (i < K.length - 1 && t >= K[i + 1][0]) i++; const a = K[i], b = K[Math.min(i + 1, K.length - 1)], u0 = b === a ? 0 : cl((t - a[0]) / (b[0] - a[0] || 1e-6)), u = may.e === 'deu' ? u0 : may.e === 'muot' ? u0 : u0 * u0 * (3 - 2 * u0), v = j => { if (may.e === 'muot' && K.length > 2) { const p0 = K[Math.max(0, i - 1)], p3 = K[Math.min(K.length - 1, i + 2)], m1 = b === a ? 0 : (b[j] - p0[j]) / (b[0] - p0[0] || 1) * (b[0] - a[0]), m2 = b === a ? 0 : (p3[j] - a[j]) / (p3[0] - a[0] || 1) * (b[0] - a[0]), q = u * u, c = q * u; return (2 * c - 3 * q + 1) * a[j] + (c - 2 * q + u) * m1 + (-2 * c + 3 * q) * b[j] + (c - q) * m2; } return lerp(a[j] ?? 0, b[j] ?? 0, u); }; const L = may.lac || 0, s = may.seed || 3, n = (f, k) => nhieu(t * f, s + k) * L; const pos = [1, 2, 3].map(v), tg = [4, 5, 6].map(v); return { pos: [pos[0] + n(.9, 1) * .035, pos[1] + n(1.1, 2) * .028, pos[2] + n(.8, 3) * .035], target: [tg[0] + n(1.3, 4) * .05, tg[1] + n(1.6, 5) * .045, tg[2] + n(1.2, 6) * .05], fov: v(7), nghieng: v(8) + n(.7, 7) * .5, net: a[9] != null ? v(9) : null }; }
