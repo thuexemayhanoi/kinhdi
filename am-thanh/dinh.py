@@ -25,10 +25,14 @@ def dinh_that(x):
     return ra
 
 
-def he_so_ham(x, tran=0.9, cua=0.06):
-    """Đường âm lượng cần nhân để đỉnh thật không vượt trần."""
+def bien_dinh(x):
+    """Đỉnh thật từng mẫu, lấy kênh to hơn. Nhân x với g thì đường này cũng nhân g, nên chỉ cần tính một lần."""
     y = x if x.ndim == 2 else x[:, None]
-    d = np.max([dinh_that(y[:, c]) for c in range(y.shape[1])], axis=0)
+    return np.max([dinh_that(y[:, c]) for c in range(y.shape[1])], axis=0)
+
+
+def he_so_tu_dinh(d, tran=0.9, cua=0.06):
+    """Từ đường đỉnh ra đường âm lượng cần nhân để không vượt trần."""
     if d.max() <= tran:
         return np.ones(len(d))
     d = np.maximum(d, np.r_[d[1:], 0])
@@ -37,6 +41,10 @@ def he_so_ham(x, tran=0.9, cua=0.06):
     k /= k.sum()
     g = minimum_filter1d(np.minimum(1, tran / np.maximum(d, 1e-9)), w, mode="nearest")
     return oaconvolve(np.pad(g, w // 2, mode="edge"), k, "valid")
+
+
+def he_so_ham(x, tran=0.9, cua=0.06):
+    return he_so_tu_dinh(bien_dinh(x), tran, cua)
 
 
 def ham(x, tran=0.9, cua=0.06):

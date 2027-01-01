@@ -26,13 +26,14 @@ import do as Do
 import nhac as M
 import tieng as T
 import vat_can
-from dinh import ham, he_so_ham, meo
+from dinh import bien_dinh, he_so_ham, he_so_tu_dinh, meo
 from dsp import SR, hat, loc, mau
 from phong import MAC_DINH, PHONG, vang
 
 GOC = pathlib.Path(__file__).resolve().parents[1]
 STEM = ("thoai", "moi-truong", "dong-bo", "hieu-ung", "nhac")
 MUC_LOI = -20.0          # LUFS của mỗi câu trước khi đưa cả phim về chuẩn
+TRAN_LOI = 7.5           # dB, câu thoại chỉ được nâng tới khoảng -12,5 LUFS; phim còn nhỏ thì nâng phần khác, không ép giọng bẹt ra
 TRAN_NEN = -36.0         # nền lặp không được vượt mức này trong bản cuối, kẻo khoảng lặng ù lên
 HA_KHI_NOI = {"nhac": 9.0, "moi-truong": 5.0, "dong-bo": 3.0, "hieu-ung": 2.0}   # dB
 THANG_MAY = -15.0        # `vol` tuyệt đối của bộ biên dịch trừ 15 dB thì trùng thước `muc` trong tieng.py (bước -16 ↔ -31, tay nắm -15 ↔ -30)
@@ -283,32 +284,32 @@ class BanTron:
         for x in (*self.stem.values(), self.nen):
             x[-duoi:] *= tat
             x[:len(dau)] *= dau
-        nen_db, giam_nen = 0.0, 0.0
+        muc = {k: dict(tran=TRAN * .97, cua=.06 if k in ("nhac", "thoai") else .016) for k in STEM if k != "moi-truong"}
+        dinh = {k: bien_dinh(self.stem[k]) for k in muc}
+        nen90 = np.percentile(Do.tuc_thoi(self.nen), 90) if self.ma_nen else -99.0
+
+        def dung(db):
+            """Bản trộn ở mức nâng db: nền có trần riêng, lời có trần riêng, từng nhóm được giữ đỉnh."""
+            g = {k: 10 ** ((min(db, TRAN_LOI) if k == "thoai" else db) / 20) for k in STEM}
+            ra = {k: self.stem[k] * (g[k] * he_so_tu_dinh(dinh[k] * g[k], **muc[k])[:, None] if k in muc else g[k]) for k in STEM}
+            ra["moi-truong"] = ra["moi-truong"] + self.nen * 10 ** (min(db, TRAN_NEN - nen90) / 20)
+            return ra, g
+
         db = DICH - max(-60.0, Do.lufs(sum(self.stem.values()) + self.nen))
-        tho = None
-        for lan in range(16):
-            g = 10 ** (db / 20)
-            tho = {k: v * g for k, v in self.stem.items()}
-            tho["moi-truong"] = tho["moi-truong"] + self.nen * 10 ** ((db + nen_db) / 20)
-            truoc = {k: np.abs(tho[k]).max() for k in tho}
-            for k, cua in (("dong-bo", .016), ("hieu-ung", .016), ("nhac", .06), ("thoai", .06)):
-                tho[k] = ham(tho[k], TRAN * .97, cua)
+        for lan in range(14):
+            tho, g = dung(db)
             tong = sum(tho.values())
-            hs = he_so_ham(tong, TRAN)[:, None]
-            I = Do.lufs(tong * hs)
-            if self.ma_nen:
-                muc = np.percentile(Do.tuc_thoi(self.nen * 10 ** ((db + nen_db) / 20)), 90)
-                vuot = muc - TRAN_NEN
-                if vuot > .2:
-                    nen_db -= vuot
-                    giam_nen = nen_db
-                    continue
+            # lúc dò chỉ nhìn đỉnh mẫu cho nhanh; bản chốt bên dưới mới nội suy tìm đỉnh thật
+            I = Do.lufs(tong * he_so_tu_dinh(np.abs(tong).max(1), TRAN * .99)[:, None])
             if abs(I - DICH) < .1:
                 break
             if db > 45:
                 self.canh_bao.append("phim gần như không có tiếng, không đạt được độ to chuẩn")
                 break
             db += float(np.clip((DICH - I) * 1.15, -12, 12))
+        hs = he_so_ham(tong, TRAN)[:, None]
+        giam_nen = min(0.0, TRAN_NEN - nen90 - db) if self.ma_nen else 0.0
+        truoc = {k: dinh[k].max() * g[k] for k in muc}
         self.tho = {k: (v * hs).astype(np.float32) for k, v in tho.items()}
         self.tong = tong * hs
         self.so_lieu = dict(tangChung=round(db, 1), nenHaThem=round(giam_nen, 1),

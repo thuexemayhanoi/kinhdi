@@ -227,7 +227,10 @@ def can_am(x, sr, am):
 def khau_hinh(x, sr, chu, ngon_ngu="en", am_vi=None, mau_giay=MAU_GIAY, chi_tiet=False):
     x = np.asarray(x, float)
     x = x.mean(1) if x.ndim == 2 else x
-    doan, to = can_am(x, sr, chuoi_am(am_vi or am_vi_tu_chu(chu, ngon_ngu)))
+    ipa = am_vi or am_vi_tu_chu(chu, ngon_ngu)
+    if ngon_ngu == "ja":
+        ipa = ipa.replace("u", "ɯ")   # u tiếng Nhật gần như không chúm môi
+    doan, to = can_am(x, sr, chuoi_am(ipa))
     if not doan:
         return ([], []) if chi_tiet else []
     n = len(to) + 20
