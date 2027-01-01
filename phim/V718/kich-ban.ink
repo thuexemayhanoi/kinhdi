@@ -1,9 +1,9 @@
 // V718 — TRỐN TÌM, NHƯỜNG ĐƯỜNG, ĐỐI MẶT THỰC THỂ. 20 giây, ba đoạn.
 @canh C1 BC00 dai=7.5 mau=my
 @nen nha-ngoai-o vol=-8
-@den tran 0:1.9
+@den tran 0:1.1
 @den trang 0:2.6
-@den nen 0:3.2
+@den nen 0:6
 @keo cua1.goc 0:88
 // cô áp lưng vào mặt sau bức tường, hắn đi ngang trước cửa, dừng, nhìn vào rồi đi tiếp
 @vao MAI .86 -1.38 180 the=DT001 net=hoangloan k=.6

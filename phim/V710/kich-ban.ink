@@ -1,8 +1,9 @@
 // V710 — HAI NGƯỜI NÓI CHUYỆN. 20 giây: gọi, quay lại, nói qua nói lại, đặt tay lên vai, ôm.
 @canh C1 BC00 dai=20 mau=my
 @nen nha-ngoai-o vol=-8
-@den tran 0:1.9
-@den trang 0:2.2
+@den tran 0:.62
+@den trang 0:3.4
+@den nen 0:2.3
 @vao MAI .55 .75 62 net=longo k=.5
 @vao NAM -1.75 1.35 100 net=binh
 @tho MAI t=0 nhip=15 sau=.45

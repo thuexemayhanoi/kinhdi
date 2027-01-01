@@ -1,8 +1,9 @@
 // V711 — KÉO TAY, ĐƯA ĐÈN, DÌU, ĐỠ DẬY. 20 giây, bốn đoạn.
 @canh C1 BC00 dai=5.5 mau=my
 @nen nha-ngoai-o vol=-8
-@den tran 0:1.9
-@den trang 0:2.2
+@den tran 0:.62
+@den trang 0:3.4
+@den nen 0:2.3
 @vao NAM -1.1 1.1 92 net=longo k=.6
 @vao MAI -1.86 1.0 90 net=so k=.5
 @nhin NAM MAI.tayL t=.1
@@ -15,8 +16,9 @@
 @canh C2 BC00 dai=5 mau=my
 @vat den1 VD02
 @nen nha-ngoai-o vol=-8
-@den tran 0:1.9
-@den trang 0:2.2
+@den tran 0:.62
+@den trang 0:3.4
+@den nen 0:2.3
 @vao NAM -.5 .9 90 cam=R:den1 the=DT010 net=binh
 @vao MAI .5 .9 270 net=longo k=.5
 @nhin NAM MAI.mat t=0
@@ -27,8 +29,9 @@
 @quay K02 may tu=0 den=5 khoa=.1,1.38,2.9,0,1.12,.9,36
 @canh C3 BC00 dai=5 mau=my
 @nen nha-ngoai-o vol=-8
-@den tran 0:1.9
-@den trang 0:2.2
+@den tran 0:.62
+@den trang 0:3.4
+@den nen 0:2.3
 @vao NAM -1.3 1.1 90 net=longo k=.6
 @vao MAI -1.3 .69 90 net=dau k=.6
 @tho MAI t=0 nhip=22 sau=.7
@@ -42,8 +45,9 @@
 @canh C4 BC00 dai=5 mau=my
 @vat ghe VD13 .55,0,.9,270
 @nen nha-ngoai-o vol=-8
-@den tran 0:1.9
-@den trang 0:2.2
+@den tran 0:.62
+@den trang 0:3.4
+@den nen 0:2.3
 @vao MAI .22 .9 270 net=met k=.5
 @vao NAM -.62 .9 90 net=binh
 @ngoi MAI ghe.ngoi t=-3 dai=1.5

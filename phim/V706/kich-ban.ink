@@ -2,8 +2,9 @@
 @canh C1 BC00 dai=15 mau=my
 @vat ghe VD13 -.95,0,1.05,20
 @nen nha-ngoai-o vol=-8
-@den tran 0:1.9
-@den trang 0:2.2
+@den tran 0:.62 8.1:.62 8.2:.40
+@den trang 0:3.4
+@den nen 0:2.3
 @vao LAN -1.1 .5 110 net=binh
 @tho LAN t=0 nhip=14 sau=.4
 @nhin LAN cua1.tay t=0
