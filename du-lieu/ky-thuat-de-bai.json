@@ -9294,7 +9294,7 @@
     "moTa": "phân cảnh chịu tác động"
    }
   },
-  "tacDong": "Chuỗi phân cảnh bao quãng di tới diem: cho giờ cảnh chồng lặp, mỗi phân cảnh mới lùi lại (lau-1)/lau phần độ dài phân cảnh trước, góc máy luân phiên trước/sau/chân; n tính lại theo cửa sổ; nv.tho 26. Phạm vi: phanCanh[pc].",
+  "tacDong": "Chuỗi phân cảnh bao quãng di tới diem kể từ t0: cho giờ cảnh chồng lặp, mỗi phân cảnh mới lùi lại (lau-1)/lau phần độ dài phân cảnh trước, góc máy luân phiên trước/sau/chân; n tính lại theo cửa sổ; nv.tho 26. Phạm vi: phanCanh[pc].",
   "doKiem": "Tổng thời lượng phim của quãng / thời gian thật của di = lau ± 0.08; mỗi phân cảnh nv vẫn tiến về diem; hai phân cảnh liền nhau đổi hướng máy ≥ 90 độ.",
   "viDu": "@kythuat KT167 canh=C1 nv=LAN diem=cua1 t0=10 lau=1.6 pc=S02"
  },
