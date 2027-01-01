@@ -58,6 +58,7 @@ export const TAY = {
   giuthang: X([-.17, -.43, .15], [-.35, -.3, -1]), giuthang2: X([-.14, -.40, .20], [-.4, -.3, -1]),
   // một tay che hờ phía trước, khuỷu sát sườn, lòng bàn tay hướng ra: lùi mà vẫn đề phòng
   chehotruoc: X([-.07, -.20, .27], [-.45, -.9, -.4], { k: 'mo', o: 'truoc' }),
+  bittai: X([.030, .110, .075], [-1, -.35, .35], { k: 'mo' }), omdau: X([.060, .235, .045], [-.75, .1, 1], { k: 'mo' }), chemat: X([.13, .17, .24], [-.8, -.5, .2], { k: 'mo', o: 'truoc' }), tuacua: X([-.03, .02, .30], [-.5, -1, -.2], { k: 'mo', o: 'chuong' }), khunglai: X([-.06, -.26, .28], [-.4, -.7, -.7], { k: 'long' }),
   // cầm đèn pin: trục cầm (w) là hướng chùm sáng, bộ diễn xuất chỉnh tiếp theo hướng nhìn
   den: X([-.02, -.20, .33], [-.45, -.6, -.9], { k: 'nam', w: [.02, -.06, 1] }), dencao: X([.01, .08, .28], [-.9, -.6, -.2], { k: 'nam', w: [0, -.12, 1] }), denthap: X([-.06, -.44, .16], [-.35, -.1, -1], { k: 'nam', w: [0, -.62, .78] }), denrun: X([.07, -.12, .25], [-.6, -.9, -.2], { k: 'nam', w: [.04, -.04, 1] }),
 };

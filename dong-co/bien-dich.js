@@ -57,7 +57,7 @@ export function dichLenh(dong, C, tv) {
       // @nhip dauHieu=dap1 phanUng=15.7 loDien=27 duAm=30.7 giu=dauHieu:36;loDien:48 : số khung giữ sau mỗi mốc, mọi tín hiệu phía sau dời theo (ky-thuat/nhip.js)
       case 'nhip': { const { giu, ...m } = o; (film.nhip ||= []).push({ canh: ma, moc: Object.fromEntries(Object.entries(m).map(([k, v]) => [k, gio(v)])), giu: Object.fromEntries(String(giu || '').split(';').filter(Boolean).map(q => { const [k, v] = q.split(':'); return [k, +v]; })) }); break; }
       // lệnh do các lớp diễn xuất khai (dong-co/lop/*.js): luôn bắt đầu bằng tên người
-      default: { const f = LENH_LOP[lenh]; if (!f) throw Error('lệnh lạ @' + lenh); const n = ng(x[0]); t = gio(o.t, x[0]); const e = f(n, { x, o, t }, { c, film, seed: film.seed, gio: s => gio(s, x[0]), dich: diemHay, su: q => c.suKien.push(q), nguoi: ng }); o._t = t; xong(x[0], e ?? t, o); break; }
+      default: { const f = LENH_LOP[lenh]; if (!f) throw Error('lệnh lạ @' + lenh); const n = ng(x[0]); t = gio(o.t, x[0]); const e = f(n, { x, o, t }, { c, film, tv, seed: film.seed, gio: s => gio(s, x[0]), dich: diemHay, su: q => c.suKien.push(q), nguoi: ng }); o._t = t; xong(x[0], e ?? t, o); break; }
     }
   } catch (e) { loi.push(`dòng ${i + 1}: ${e.message}  ⟵ ${d.slice(0, 90)}`); } });
   for (const k in film.canh) for (const n of Object.values(film.canh[k].nguoi)) { delete n._cam; for (const q of ['di', 'xoay']) n[q].sort((a, b) => a.t0 - b.t0); for (const q of ['dang', 'nhin', 'net', 'tho', 'giat', 'cam', 'soi', 'dau']) n[q].sort((a, b) => a.t - b.t); for (const q of Object.keys(n)) if (Array.isArray(n[q]) && !n[q].length && q !== 'dat') delete n[q]; }

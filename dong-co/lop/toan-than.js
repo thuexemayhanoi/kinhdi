@@ -1,2 +1,90 @@
-// TOÀN THÂN: ngã, chống tay, ngồi dậy, bò, trườn, chui, phản ứng, thực thể (phiên B)
-export default { ten: "toan-than" };
+// TOÀN THÂN: ngã, chống tay, bò, trườn, chui, ngồi dậy, đứng dậy, phản ứng, thực thể (phiên B). Bộ kênh và các thế ở ./san/
+//   @nga MIA t= kieu=truoc|sap|sau|nghieng|truot|vap|loang [ben=L|R] [chong=0|1] [nhanh=1]     truoc/vap: chong=0 thì ngã sấp hẳn · loang: loạng choạng không ngã · vap giu=1: vấp nhẹ, lấy lại thăng bằng
+//   @day MIA t= [toi=ngoi|bo|quy|sap|khuyu|dung] [nhanh=1]                                       đổi thế, mặc định đứng hẳn dậy
+//   @bo MIA x,z t= kieu=goi|nhanh|lui|chui|truon|ma [yaw=] [toc=1]                              đang đứng hay nằm thì tự chuyển sang thế bò trước
+//   @phan MIA kieu=<xem PHAN_UNG> t= [tu=điểm] [muc=.7] [dai=]                                   phản ứng ngắn
+//   @thuc MA kieu=troi|cham|khung|theodoi|dautre t= [den=]                                       thực thể, chỉ khi kịch bản khai
+import { THREE, V, cl, lerp, ss, nhieu, PI } from '../../hinh/nen.js';
+import { lapBuoc } from '../dien-xuat.js';
+import { kepThan } from '../../hinh/nguoi/khop.js';
+import { Dai, KENH, moRong, latKhoa, raThe, quay, RAD } from './san/kenh.js';
+import { THE, CHUYEN, TOI, duong, than } from './san/the-san.js';
+import { KIEU_BO, keHoach, vietBo } from './san/bo.js';
+import { layThe, tronThe, dungJ, giaiKenh, tachHong, tachE, v3 } from './san/giai.js';
+import { PHAN_UNG, phanTruoc, giatHuong, nguLucGiu } from './san/phan-ung.js';
+const TEN = 'toan-than', r4 = v => +v.toFixed(4), ghep = ([X, Z, Y], [x, z, y], k) => { const [a, b] = quay(x * k, z * k, Y * RAD); return [r4(X + a), r4(Z + b), r4(Y + y)]; };
+const caoNguoi = (cx, nv) => { const h = cx.tv?.nguoi?.[cx.film.vai[nv]?.nguoi] || {}; return (h.cao || (h.nu ? 1.64 : 1.76)) / 1.76; };
+// chỗ đứng, hướng và vận tốc lúc t theo các lệnh đi, xoay, dời chỗ đã có
+export function neo(n, t, k) {
+  const L = lapBuoc({ ...n, di: [...n.di].sort((a, b) => a.t0 - b.t0), xoay: [...n.xoay].sort((a, b) => a.t0 - b.t0) }, k), cho = u => { let p = n.dat.slice(0, 2), moi = -1; for (const q of n.nhayCho || []) if (q.t <= u && q.t >= moi) { p = q.dat.slice(0, 2); moi = q.t; } for (const q of L.duong) { if (u < q.t0 || q.t0 < moi - 1e-6) continue; if (u >= q.t1) { p = q.taiS(q.tong); moi = q.t1; } else { const M = q.mocHong; let s = M[M.length - 1][1]; if (u <= M[0][0]) s = 0; else for (let i = 1; i < M.length; i++) if (u < M[i][0]) { s = lerp(M[i - 1][1], M[i][1], (u - M[i - 1][0]) / (M[i][0] - M[i - 1][0])); break; } p = q.taiS(s); moi = u; } } return p; };
+  let y = L.yaw0; for (const [a, ya, b, yb] of L.yaw) { if (t >= b) y = yb; else { if (t > a) y = ya + (yb - ya) * (t - a) / (b - a); break; } } const a = cho(t), b = cho(t - .12), [, v] = quay((a[0] - b[0]) / .12, (a[1] - b[1]) / .12, -y); return { dat: [r4(a[0]), r4(a[1]), r4(y / RAD)], v: r4(cl(v, 0, 1.4)) };
+}
+const cuoiSan = n => n.san?.[n.san.length - 1], theLuc = n => cuoiSan(n)?.toi || 'dung';
+// ghi một đoạn chuyển thế nối sau đoạn trước
+function themChuyen(n, c, t, k, o = {}) { const tr = cuoiSan(n), tu = o.tu || tr.ra, C = CHUYEN[c], lat = o.lat ?? tr?.lat ?? 0, sg = C.sang(o), toc = o.toc || 1, q = { t: r4(t), c, tu, ra: ghep(tu, lat ? [-sg[0], sg[1], -sg[2]] : sg, k), toi: TOI[c], dai: r4(C.dai / toc), toc }; if (lat) q.lat = 1; if (o.v) q.v = o.v; (n.san ||= []).push(q); if (q.toi === 'dung') (n.nhayCho ||= []).push({ t: r4(t + q.dai - .32), dat: q.ra }); return t + q.dai; }
+function chuyenToi(n, x, t, k, toc, nv) { const a = theLuc(n); if (cuoiSan(n) && t < cuoiSan(n).t + cuoiSan(n).dai - 1e-6) throw Error(`${nv} còn đang đổi thế tới ${(cuoiSan(n).t + cuoiSan(n).dai).toFixed(2)} s`); for (const c of duong(a, x)) { const o = { toc }; if (theLuc(n) === 'dung') { const N = neo(n, t, k); o.tu = N.dat; o.lat = 0; } if (TOI[c] === 'dung' || c === 'bo-quy' || c === 'ngoi-quy') o.lat = o.lat; t = themChuyen(n, c, t, k, o); } return t; }
+const suKien = (cx, t, nv, gi) => cx.su({ t: r4(t), loai: 'cham', ai: nv, gi });
+export const lenh = {
+  nga(n, { x, o, t }, cx) {
+    const nv = x[0], k = caoNguoi(cx, nv), kieu = o.kieu || 'truoc', N = neo(n, t, k), toc = o.nhanh ? 1 : 1; if (theLuc(n) !== 'dung') throw Error(`${nv} đang ở thế ${theLuc(n)}, không ngã được nữa`);
+    const mat = (...L) => L.forEach(([d, ten, kk, dai]) => n.net.push({ t: r4(t + d), ten, k: kk, dai })), tho = (d, nhip, sau) => n.tho.push({ t: r4(t + d), nhip, sau });
+    if (kieu === 'loang' || (kieu === 'vap' && o.giu)) return nguLucGiu(n, kieu, t, N, k, o, cx, nv);
+    const c = { truoc: +(o.chong ?? 1) ? 'nga-truoc' : 'nga-sap', vap: +(o.chong ?? 1) ? 'nga-truoc' : 'nga-sap', sap: 'nga-sap', sau: 'nga-sau', ngua: 'truot', truot: 'truot', nghieng: 'nga-nghieng' }[kieu]; if (!c) throw Error('kiểu ngã lạ ' + kieu);
+    const e = themChuyen(n, c, t, k, { tu: N.dat, v: N.v, lat: o.ben === 'R' ? 1 : 0, toc }); mat([.06, 'ngac', .9, .1], [.55, 'dau', .7, .15], [1.3, 'so', .6, .6]); tho(.05, 2, .1); tho(.75, 30, .9); tho(3.2, 24, .7); suKien(cx, t + .48, nv, 'san'); return e;
+  },
+  day(n, { x, o, t }, cx) { const nv = x[0], k = caoNguoi(cx, nv), toi = o.toi || 'dung'; if (toi !== 'dung' && !THE[toi] && toi !== 'khuyu') throw Error('thế lạ ' + toi); return chuyenToi(n, toi, t, k, +(o.nhanh || 1), nv); },
+  bo(n, { x, o, t }, cx) {
+    const nv = x[0], k = caoNguoi(cx, nv), kieu = o.kieu || 'goi', den = cx.dich(x[1]); if (!KIEU_BO[kieu]) throw Error('kiểu bò lạ ' + kieu); t = chuyenToi(n, kieu === 'truon' ? 'khuyu' : 'bo', t, k, +(o.vao || (kieu === 'nhanh' ? 1.35 : 1)), nv);
+    const tu = cuoiSan(n).ra, KH = keHoach(kieu, tu, den, k, { yaw: o.yaw, toc: o.toc }); n.san.push({ t: r4(t), c: 'bo', kieu, tu, den, ra: KH.ra, toi: kieu === 'truon' ? 'khuyu' : 'bo', dai: KH.dai, ...(o.yaw != null ? { yaw: o.yaw } : {}), ...(o.toc ? { nhip: o.toc } : {}), ...(cuoiSan(n).lat ? { lat: 1 } : {}) }); return t + KH.dai;
+  },
+  phan(n, { x, o, t }, cx) { const f = PHAN_UNG[o.kieu]; if (!f) throw Error(`phản ứng lạ ${o.kieu}. Đang có: ${Object.keys(PHAN_UNG).join(', ')}`); return f(n, { ...o, t, nv: x[0], tu: o.tu != null ? cx.dich(o.tu) : undefined, neo: () => neo(n, t, caoNguoi(cx, x[0])).dat }, cx); },
+  thuc(n, { x, o, t }, cx) { const t1 = o.den ? cx.gio(o.den) : t + (o.dai || 3); if (!['troi', 'cham', 'khung', 'theodoi', 'dautre'].includes(o.kieu)) throw Error('kiểu thực thể lạ ' + o.kieu); (n.thuc ||= []).push({ t, t1, kieu: o.kieu, k: o.k ?? 1, ...(o.nhin ? { nhin: cx.dich(o.nhin) } : {}) }); return t1; },
+};
+// ——— lúc dựng ———
+// nhóm các đoạn liền nhau từ lúc rời thế đứng tới lúc đứng lại
+function nhomDoan(S) { const r = []; let g = null; for (const q of S || []) { if (!g) r.push(g = { ds: [], a: q.t, b: 1e9 }); g.ds.push(q); if (q.toi === 'dung') { g.b = q.t + q.dai; g = null; } } return r; }
+const RA = .34;   // giây trộn về thế đứng thường
+function chuanBi(dx) {
+  const S = dx.T.san, B = dx.bo[TEN] = { nhom: nhomDoan(S), than: than(dx.X.v) }; if (!S?.length) return; const k = dx.X.k;
+  for (const g of B.nhom) { const KH = {}; g.KH = KH; g.ds.forEach((q, i) => { if (q.c === 'bo') KH[i] = keHoach(q.kieu, q.tu, q.den, k, { yaw: q.yaw, toc: q.nhip }); }); }
+  // gốc người đi theo thân, để hướng nhìn, bóng và người khác hỏi chỗ đứng đều đúng
+  if (dx.G.san !== S) { const G0 = dx.G, G = dx.G = { ...G0, x: Float64Array.from(G0.x), z: Float64Array.from(G0.z), yaw: Float64Array.from(G0.yaw), san: S }, ha = Float64Array.from(G0.ha), F = dx.F = { L: [...dx.F.L], R: [...dx.F.R] };
+    for (const g of B.nhom) for (let j = Math.ceil(g.a * 60); j < dx.n && j / 60 < g.b; j++) { const t = j / 60; let p = null; for (const [i, q] of g.ds.entries()) if (t >= q.t) { const u = cl((t - q.t) / q.dai), e = ss(0, 1, u); p = q.c === 'bo' ? g.KH[i].F((t - q.t) / g.KH[i].T) : [lerp(q.tu[0], q.ra[0], e), lerp(q.tu[1], q.ra[1], e), lerp(q.tu[2], q.ra[2], e)]; } if (!p) continue; const w = ss(g.a, g.a + .3, t); if (g.b - t < .3) { const q = g.ds[g.ds.length - 1].ra; p = q; } G.x[j] = lerp(G0.x[j], p[0], w); G.z[j] = lerp(G0.z[j], p[1], w); const y = p[2] * RAD; let d = y - G0.yaw[j]; d -= Math.round(d / (2 * PI)) * 2 * PI; G.yaw[j] = G0.yaw[j] + d * w; for (const s of ['L', 'R']) F[s][j] = { ...F[s][j], tru: 0 }; }
+    for (const g of B.nhom) if (g.b < 1e8) { for (let j = Math.ceil((g.b - .32) * 60); j < dx.n && j < (g.b + .2) * 60; j++) ha[j] = Math.min(ha[j], .03); } G.ha = ha;
+    // dời chỗ của riêng lớp này không phải cú cắt: tóc và vải không được đặt lại
+    const cua = (dx.T.nhayCho || []).filter(q => S.some(x => x.toi === 'dung' && Math.abs(x.t + x.dai - .32 - q.t) < 1e-3)).map(q => q.t); dx.L = { ...dx.L, nhay: dx.L.nhay.filter(q => !cua.some(t => Math.abs(t - q.t) < 1e-6)) }; dx.catCho = dx.catCho.filter(j => !cua.some(t => Math.ceil(t * 60 - 1e-6) === j)); dx.chopThem = [...(dx.chopThem || [])]; dx.tinhNhin(); }
+}
+const nhomLuc = (dx, t) => { for (const g of dx.bo[TEN]?.nhom || []) if (t >= g.a && t < g.b + .04) return g; return null; };
+// mức đang ở trên sàn, cho các phép đo chung: 0 đứng thường, 1 do lớp này dựng
+export const mucSan = (dx, t) => { const g = nhomLuc(dx, t); return !g ? 0 : g.b > 1e8 ? 1 : 1 - ss(g.b - RA, g.b + .04, t); };
+// lấy thế đứng lúc bắt đầu làm khóa đầu, kèm đà, nên vào ngã không khựng
+function chup(dx, t, g) { dx.boQuaSan = 1; try { const s = dx.lucGoc(t), T = layThe(s.J, dx.X); T.P = s.P; return T; } finally { dx.boQuaSan = 0; } }
+const raKhoa = (T, dx, khung, xoan) => { const k = dx.X.k, Y = khung[2], iqc = T.Qc.clone().invert(), o = { h: T.hong.toArray(), p: tachHong(new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), -Y * RAD).multiply(T.Qh), xoan), s: tachE(T.Qh.clone().invert().multiply(T.Qc)), d: tachE(iqc.clone().multiply(T.Qd)), nh: [0] }; o.p[1] += Y; if (xoan) { while (o.p[1] - Y > 180 - xoan * 0 && o.p[1] > Y + 180) o.p[1] -= 360; while (o.p[1] < Y - 180) o.p[1] += 360; }
+  for (const s of ['L', 'R']) { const B = T[s], d = s === 'L' ? 1 : -1, vai = V(d * (dx.X.v.vx - Math.max(0, B.vn) * .25), .238 + B.vn, 0).multiplyScalar(k).applyQuaternion(T.Qc), nguc = V(0, .215 * k, 0).applyQuaternion(T.Qh.clone().slerp(T.Qc, .5)).add(T.hong); vai.add(nguc); const e = B.kh.clone().sub(vai.clone().lerp(B.ct, .5)).normalize(), Z = V(0, 0, 1).applyQuaternion(B.Qf), fy = Math.atan2(Z.x, Z.z) / RAD, fp = Math.asin(cl(-Z.y, -1, 1)) / RAD, mui = V(0, -.085 * k, (.006 + .115) * k).applyQuaternion(B.Qf).add(B.mc), hg = V(d * .088 * (dx.X.v.hong[0] / .15), -.02, 0).multiplyScalar(k).applyQuaternion(T.Qh).add(T.hong);
+    Object.assign(o, { ['a' + s]: B.ct.toArray(), ['e' + s]: e.toArray(), ['t' + s]: B.ct.clone().sub(vai).applyQuaternion(iqc).divideScalar(k).toArray(), ['eb' + s]: e.clone().applyQuaternion(iqc).toArray(), ['m' + s]: [0], ['op' + s]: [0], ['gy' + s]: [Y], ['E' + s]: B.kh.toArray(), ['r' + s]: [0], ['vn' + s]: [B.vn], ['T' + s]: mui.toArray(), ['fy' + s]: [fy], ['fp' + s]: [fp], ['n' + s]: B.go.clone().sub(hg.lerp(B.mc, .5)).normalize().toArray(), ['K' + s]: B.go.toArray(), ['g' + s]: [Y], ['q' + s]: [0] }); } return o; };
+const gan360 = (a, b) => a - Math.round((a - b) / 360) * 360;
+function nung(dx, g) {
+  if (g.dai) return g.dai; const D = g.dai = new Dai(), B = dx.bo[TEN].than, k = dx.X.k, q0 = g.ds[0], C0 = CHUYEN[q0.c], xoan = C0?.xoan ? C0.xoan * (q0.lat ? -1 : 1) : 0, khung0 = xoan ? q0.ra : q0.tu, a = g.a, T1 = raKhoa(chup(dx, a, g), dx, khung0, xoan), T0 = raKhoa(chup(dx, Math.max(0, a - .03), g), dx, khung0, xoan), them = (t, o, va) => { for (const c in o) if (o[c][0] === 'giu') o[c] = D.cuoi(c); for (const c of ['p', 'gyL', 'gyR', 'fyL', 'fyR', 'gL', 'gR']) if (o[c]) { const v = D.cuoi(c), i = c === 'p' ? 1 : 0; if (v) { o[c] = [...o[c]]; o[c][i] = gan360(o[c][i], v[i]); } } D.them(t, o, va); };
+  D.them(a, T1); for (const c in T1) if (KENH[c][1] !== 'h') D.doc(c, T1[c].map((v, i) => a > .03 && !['m', 'op', 'q', 'r'].includes(c[0]) ? (v - T0[c][i]) / .03 : 0));
+  g.ds.forEach((q, i) => { if (q.c === 'bo') { for (const c in D.K) { const v = D.cuoi(c); D.them(q.t, { [c]: v }); } vietBo({ them, cuoi: c => D.cuoi(c) }, g.KH[i], q.t, k, B, dx.sd + i); return; } const C = CHUYEN[q.c], khung = C.xoan ? q.ra : q.tu;
+    if (i) for (const c in D.K) D.them(q.t, { [c]: D.cuoi(c) });   // giữ yên tới lúc bắt đầu
+    C.viet((t, o, va) => { let m = moRong(o); if (q.lat) m = latKhoa(m); them(q.t + t / q.toc, raThe(m, khung, k), va); }, B, { v: q.v, lat: q.lat, tiep: g.ds[i + 1]?.c === 'quy-dung' && g.ds[i + 1].t - q.t - q.dai < .05 }); });
+  const cuoi = Math.max(...Object.values(D.K).map(L => L[L.length - 1].t)); D.nung(a, Math.max(cuoi, g.b > 1e8 ? cuoi : g.b) + .2); D.het = cuoi; return D;
+}
+// hướng nhìn khi ở trên sàn: đổi đích mượt, trong tầm cổ
+function nhinSan(dx, t, J, T, w, k) { if (w < .01) return null; const Q = T.Qc.clone().invert(), mat = V(0, .28 * k, .06 * k).applyQuaternion(T.Qc).add(J.co); let g = null; for (const q of dx.T.nhin || []) { if (t < q.t) break; const p = q.dich == null ? null : Array.isArray(q.dich) ? q.dich : dx.tra(q.dich, t)?.p; const u = ss(0, .5 / (q.nhanh || 1), t - q.t - .08); let m = null; if (p && (q.dau ?? 1) > 0) { // xoay đầu theo một trục duy nhất từ thế cổ thẳng tới hướng nhìn rồi cắt ở tầm cổ: thân nằm ngang mà tách riêng cúi và ngoảnh thì góc ngoảnh vô nghĩa
+      const z = V(...p).sub(mat).normalize(), x = V(0, 1, 0).cross(z); if (x.lengthSq() < 1e-4) x.set(1, 0, 0); x.normalize(); const R = Q.clone().multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, V().crossVectors(z, x), z))); if (R.w < 0) R.set(-R.x, -R.y, -R.z, -R.w); const a = 2 * Math.acos(cl(R.w, -1, 1)) / RAD; if (a > 50) R.slerp(new THREE.Quaternion(), 1 - 50 / a); const e = tachE(R); m = [cl(e[0], -52, 48), cl(e[1], -60, 60), 1, cl(e[2], -25, 25)]; } const c = m || [g?.[0] || 0, g?.[1] || 0, 0, g?.[3] || 0]; g = g ? g.map((v, i) => lerp(v, c[i], u)) : [c[0], c[1], c[2] * u, c[3]]; } return g; }
+function truoc(dx, c) { if (dx.boQuaSan) return; const g = nhomLuc(dx, c.t); if (g) { nung(dx, g); return; } phanTruoc(dx, c); giatHuong(dx, c); }
+function sau(dx, s, t) {
+  if (dx.boQuaSan) return; const g = nhomLuc(dx, t); if (!g) return; const D = nung(dx, g), J = s.J, X = dx.X, k = X.k, w = mucSan(dx, t), P = s.P, A = w < 1 ? layThe(J, X) : null, c = D.tai(t, g.kq ||= {}); const th = dx.thoLuc(t), tho = (th.v - .45) * th.sau * .075, W = c.nh[0];
+  for (const b of ['L', 'R']) { P['f' + b] = [...P['f' + b]]; P['k' + b] = c['op' + b][0] > .4 ? 'mo' : 'long'; }
+  // run khi sợ: cả người, nhỏ
+  let run = s.run || 0; if (run) { const q = (f, i) => nhieu(t * f, i + dx.sd) * run; c.d[1] += q(14, 1) * .9; c.d[0] += q(13, 2) * .8; c.s[2] += q(11, 3) * .5; c.p[0] += q(10, 4) * .3; }
+  const T0 = giaiKenh(c, J, X, P, { tho, vs: (th.v - .45) * th.sau * .012 }), gz = nhinSan(dx, t, J, T0, W, k); if (gz && gz[2] > .01) { const m = W * gz[2]; c.d[0] = lerp(c.d[0], gz[0], m); c.d[1] = lerp(c.d[1], gz[1], m); c.d[2] = lerp(c.d[2], gz[3], m); }
+  const than = { sr: c.s.map(v => v * RAD), hr: [0, 0, 0], hd: c.d.map(v => v * RAD) }; if (!dx.ma_) { kepThan(than); } T0.Qc.copy(T0.Qh).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(T0.S[0] * RAD, T0.S[1] * RAD, T0.S[2] * RAD, 'YXZ'))); T0.Qd.copy(T0.Qc).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...than.hd, 'YXZ')));
+  dungJ(J, X, A ? tronThe(A, T0, w) : T0, P); if (w > .5) { s.bam = { L: s.bam.L?.w === 1 && X.nam.L ? s.bam.L : null, R: s.bam.R?.w === 1 && X.nam.R ? s.bam.R : null }; s.goc = [dx.lay(dx.G.x, t), s.goc[1], dx.lay(dx.G.z, t)]; }
+  // mắt bù phần đầu chưa quay tới
+  let p = null, d = null; for (const q of dx.T.nhin || []) if (t >= q.t) d = q; if (d?.dich != null) p = Array.isArray(d.dich) ? d.dich : dx.tra(d.dich, t)?.p; if (p) { const v = V(...p).sub(X.mat()).applyQuaternion(J.Qd.clone().invert()).normalize(); s.nhin = [cl(Math.atan2(v.x, Math.max(.05, v.z)) / .62, -1, 1), cl(Math.asin(cl(v.y, -1, 1)) / .5, -1, 1)]; } else s.nhin = s.nhin.map(v => v * (1 - w));
+  s.san = w; s.kenh = c;
+}
+export default { ten: TEN, lenh, chuanBi, truoc, sau };
