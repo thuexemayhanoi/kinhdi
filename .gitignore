@@ -1,0 +1,13 @@
+node_modules/
+tam/
+ra/
+*.mp4
+*.wav
+*.opus
+*.mp3
+*.onnx
+*.safetensors
+.env*
+__pycache__/
+.venv/
+*.patch

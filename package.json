@@ -1,0 +1,10 @@
+{
+  "name": "kinhdi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Phim trường kinh dị 3D Mỹ và Nhật: kịch bản đến MP4, chạy CPU, không cần GPU rời",
+  "engines": { "node": ">=22.15" },
+  "scripts": { "thu": "node --test \"thu/*.test.js\"", "kiem": "node kinhdi.mjs kiem" },
+  "dependencies": { "inkjs": "2.4.1", "playwright-core": "1.63.0", "three": "0.187.0", "yarn-bound": "0.5.5" }
+}
