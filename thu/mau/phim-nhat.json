@@ -1,0 +1,17 @@
+{ "phienBan": 1, "ma": "THU-NHAT", "ten": "Phim nền thử kỹ thuật, trường phái Nhật", "fps": 24, "seed": 23, "truongPhai": "nhat", "khung": 672, "dai": 28,
+  "vai": { "LAN": { "nguoi": "NG01" }, "MAI": { "nguoi": "NG01", "hs": { "cao": 1.6 } }, "MA": { "nguoi": "NG01", "hs": { "thucThe": 1, "cao": 1.68, "ao": "#c9c6bd", "da": "#b9bcb6" } } },
+  "canh": { "C1": { "boi": "BC00", "dai": 28, "khiQuyen": { "mauSac": "nhat" },
+    "nguoi": {
+      "LAN": { "dat": [0.9, 0.6, 180], "di": [{ "t0": 4.0, "den": [0.2, 1.9], "kieu": "cham", "yaw": 185 }], "dang": [{ "t": 0, "ma": "DT001" }], "nhin": [{ "t": 0, "dich": "cua1.khe" }, { "t": 12.0, "dich": "MAI.mat" }, { "t": 20.0, "dich": "cua1.khe" }], "net": [{ "t": 0, "ten": "binh" }, { "t": 20.5, "ten": "camlang" }], "tho": [{ "t": 0, "nhip": 13, "sau": 0.35 }] },
+      "MAI": { "dat": [-1.3, 1.2, 120], "dang": [{ "t": 0, "ma": "DT002" }], "nhin": [{ "t": 0, "dich": "LAN.mat" }] },
+      "MA": { "dat": [0.1, -2.0, 0], "an": [[0, 0]], "dang": [{ "t": 0, "ma": "DT090" }] } },
+    "vat": { "cua1": { "track": { "goc": [[0, 62]] } } },
+    "den": { "tran": [[0, 0.5]] },
+    "am": [{ "t": 6.0, "id": "san-cot-ket", "vol": -8, "tai": "LAN.chan" }, { "t": 14.0, "id": "giot-nuoc", "vol": -6, "tai": [0, 1, -2.6] }, { "t": 22.0, "id": "giot-nuoc", "vol": -6, "tai": [0, 1, -2.6] }],
+    "nen": [{ "t0": 0, "t1": 28, "id": "phong-dem", "vol": -14 }], "suKien": [{ "t": 20.5, "loai": "thay", "ai": "LAN", "gi": "MA" }] } },
+  "phanCanh": [
+    { "id": "S01", "canh": "C1", "tu": 0, "den": 10, "n": 240, "k0": 0, "may": { "khoa": [[0, 2.5, 1.35, 3.1, -0.1, 0.95, -0.2, 40, 0]] } },
+    { "id": "S02", "canh": "C1", "tu": 10, "den": 19, "n": 216, "k0": 240, "may": { "khoa": [[10, -0.5, 1.4, -0.6, 0.0, 1.25, 1.7, 46, 0]] } },
+    { "id": "S03", "canh": "C1", "tu": 19, "den": 28, "n": 216, "k0": 456, "may": { "khoa": [[19, 0.6, 1.5, 3.0, 0.1, 1.15, -1.0, 38, 0]] } }],
+  "thoai": [{ "id": "L01", "canh": "C1", "t": 16.0, "nv": "MAI", "chu": "...", "ngonNgu": "ja", "dai": 1.2, "khau": [[0, 0, 0.5, 0], [0.4, 0.5, 0.5, 0.2], [1.2, 0, 0.5, 0]], "tPhim": 16 }],
+  "nhac": [] }

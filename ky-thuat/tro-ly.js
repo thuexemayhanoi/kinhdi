@@ -1,0 +1,172 @@
+// TRỢ LÝ SỬA PHIM: kỹ thuật kinh dị chỉ được chạm vào phim qua lớp này. Mỗi hàm sửa đúng thứ bộ dựng đọc, giữ thứ tự thời gian, không để hai việc giành nhau một bàn chân hay bàn tay.
+// Giờ `t` luôn là giờ của cảnh. Sau mỗi lần sửa, trạng thái tính sẵn bị bỏ, nên lần tra điểm kế tiếp thấy phim mới.
+import { cl, lerp, EASE, hatGiong, bam } from '../hinh/nen.js';
+import { CanhSong, mayLuc } from '../dong-co/canh-song.js';
+import { DANG_DI } from '../dong-co/dien-xuat.js';
+import { lucKhoa } from '../do-vat/tien-ich.js';
+import { layNet } from '../hinh/nguoi/net.js';
+import { gocDo } from './do.js';
+const DO = 180 / Math.PI, K1 = 1 / 60, tron6 = x => Math.round(x * 1e6) / 1e6, theoT = (a, b) => a.t - b.t, theoT0 = (a, b) => a.t0 - b.t0, sao = x => JSON.parse(JSON.stringify(x));
+const mucTai = (A, t) => { let r = null; for (const q of A || []) { if (q.t > t + 1e-9) break; r = q; } return r; };
+export const laThucThe = (film, nv, tv) => !!(film.vai[nv]?.hs?.thucThe ?? tv.nguoi[film.vai[nv]?.nguoi]?.thucThe);
+
+// —— khóa [[t, giá trị, kiểu]] dùng cho đèn và đạo cụ ——
+export class KhoaTL {
+  constructor(cx, lay, ghi, mac) { Object.assign(this, { cx, lay, ghi, mac }); }
+  giaTri(t) { return lucKhoa(this.lay(), t) ?? this.mac; }
+  // chèn khóa: giá trị trước khóa đầu được giữ nguyên bằng một khóa neo, khóa cũ nằm trong khoảng bị thay
+  them(K) { K = K.map(k => [tron6(k[0]), ...k.slice(1)]).sort((a, b) => a[0] - b[0]); if (!K.length) return this; const a = K[0][0], b = K[K.length - 1][0], cu = this.lay() || [], v = this.giaTri(a), sau = this.giaTri(b), moi = cu.filter(k => k[0] < a - 1e-6); if (a > 0) moi.push([tron6(Math.max(0, a - 1e-3)), v, moi.length ? 'mem' : 'deu']); moi.push(...K); const con = cu.filter(k => k[0] > b + 1e-6); if (con.length && con[0][0] > b + .1) { /* giữ đường cũ: về giá trị cũ rồi đi tiếp */ } moi.push(...con); this.ghi(moi); this.cx.ban(); return this; }
+  // đổi tạm trong [t0, t1] rồi trả về đúng đường cũ. K: [[t, giá trị hoặc hàm(giá trị cũ), kiểu]]
+  doan(t0, t1, K) { const cu = this.lay() || [], f = t => lucKhoa(cu, t) ?? this.mac, moi = cu.filter(k => k[0] < t0 - 1e-6); moi.push([tron6(t0), f(t0), 'mem']); for (const [t, v, e] of K) moi.push([tron6(cl(t, t0, t1)), typeof v === 'function' ? v(f(t)) : v, e || 'mem']); moi.push([tron6(t1), f(t1), 'mem'], ...cu.filter(k => k[0] > t1 + 1e-6)); this.ghi(moi); this.cx.ban(); return this; }
+  xoa(t0, t1) { this.ghi((this.lay() || []).filter(k => k[0] < t0 || k[0] > t1)); this.cx.ban(); return this; }
+}
+
+// —— một người ——
+export class NguoiTL {
+  constructor(cx, ten) { this.cx = cx; this.ten = ten; this.T = cx.C.nguoi?.[ten] || cx.loi(`cảnh ${cx.maCanh} không có người ${ten}`); this.maQuai = laThucThe(cx.film, ten, cx.tv); }
+  _(k) { return this.T[k] ||= []; }
+  _xep(k, f) { this.T[k].sort(f); this.cx.ban(); return this; }
+  song() { return this.cx.song().nguoi[this.ten]; }
+  luc(t) { return this.song().luc(t); }
+  viTri(t) { const g = this.luc(t).goc; return [g[0], g[2]]; }
+  yaw(t) { return this.luc(t).yaw * DO; }
+  diem(d, t) { return this.song().diem(d, t); }
+  // điểm nằm trước (+) / sau (−) và bên trái (+) / phải (−) của người, tính theo hướng thân
+  quanh(t, truoc, trai = 0, y = null) { const [x, z] = this.viTri(t), g = this.yaw(t) / DO, p = [x + Math.sin(g) * truoc + Math.cos(g) * trai, z + Math.cos(g) * truoc - Math.sin(g) * trai]; return y == null ? p.map(tron6) : [tron6(p[0]), y, tron6(p[1])]; }
+
+  // —— mục điểm: thêm tại t, tùy chọn `den` để trả lại mục đang có trước đó ——
+  _muc(k, m, den, tra) { const A = this._(k), t = m.t = tron6(Math.max(0, m.t)), cu = mucTai(A, t); let B = A.filter(q => Math.abs(q.t - t) > 1e-6 && !(den != null && q.t > t && q.t < den)); const bo = den != null ? mucTai(A, den) || cu : null; B.push(m); if (den != null) B.push({ ...(bo ? sao(bo) : tra), t: tron6(den) }); this.T[k] = B; return this._xep(k, theoT); }
+  nhin(t, dich, o = {}) { const { den, ...r } = o; return this._muc('nhin', { t, dich: dich === undefined ? null : dich, ...r }, den, { dich: null }); }
+  net(t, ten, k = 1, o = {}) { try { layNet(ten, k); } catch { this.cx.loi('không có nét mặt ' + ten); } const { den, ...r } = o; return this._muc('net', { t, ten, k, ...r }, den, { ten: 'binh', k: 1, dai: o.dai }); }
+  tho(t, nhip, sau, o = {}) { return this._muc('tho', { t, nhip, sau }, o.den, { nhip: 13, sau: .35 }); }
+  soi(t, dich, o = {}) { return this._muc('soi', { t, dich, ...(o.dai ? { dai: o.dai } : {}) }); }
+  xoa(k, t0, t1) { this.T[k] = (this.T[k] || []).filter(q => { const t = q.t ?? q.t0 ?? q; return t < t0 - 1e-6 || t > t1 + 1e-6; }); this.cx.ban(); return this; }
+  dang(t, ma, o = {}) { if (!this.cx.tv.DT[ma]) this.cx.loi('không có động tác ' + ma); this._('dang').push({ t: tron6(t), ma, ...o }); return this._xep('dang', theoT); }
+  giat(t, k = 1, tu) { const A = this._('giat'); this.T.giat = A.filter(q => Math.abs(q.t - t) > .05); this.T.giat.push({ t: tron6(t), k, ...(tu ? { tu: Array.isArray(tu) ? tu : this.cx.diem(tu, t) } : {}) }); return this._xep('giat', theoT); }
+  run(t0, t1, k = .5) { this._('run').push({ t0: tron6(t0), t1: tron6(t1), k }); return this._xep('run', theoT0); }
+  // ép góc đầu: goc = [cúi, quay trái, nghiêng] theo độ, so với ngực
+  dau(t, goc, o = {}) { this._('dau').push({ t: tron6(t), goc, ...o }); return this._xep('dau', theoT); }
+  chop(t) { this._('chop').push(tron6(t)); this.cx.ban(); return this; }
+  // không chớp mắt trong khoảng
+  moMat(t0, t1) { this._('chop').push({ t0: tron6(t0), t1: tron6(t1), kieu: 'mo', k: 0 }); this.cx.ban(); return this; }
+  nhamMat(t0, t1) { this._('chop').push({ t0: tron6(t0), t1: tron6(t1), k: 1 }); this.cx.ban(); return this; }
+  // hiện/ẩn: an(t, 1) là biến mất từ t; `den` thì trở lại trạng thái cũ
+  an(t, co, den) { const A = this._('an'), f = x => (lucKhoa(A.map(q => [q[0], q[1], 'giu']), x) || 0) > .5 ? 1 : 0, truoc = f(t - 1e-4), sau = den != null ? f(den) : null; let B = A.filter(q => q[0] < t - 1e-6 || (den != null && q[0] > den + 1e-6)); if (den == null) B = B.concat(A.filter(q => q[0] > t + 1e-6)); if (!B.some(q => q[0] < t) && t > 0) B.push([0, truoc]); B.push([tron6(t), co ? 1 : 0]); if (den != null) B.push([tron6(den), sau]); this.T.an = B.sort((a, b) => a[0] - b[0]); this.cx.ban(); return this; }
+  // đồng hồ riêng của người: khóa [giờ cảnh, giờ diễn, kiểu]. Dừng hình, tua ngược, giật khung đều làm bằng cái này
+  gio(K) { const t0 = K[0][0], t1 = K[K.length - 1][0], cu = this.T.gio || []; if (cu.some(k => k[0] > t0 - 1e-6 && k[0] < t1 + 1e-6)) this.cx.loi(`${this.ten}: đồng hồ riêng chồng nhau trong ${t0}–${t1} s`); this.T.gio = [...cu, ...K.map(k => [tron6(k[0]), tron6(k[1]), ...k.slice(2)])].sort((a, b) => a[0] - b[0]); this.cx.ban(); return this; }
+
+  // —— bàn tay ——
+  tay(o) { const q = { ben: 'R', kieu: 'nam', vao: .42, ra: .38, ...o, t0: tron6(o.t0), t1: tron6(o.t1) }; if (!(q.t1 > q.t0)) this.cx.loi('tay: t1 phải sau t0'); if (!this.cx.song().tra(q.dich, q.t0)) this.cx.loi('tay: không tra được đích ' + q.dich); this.T.tay = this._('tay').flatMap(c => { if (c.ben !== q.ben || c.t1 <= q.t0 || c.t0 >= q.t1) return [c]; const r = []; if (c.t0 < q.t0 - .1) r.push({ ...c, t1: tron6(q.t0 - .01) }); if (c.t1 > q.t1 + .5) r.push({ ...c, t0: q.t1 }); return r; }); this.T.tay.push(q); return this._xep('tay', theoT0); }
+  cam(t, ben, vat) { const A = this._('cam').filter(c => !(c.ben === ben && Math.abs(c.t - t) < 1e-6)); A.push({ t: tron6(t), ben, vat }); this.T.cam = A; return this._xep('cam', theoT); }
+  dangCam(ben, t) { return this.song().vatCam(ben, t); }
+  tayRanh(t) { return !this.dangCam('L', t) ? 'L' : !this.dangCam('R', t) ? 'R' : null; }
+
+  // —— đôi chân ——
+  // các việc di chuyển kèm giờ kết thúc thật
+  viec() { const L = this.song().L, D = [...L.duong], r = []; for (const v of this.T.di || []) { const d = D.find(q => Math.abs(q.t0 - v.t0) < 1e-6); r.push({ v, loai: 'di', t0: v.t0, t1: d ? d.t1 : v.t1 ?? v.t0 }); } for (const v of this.T.xoay || []) r.push({ v, loai: 'xoay', t0: v.t0, t1: v.t1 ?? v.t0 + 1.4 }); return r.sort(theoT0); }
+  ranh(t0, t1) { return !this.viec().some(q => q.t0 < t1 - 1e-6 && q.t1 > t0 + 1e-6); }
+  // bỏ di chuyển trong khoảng. Việc đang dở lúc t0 thì bước nốt tới chỗ vừa tới rồi đứng lại; việc bắt đầu trong khoảng bị bỏ hẳn
+  dungChan(t0, t1 = 1e9) { for (const q of this.viec()) { if (q.t1 <= t0 + 1e-6 || q.t0 >= t1 - 1e-6) continue; const A = this.T[q.loai]; if (q.t0 >= t0 - .25) { A.splice(A.indexOf(q.v), 1); continue; } if (q.loai === 'xoay') { q.v.yaw = tron6(this.yaw(t0)); q.v.t1 = tron6(t0); continue; } const d = this.song().L.duong.find(x => Math.abs(x.t0 - q.t0) < 1e-6), M = d.moc; let s = M[M.length - 1][1]; for (let i = 1; i < M.length; i++) if (t0 < M[i][0]) { s = lerp(M[i - 1][1], M[i][1], cl((t0 - M[i - 1][0]) / (M[i][0] - M[i - 1][0]))); break; } if (s < .08) { A.splice(A.indexOf(q.v), 1); continue; } const p = d.taiS(s), dk = d.d.nhip, N = Math.max(1, Math.round(s / (d.d.buoc * this.song().X.k))) + 1, vq = []; let tong = 0, tr = this._truoc(q); for (const w of q.v.qua || []) { tong += Math.hypot(w[0] - tr[0], w[1] - tr[1]); if (tong < s - .02) vq.push(w); tr = w; } if (q.v.yaw != null) delete q.v.yaw; q.v.den = p.map(tron6); if (vq.length) q.v.qua = vq; else delete q.v.qua; q.v.t1 = tron6(cl(t0, q.t0 + N * dk * .6, q.t0 + N * dk * 2.1)); } for (const k of ['di', 'xoay']) if (this.T[k] && !this.T[k].length) delete this.T[k]; this.cx.ban(); return this; }
+  _truoc(q) { let p = this.T.dat.slice(0, 2); for (const v of [...(this.T.di || [])].sort(theoT0)) { if (v === q.v) break; p = v.den; } return p; }
+  // chỗ đứng theo kế hoạch tại t (kết thúc việc gần nhất trước t)
+  di(o) { const k = { kieu: 'thuong', ...o, t0: tron6(o.t0), den: o.den.map(tron6) }; if (!DANG_DI[k.kieu]) this.cx.loi('không có kiểu đi ' + k.kieu); const P = this.viTri(k.t0), l = [P, ...(k.qua || []), k.den].reduce((s, p, i, A) => i ? s + Math.hypot(p[0] - A[i - 1][0], p[1] - A[i - 1][1]) : 0, 0), d = DANG_DI[k.kieu], n = Math.max(1, Math.round(l / (d.buoc * this.song().X.k))) + 1, t1 = k.t1 ?? k.t0 + n * d.nhip; if (!this.ranh(k.t0, t1)) this.cx.loi(`${this.ten} đang bận chân trong ${k.t0.toFixed(2)}–${t1.toFixed(2)} s`); this._('di').push(k); this._xep('di', theoT0); return tron6(t1); }
+  xoay(t0, yaw, t1) { const dy = Math.abs(gocDo(yaw - this.yaw(t0))), e = t1 ?? tron6(t0 + Math.max(.5, dy / DO * .42)); if (!this.ranh(t0, e)) this.cx.loi(`${this.ten} đang bận chân trong ${t0.toFixed(2)}–${e.toFixed(2)} s`); this._('xoay').push({ t0: tron6(t0), t1: tron6(e), yaw: tron6(gocDo(yaw)) }); this._xep('xoay', theoT0); return e; }
+  // góc thân cần có để nhìn thẳng vào đích
+  yawToi(dich, t) { const [x, z] = this.viTri(t), p = this.cx.diem(dich, t); return Math.atan2(p[0] - x, p[2] - z) * DO; }
+  dat(x, z, yaw) { this.T.dat = [tron6(x), tron6(z), tron6(yaw ?? this.T.dat[2] ?? 0)]; this.cx.ban(); return this; }
+  // nhấc gốc khỏi sàn: khóa [[t, mét, kiểu]]
+  cao(K) { return this.cx._khoaNguoi(this, 'cao', K); }
+}
+
+export class TroLy {
+  constructor(film, tv, { canh, id = '' } = {}) { this.film = film; this.tv = tv; this.id = id; this._cs = {}; this.maCanh = canh || film.phanCanh[0]?.canh || Object.keys(film.canh)[0]; if (!film.canh[this.maCanh]) this.loi('không có cảnh ' + this.maCanh); this.C = film.canh[this.maCanh]; this.fps = film.fps; this.rd = hatGiong((film.seed || 1) * 7919 + bam(id + this.maCanh)); }
+  loi(m) { throw Error(`kỹ thuật ${this.id}: ${m}`); }
+  ban() { this._cs = {}; return this; }
+  song(ma = this.maCanh) { return this._cs[ma] ||= new CanhSong(this.film, ma, this.tv); }
+  canh(ma) { if (ma && ma !== this.maCanh) { if (!this.film.canh[ma]) this.loi('không có cảnh ' + ma); this.maCanh = ma; this.C = this.film.canh[ma]; } return this.C; }
+  nguoi(ten) { return new NguoiTL(this, ten); }
+  cacNguoi() { return Object.keys(this.C.nguoi || {}).filter(n => !laThucThe(this.film, n, this.tv)); }
+  cacThucThe() { return Object.keys(this.C.nguoi || {}).filter(n => laThucThe(this.film, n, this.tv)); }
+  // thêm một người hoặc thực thể chưa có trong cảnh
+  themNguoi(ten, nguoi, dat, hs = {}) { if (this.C.nguoi?.[ten]) this.loi('đã có người ' + ten); this.film.vai[ten] ||= { nguoi, hs }; (this.C.nguoi ||= {})[ten] = { dat: dat.map(tron6) }; this.ban(); return this.nguoi(ten); }
+  // điểm thế giới: 'cua1.tay', 'LAN.mat', 'boi.khe', [x,y,z]
+  diem(dich, t) { const d = this.song().tra(dich, t); if (!d) this.loi('không tra được điểm ' + dich); return d.p; }
+  thucDen(id) { return !!(this.song().boi.den[id] || this.C.denThem?.[id] || this.song().VAT[id]); }
+  cacDen(bo = ['bau']) { return Object.entries({ ...this.song().boi.den, ...(this.C.denThem || {}) }).filter(([, d]) => !bo.includes(d.loai)).map(x => x[0]); }
+  den(id) { if (!this.thucDen(id)) this.loi('không có đèn ' + id); return new KhoaTL(this, () => this.C.den?.[id], K => { (this.C.den ||= {})[id] = K; }, 1); }
+  themDen(id, def) { if (this.thucDen(id)) this.loi('đã có đèn ' + id); (this.C.denThem ||= {})[id] = def; return this.ban(); }
+  nhay(den, t0, t1, kieu = 'hong', k = .6) { if (!this.thucDen(den)) this.loi('không có đèn ' + den); (this.C.nhay ||= []).push({ den, t0: tron6(t0), t1: tron6(t1), kieu, k }); this.C.nhay.sort(theoT0); return this.ban(); }
+  // đạo cụ: vat('cua1').khoa('goc', 0).them([[3, 0], [5, 20]])
+  vat(id) { const cx = this, co = () => this.song().VAT[id] || this.loi('không có đạo cụ ' + id); return { id, get co() { return !!cx.song().VAT[id]; }, get loai() { return co().mod.loai; }, trangThai: t => (co(), cx.song().trangThaiVat(id, t)), khoa: (ten, mac = 0) => { co(); const d = () => ((cx.C.vat ||= {})[id] ||= {}); return new KhoaTL(cx, () => cx.C.vat?.[id]?.track?.[ten], K => { (d().track ||= {})[ten] = K; }, mac); }, ts: o => { co(); const d = (cx.C.vat ||= {})[id] ||= {}; d.ts = { ...(d.ts || {}), ...o }; cx.ban(); } }; }
+  themVat(id, loai, dat, ts = {}) { if (this.song().VAT[id]) this.loi('đã có đạo cụ ' + id); (this.C.vat ||= {})[id] = { loai, dat: dat.map(tron6), ts }; this.ban(); if (this.song().loi.length) this.loi(this.song().loi.join('; ')); return this.vat(id); }
+  cacVat(loai) { return Object.entries(this.song().VAT).filter(([, v]) => !loai || v.mod.loai === loai).map(x => x[0]); }
+  _khoaNguoi(n, ten, K) { new KhoaTL(this, () => n.T[ten], v => { n.T[ten] = v; }, 0).them(K); return n; }
+
+  // —— tiếng —— vol tính bằng dB, 0 là mức gốc của tiếng trong kho
+  am(t, id, o = {}) { if (t < 0 || t > this.C.dai) this.loi(`tiếng ${id} ở ${t} s nằm ngoài cảnh`); (this.C.am ||= []).push({ t: tron6(t), id, vol: 0, ...o }); this.C.am.sort(theoT); return this.ban(); }
+  // thay hoặc bỏ tiếng có sẵn: f(a) trả mục mới, hoặc null để bỏ
+  doiAm(t0, t1, f) { this.C.am = (this.C.am || []).flatMap(a => { if (a.t < t0 - 1e-6 || a.t > t1 + 1e-6) return [a]; const r = f(a); return r ? [r] : []; }).sort(theoT); return this.ban(); }
+  nen(t0, t1, id, vol = 0, o = {}) { (this.C.nen ||= []).push({ t0: tron6(t0), t1: tron6(t1), id, vol, ...o }); this.C.nen.sort(theoT0); return this.ban(); }
+  // đổi âm lượng nền trong khoảng: cắt mục nền thành trước / trong / sau. them là dB cộng vào, −Infinity hoặc null để bỏ hẳn
+  nenDoan(t0, t1, them, ra = .08) { this.C.nen = (this.C.nen || []).flatMap(n => { if (n.t1 <= t0 || n.t0 >= t1) return [n]; const r = []; if (n.t0 < t0) r.push({ ...n, t1: tron6(t0), ra }); if (them != null && Number.isFinite(them)) r.push({ ...n, t0: tron6(Math.max(n.t0, t0)), t1: tron6(Math.min(n.t1, t1)), vol: (n.vol ?? 0) + them }); if (n.t1 > t1) r.push({ ...n, t0: tron6(t1), vao: ra }); return r; }).sort(theoT0); return this.ban(); }
+  // nhạc tính theo giờ phim; ở đây nhận giờ cảnh rồi đổi
+  nhac(t0, t1, id, vol = 0, o = {}) { const a = this.gioPhim(t0), b = this.gioPhim(t1); if (a == null) this.loi(`nhạc: giờ ${t0} s không có phân cảnh nào`); (this.film.nhac ||= []).push({ t0: tron6(a), t1: tron6(b ?? a + t1 - t0), id, vol, ...o }); this.film.nhac.sort(theoT0); return this; }
+  hienTuong(ma, id, t0, t1, ts = {}) { (this.C.hienTuong ||= []).push({ ma, id, t0: tron6(t0), t1: tron6(t1), ts }); return this.ban(); }
+  suKien(t, loai, ai, gi, o = {}) { const A = this.C.suKien ||= [], s = { t: tron6(t), loai, ai, gi, ...o }; A.push(s); A.sort(theoT); return s; }
+  gioPhim(t) { const p = this.film.phanCanh.find(p => p.canh === this.maCanh && t >= p.tu - 1e-6 && t <= p.den + 1e-6); return p ? p.k0 / this.fps + t - p.tu : null; }
+
+  // —— phân cảnh ——
+  // snap giờ về ranh giới khung tính từ đầu một phân cảnh
+  khungGio(t) { return tron6(Math.round(t * this.fps) / this.fps); }
+  get phanCanh() {
+    const cx = this, F = this.film, P = F.phanCanh, ds = () => P.map((p, i) => i).filter(i => P[i].canh === cx.maCanh), maMoi = goc => { let i = 1, m; const co = new Set(P.map(p => p.id)); do m = goc + String.fromCharCode(96 + i++); while (co.has(m)); return m; };
+    const o = {
+      ds, tai: t => { const i = P.findIndex(p => p.canh === cx.maCanh && t >= p.tu - 1e-6 && t < p.den - 1e-6); return i < 0 ? (P.findLastIndex(p => p.canh === cx.maCanh && Math.abs(t - p.den) < 1e-4)) : i; }, lay: i => P[i],
+      // cắt phân cảnh chứa t làm hai; trả số thứ tự của nửa sau. Không tách ra mảnh ngắn hơn `min` giây
+      tach(t, min = .25) { t = cx.khungGio(t); const i = o.tai(t); if (i < 0) cx.loi(`không có phân cảnh nào tại ${t} s`); const p = P[i]; if (t - p.tu < min - 1e-6) return i; if (p.den - t < min - 1e-6) return i + 1 < P.length ? i + 1 : i; const q = sao(p); q.id = maMoi(p.id); q.tu = t; p.den = t; P.splice(i + 1, 0, q); o.capNhat(); return i + 1; },
+      // phần [t0, t1] thành phân cảnh riêng với máy riêng; trả số thứ tự
+      rieng(t0, t1, may, hau, min) { const a = o.tach(t0, min); const e = cx.khungGio(t1); if (P[a].den > e + 1e-6) o.tach(t1, min); const p = P[a]; if (may) p.may = may; if (hau) p.hau = { ...(p.hau || {}), ...hau }; o.capNhat(); return a; },
+      // chèn một phân cảnh mới vào trước số i (cửa sổ nhìn vào cảnh bất kỳ, kể cả giờ đã qua)
+      chen(i, pc) { const p = { id: pc.id || maMoi((P[Math.max(0, i - 1)] || { id: 'S' }).id), canh: cx.maCanh, ...pc }; p.tu = cx.khungGio(p.tu); p.den = cx.khungGio(p.den); if (p.den - p.tu < 1 / cx.fps - 1e-6) cx.loi('phân cảnh chèn quá ngắn'); P.splice(i, 0, p); o.capNhat([i, (p.den - p.tu)]); return i; },
+      // cắt đầu, cắt đuôi; thời gian phim ngắn lại
+      cat(i, tu, den) { const p = P[i]; p.tu = cx.khungGio(tu); p.den = cx.khungGio(den); if (p.den - p.tu < 2 / cx.fps) cx.loi(`${p.id}: cắt còn quá ngắn`); o.capNhat(); return i; },
+      xoa(i) { if (P.length < 2) cx.loi('không thể bỏ phân cảnh duy nhất'); P.splice(i, 1); o.capNhat(); },
+      capNhat() { let k = 0; for (const p of P) { p.n = Math.max(1, Math.round((p.den - p.tu) * F.fps)); p.den = tron6(p.tu + p.n / F.fps); p.k0 = k; k += p.n; } F.khung = k; F.dai = tron6(k / F.fps); for (const l of F.thoai || []) if (l.tPhim != null) { const p = P.find(p => p.canh === l.canh && l.t >= p.tu - 1e-6 && l.t < p.den); if (p) l.tPhim = tron6(p.k0 / F.fps + l.t - p.tu); } cx.ban(); },
+    }; return o;
+  }
+  // kéo dài cảnh: mọi thứ từ giờ t trở đi lùi lại `them` giây, khoảng trống được giữ nguyên trạng thái. Việc đi đứng vắt qua t sẽ bị từ chối
+  keoGian(t, them) {
+    const s = x => x > t + 1e-6 ? tron6(x + them) : x, sb = x => x >= t - 1e-6 ? tron6(x + them) : x, C = this.C;
+    for (const [nv, T] of Object.entries(C.nguoi || {})) { for (const q of this.nguoi(nv).viec()) if (q.t0 < t - 1e-6 && q.t1 > t + 1e-6) this.loi(`không kéo giãn được tại ${t} s: ${nv} đang bước`); for (const k of ['di', 'xoay', 'tay', 'run']) for (const q of T[k] || []) { q.t0 = sb(q.t0); if (q.t1 != null) q.t1 = s(q.t1); } for (const k of ['dang', 'nhin', 'cam', 'net', 'tho', 'giat', 'dau', 'soi']) for (const q of T[k] || []) { q.t = sb(q.t); if (typeof q.den === 'number') q.den = s(q.den); } T.chop = (T.chop || []).map(q => typeof q === 'number' ? sb(q) : { ...q, t0: sb(q.t0), t1: s(q.t1) }); if (!T.chop.length) delete T.chop; for (const k of ['an', 'cao']) if (T[k]) T[k] = T[k].map(q => [sb(q[0]), ...q.slice(1)]); if (T.gio) T.gio = T.gio.map(q => [sb(q[0]), sb(q[1]), ...q.slice(2)]); }
+    const kh = K => { if (!K?.length) return K; const v = lucKhoa(K, t), r = K.map(k => [sb(k[0]), ...k.slice(1)]); if (K[0][0] < t && K[K.length - 1][0] > t) r.push([t, v, 'mem'], [tron6(t + them), v, 'deu']); return r.sort((a, b) => a[0] - b[0]); };
+    for (const v of Object.values(C.vat || {})) for (const k in v.track || {}) v.track[k] = kh(v.track[k]); for (const k in C.den || {}) C.den[k] = kh(C.den[k]);
+    for (const k of ['nhay', 'hienTuong', 'nen']) for (const q of C[k] || []) { q.t0 = sb(q.t0); q.t1 = s(q.t1); } for (const k of ['am', 'suKien']) for (const q of C[k] || []) q.t = sb(q.t); for (const l of this.film.thoai || []) if (l.canh === this.maCanh) l.t = sb(l.t);
+    const gp = this.gioPhim(t); if (gp != null) { for (const n of this.film.nhac || []) { if (n.t0 >= gp - 1e-6) n.t0 = tron6(n.t0 + them); if (n.t1 > gp + 1e-6) n.t1 = tron6(n.t1 + them); } for (const a of this.film.am || []) if (a.t >= gp - 1e-6) a.t = tron6(a.t + them); }
+    for (const p of this.film.phanCanh) if (p.canh === this.maCanh) { const K = p.may.khoa, m = mayLuc({ ...p.may, lac: 0 }, t), tach = K.length > 1 && K[0][0] < t && K[K.length - 1][0] > t; p.may.khoa = K.map(k => [sb(k[0]), ...k.slice(1)]); if (tach) { const g = [...m.pos, ...m.target, m.fov, m.nghieng, ...(m.net != null ? [m.net] : [])]; p.may.khoa.push([t, ...g], [tron6(t + them), ...g]); p.may.khoa.sort((a, b) => a[0] - b[0]); } const tu = p.tu; p.tu = sb(p.tu); p.den = s(p.den); if (tu >= t - 1e-6 && tu === 0) p.tu = 0; }
+    C.dai = tron6(C.dai + them); this.phanCanh.capNhat(); return this.ban();
+  }
+
+  // —— máy quay của một phân cảnh —— khóa: [t, px,py,pz, tx,ty,tz, fov, nghiêng, nét]
+  may(i) {
+    const cx = this, p = this.film.phanCanh[i] || this.loi('không có phân cảnh số ' + i), g = m => [...m.pos, ...m.target, m.fov, m.nghieng, ...(m.net != null ? [m.net] : [])].map(tron6);
+    const o = { p, luc: t => mayLuc(p.may, t), chuan: t => mayLuc({ ...p.may, lac: 0 }, t),
+      dat(khoa, x = {}) { p.may = { ...(p.may.lac ? { lac: p.may.lac } : {}), e: 'mem', ...x, khoa: khoa.map(k => k.map(tron6)).sort((a, b) => a[0] - b[0]) }; cx.ban(); return o; },
+      dung(t = p.tu) { const m = o.chuan(t); return o.dat([[p.tu, ...g(m)]], { ma: p.may.ma }); },
+      them(t, k) { const K = p.may.khoa.filter(q => Math.abs(q[0] - t) > 1e-4); K.push([t, ...k]); return o.dat(K, { ...p.may, khoa: undefined }); },
+      // biến đổi mọi khóa: f({pos, target, fov, nghieng, net}, t) → cùng dạng. Lấy mẫu thêm khóa ở hai đầu và ở `moc`
+      doi(f, moc = []) { const T = [...new Set([p.tu, p.den, ...moc, ...p.may.khoa.map(k => k[0]).filter(t => t > p.tu && t < p.den)].map(tron6))].sort((a, b) => a - b), K = T.map(t => { const m = o.chuan(t); return [t, ...g({ ...m, ...f({ ...m, pos: [...m.pos], target: [...m.target] }, t) })]; }); return o.dat(K, { ...p.may, khoa: undefined }); },
+      // tiến lại đích một phần quãng đường trong [t0, t1]
+      day(dich, k, t0 = p.tu, t1 = p.den, kieu = 'mem') { const q = cx.diem(dich, t1), a = o.chuan(t0), b = { ...a, pos: a.pos.map((v, j) => lerp(v, q[j], k)), target: a.target.map((v, j) => lerp(v, q[j], Math.min(1, k * 1.6))) }; return o.dat([[p.tu, ...g(a)], [t0, ...g(a)], [t1, ...g(b)]], { e: kieu, ma: p.may.ma }); },
+    }; return o;
+  }
+  // máy tự do: đứng ở pos, nhìn đích. Trả { khoa: [...] } để đưa vào phanCanh.rieng
+  khungMay(t, pos, dich, fov = 35, nghieng = 0) { const d = Array.isArray(dich) ? dich : this.diem(dich, t); return { khoa: [[t, ...pos, ...d, fov, nghieng].map(tron6)], e: 'mem' }; }
+  hau(i, o) { const p = this.film.phanCanh[i] || this.loi('không có phân cảnh số ' + i); p.hau = { ...(p.hau || {}), ...o }; return this; }
+  // chỗ có nằm trong phòng, không lẹm tường không (mét chừa quanh thân)
+  trong(x, z, chua = .22) { const b = this.song().boi, [x0, x1, z0, z1] = b.kich || [-50, 50, -50, 50]; if (x < x0 + chua || x > x1 - chua || z < z0 + chua || z > z1 - chua) return false; return !(b.can || []).some(([a, c, d, e, y0 = 0]) => y0 < 1.6 && x > a - chua && x < d + chua && z > c - chua && z < e + chua); }
+  // đường thẳng giữa hai chỗ có vướng tường không
+  thong(a, b) { const n = Math.ceil(Math.hypot(a[0] - b[0], a[1] - b[1]) / .1); for (let i = 0; i <= n; i++) if (!this.trong(lerp(a[0], b[0], i / n), lerp(a[1], b[1], i / n), .16)) return false; return true; }
+  // kéo một chỗ vào trong phòng gần nhất còn đứng được
+  choDung(x, z, chua = .25) { if (this.trong(x, z, chua)) return [x, z].map(tron6); for (let r = .1; r < 3; r += .1) for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, p = [x + Math.cos(a) * r, z + Math.sin(a) * r]; if (this.trong(...p, chua)) return p.map(tron6); } this.loi(`không có chỗ đứng quanh (${x.toFixed(2)}, ${z.toFixed(2)})`); }
+}
+export { EASE, gocDo, lerp, cl };

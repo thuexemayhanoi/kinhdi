@@ -1,0 +1,28 @@
+# Viết một kỹ thuật
+
+Mỗi nhóm một file `ky-thuat/<nhóm>.js`, `export default [ {...}, ... ]`. `kho.js` tự gom mọi file trong thư mục, không cần đăng ký.
+Hàm dùng chung cho nhiều nhóm để ở `ky-thuat/chung.js`.
+
+```js
+{ id, ten, truongPhai, nhom, moTa, nguon, thamSo, ap(cx, ts), kiem(truoc, sau, ts, d), viDu,
+  mau: { my: { t: 9 }, nhat: { t: 14 } },   // tham số khi thử trên từng phim nền, không bắt buộc
+  phimThu: 'my' }                           // ép thử trên một phim, mặc định theo trường phái (chung = cả hai)
+```
+
+- Kiểu tham số: `giay so nguyen goc met dB tile` (có min, max), `chon` (kèm mảng `chon`), `bat`, `nguoi`, `thucThe`, `nguoiBatKy`, `vat`, `cua`, `den`, `diem`, `chu`. Bỏ `macDinh` ở kiểu người, thực thể, cửa, đèn thì kho tự lấy cái đầu tiên có trong cảnh. `tuyChon: 1` cho phép thiếu.
+- `cx` là `TroLy`. Giờ luôn là giờ cảnh. `cx.loi('…')` để từ chối tham số không dùng được.
+- `d` là `Do` (`do.js`): đo trên `truoc` và `sau`. `kiem(truoc, truoc, …)` phải báo lỗi, bài thử kiểm điều này.
+- Bài thử chạy mọi giá trị `min`, `max`, `chon`. Giới hạn nào khai thì phải chạy được thật trên phim nền.
+
+| Việc | Hàm |
+|---|---|
+| Đèn | `cx.den(id).them([[t,k,e]])`, `.doan(t0,t1,[[t, k hoặc hàm(k cũ), e]])` (tự trả lại), `cx.nhay(...)`, `cx.themDen(id, def)`, `cx.cacDen()` |
+| Đạo cụ | `cx.vat(id).khoa('goc').them(...)`, `.trangThai(t)`, `.ts({...})`, `cx.themVat(id, 'VD01', [x,y,z,yaw])`, `cx.cacVat('cua')` |
+| Người | `cx.nguoi(ten)`: `nhin net tho soi dang giat run dau chop moMat nhamMat an gio cao tay cam di xoay dungChan ranh viTri quanh yawToi` |
+| Tiếng | `cx.am(t, id, {vol, tai})`, `cx.doiAm(t0,t1,f)`, `cx.nen(...)`, `cx.nenDoan(t0,t1,dB hoặc null)`, `cx.nhac(...)` |
+| Phân cảnh | `cx.phanCanh.tach / rieng / chen / cat / xoa / tai`, `cx.keoGian(t, giây)` |
+| Máy | `cx.may(i).doi(f) / day(dich,k) / dat(khoa) / dung()`, `cx.khungMay(t, pos, dich, fov)`, `cx.hau(i, {ev, hat, toiGoc, mo…})` |
+| Chỗ đứng | `cx.trong(x,z)`, `cx.thong(a,b)`, `cx.choDung(x,z)` |
+
+Xem bằng mắt: `node cong-cu/to-anh.mjs tam/x.jpg thu/mau/phim-my.json "@kythuat KT001 t=4" 3,4,5` ra tờ ảnh trước/sau.
+Ghi kết quả vào `ky-thuat/bang-chung.json`.

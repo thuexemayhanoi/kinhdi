@@ -1,0 +1,21 @@
+{ "phienBan": 1, "ma": "THU-MY", "ten": "Phim nền thử kỹ thuật, trường phái Mỹ", "fps": 24, "seed": 11, "truongPhai": "my", "khung": 576, "dai": 24,
+  "vai": { "LAN": { "nguoi": "NG01" }, "MA": { "nguoi": "NG01", "hs": { "thucThe": 1, "cao": 1.78, "ao": "#1c1e22", "da": "#9aa0a0" } } },
+  "canh": { "C1": { "boi": "BC00", "dai": 24, "khiQuyen": { "mauSac": "my" },
+    "nguoi": {
+      "LAN": { "dat": [1.1, 2.0, 200], "di": [{ "t0": 1.0, "den": [0.12, -0.38], "kieu": "ronren", "yaw": 178 }, { "t0": 15.6, "den": [0.35, 0.75], "kieu": "lui" }],
+        "dang": [{ "t": 0, "ma": "DT011" }, { "t": 7.2, "ma": "DT010", "tron": 0.5 }], "cam": [{ "t": 0, "ben": "R", "vat": "den1" }],
+        "tay": [{ "ben": "L", "t0": 11.0, "t1": 14.2, "dich": "cua1.tay", "vao": 0.7 }],
+        "nhin": [{ "t": 0, "dich": "cua1.tay" }, { "t": 13.0, "dich": "boi.trong" }], "net": [{ "t": 0, "ten": "longo" }, { "t": 15.1, "ten": "so" }], "tho": [{ "t": 0, "nhip": 16, "sau": 0.5 }], "giat": [{ "t": 15.0, "k": 0.8 }] },
+      "MA": { "dat": [-0.15, -2.5, 0], "an": [[0, 0]], "dang": [{ "t": 0, "ma": "DT090" }] } },
+    "vat": { "den1": { "loai": "VD02" }, "cua1": { "track": { "tay": [[11.7, 0], [12.1, 55], [13.0, 50], [13.6, 0]], "goc": [[12.05, 0], [13.9, 70, "mem"]] } } },
+    "den": { "tran": [[0, 0.55]] },
+    "am": [{ "t": 3.2, "id": "san-cot-ket", "vol": -6, "tai": "LAN.chan" }, { "t": 8.6, "id": "go-cua-go", "vol": 0, "tai": "cua1" }, { "t": 11.9, "id": "tay-nam-xoay", "vol": -4, "tai": "cua1.tay" }, { "t": 12.3, "id": "cua-ken-ket", "vol": -2, "tai": "cua1" }, { "t": 15.0, "id": "hit-giat-minh", "vol": -3, "tai": "LAN.mat" }, { "t": 20.5, "id": "san-cot-ket", "vol": -3, "tai": [0, 0, -2] }],
+    "nen": [{ "t0": 0, "t1": 24, "id": "phong-dem", "vol": -12 }], "suKien": [{ "t": 8.6, "loai": "nghe", "ai": "LAN", "gi": "go-cua-go" }, { "t": 15.0, "loai": "thay", "ai": "LAN", "gi": "MA" }] } },
+  "phanCanh": [
+    { "id": "S01", "canh": "C1", "tu": 0, "den": 6, "n": 144, "k0": 0, "may": { "khoa": [[0, 2.6, 1.55, 3.0, 0.3, 1.0, 0.2, 40, 0], [6, 2.3, 1.5, 2.8, 0.2, 1.0, -0.2, 40, 0]], "e": "mem" } },
+    { "id": "S02", "canh": "C1", "tu": 6, "den": 11, "n": 120, "k0": 144, "may": { "khoa": [[6, -1.3, 1.5, 0.9, 0.12, 1.35, -0.35, 34, 0]] } },
+    { "id": "S03", "canh": "C1", "tu": 11, "den": 15, "n": 96, "k0": 264, "may": { "khoa": [[11, 0.75, 1.62, 0.75, 0.0, 1.25, -1.2, 42, 0]] } },
+    { "id": "S04", "canh": "C1", "tu": 15, "den": 19, "n": 96, "k0": 360, "may": { "khoa": [[15, -0.9, 1.45, 1.7, 0.2, 1.35, 0.1, 36, 0]] } },
+    { "id": "S05", "canh": "C1", "tu": 19, "den": 24, "n": 120, "k0": 456, "may": { "khoa": [[19, 2.5, 1.7, 2.9, -0.1, 1.0, -0.6, 42, 0]] } }],
+  "thoai": [{ "id": "L01", "canh": "C1", "t": 9.8, "nv": "LAN", "chu": "Hello?", "ngonNgu": "en", "dai": 0.7, "khau": [[0, 0, 0.5, 0], [0.2, 0.7, 0.5, 0.2], [0.7, 0, 0.5, 0]], "tPhim": 9.8 }],
+  "nhac": [{ "t0": 0, "t1": 24, "id": "nen-tram", "vol": -14 }] }
