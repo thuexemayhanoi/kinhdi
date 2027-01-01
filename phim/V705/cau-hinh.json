@@ -1,0 +1,19 @@
+{
+ "ma": "V705",
+ "ten": "Thử chuyển động: bò, chui gầm bàn, trườn",
+ "nguon": "kich-ban.ink",
+ "seed": 705,
+ "fps": 24,
+ "truongPhai": "my",
+ "ngonNgu": "en",
+ "vai": {
+  "MIA": {
+   "nguoi": "NG01"
+  }
+ },
+ "khai": {
+  "loai": "ban-ky-thuat",
+  "tatNhac": true,
+  "noiDungAI": true
+ }
+}

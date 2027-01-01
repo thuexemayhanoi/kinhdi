@@ -1,0 +1,22 @@
+{
+ "ma": "V714",
+ "ten": "Thử chuyển động: thực thể và phản ứng sợ",
+ "nguon": "kich-ban.ink",
+ "seed": 714,
+ "fps": 24,
+ "truongPhai": "my",
+ "ngonNgu": "en",
+ "vai": {
+  "MIA": {
+   "nguoi": "NG01"
+  },
+  "MA": {
+   "nguoi": "TT02"
+  }
+ },
+ "khai": {
+  "loai": "ban-ky-thuat",
+  "tatNhac": true,
+  "noiDungAI": true
+ }
+}

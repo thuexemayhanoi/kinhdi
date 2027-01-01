@@ -54,3 +54,6 @@ DT114 | Ghé mắt nhìn khe | nấp | 2.60 | 0 thu B:nhien ; .8 nep R:nhien L:t
 DT115 | Áp tai nghe sau tường | nghe | 2.60 | 0 thu B:nhien ; .9 nep L:tuacua R:nhien ng8 ngh10 nd9 qd-22 @mem ; 1.7 nep L:tuacua R:omtim ng10 ngh12 nd11 qd-26 vs.3 @mem ; 2.6 nep L:tuacua R:omtim ng9 ngh12 nd11 qd-25 vs.3 @mem
 DT116 | Khựng, tay còn lửng | nghe | 1.60 | 0 dung B:nhien ; .10 thu R:khunglai L:nhien vs.6 gat-3 @nhanh ; 1.6 thu R:khunglai L:nhien vs.7 gat-2 @mem
 DT117 | Hoảng, tay quờ tìm lối | sợ | 1.50 | 0 thu R:dotim L:dangthap ng8 tw-10 vs.6 ; .5 thu R:dangthap L:dotim ng5 tw14 vs.8 @mem ; 1.0 thu R:dotim L:dangthap ng9 tw-16 vs.6 @mem ; 1.5 thu R:dotim L:dangthap ng8 tw-10 vs.6 @mem ; lap
+DT118 | Lùi, tay giơ che trước ngực | sợ | 1.80 | 0 dung B:nhien ; .22 thu R:thuchuong L:khunglai ng-7 gat-3 vs.8 @nhanh ; 1.0 thu R:thuchuong L:dangthap ng-6 tw6 vs.6 @mem ; 1.8 thu R:khunglai L:dangthap ng-4 tw4 vs.5 @mem
+DT119 | Khựng co vai, một tay bịt miệng | sợ | 2.00 | 0 dung B:nhien ; .28 thu L:bitmieng R:khunglai vs.8 ng-4 @nhanh ; 1.0 thu L:bitmieng R:omtay vs.7 ng3 gat3 @mem ; 2.0 thu L:bitmieng R:omtay vs.65 ng4 gat4 ngh1 @mem
+DT120 | Nín thở, tay bịt miệng, tay ôm sườn | nghe | 2.20 | 0 dung B:nhien ; .55 thu R:bitmieng L:omtay vs.6 ng3 @mem ; 1.4 thu R:bitmieng L:omtay vs.7 ng6 gat3 ngh-1 @mem ; 2.2 thu R:bitmieng L:omtay vs.65 ng5 gat3 @mem

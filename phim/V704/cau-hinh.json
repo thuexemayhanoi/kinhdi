@@ -1,0 +1,19 @@
+{
+ "ma": "V704",
+ "ten": "Thử chuyển động: vấp, chống tay, đứng dậy, ngã ngửa",
+ "nguon": "kich-ban.ink",
+ "seed": 704,
+ "fps": 24,
+ "truongPhai": "my",
+ "ngonNgu": "en",
+ "vai": {
+  "MIA": {
+   "nguoi": "NG01"
+  }
+ },
+ "khai": {
+  "loai": "ban-ky-thuat",
+  "tatNhac": true,
+  "noiDungAI": true
+ }
+}

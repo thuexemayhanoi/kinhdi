@@ -6,9 +6,9 @@ export const KIEU_BO = {
   goi: { T: 1.12, L: .58, b: .64, tay: [.165, .505], goi: .095, p: 81, s: 1, d: -30, tien: .02, lac: .022, nang: .07, e: [.45, .25, -1], cao: .478 },
   nhanh: { T: .62, L: .74, b: .55, tay: [.175, .53], goi: .10, p: 83, s: 2, d: -38, tien: .05, lac: .026, nang: .085, e: [.55, .2, -1], cao: .462, bg: .50 },
   lui: { T: 1.12, L: .44, b: .66, tay: [.17, .50], goi: .10, p: 79, s: 2, d: -36, tien: .0, lac: .018, nang: .05, e: [.45, .25, -1] },
-  chui: { T: 1.42, L: .46, b: .68, tay: [.20, .46], goi: .115, p: 95, s: 3, d: -34, tien: .20, lac: .016, nang: .045, e: [1, .45, -.6], cao: .445 },
+  chui: { T: 1.25, L: .40, b: .66, tay: [.20, .46], goi: .115, p: 95, s: 3, d: -34, tien: .13, lac: .016, nang: .045, e: [1, .45, -.6], cao: .455, bg: .50 },
   truon: { T: 1.5, L: .38, b: .62, truon: 1 },
-  ma: { T: .92, L: .52, b: .60, tay: [.31, .50], goi: .17, p: 92, s: -6, d: -50, tien: .12, lac: .05, nang: .10, e: [1, .9, -.25], giat: 1 },
+  ma: { T: .92, L: .52, b: .60, tay: [.31, .50], goi: .125, p: 92, s: -6, d: -50, tien: .10, lac: .03, nang: .10, e: [1, .9, -.25], giat: 1 },
 };
 const dua = (F, v, k) => { const [x, z] = quay(v[0] * k, v[2] * k, F[2] * RAD); return [F[0] + x, v[1] * k, F[1] + z]; }, huong = (F, v) => { const [x, z] = quay(v[0], v[2], F[2] * RAD); return [x, v[1], z]; };
 export const gocVe = a => ((a + 180) % 360 + 360) % 360 - 180;
@@ -29,7 +29,7 @@ export function vietBo(dai, KH, t0, k, b, seed = 1) {
     const nghiT = [.165, TAY, .505], tay = [D.tay[0], TAY, D.tay[1]], gi = [D.goi, GOI, 0], nghiG = [.095, GOI, 0];
     for (const [s, pt, pg] of [['L', .0, .56], ['R', .5, .06]]) { const d = s === 'L' ? 1 : -1;
       xong = Math.max(xong, diem(s, pt, tay, nghiT, D.nang, (a, c, H, v, h) => { giu(a, 'a' + s, 'gy' + s); const p0 = dai.cuoi('a' + s), p1 = dua(H, v, k); them(a + (c - a) * .5, { ['a' + s]: [lerp(p0[0], p1[0], .55), h * k, lerp(p0[2], p1[2], .55)] }); them(c, { ['a' + s]: p1, ['gy' + s]: [H[2] + d * 7] }, { a: 1.25 }); }));
-      xong = Math.max(xong, diem(s, pg, gi, nghiG, .03, (a, c, H, v, h) => { giu(a, 'K' + s, 'T' + s, 'g' + s, 'fy' + s, 'fp' + s, 'q' + s); const p0 = dai.cuoi('K' + s), p1 = dua(H, v, k), y = [H[2] - d * 3]; them(a + (c - a) * .5, { ['K' + s]: [lerp(p0[0], p1[0], .52), (GOI + h) * k, lerp(p0[2], p1[2], .52)], ['fp' + s]: [136] }); them(c, { ['K' + s]: p1, ['T' + s]: dua(H, [v[0], .05, v[2] - .573], k), ['g' + s]: y, ['fy' + s]: y, ['fp' + s]: [138], ['q' + s]: [1] }, { K: 1.15 }); }, D.bg || .54)); }
+      xong = Math.max(xong, diem(s, pg, gi, nghiG, .03, (a, c, H, v, h) => { giu(a, 'K' + s, 'T' + s, 'g' + s, 'fy' + s, 'fp' + s, 'q' + s); const p0 = dai.cuoi('K' + s), p1 = dua(H, v, k), y = [H[2] - d * 3]; them(a + (c - a) * .5, { ['K' + s]: [lerp(p0[0], p1[0], .52), (GOI + h) * k, lerp(p0[2], p1[2], .52)], ['fp' + s]: [136] }); them(c, { ['K' + s]: p1, ['T' + s]: dua(H, [v[0], .05, v[2] - .573], k), ['g' + s]: y, ['fy' + s]: y, ['fp' + s]: [138], ['q' + s]: [1] }, { K: 1.15 }); }, D.bg || .52)); }
     const B = 12, M = Math.ceil((xong + .1) * B); for (let i = 1; i <= M; i++) { const f = i / B, H = F(f), w = bat(f), q = 2 * Math.PI * f, lx = D.lac * Math.cos(q - .2) * w, sgn = Math.sin(q);   // tay trái và gối phải nhấc ở đầu chu kỳ: hông dồn sang trái (gối trái đang chống)
       const z = lerp(.02, D.tien, w); them(f, { h: dua(H, [lx, lerp(.487, D.cao || .482, w), z], k), p: [lerp(81, D.p, w), H[2] + 5 * sgn * w, (D.giat ? 7 : 3.2) * Math.cos(q - .4) * w, 0], s: [lerp(1, D.s, w), -8 * sgn * w, -(D.giat ? 11 : 5) * Math.cos(q - .7) * w], d: [lerp(-30, D.d, w) + 2.5 * Math.cos(2 * q + .6) * w, 4 * Math.sin(q - .5) * w, 2 * Math.cos(q - .9) * w], vnL: [.008 + .012 * Math.cos(q) * w], vnR: [.008 - .012 * Math.cos(q) * w], nh: [.8], eL: huong(H, D.e), eR: huong(H, [-D.e[0], D.e[1], D.e[2]]) }); }
     giu(0, 'qL', 'qR'); return luc(xong);
