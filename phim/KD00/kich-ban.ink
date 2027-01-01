@@ -13,7 +13,7 @@
 @dang LAN DT010 t=4.2 tron=.5
 // 6–9: tay trái với, chạm núm, xoay, đẩy hé
 @nhin LAN cuaKho.tay t=5.75
-@tay LAN L cuaKho.tay t=6.0 den=9.3 vao=.7 ra=.35
+@tay LAN L cuaKho.tay t=6.0 den=9.3 vao=.7 ra=.35 nghieng=30
 @keo cuaKho.tay 6.85:0 7.25:52:mem 9.05:50 9.25:0:mem
 @keo cuaKho.goc 7.35:0 8.55:16:mem
 @nhin LAN cuaKho.khe t=7.5

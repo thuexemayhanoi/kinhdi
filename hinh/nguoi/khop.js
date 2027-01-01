@@ -36,6 +36,16 @@ export function dayKhoiThan(J, X, s) {
   }
   return xau || ra.x ? ra : null;
 }
+// hai đoạn thẳng gần nhau nhất: trả [khoảng cách, u trên AB, v trên CD, vectơ từ AB sang CD]
+export function ganNhat(A, B, C, D) {
+  const d1 = V().subVectors(B, A), d2 = V().subVectors(D, C), r = V().subVectors(A, C), a = d1.dot(d1), e = d2.dot(d2), f = d2.dot(r), c = d1.dot(r), b = d1.dot(d2), m = a * e - b * b; let u = m > 1e-9 ? cl((b * f - c * e) / m, 0, 1) : 0, v = (b * u + f) / e; if (v < 0) { v = 0; u = cl(-c / a, 0, 1); } else if (v > 1) { v = 1; u = cl((b - c) / a, 0, 1); }
+  const n = C.clone().addScaledVector(d2, v).sub(A).addScaledVector(d1, -u); return [n.length(), u, v, n];
+}
+// thân đèn pin cầm ở tay o: [đuôi, đầu]; khớp với canh-song.khungVat và do-vat/den-pin.js
+export const thanDen = (J, X, o) => { const g = J.nghieng?.[o] || 0, c = V(o === 'R' ? .018 : -.018, 0, .072).multiplyScalar(X.k).applyQuaternion(J.Qtay[o]).add(J['co_tay' + o]), y = V(0, Math.cos(g), Math.sin(g)).applyQuaternion(J.Qtay[o]); return [c.clone().addScaledVector(y, -.08), c.addScaledVector(y, .145)]; };
+export const DAY_DEN = { cang: .070, ban: .052 };   // tim đèn tới tim cẳng tay (có tay áo), tới tim bàn tay (m)
+// khe giữa đèn ở tay o và tay s: âm = cắt vào nhau. [khe cẳng tay, khe bàn tay]
+export function kheDen(J, X, s, o) { const [A, B] = thanDen(J, X, o), w = J['co_tay' + s], t = V(0, 0, .15 * X.k).applyQuaternion(J.Qtay[s]).add(w); return [ganNhat(A, B, J['khuyu' + s], w)[0] - DAY_DEN.cang, ganNhat(A, B, w, t)[0] - DAY_DEN.ban]; }
 // khớp phụ cho lưới và QA. Gọi sau khi mọi ràng buộc tay chân đã xong
 export function khopPhu(J, X, P) {
   const k = X.k, g = (n, f) => J[n] ||= f(); g('Qeo', Qn).copy(J.Qh).slerp(J.Qc, .34); g('Qlung', Qn).copy(J.Qh).slerp(J.Qc, .72); g('Qco', Qn).copy(J.Qc).slerp(J.Qd, .45);

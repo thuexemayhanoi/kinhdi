@@ -1,6 +1,6 @@
 // CHUYỂN ĐỘNG: khớp trong tầm giải phẫu, chân khóa sàn, tay giữ điểm nắm, thứ tự phản xạ, ngồi, nhặt, tựa tường. Đo trên phim thật KD00 và TX01.
 import test from 'node:test'; import assert from 'node:assert/strict'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { bienDich } from '../dong-co/bien-dich.js'; import { doKhop, quaTam } from '../hinh/nguoi/khop.js'; import { chup, ngang } from '../qa/do.mjs'; import { V } from '../hinh/nen.js';
+import { bienDich } from '../dong-co/bien-dich.js'; import { doKhop, quaTam, kheDen } from '../hinh/nguoi/khop.js'; import { chup, ngang } from '../qa/do.mjs'; import { V } from '../hinh/nen.js';
 const G = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'phim'), KD = (await bienDich(path.join(G, 'KD00'))).CS.C1, TX = (await bienDich(path.join(G, 'TX01'))).CS.C1, A = KD.nguoi.LAN, B = TX.nguoi.LAN;
 const day = (a, b, d) => { const r = []; for (let t = a; t <= b + 1e-9; t += d) r.push(t); return r; }, xa = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), FPS = 1 / 24, duoi = (x, m, ten) => assert.ok(x <= m, `${ten}: ${x.toFixed(4)}, cần ≤ ${m}`);
 // tâm nắm trong lòng bàn tay tới điểm nắm của vật (m)
@@ -20,3 +20,8 @@ test('TX01: đèn nằm yên trên sàn tới khi tay chạm, rồi vào tay kh�
 test('TX01: lòng bàn tay áp tường, không xuyên', () => { for (const t of day(16, 17.9, .1)) { const s = B.luc(t), z = s.J.co_tayL.z; assert.equal(s.bam.L.dich.toString().startsWith('-0.46'), true); duoi(lechNam(TX, B, 'L', t), .02, 'tay lệch điểm áp'); assert.ok(z > .005 && z < .09, `cổ tay cách tường ${z.toFixed(3)} m`); } });
 test('tư thế không phụ thuộc thứ tự gọi', () => { const K = [0, 48, 96, 144, 192, 240, 287], f = k => { const s = A.luc((k + .5) / 24); return [...s.J.hong.toArray(), ...s.J.co_tayL.toArray(), ...s.J.Qd.toArray(), ...s.nhin, s.J.gapMui?.L ?? 0].map(x => +x.toFixed(9)).join(); }, a = K.map(f), b = [...K].reverse().map(f).reverse(); assert.deepEqual(a, b); });
 test('gây lỗi: cổ tay gập 120° và gối ngược phải bị bắt', () => { const s = A.luc(3), J = s.J; J.Qtay.L.premultiply(J.Qtay.L.clone().set(Math.sin(1), 0, 0, Math.cos(1))); assert.ok(quaTam(doKhop(J)).length, 'cổ tay quá tầm mà không báo'); const t = A.luc(3).J, h = t.hongL || t.hong, m = h.clone().add(t.mat_caL).multiplyScalar(.5), d = t.goiL.clone().sub(m); t.goiL.copy(m).sub(d.multiplyScalar(3)); assert.ok(quaTam(doKhop(t)).length, 'gối ngược mà không báo'); });
+
+// đèn pin không được cắt vào tay kia; tắt phần nhường tay thì phép đo phải báo
+const kheNho = (P, nv) => { let m = 9; const n = P.CS.C1.nguoi[nv]; for (let k = 0; k < P.film.canh.C1.dai * 24; k++) { const s = n.luc(k / 24); for (const [a, o] of [['L', 'R'], ['R', 'L']]) if (s.X.nam[o]) m = Math.min(m, ...kheDen(s.J, s.X, a, o)); } return m; };
+test('đèn pin không cắt vào tay kia ở mọi khung (KD00, US01, TX01)', async () => { for (const [ma, nv] of [['KD00', 'LAN'], ['US01', 'MIA'], ['TX01', 'LAN']]) { const m = kheNho(await bienDich(path.join(G, ma)), nv); assert.ok(m > 0, `${ma}: lấn ${(-m * 100).toFixed(1)} cm`); } });
+test('lỗi cố ý: bỏ phần nhường tay thì đèn cắt vào cẳng tay, phép đo thấy', async () => { const P = await bienDich(path.join(G, 'KD00')); P.CS.C1.nguoi.LAN.ne = { L: new Float64Array(9999), R: new Float64Array(9999) }; assert.ok(kheNho(P, 'LAN') < -.02); });

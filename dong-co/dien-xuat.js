@@ -3,7 +3,7 @@
 // Chạy được trong Node. Mọi thứ tính sẵn ở nhịp 60 Hz rồi nội suy, nên quay khung nào trước cũng ra cùng kết quả.
 import { THREE, V, PI, TAU, cl, lerp, ss, EASE, nhieu, h1, bam } from '../hinh/nen.js';
 import { Xuong, guong, DUNG, day, tronP, DO } from '../hinh/nguoi/xuong.js';
-import { kepThan, gocMatCa, thuCoTay, dayKhoiThan, khopPhu, GIOI_HAN } from '../hinh/nguoi/khop.js';
+import { kepThan, gocMatCa, thuCoTay, dayKhoiThan, kheDen, khopPhu, GIOI_HAN } from '../hinh/nguoi/khop.js';
 import { layNet, tronNet } from '../hinh/nguoi/net.js';
 import { lucKhoa } from '../do-vat/tien-ich.js';
 export const HZ = 60, RAD = PI / 180;
@@ -181,12 +181,23 @@ export class DienXuat {
       // vòng đầu tìm hướng cẳng tay, vòng sau xoay bàn tay về phía cẳng tay (nắm: tới 52°; áp lòng bàn tay lên tường: 14°) rồi đặt lại cổ tay sao cho tâm nắm vẫn đúng điểm
       for (let i = 0; i < 4; i++) { const G = this.ganTay(q, Q); J['co_tay' + s].copy(c0); J.Qtay[s].copy(q0); J['cuc' + s].copy(cuc0).normalize().lerp(cucBam, ss(0, .7, q.w)); X.bamTay(s, G.T.addScaledVector(G.n, .075 * k * (1 - q.w)), G.Q, q.w); if (this.ma_ || i === 3) break; const G0 = this.ganTay(q).Q; Q = thuCoTay(J, s, G0, q.kieu === 'nam' ? .55 : .95, q.kieu === 'nam' ? .95 : .25); }
       P['k' + s] = q.kieu === 'nam' ? (q.w > .86 ? 'nam' : 'long') : q.kieu; J['cham' + s] = q.w > .98 ? q.dich : null; if (!X.nam[s]) bamRa[s] = { w: q.w, dich: q.dich, kieu: q.kieu, hinh: q.d.hinh || null, truc: Y0.applyQuaternion(J.Qtay[s].clone().invert()).toArray() }; }
+    // đèn pin không cắt vào tay kia: tay cầm đèn nhường chỗ, mức hạ lấy từ bảng tính trước cả cảnh (neDen)
+    if (!this.ma_ && !this.dangNe) for (const o of ['L', 'R']) if (X.nam[o] && this.tra.laDen?.(this.vatCam(o, t))) { const B = this.neDen(o), h = this.lay(B, t); if (h > 1e-4) { this.haTay(P, J, o, h); if (bamRa[o]) bamRa[o].truc = [0, Math.cos(J.nghieng[o]), Math.sin(J.nghieng[o])]; } }
     for (const s of ['L', 'R']) { if (!O.some(q => q.ben === s && q.w >= .002)) J['cham' + s] = null; if (X.nam[s]) P['k' + s] = 'nam'; } if (!this.ma_) for (const s of ['L', 'R']) if (!X.nam[s] && !O.some(q => q.ben === s)) J.Qtay[s].copy(thuCoTay(J, s, J.Qtay[s], 1.02, .55)); khopPhu(J, X, P);
     // mắt tính sau cùng, từ hướng đầu thật đã kẹp và đã chồm theo tay, nên con ngươi luôn bù đúng phần đầu chưa quay tới
     if (!this.ma_ && coNhin) { const y = yaw + mats, v = V(Math.sin(y) * Math.cos(matx), -Math.sin(matx), Math.cos(y) * Math.cos(matx)), [p, d] = this.nhinThat(t, J), e = this.X.mat();
       // khi người đã chồm hay cúi, hướng tính từ tư thế đứng bị lệch thị sai: mắt liếc xong (chừng 0,3 s) thì bám đúng điểm nhìn từ vị trí mắt thật
       if (p) { const h = V(...p).sub(e); if (h.length() > .08) v.lerp(h.normalize(), ss(.06, .32, t - d.t)).normalize(); } v.applyQuaternion(J.Qd.clone().invert()); nhin[0] = cl(Math.atan2(v.x, v.z) / .62, -1, 1); nhin[1] = cl(Math.asin(cl(v.y, -1, 1)) / .5, -1, 1); }
     return { P, goc: [x, caoY, z], yaw, J, X, bam: bamRa, ngoi: ngoi ? ngoi.u : 0, net: this.netLuc(t), nhin, chop: this.chopLuc(t), tho: { v: tho.v, sau: tho.sau }, khau: this.khauLuc(t), run, an: this.anLuc(t), t };
+  }
+  // hạ tay o xuống và dạt ra h mét, chỉ giải lại riêng cánh tay đó
+  haTay(P, J, o, h) { const k = this.X.k, d = o === 'L' ? 1 : -1, T = V(P['a' + o][0] + d * .55 * h, P['a' + o][1] - .80 * h, P['a' + o][2] - .10 * h).multiplyScalar(k).applyQuaternion(J.Qa).add(J['vai' + o]); this.X.ik(J['vai' + o], T, DO.canhTay * k, DO.cangTay * k, J['cuc' + o], J['khuyu' + o], J['co_tay' + o]); this.X.huongTay(o, P); }
+  // mức hạ tay cầm đèn theo thời gian: mỗi mốc lấy mức mà từ đó trở lên luôn đủ hở, nới rộng ±NOI giây rồi làm mượt, nên tay đèn nhường trước khi tay kia tới và không nhảy giữa hai phía
+  neDen(o) {
+    const C = (this.ne ||= {}); if (C[o]) return C[o]; const n = this.n, R = new Float64Array(n), s = o === 'L' ? 'R' : 'L', buoc = 2, rong = Math.round(.28 * HZ); let co = 0; C[o] = new Float64Array(n); this.dangNe = 1;
+    try { for (let i = 0; i < n; i += buoc) { const t = i / HZ; if (!this.tra.laDen?.(this.vatCam(o, t)) || this.vatCam(s, t)) continue; const { P, J, X } = this.luc(t); if (Math.min(...kheDen(J, X, s, o)) > .30) continue; let h = .24, tot = 0; for (; h > -1e-6; h -= .012) { this.haTay(P, J, o, Math.max(0, h)); if (Math.min(...kheDen(J, X, s, o)) < .016) { tot = Math.min(.24, h + .012); break; } } R[i] = tot; if (i) R[i - 1] = Math.max(R[i - buoc], R[i]); if (tot) co = 1; } } finally { this.dangNe = 0; }
+    if (!co) return C[o]; const M = new Float64Array(n), cham = (a, r) => { const b = new Float64Array(n); let g = 0; for (let i = -r; i <= r; i++) g += a[cl(i, 0, n - 1)]; for (let i = 0; i < n; i++) { b[i] = g / (2 * r + 1); g += a[Math.min(n - 1, i + r + 1)] - a[Math.max(0, i - r)]; } return b; };
+    for (let i = 0; i < n; i++) { let m = 0; for (let j = Math.max(0, i - rong); j <= Math.min(n - 1, i + rong); j++) m = Math.max(m, R[j]); M[i] = m; } return C[o] = cham(cham(M, rong >> 1), rong >> 1);
   }
   // hướng chùm sáng: theo mắt (chậm hơn một nhịp), rồi lần lượt ngả sang từng đích `soi`; đích mới bắt đầu từ hướng đang chiếu nên không giật
   huongDen(t, s) {
@@ -203,7 +214,7 @@ export class DienXuat {
   // ngón hướng lên hay xuống trên cán chỉ quyết định một lần, tại lúc tay vừa chạm, nếu không bàn tay lật giữa chừng
   chotTay() { if (this.daChot) return; this.daChot = true; this.lat = new Map(); for (const q of this.T.tay || []) { if (!q.dich) continue; this.doLat = q; this.latThay = undefined; this.lucGoc(q.t0 + (q.vao ?? .42)); this.doLat = null; this.lat.set(q, !!this.latThay); } }
   // hướng và vị trí cổ tay để lòng bàn tay áp vào điểm nắm
-  ganTay(q, Qs) { const s = q.ben, J = this.X.J, k = this.X.k, n = this.phapTay(q, J), Y = V(...(q.d.truc || [0, 1, 0])).normalize(), Xx = n.clone().multiplyScalar(s === 'R' ? -1 : 1); Y.addScaledVector(Xx, -Y.dot(Xx)).normalize(); const Z = V().crossVectors(Xx, Y), f = V(...q.d.p).sub(J['vai' + s]); if (this.lat?.get(q.q) === undefined ? (q.q.ngonLen ? Z.y < 0 : Z.dot(f) < 0) : this.lat.get(q.q)) { Y.negate(); Z.negate(); if (this.doLat === q.q) this.latThay = true; } else if (this.doLat === q.q) this.latThay = false; const Q = Qs || new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(Xx, Y, Z)), nam = q.kieu === 'nam', o = V((s === 'R' ? 1 : -1) * (nam ? .026 : .020), 0, nam ? .070 : .060).multiplyScalar(k).applyQuaternion(Q); return { Q, T: V(...q.d.p).sub(o), n }; }
+  ganTay(q, Qs) { const s = q.ben, J = this.X.J, k = this.X.k, n = this.phapTay(q, J), Y = V(...(q.d.truc || [0, 1, 0])).normalize(), Xx = n.clone().multiplyScalar(s === 'R' ? -1 : 1); Y.addScaledVector(Xx, -Y.dot(Xx)).normalize(); if (q.q.nghieng) Y.applyAxisAngle(n, q.q.nghieng * Math.PI / 180); const Z = V().crossVectors(Xx, Y), f = V(...q.d.p).sub(J['vai' + s]); if (this.lat?.get(q.q) === undefined ? (q.q.ngonLen ? Z.y < 0 : Z.dot(f) < 0) : this.lat.get(q.q)) { Y.negate(); Z.negate(); if (this.doLat === q.q) this.latThay = true; } else if (this.doLat === q.q) this.latThay = false; const Q = Qs || new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(Xx, Y, Z)), nam = q.kieu === 'nam', o = V((s === 'R' ? 1 : -1) * (nam ? .026 : .020), 0, nam ? .070 : .060).multiplyScalar(k).applyQuaternion(Q); return { Q, T: V(...q.d.p).sub(o), n }; }
   // điểm nhìn/nghe cho máy quay và người khác
   diem(ten, t) { const s = this.luc(t), J = s.J, v = p => [p.x, p.y, p.z]; switch (ten) { case 'mat': return v(this.X.mat()); case 'dau': return v(V(0, .12 * this.X.k, 0).applyQuaternion(J.Qd).add(J.dau)); case 'nguc': return v(J.nguc); case 'than': case 'hong': return v(J.hong); case 'chan': return s.goc; case 'tayL': return v(J.co_tayL); case 'tayR': return v(J.co_tayR); case 'banL': return v(J.banL); case 'banR': return v(J.banR); default: return v(J.nguc); } }
 }
