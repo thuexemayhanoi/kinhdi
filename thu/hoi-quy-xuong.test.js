@@ -1,0 +1,8 @@
+// HỒI QUY: bộ xương tách ra phải cho cùng khớp với `NhanVat.xuong` gốc trên chuỗi rón rén → giật mình quay lại → lùi kinh hãi.
+// Mẫu chuẩn đo trong trình duyệt từ hoathinh da9bdd0 (thu/mau/lay-xuong-goc.mjs), nên bài thử chạy một mình, không cần repo nguồn.
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { Xuong, day } from '../hinh/nguoi/xuong.js';
+const M = JSON.parse(fs.readFileSync(new URL('./mau/xuong-goc.json', import.meta.url), 'utf8'));
+const lech = (sua = x => x) => M.vai.map(v => { const X = sua(new Xuong(v.hs)); let m = 0, o = ''; for (const [j, k] of v.khung.entries()) { const J = X.xuong(day(k.P), k.g, k.y); for (const [i, n] of M.khop.entries()) { const d = Math.hypot(J[n].x - k.J[i * 3], J[n].y - k.J[i * 3 + 1], J[n].z - k.J[i * 3 + 2]); if (d > m) { m = d; o = `khung ${j}, ${n}`; } } } return { m, o }; });
+test('khớp lệch dưới 0,1 mm so với bản gốc, cả vóc nam và nữ', () => { for (const [i, { m, o }] of lech().entries()) { assert.ok(M.vai[i].khung.length >= 136); assert.ok(m < 1e-4, `vai ${i}: lệch ${(m * 1000).toFixed(3)} mm ở ${o}`); } });
+test('mẫu có chuyển động thật: quay người, bước đi, tay vung', () => { const K = M.vai[0].khung, i = M.khop.indexOf('co_tayR') * 3; assert.ok(Math.max(...K.map(k => Math.abs(k.y - K[0].y))) > 2.5); const d = K.slice(1).reduce((a, k, j) => a + Math.hypot(...[0, 1, 2].map(q => k.J[i + q] - K[j].J[i + q])), 0); assert.ok(d > 3, `cổ tay phải đi ${d.toFixed(2)} m`); });
+test('bài thử đủ nhạy: dài cẳng tay thêm 1 mm là bắt được', () => { const r = lech(X => { const ik = X.ik; X.ik = (A, T, a, b, c, B, C) => ik.call(X, A, T, a, b + (b < .3 ? .001 : 0), c, B, C); return X; }); assert.ok(r[0].m > 1e-4); });
