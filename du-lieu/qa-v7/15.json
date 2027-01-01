@@ -35,13 +35,28 @@
    "phim": "V713",
    "giay": 7.6,
    "thay": "đẩy ngực, người kia ngửa rồi lùi"
+  },
+  {
+   "phim": "V713",
+   "giay": 10.4,
+   "thay": "chạy thật, ngoái đầu rồi chạy tiếp; kẻ đuổi chạy sau"
   }
  ],
  "con": [
   {
    "phim": "V713",
-   "giay": 8.4,
-   "loi": "đuổi nhau mới là đi vội, chờ bộ chạy của phiên A"
+   "giay": 11.6,
+   "loi": "khung chuyển từ chạy sang dừng hai chân rời sàn 1,6 cm (ngưỡng 1)"
+  },
+  {
+   "phim": "V711",
+   "giay": 17,
+   "loi": "đỡ dậy từ sàn sau khi ngã chưa có phim thử, chờ lớp toàn thân"
+  },
+  {
+   "phim": "V710",
+   "giay": 0,
+   "loi": "trốn–tìm, tránh nhau ở lối hẹp, đối mặt thực thể chưa có phim thử"
   }
  ]
 }

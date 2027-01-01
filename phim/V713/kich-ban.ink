@@ -15,18 +15,27 @@
 // đẩy ra
 @day MAI NAM t=7.15 xa=.7
 @net NAM gian t=8.1 k=.7
-// bỏ chạy, ngoái đầu một lần
-@di MAI .10,-11.2 t=7.9 kieu=voi yaw=180 den=14.6
+// bỏ chạy hết hành lang, ngoái đầu một lần
+@di MAI .24,-11.3 t=7.9 kieu=hoang yaw=180 ten=chay
 @nhin MAI 0,1.3,-13 t=8.1
-@nhin MAI NAM.mat t=11.0 nhanh=1.3
-@nhin MAI 0,1.3,-13 t=11.8
-@di NAM -.05,-10.0 t=9.1 kieu=voi yaw=180 den=15.9
-@nhin NAM MAI.nguc t=9.0
-@xoay MAI 20 t=15.0 dai=1.35
-@nhin MAI NAM.mat t=15.1
-@tho MAI t=14.8 nhip=34 sau=.9
-@run MAI t=15 den=20 k=.5
+@nhin MAI NAM.mat t=9.5 nhanh=1.4
+@nhin MAI 0,1.3,-13 t=10.1
+@di NAM -.26,-7.6 t=8.9 kieu=chay yaw=180
+@nhin NAM MAI.nguc t=8.9
+// hết đường: cô quay lại, lùi từng bước; hắn không chạy nữa, đi tới
+@xoay MAI 8 t=12.0 dai=1.3
+@nhin MAI NAM.mat t=12.1
+@net MAI hoangloan t=12.4 k=.8
+@tho MAI t=11.8 nhip=34 sau=.9
+@run MAI t=12.5 den=20 k=.5
+@di NAM -.02,-10.98 t=12.9 kieu=cham yaw=180
+@di MAI .12,-11.65 t=14.6 kieu=lui yaw=8 mat=8
+// chộp cổ tay
+@nhin NAM MAI.cangtayR t=18.0
+@tay NAM R MAI.cangtayR t=18.2 den=21 vao=.4
+@giat MAI t=18.5 k=.6 tu=-.04,1.2,-10.9
+@nhin MAI NAM.tayR t=18.8
 @quay S01 may tu=0 den=5 khoa=-.35,1.45,-5.6,.05,1.15,-1.2,40
-@quay S02 may tu=5 den=8.4 khoa=-.62,1.45,-4.6,.12,1.25,-2.9,42
-@quay S03 may tu=8.4 den=15 khoa=.30,1.35,-13.2,0,1.0,-6,34
-@quay S04 may tu=15 den=20 khoa=-.62,1.5,-12.9,.06,1.25,-10.8,40
+@quay S02 may tu=5 den=8.3 khoa=-.70,1.45,-3.7,.1,1.2,-2.85,62
+@quay S03 may tu=8.3 den=11.9 khoa=.34,1.2,-7.0,.05,1.0,-3.6,44>.30,1.2,-13.3,.05,1.0,-10.6,44
+@quay S04 may tu=11.9 den=20 khoa=-.60,1.5,-12.9,.06,1.2,-10.9,46
