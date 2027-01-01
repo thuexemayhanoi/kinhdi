@@ -12,7 +12,7 @@
 @am go-cua-go t=4.1 tai=boi.sauKho qua=cuaKho vol=-3
 @nghe MIA t=go1 tu=cuaKho.matTruoc muc=.6 tre=.26
 @soi MIA cuaKho.tay t=5.0 dai=.7
-@di MIA -1.10,.64 t=5.35 kieu=cham yaw=182
+@di MIA -1.10,.64 t=5.35 kieu=cham yaw=194
 // mở kho: chạm núm, xoay, đẩy, cửa tự trôi nốt theo đà
 @nhin MIA cuaKho.tay t=7.3
 @tay MIA R cuaKho.tay t=7.75 den=9.75 vao=.65 ra=.45

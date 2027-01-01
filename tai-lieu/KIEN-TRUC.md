@@ -24,6 +24,8 @@ Hợp đồng chung giữa các phần. Ai sửa định dạng ở đây thì s
           "dang": [{ "t", "ma": "DT001", "tron": 0.3, "toc": 1, "k": 1, "den": 5.2, "tu": 0, "lat": 0 }],   // tu: bắt đầu từ giây nào của động tác; toc 0 = đứng hình ở đó; lat: lật trái phải
           "nhin": [{ "t", "dich": [x,y,z] | "cua1.tay" | "MAI.mat" | null, "nhanh": 1, "dau": 1 }],
           "tay":  [{ "ben": "R", "t0", "t1", "dich": "cua1.tay", "kieu": "nam|mo|long", "vao": 0.4, "ra": 0.35 }],
+          // kieu nam = nắm thanh, mo = áp lòng bàn tay, long = cầm hờ; ngonLen 1: ngón hướng lên; tua 0..1: dồn sức vào tay, dùng cho tựa tường
+          "ngoi": [{ "t", "den", "dich": "ghe1.ngoi" }],   // hạ hông vào mặt ghế, hai bàn chân khóa sàn
           "cam":  [{ "t", "ben": "R", "vat": "den1" | null }],
           "net":  [{ "t", "ten": "so", "k": 0.6, "dai": 0.4 }],
           "tho":  [{ "t", "nhip": 14, "sau": 0.5 }],
@@ -56,6 +58,7 @@ Hợp đồng chung giữa các phần. Ai sửa định dạng ở đây thì s
 | Toán | `hinh/nen.js` | `V, cl, lerp, ss, EASE, nhieu, hatGiong, h1` |
 | Xương | `hinh/nguoi/xuong.js` | `class Xuong { xuong(P, goc, yaw) → J; ik; huongTay; vatCan; vatCanTren }`, `day, tronP, guong, DUNG, VOC` |
 | Diễn xuất | `dong-co/dien-xuat.js` | `new DienXuat(track, hoSo, tra)` → `.luc(t)` trả `{ P, goc, yaw, J, net, nhin, chop, tho, khau }` |
+| Khớp | `hinh/nguoi/khop.js` | thêm khớp dẫn xuất (thắt lưng, xương đòn, đốt cổ, gót, mũi chân) từ `J` mà không đổi bộ xương gốc; `doKhop(J)` góc từng khớp, `quaTam(r)` khớp vượt tầm, `dayKhoiThan` tay lấn thân |
 | Lưới người | `hinh/nguoi/nguoi.js` | `class Nguoi { constructor(S, hoSo); dung(dx, t, tDau); xoa() }` với `dx` là `DienXuat` |
 | Hồ sơ người | `du-lieu/nguoi.json` | `{ NG01: { ten, nu, cao, voc, tuoi, da, mat, toc, ao, ... } }` |
 | Đạo cụ | `do-vat/<tên>.js`, gom ở `do-vat/kho.js` | `{ ma, ten, kich: [dx,dy,dz], dong(track, ts, dai) → f(t) trạng thái, diem(ten, tt, ts) → { p, truc, phap }, dung(S, ts) → { g, cap(tt, t) }, can?(ts, tt) → hộp }` |
@@ -69,6 +72,14 @@ Hợp đồng chung giữa các phần. Ai sửa định dạng ở đây thì s
 
 Điểm tiếp xúc của đạo cụ: `p` là tâm chỗ nắm, `truc` là trục thanh nắm (phía ngón cái), `phap` là pháp tuyến hướng ra khỏi mặt vật về phía người.
 
+`hinh: { loai: 'tru|cau', r, dai }` cho ngón tay biết phải khép tới cỡ nào. `phap` nhìn theo hướng lòng bàn tay áp vào: muốn đẩy mép cửa trượt thì dùng điểm `mep`, không dùng hõm kéo.
+
+`luc(t)` của diễn viên còn trả `bam.L|R = { dich, w }` (đang giữ gì, mức giữ), `ngoi` (0..1), `chan`. Bóng, ảnh gương và bản sao phải dùng `nhipCua` để đi cùng nhịp với chủ.
+
+Ánh điểm trong mắt đọc mức đèn quanh mặt, nên mọi lớp vẽ người phải cập nhật sau khi đèn đã vào chỗ của khung đó. Làm trước là hình phụ thuộc thứ tự dựng khung.
+
+`gocPhu` trong `cau-hinh.json`: `{ "<tên>": { canh, tu, den, khoa: [x,y,z, tx,ty,tz, fov], hau } }`, dựng thêm một góc máy từ cùng dòng thời gian, ra `<MÃ>-<rộng>-<tên>.mp4`.
+
 Đèn của bối cảnh: `{ loai: 'diem|chum|huong|vom', p, huong|den, mau, cuong, tam, goc, mem, bong }`; `cuong` là mức khi track = 1.
 
 ## Kỹ thuật (`ky-thuat/`)
@@ -81,3 +92,14 @@ Kỹ thuật chạy lúc biên dịch, nhận phim và sửa dữ liệu. Dữ l
   kiem(truoc, sau, ts, do) {},   // trả mảng lỗi; đo bằng số, không chỉ xem có gọi hàm
   viDu: '@kythuat KT001 t=4.2 nv=LAN' }
 ```
+
+## Lệnh thô cho vật có vật lý
+`@khoang ghe.ma 0,15.3,7` ghi thẳng bộ số vào track, số đầu là giờ hoặc mốc. Ghế `VD30`: `ma` [t0, t1, biên độ độ] tự đưa, `giu` [t0, t1, độ cứng] có tay giữ, `day` [t, N·s] một cú đẩy. Ghế tự phát tiếng kẹt và lăn theo chuyển động đã giải.
+
+## Hợp đồng tiếng
+- `am[].can`: 0..1, hoặc `[[giờ phim, can], …]`, hoặc mã cửa. 1 = bị chắn kín.
+- `am[].vol`: từ −11 trở lên là tương đối so với mức tự nhiên của tiếng đó; từ −12 trở xuống là mức tuyệt đối. Tiếng tự sinh có `pc` luôn là tuyệt đối. `am[].muc` (dB) ghi đè `vol`.
+- Nền từ −20 trở xuống là LUFS thật.
+- `thoai[].kieu`: thuong, cham, so, gap, yeu, thi-tham.
+- `giong.py` luôn thoát mã 0 để phim vẫn dựng được khi thiếu giọng; muốn biết giọng đọc đúng chữ chưa thì đọc `kiem.dungChu`.
+Chi tiết: `tai-lieu/AM-THANH.md`.
