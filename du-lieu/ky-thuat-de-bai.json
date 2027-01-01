@@ -247,10 +247,10 @@
    },
    "pc": {
     "kieu": "phanCanh",
-    "macDinh": "phân",
+    "macDinh": null,
     "min": null,
     "max": null,
-    "moTa": "cảnh thứ hai"
+    "moTa": "phân cảnh thứ hai"
    },
    "goc": {
     "kieu": "phanCanh",
@@ -283,7 +283,7 @@
   },
   "tacDong": "phanCanh[pc].may.khoa = bản sao phanCanh[goc].may.khoa (dời giờ); C.vat[vat].track thêm bậc thang tại mốc nằm giữa hai phân cảnh: x += lech, goc += quay, kiểu 'bac'; không thêm am.",
   "doKiem": "Chênh tư thế máy hai phân cảnh < 1 mm và 0.01 độ; đúng 1 đạo cụ có độ dời ≥ 0.9*lech; mốc đổi nằm ngoài mọi cửa sổ [tu, den] của cảnh.",
-  "viDu": "@kythuat KT005 canh=C1 pc=phân goc=S01 vat=ghe1 lech=0.35 quay=25"
+  "viDu": "@kythuat KT005 canh=C1 pc=S02 goc=S01 vat=ghe1 lech=0.35 quay=25"
  },
  {
   "id": "KT006",
@@ -401,7 +401,7 @@
     "moTa": "mét từ thực thể tới cửa"
    }
   },
-  "tacDong": "nguoi[thuc].di += tới điểm cua + phap*sat, t1=t; nguoi[nv].di sau t cắt mọi đích có đường thẳng đi qua vòng 0.8 m quanh thuc, thay bằng lùi về góc phòng xa cửa nhất.",
+  "tacDong": "nguoi[thuc].di += tới điểm cua + phap*sat, t1=t; nguoi[nv].di sau t cắt mọi đích có đường thẳng đi qua vòng 0.8 m quanh thuc, thay bằng lùi về góc phòng xa cửa nhất. Đạo cụ chịu: C.vat[vat].",
   "doKiem": "Sau t khoảng cách từ thuc tới đoạn thẳng nv–cửa < 0.6 m; d(nv,cửa) > d(thuc,cửa) ở 100% khung trong 3 s.",
   "viDu": "@kythuat KT007 canh=C1 t=10 vat=cua1 nv=LAN thuc=BONG sat=1.2"
  },
@@ -487,10 +487,10 @@
    },
    "pc": {
     "kieu": "phanCanh",
-    "macDinh": "phân",
+    "macDinh": null,
     "min": null,
     "max": null,
-    "moTa": "cảnh mặt người"
+    "moTa": "phân cảnh mặt người"
    },
    "sau": {
     "kieu": "phanCanh",
@@ -516,7 +516,7 @@
   },
   "tacDong": "Xếp phanCanh sao cho pc đứng liền trước sau; pc.may = cận mặt nv (k sao cho đầu cao 0.35 khung); nguoi[nv].net += {ten:'so',t:pc.den-giu}; nhin.dich = nguyên nhân từ pc.den-giu; sau.tu = pc.den.",
   "doKiem": "Vật nguyên nhân ngoài khung ở mọi khung của pc; net so bắt đầu trước đầu phân cảnh sau ≥ giu - 1/24; chiều cao đầu/khung ≥ 0.3.",
-  "viDu": "@kythuat KT009 canh=C1 pc=phân sau=S03 nv=LAN giu=1.6"
+  "viDu": "@kythuat KT009 canh=C1 pc=S02 sau=S03 nv=LAN giu=1.6"
  },
  {
   "id": "KT010",
@@ -680,7 +680,7 @@
     "moTa": "phân cảnh chịu tác động"
    }
   },
-  "tacDong": "nguoi[nv].nhin += {t,dich:diem,nhanh:0.7},{t:t+giu,dich:null}; nguoi[nv].di += lùi 0.35 m tại t+0.6*giu; xóa khỏi danh sách mọi phanCanh trong [t, t+giu+4] có diem trong khung; C.suKien += thay(nv, gi:'chua-biet').",
+  "tacDong": "nguoi[nv].nhin += {t,dich:diem,nhanh:0.7},{t:t+giu,dich:null}; nguoi[nv].di += lùi 0.35 m tại t+0.6*giu; xóa khỏi danh sách mọi phanCanh trong [t, t+giu+4] có diem trong khung; C.suKien += thay(nv, gi:'chua-biet'). Phạm vi: phanCanh[pc].",
   "doKiem": "diem nằm trong khung 0 khung suốt phim kể từ t; góc lệch mắt nv với diem < 4 độ trong ≥ 80% của giu; nv lùi ≥ 0.25 m.",
   "viDu": "@kythuat KT012 canh=C1 nv=LAN t=7 giu=5 diem=boi.khe pc=S02"
  },
@@ -740,7 +740,7 @@
     "moTa": "bán kính vùng, mét"
    }
   },
-  "tacDong": "Trước t: mọi khóa di của thuc bị kẹp ngoài vòng r quanh hình chiếu đèn; nguoi[nv].tho trong vòng đặt nhip 13; tại t đặt thuc (hoặc vật của nó) vào trong vòng, an=1; nv.tho nhip 24 từ t+0.5.",
+  "tacDong": "Trước t: mọi khóa di của thuc bị kẹp ngoài vòng r quanh hình chiếu đèn; nguoi[nv].tho trong vòng đặt nhip 13; tại t đặt thuc (hoặc vật của nó) vào trong vòng, an=1; nv.tho nhip 24 từ t+0.5. Đèn chịu: C.den[den].",
   "doKiem": "min d(thuc, tâm) trước t ≥ r; d ở t ≤ 0.8*r; nhịp thở nv trong vòng trước t ≤ 14 và sau t ≥ 22.",
   "viDu": "@kythuat KT013 canh=C1 den=tran nv=LAN thuc=BONG t=20 r=1.6"
  },
@@ -1044,7 +1044,7 @@
     "moTa": "độ cao mắt người ngồi, mét"
    }
   },
-  "tacDong": "nguoi[nv].tay += đặt vật tới điểm trước ghế; nguoi[nv].nhin += {t:t+1, dich:[ghe.x, cao, ghe.z], nhanh:0.8} giữ 2.5 s rồi cúi đầu: dang 'DT080' tại t+3.6; khung giữ cả ghế lẫn nv, không thêm gì lên ghế.",
+  "tacDong": "nguoi[nv].tay += đặt vật tới điểm trước ghế; nguoi[nv].nhin += {t:t+1, dich:[ghe.x, cao, ghe.z], nhanh:0.8} giữ 2.5 s rồi cúi đầu: dang 'DT080' tại t+3.6; khung giữ cả ghế lẫn nv, không thêm gì lên ghế. Đạo cụ chịu: C.vat[vat].",
   "doKiem": "Điểm cắt của tia nhìn với mặt phẳng đứng qua ghế cách [x,cao,z] < 0.1 m trong ≥ 2 s; số nguoi cách ghe < 0.5 m = 0.",
   "viDu": "@kythuat KT019 canh=C1 vat=ghe1 nv=LAN t=8 cao=1.12"
  },
@@ -1077,10 +1077,10 @@
    },
    "pc": {
     "kieu": "phanCanh",
-    "macDinh": "phân",
+    "macDinh": null,
     "min": null,
     "max": null,
-    "moTa": "cảnh cuối"
+    "moTa": "phân cảnh cuối"
    },
    "nv": {
     "kieu": "nguoi",
@@ -1099,7 +1099,7 @@
   },
   "tacDong": "phanCanh[pc].may.khoa = bản sao của dau; nguoi[nv].dat (cảnh cuối) = vị trí và yaw thuc có ở dau; nguoi[thuc].an = 0; dang của nv = dang của thuc tại dau với tron 0.",
   "doKiem": "Chênh máy < 1 mm; chênh vị trí nv(cuối) với thuc(đầu) < 0.03 m, yaw < 3 độ; thuc không hiện ở khung nào của pc.",
-  "viDu": "@kythuat KT020 canh=C1 dau=S01 pc=phân nv=LAN thuc=BONG"
+  "viDu": "@kythuat KT020 canh=C1 dau=S01 pc=S02 nv=LAN thuc=BONG"
  },
  {
   "id": "KT021",
@@ -1514,7 +1514,7 @@
     "moTa": "phần cử động còn lại"
    }
   },
-  "tacDong": "Cắt mọi di/xoay tại t (t1=t, đích = vị trí đang có); mọi dang đang chạy đặt toc:0 trong [t,t+dai]; tay đang đưa giữ nguyên điểm dừng; phần còn lại của track dời +dai; tho nhip 0.",
+  "tacDong": "Cắt mọi di/xoay tại t (t1=t, đích = vị trí đang có); mọi dang đang chạy đặt toc:0 trong [t,t+dai]; tay đang đưa giữ nguyên điểm dừng; phần còn lại của track dời +dai; tho nhip 0. Người chịu: nguoi[nv].",
   "doKiem": "Trung bình tốc độ các khớp trong [t+0.25,t+dai] ≤ tro × mức 1 s trước t; cổ tay không về tư thế nghỉ (d ≥ 0.15 m).",
   "viDu": "@kythuat KT028 canh=C1 nv=LAN t=5 dai=1.5 tro=0.15"
  },
@@ -1800,7 +1800,7 @@
     "moTa": "tỉ lệ bước chờ trên bước nhanh"
    }
   },
-  "tacDong": "nguoi[nv].di kế tiếp đổi kieu 'le', nhip (mảng tỉ lệ từng bước) = [1,deu,1,deu,…], t1 tính lại theo tổng; nhin += điểm sàn trước mặt 0.6 m trong suốt đoạn.",
+  "tacDong": "nguoi[nv].di kế tiếp đổi kieu 'le', nhip (mảng tỉ lệ từng bước) = [1,deu,1,deu,…], t1 tính lại theo tổng; nhin += điểm sàn trước mặt 0.6 m trong suốt đoạn. Tác dụng trên quang mét đầu kể từ t.",
   "doKiem": "Tỉ số độ dài bước liền nhau = deu ± 15%; tốc độ trung bình ≤ 0.35 m/s; góc cúi đầu ≥ 18 độ ở ≥ 70% khung.",
   "viDu": "@kythuat KT033 canh=C1 nv=LAN t=6 quang=1.2 deu=1.9"
  },
@@ -2178,7 +2178,7 @@
     "moTa": "nhịp bước cuối so với đầu"
    }
   },
-  "tacDong": "Với mỗi di trong [t0,t1]: u = (t-t0)/(t1-t0); ts.nhip *= 1+(cham-1)u; ts.ha += 0.02u; ts.nga += 0.05u; tho nhip 14+12u, sau 0.4+0.5u; giữa hai di cuối thêm dang 'DT081' 1.2 s.",
+  "tacDong": "Với mỗi di trong [t0,t1]: u = (t-t0)/(t1-t0); ts.nhip *= 1+(cham-1)u; ts.ha += 0.02u; ts.nga += 0.05u; tho nhip 14+12u, sau 0.4+0.5u; giữa hai di cuối thêm dang 'DT081' 1.2 s. Người chịu: nguoi[nv].",
   "doKiem": "Hồi quy nhịp bước theo thời gian có độ dốc dương, nhịp cuối/nhịp đầu = cham ± 10%; độ cao hông trung bình giảm 1–4 cm.",
   "viDu": "@kythuat KT040 canh=C1 nv=LAN t0=2 t1=30"
  },
@@ -2563,7 +2563,7 @@
     "moTa": "mét tới tường"
    }
   },
-  "tacDong": "nguoi[thuc].dat = điểm cách tường gần nhất cach mét, yaw = hướng vào tường; mọi nhin.dich của thuc = điểm trên tường trước mặt cao 1.5 m; xóa xoay; phân cảnh nào có góc máy thấy mặt thuc thì đổi MQ sang phía lưng.",
+  "tacDong": "nguoi[thuc].dat = điểm cách tường gần nhất cach mét, yaw = hướng vào tường; mọi nhin.dich của thuc = điểm trên tường trước mặt cao 1.5 m; xóa xoay; phân cảnh nào có góc máy thấy mặt thuc thì đổi MQ sang phía lưng. Khoảng tác dụng [t0,t1].",
   "doKiem": "Góc giữa hướng mặt thuc và pháp tuyến vào tường < 6 độ; góc mặt–máy > 100 độ ở mọi phân cảnh có thuc.",
   "viDu": "@kythuat KT047 canh=C1 thuc=BONG t0=0 t1=60"
  },
@@ -2616,7 +2616,7 @@
     "moTa": "khe dưới đà cửa"
    }
   },
-  "tacDong": "hs của thuc: cao = đà cửa + 0.28 m; nguoi[thuc].di dừng ở ngưỡng tại t; dang += {t,ma:'DT091',tron:1.2,k: sao cho đỉnh đầu = đà cửa - ho,den:t+3}; di tiếp qua cửa với ts.ha giữ nguyên; đứng thẳng lại chỉ khi trần cao hơn.",
+  "tacDong": "hs của thuc: cao = đà cửa + 0.28 m; nguoi[thuc].di dừng ở ngưỡng tại t; dang += {t,ma:'DT091',tron:1.2,k: sao cho đỉnh đầu = đà cửa - ho,den:t+3}; di tiếp qua cửa với ts.ha giữ nguyên; đứng thẳng lại chỉ khi trần cao hơn. Đạo cụ chịu: C.vat[vat].",
   "doKiem": "Trước t đỉnh đầu cao hơn đà cửa ≥ 0.2 m; khi hông cách mặt cửa < 0.3 m đỉnh đầu ≤ đà - ho + 0.02; không khớp nào cắt đà cửa.",
   "viDu": "@kythuat KT048 canh=C1 thuc=BONG vat=cua1 t=12 ho=0.06"
  },
@@ -2861,10 +2861,10 @@
    },
    "pc": {
     "kieu": "phanCanh",
-    "macDinh": "phân",
+    "macDinh": null,
     "min": null,
     "max": null,
-    "moTa": "cảnh đầu tiên có nó"
+    "moTa": "phân cảnh đầu tiên có nó"
    },
    "nv": {
     "kieu": "nguoi",
@@ -2874,9 +2874,9 @@
     "moTa": "nhân vật người; null = vai người đầu tiên"
    }
   },
-  "tacDong": "nguoi[thuc].dat = ghe.diem ngồi, dang 'DT093', an bật 1 tại giữa hai phân cảnh ngay trước pc; mọi nhin của nv có tia đi qua thuc đổi đích lệch ≥ 15 độ; không thêm am, không suKien thay.",
+  "tacDong": "nguoi[thuc].dat = ghe.diem ngồi, dang 'DT093', an bật 1 tại giữa hai phân cảnh ngay trước pc; mọi nhin của nv có tia đi qua thuc đổi đích lệch ≥ 15 độ; không thêm am, không suKien thay. Đạo cụ chịu: C.vat[vat].",
   "doKiem": "an đổi 0→1 ngoài mọi cửa sổ phân cảnh; trong pc số người có an=1 = số trước + 1; số suKien thay(·,thuc) = 0.",
-  "viDu": "@kythuat KT053 canh=C1 thuc=BONG vat=ghe1 pc=phân nv=LAN"
+  "viDu": "@kythuat KT053 canh=C1 thuc=BONG vat=ghe1 pc=S02 nv=LAN"
  },
  {
   "id": "KT054",
@@ -3033,7 +3033,7 @@
     "moTa": "độ quay thêm mỗi tiếng"
    }
   },
-  "tacDong": "Duyệt C.am có ngheThay chứa thuc (hoặc trong 8 m): tại tiếng thứ i: nguoi[thuc].nhin.dich = điểm ở góc mặt hiện tại + buoc về phía nguồn, trễ 0.5 s; ở tiếng thứ lan thêm xoay cả người về nguồn.",
+  "tacDong": "Duyệt C.am có ngheThay chứa thuc (hoặc trong 8 m): tại tiếng thứ i: nguoi[thuc].nhin.dich = điểm ở góc mặt hiện tại + buoc về phía nguồn, trễ 0.5 s; ở tiếng thứ lan thêm xoay cả người về nguồn. Người chịu: nguoi[nv].",
   "doKiem": "Góc mặt–nguồn là hàm bậc thang giảm đúng mỗi tiếng ≥ 0.8*buoc; giữa hai tiếng đổi < 3 độ; yaw hông không đổi trước tiếng thứ lan.",
   "viDu": "@kythuat KT056 canh=C1 thuc=BONG nv=LAN lan=3 buoc=40"
  },
@@ -3365,7 +3365,7 @@
     "moTa": "hàng thứ mấy tính từ máy"
    }
   },
-  "tacDong": "nguoi[thuc] đặt cùng hàng lưới với những người có an=1 trong pc, sau nv theo trục máy; dang chép của người kế bên lúc đầu, bỏ các mục sau mốc cử động chung đầu tiên; hs áo cùng tông nhóm.",
+  "tacDong": "nguoi[thuc] đặt cùng hàng lưới với những người có an=1 trong pc, sau nv theo trục máy; dang chép của người kế bên lúc đầu, bỏ các mục sau mốc cử động chung đầu tiên; hs áo cùng tông nhóm. Chỗ đứng trong hàng = vi.",
   "doKiem": "Chiều cao trên hình của thuc / người kế ≤ 0.85; trước cử động chung chênh tư thế < 4 cm; sau đó tốc độ khớp thuc = 0 còn nhóm ≥ 0.2 m/s.",
   "viDu": "@kythuat KT062 canh=C1 thuc=BONG nv=LAN pc=S02 vi=3"
  },
@@ -3757,7 +3757,7 @@
     "moTa": "tay hiện trước thân bao lâu"
    }
   },
-  "tacDong": "nguoi[thuc].dat sau cánh cửa cách mép 0.25 m, thân bị cánh che; tay += {ben:'R',t0:t,t1:t+truoc+2,dich: điểm mép cánh cao cao,kieu:'nam',vao:1.1}; di/xoay lộ thân chỉ sau t+truoc; am 'mong-tay-go' vol -30.",
+  "tacDong": "nguoi[thuc].dat sau cánh cửa cách mép 0.25 m, thân bị cánh che; tay += {ben:'R',t0:t,t1:t+truoc+2,dich: điểm mép cánh cao cao,kieu:'nam',vao:1.1}; di/xoay lộ thân chỉ sau t+truoc; am 'mong-tay-go' vol -30. Đạo cụ chịu: C.vat[vat].",
   "doKiem": "Trong [t,t+truoc] bàn tay thấy được từ máy còn mat và nguc thuc bị che ở 100% khung; ngón cách mép < 1 cm.",
   "viDu": "@kythuat KT069 canh=C1 thuc=BONG vat=cua1 t=10 cao=1.55 truoc=2"
  },
@@ -4654,7 +4654,7 @@
     "moTa": "độ dài"
    }
   },
-  "tacDong": "C.den[den] = 1 (đặt sau cửa, bóng bật); nguoi[thuc].dat = sau cửa 0.35 m, yaw về cửa, an=1 trong [t,t+dai]; C.den của phòng trước ≤ 0.15; máy thấp 0.12 m nhìn khe cửa; cửa góc 0.",
+  "tacDong": "C.den[den] = 1 (đặt sau cửa, bóng bật); nguoi[thuc].dat = sau cửa 0.35 m, yaw về cửa, an=1 trong [t,t+dai]; C.den của phòng trước ≤ 0.15; máy thấp 0.12 m nhìn khe cửa; cửa góc 0. Đạo cụ chịu: C.vat[vat].",
   "doKiem": "Lấy mẫu 64 điểm dọc khe: có đúng hai đoạn tối (< 0.35 mức khe) rộng 7–14 cm; biến mất khi an=0.",
   "viDu": "@kythuat KT085 canh=C1 vat=cua1 den=hanh-lang thuc=BONG t=9 dai=4"
  },
@@ -5046,7 +5046,7 @@
     "moTa": "biên độ"
    }
   },
-  "tacDong": "C.den[den] += bậc 'bac' tại các mốc cách nhau 1/nhip*(0.6+0.8h) theo hatGiong, mức = m0*(1±bien); đèn khác tắt; nhạc và am của tivi xóa, chỉ còn nen 'cao-tan' vol -44.",
+  "tacDong": "C.den[den] += bậc 'bac' tại các mốc cách nhau 1/nhip*(0.6+0.8h) theo hatGiong, mức = m0*(1±bien); đèn khác tắt; nhạc và am của tivi xóa, chỉ còn nen 'cao-tan' vol -44. Khoảng tác dụng [t0,t1].",
   "doKiem": "Số bậc mỗi giây trung bình = nhip ± 0.3 và không cửa sổ 1 s nào > 3 bậc trên 20%; giữa hai bậc mức hằng.",
   "viDu": "@kythuat KT092 canh=C1 den=tivi t0=3 t1=20"
  },
@@ -5325,7 +5325,7 @@
     "moTa": "từ cần khớp trong thoại, trống là mọi câu"
    }
   },
-  "tacDong": "Với mỗi thoai có chu khớp: C.den[den] += [tt,1],[tt+0.25,1-k,'mem'],[tt+dai,1-k],[tt+dai+0.9,1,'mem'], tt = lúc từ bắt đầu theo khau; câu không khớp giữ nguyên.",
+  "tacDong": "Với mỗi thoai có chu khớp: C.den[den] += [tt,1],[tt+0.25,1-k,'mem'],[tt+dai,1-k],[tt+dai+0.9,1,'mem'], tt = lúc từ bắt đầu theo khau; câu không khớp giữ nguyên. Người chịu: nguoi[nv].",
   "doKiem": "Mức nhỏ nhất trong mỗi câu khớp = 1-k ± 0.03; ngoài các câu khớp mức đổi < 2%; số lần hạ = số câu khớp.",
   "viDu": "@kythuat KT097 canh=C1 den=tran nv=LAN k=0.28"
  },
@@ -5770,7 +5770,7 @@
     "moTa": "mét giữa các bóng"
    }
   },
-  "tacDong": "C.hienTuong += {ma:'HT-bong',t0:t,ts:{mat:'tuong',dang:'dung',dat: cạnh bóng ngoài cùng cách cach theo chiều hàng người,cao: trung bình cao nhóm*1.03,dam: trung bình bóng nhóm}}; bóng thêm đứng yên tuyệt đối, bóng khác theo người.",
+  "tacDong": "C.hienTuong += {ma:'HT-bong',t0:t,ts:{mat:'tuong',dang:'dung',dat: cạnh bóng ngoài cùng cách cach theo chiều hàng người,cao: trung bình cao nhóm*1.03,dam: trung bình bóng nhóm}}; bóng thêm đứng yên tuyệt đối, bóng khác theo người. Người chịu: nguoi[nv]. Nhóm người gồm nv và nv2. Đèn chịu: C.den[den].",
   "doKiem": "Số vùng bóng hình người trên tường = số nguoi an=1 + 1; độ dời bóng thêm < 2 mm; khoảng cách tới bóng kề = cach ± 0.08 m.",
   "viDu": "@kythuat KT105 canh=C1 nv=LAN nv2=MAI den=tran t=10 cach=0.55"
  },
@@ -6395,7 +6395,7 @@
     "moTa": "kéo dài bao lâu"
    }
   },
-  "tacDong": "may.khoa: cùng vị trí, tx,tz quay đều goc độ trong lau giây, tâm khung tới thuc tại t; thêm 12 độ quá đà rồi mới dừng; nguoi[thuc].an = 1 từ trước tu ít nhất 2 s, dang tĩnh.",
+  "tacDong": "may.khoa: cùng vị trí, tx,tz quay đều goc độ trong lau giây, tâm khung tới thuc tại t; thêm 12 độ quá đà rồi mới dừng; nguoi[thuc].an = 1 từ trước tu ít nhất 2 s, dang tĩnh. Phạm vi: phanCanh[pc].",
   "doKiem": "Vị trí máy dời < 1 cm; thuc vào khung từ mép với tốc độ bản thân = 0; tốc độ góc lúc ngang qua thuc lệch trung bình < 10%.",
   "viDu": "@kythuat KT116 canh=C1 pc=S02 thuc=BONG t=7 goc=55 lau=4"
  },
@@ -6445,10 +6445,10 @@
     "macDinh": 0.22,
     "min": 0.12,
     "max": 0.45,
-    "moTa": "vut"
+    "moTa": "thời gian vụt máy"
    }
   },
-  "tacDong": "may.khoa += [t,hướng cũ],[t+vut, hướng tới diem, e 'ra'] cùng vị trí; giữ tĩnh ≥ 2 s; trong khoảng giữ: mọi nguoi.an tại vùng khung = 0, mọi track đạo cụ trong khung hằng; net đặt ở diem.",
+  "tacDong": "may.khoa += [t,hướng cũ],[t+vut, hướng tới diem, e 'ra'] cùng vị trí; giữ tĩnh ≥ 2 s; trong khoảng giữ: mọi nguoi.an tại vùng khung = 0, mọi track đạo cụ trong khung hằng; net đặt ở diem. Phạm vi: phanCanh[pc].",
   "doKiem": "Tốc độ góc đỉnh ≥ 180 độ/s; sau t+vut số vật chuyển động trong khung = 0 suốt ≥ 2 s; không có lộ diện trong 2 s sau cú vụt.",
   "viDu": "@kythuat KT117 canh=C1 pc=S02 t=9 diem=boi.goc vut=0.22"
  },
@@ -6498,10 +6498,10 @@
     "macDinh": 42,
     "min": 25,
     "max": 60,
-    "moTa": "fov"
+    "moTa": "góc nhìn máy, độ"
    }
   },
-  "tacDong": "may.khoa mọi py = cao; ty = 0.35..0.6 m sao cho chân trời nằm ở 0.62–0.72 chiều cao khung; px,pz lùi ra vùng không có vật cản trong 0.25 m; fov đặt theo tham số.",
+  "tacDong": "may.khoa mọi py = cao; ty = 0.35..0.6 m sao cho chân trời nằm ở 0.62–0.72 chiều cao khung; px,pz lùi ra vùng không có vật cản trong 0.25 m; fov đặt theo tham số. Phạm vi: phanCanh[pc]. Máy hướng về diem.",
   "doKiem": "py = cao ± 1 cm, thấp hơn mắt nhân vật ≥ 0.9 m; sàn chiếm 28–45% khung; không vật cản nào cắt tia trong 0.25 m đầu.",
   "viDu": "@kythuat KT118 canh=C1 pc=S02 cao=0.14 diem=cua1 fov=42"
  },
@@ -6554,7 +6554,7 @@
     "moTa": "phần khung lệch tâm"
    }
   },
-  "tacDong": "may.khoa: px,pz = nv + lệch nhỏ 1 cm (tránh gimbal), py = min(cao, trần - 0.1), t = hông nv dời lech*khung; nghieng giữ 0; khóa đơn.",
+  "tacDong": "may.khoa: px,pz = nv + lệch nhỏ 1 cm (tránh gimbal), py = min(cao, trần - 0.1), t = hông nv dời lech*khung; nghieng giữ 0; khóa đơn. Phạm vi: phanCanh[pc].",
   "doKiem": "Góc trục máy với phương đứng < 4 độ; diện tích nv ≤ 8% khung; tâm nv lệch tâm khung = lech ± 0.03.",
   "viDu": "@kythuat KT119 canh=C1 pc=S02 nv=LAN cao=2.6 lech=0.12"
  },
@@ -6614,7 +6614,7 @@
     "moTa": "fov cuối"
    }
   },
-  "tacDong": "may.khoa chia 12 khóa trong [t,t+lau]: fov_i = lerp(fov0,fov1), d_i = d0*tan(fov0/2)/tan(fov_i/2), p_i = mat - huong*d_i; nếu d_i xuyên vật cản thì chọn chiều ngược (fov tăng); lần dùng thứ hai trong phim báo lỗi.",
+  "tacDong": "may.khoa chia 12 khóa trong [t,t+lau]: fov_i = lerp(fov0,fov1), d_i = d0*tan(fov0/2)/tan(fov_i/2), p_i = mat - huong*d_i; nếu d_i xuyên vật cản thì chọn chiều ngược (fov tăng); lần dùng thứ hai trong phim báo lỗi. Phạm vi: phanCanh[pc].",
   "doKiem": "Cỡ đầu nv trên khung đổi < 2%; cỡ vật nền cách nv ≥ 3 m đổi ≥ 25%; đếm trong phim = 1.",
   "viDu": "@kythuat KT120 canh=C1 pc=S02 nv=LAN t=10 lau=2.2 fov1=24"
  },
@@ -6667,7 +6667,7 @@
     "moTa": "phía để trống"
    }
   },
-  "tacDong": "may.khoa: máy trước mặt nv lệch 35 độ, d 1.3 m, aim dời ngang sao cho nv nằm gọn trong (1-trong) phần khung phía đối diện phia; nền phía trống phải sâu ≥ 2.5 m (chọn góc quay trong 4 góc theo tia dò); net ở mặt nv.",
+  "tacDong": "may.khoa: máy trước mặt nv lệch 35 độ, d 1.3 m, aim dời ngang sao cho nv nằm gọn trong (1-trong) phần khung phía đối diện phia; nền phía trống phải sâu ≥ 2.5 m (chọn góc quay trong 4 góc theo tia dò); net ở mặt nv. Phạm vi: phanCanh[pc].",
   "doKiem": "Hộp bao nv chiếm ≤ 1-trong bề ngang và nằm trọn một phía; độ sâu trung bình vùng trống ≥ 2.5 m; số nguoi khác trong vùng trống = 0.",
   "viDu": "@kythuat KT121 canh=C1 pc=S02 nv=LAN trong=0.45 phia=L"
  },
@@ -6720,7 +6720,7 @@
     "moTa": "phần khung mỗi bên bị che"
    }
   },
-  "tacDong": "may.khoa: máy ở phòng kề trên trục pháp tuyến khung cửa, khoảng cách d sao cho hai mép cửa che mep mỗi bên; py 1.1 m; nv đứng trong ô; cửa vat track.goc ≥ 85 độ; đèn phòng máy ≤ 0.15.",
+  "tacDong": "may.khoa: máy ở phòng kề trên trục pháp tuyến khung cửa, khoảng cách d sao cho hai mép cửa che mep mỗi bên; py 1.1 m; nv đứng trong ô; cửa vat track.goc ≥ 85 độ; đèn phòng máy ≤ 0.15. Phạm vi: phanCanh[pc].",
   "doKiem": "Bề ngang phần nhìn qua cửa / khung = 1-2*mep ± 0.04; nv nằm trọn trong ô ≥ 90% khung; E khung cửa phía máy ≤ 0.3 E tại nv.",
   "viDu": "@kythuat KT122 canh=C1 pc=S02 vat=cua1 nv=LAN mep=0.22"
  },
@@ -6809,7 +6809,7 @@
     "macDinh": 82,
     "min": 65,
     "max": 100,
-    "moTa": "fov"
+    "moTa": "góc nhìn máy, độ"
    },
    "gio": {
     "kieu": "chuoi",
@@ -6819,7 +6819,7 @@
     "moTa": "giờ in trên hình"
    }
   },
-  "tacDong": "may = một khóa ở góc trần xa cửa nhất, py = cao, nhìn tâm phòng, nghieng 0, lac 0; n/k0: 12 hình/giây lặp đôi khung; hau.may = {loai:'an-ninh',gio}, hau.hat 1.6; nhac cắt trong pc.",
+  "tacDong": "may = một khóa ở góc trần xa cửa nhất, py = cao, nhìn tâm phòng, nghieng 0, lac 0; n/k0: 12 hình/giây lặp đôi khung; hau.may = {loai:'an-ninh',gio}, hau.hat 1.6; nhac cắt trong pc. khoa.fov = fov.",
   "doKiem": "Độ dời máy = 0; cặp khung liền kề giống hệt ở 50% số khung; độ cao ≥ 2 m và thấy ≥ 70% diện tích sàn.",
   "viDu": "@kythuat KT124 canh=C1 pc=S02 cao=2.45 fov=82 gio=03:07:12"
  },
@@ -6879,7 +6879,7 @@
     "moTa": "kéo dài bao lâu"
    }
   },
-  "tacDong": "may.khoa += [t, …, net = d(máy,mat nv)],[t+lau, …, net = d(máy,thuc)] cùng vị trí, aim, fov; thuc.an = 1 từ trước t ≥ 2 s và đứng yên; độ sâu hai người lệch ≥ 2 m.",
+  "tacDong": "may.khoa += [t, …, net = d(máy,mat nv)],[t+lau, …, net = d(máy,thuc)] cùng vị trí, aim, fov; thuc.an = 1 từ trước t ≥ 2 s và đứng yên; độ sâu hai người lệch ≥ 2 m. Phạm vi: phanCanh[pc].",
   "doKiem": "net đổi đơn điệu từ d1 tới d2 trong lau; vòng nhòe của thuc trước t ≥ 6 px ở 1080p và sau ≤ 1.5 px; các kênh khác của máy đổi 0.",
   "viDu": "@kythuat KT125 canh=C1 pc=S02 nv=LAN thuc=BONG t=9 lau=1.4"
  },
@@ -6992,7 +6992,7 @@
     "moTa": "kéo dài bao lâu"
    }
   },
-  "tacDong": "Trước t may.khoa bám nv (khóa mỗi 0.5 s); từ t: aim nội suy từ nv sang diem trong lau, vị trí trôi 0.3 m cùng chiều; nv tiếp tục di và ra khỏi khung; không suKien nào xảy ra ở diem trong 2 s.",
+  "tacDong": "Trước t may.khoa bám nv (khóa mỗi 0.5 s); từ t: aim nội suy từ nv sang diem trong lau, vị trí trôi 0.3 m cùng chiều; nv tiếp tục di và ra khỏi khung; không suKien nào xảy ra ở diem trong 2 s. Phạm vi: phanCanh[pc].",
   "doKiem": "nv rời khung giữa [t,t+lau]; góc aim–diem cuối < 2 độ; tốc độ góc máy ≤ 25 độ/s; trước t nv ở trong khung 100%.",
   "viDu": "@kythuat KT127 canh=C1 pc=S02 nv=LAN diem=boi.goc t=9 lau=3.5"
  },
@@ -7038,7 +7038,7 @@
     "moTa": "phần khung"
    }
   },
-  "tacDong": "may.khoa: px = tx = trục giữa hành lang (trung bình hai tường), py = 1.2, ty = 1.2, nghieng 0, khóa đơn; nguoi[nv] dời ngang để tâm hộp bao lệch trục lech*bề ngang khung.",
+  "tacDong": "may.khoa: px = tx = trục giữa hành lang (trung bình hai tường), py = 1.2, ty = 1.2, nghieng 0, khóa đơn; nguoi[nv] dời ngang để tâm hộp bao lệch trục lech*bề ngang khung. Phạm vi: phanCanh[pc].",
   "doKiem": "Hai mép tường đối xứng qua tâm khung sai < 1.5%; điểm tụ cách tâm < 1%; nv lệch tâm = lech ± 0.03.",
   "viDu": "@kythuat KT128 canh=C1 pc=S02 nv=LAN lech=0.18"
  },
@@ -7091,7 +7091,7 @@
     "moTa": "độ mỗi giây tối đa"
    }
   },
-  "tacDong": "may.khoa lấy mẫu 12 lần/giây: p = nv.mat + lệch trước 0.09 m, hướng = hướng mặt nv làm mượt 0.12 s và kẹp tốc độ quay ≤ tran; cộng nhún dọc nhun*|sin| theo quãng đường (bước 0.62 m), không theo giờ; ẩn lưới đầu nv.",
+  "tacDong": "may.khoa lấy mẫu 12 lần/giây: p = nv.mat + lệch trước 0.09 m, hướng = hướng mặt nv làm mượt 0.12 s và kẹp tốc độ quay ≤ tran; cộng nhún dọc nhun*|sin| theo quãng đường (bước 0.62 m), không theo giờ; ẩn lưới đầu nv. Phạm vi: phanCanh[pc].",
   "doKiem": "d(máy, mắt nv) < 0.12 m ở mọi khung; tốc độ quay ≤ tran+1%; nhún = 0 khi tốc độ hông < 0.05 m/s.",
   "viDu": "@kythuat KT129 canh=C1 pc=S02 nv=LAN nhun=0.028 tran=120"
  },
@@ -7151,7 +7151,7 @@
     "moTa": "phần khung bị che"
    }
   },
-  "tacDong": "may: đặt sau vat sao cho mép vat cách máy gan và che che phần khung một phía; fov 28–35; net = d(nv); lac 0.06 tần số 0.25 Hz; khóa giữ nguyên trong khi nv làm việc.",
+  "tacDong": "may: đặt sau vat sao cho mép vat cách máy gan và che che phần khung một phía; fov 28–35; net = d(nv); lac 0.06 tần số 0.25 Hz; khóa giữ nguyên trong khi nv làm việc. Phạm vi: phanCanh[pc].",
   "doKiem": "Diện tích khung có độ sâu < 0.9 m = che ± 0.05; nv lộ ≥ 55% hộp bao; vật che mờ ≥ 8 px ở 1080p.",
   "viDu": "@kythuat KT130 canh=C1 pc=S02 vat=cua1 nv=LAN gan=0.45 che=0.35"
  },
@@ -7197,7 +7197,7 @@
     "moTa": "nhân vật người; null = vai người đầu tiên"
    }
   },
-  "tacDong": "may.khoa: py = ty = cao (trục nằm ngang, |góc ngẩng| < 1 độ), fov 30, khóa đơn; khoảng cách sao cho người ngồi cao 0.5 khung; mọi phân cảnh cùng phòng trong 30 s dùng cùng cao.",
+  "tacDong": "may.khoa: py = ty = cao (trục nằm ngang, |góc ngẩng| < 1 độ), fov 30, khóa đơn; khoảng cách sao cho người ngồi cao 0.5 khung; mọi phân cảnh cùng phòng trong 30 s dùng cùng cao. Phạm vi: phanCanh[pc]. Người chịu: nguoi[nv].",
   "doKiem": "|py-ty| < 2 cm; người ngồi trọn khung, người đứng bị cắt ở ngực trở lên; độ cao máy giữa các phân cảnh cùng phòng lệch < 3 cm.",
   "viDu": "@kythuat KT131 canh=C1 pc=S02 cao=0.88 nv=LAN"
  },
@@ -7250,7 +7250,7 @@
     "moTa": "độ lệch để hở hậu cảnh"
    }
   },
-  "tacDong": "may.khoa mỗi 0.25 s: p = nv.hông + xoay(huongDi, lech)*truoc ở cao 1.5, aim = mat nv dời ngang 0.15 khung; trễ vị trí 0.15 s; kiểm tia tránh tường bằng cách giảm truoc.",
+  "tacDong": "may.khoa mỗi 0.25 s: p = nv.hông + xoay(huongDi, lech)*truoc ở cao 1.5, aim = mat nv dời ngang 0.15 khung; trễ vị trí 0.15 s; kiểm tia tránh tường bằng cách giảm truoc. Phạm vi: phanCanh[pc].",
   "doKiem": "d(máy,nv) = truoc ± 0.15 m khi đang đi; góc tới mặt nv ≤ lech+10 độ; hậu cảnh sau lưng sâu ≥ 4 m trong ≥ 60% khung.",
   "viDu": "@kythuat KT132 canh=C1 pc=S02 nv=LAN truoc=1.6 lech=18"
  },
@@ -7310,7 +7310,7 @@
     "moTa": "kéo dài bao lâu"
    }
   },
-  "tacDong": "may.khoa: cung tròn tâm nv bán kính 1.9 m từ a0 tới a0+goc trong lau, aim nv; chọn a0 sao cho tia máy→thuc đi qua thân nv ở đầu và lệch ≥ 0.35 m ở 60% cung; thuc.an=1 từ trước tu, đứng yên.",
+  "tacDong": "may.khoa: cung tròn tâm nv bán kính 1.9 m từ a0 tới a0+goc trong lau, aim nv; chọn a0 sao cho tia máy→thuc đi qua thân nv ở đầu và lệch ≥ 0.35 m ở 60% cung; thuc.an=1 từ trước tu, đứng yên. Phạm vi: phanCanh[pc].",
   "doKiem": "thuc bị nv che 100% trong ≥ 35% đầu cung và lộ ≥ 80% thân ở cuối; bán kính lệch < 3%; không cắt trong lau.",
   "viDu": "@kythuat KT133 canh=C1 pc=S02 nv=LAN thuc=BONG goc=40 lau=5"
  },
@@ -7423,7 +7423,7 @@
     "moTa": "tiếng tiếp tục ở ngoài khung"
    }
   },
-  "tacDong": "may.khoa: từ t quay goc độ ra xa nguồn trong lau, cùng vị trí, e 'mem'; C.am += {t:t+0.3,id:tieng,tai:nguồn cũ,vol:-16} kéo dài ≥ lau+2; nguoi/vat ở nguồn tiếp tục track thật.",
+  "tacDong": "may.khoa: từ t quay goc độ ra xa nguồn trong lau, cùng vị trí, e 'mem'; C.am += {t:t+0.3,id:tieng,tai:nguồn cũ,vol:-16} kéo dài ≥ lau+2; nguoi/vat ở nguồn tiếp tục track thật. Phạm vi: phanCanh[pc].",
   "doKiem": "Góc giữa trục máy và nguồn tăng đơn điệu ≥ 0.9*goc; nguồn ngoài khung ở ≥ 60% thời lượng tiếng; tiếng kết sau khi máy dừng ≥ 1.5 s.",
   "viDu": "@kythuat KT135 canh=C1 pc=S02 t=8 goc=38 lau=3 tieng=keo-go"
  },
@@ -7483,7 +7483,7 @@
     "moTa": "độ trễ"
    }
   },
-  "tacDong": "may.khoa mỗi 0.2 s: p(t) = nv.hông(t-tre) - huongDi*sau, py = cao, aim = gáy nv (cao 1.5) ; lac 0.12; khi nv dừng, máy đi tiếp tre giây rồi dừng, tiến thêm ≥ 0.1 m.",
+  "tacDong": "may.khoa mỗi 0.2 s: p(t) = nv.hông(t-tre) - huongDi*sau, py = cao, aim = gáy nv (cao 1.5) ; lac 0.12; khi nv dừng, máy đi tiếp tre giây rồi dừng, tiến thêm ≥ 0.1 m. Phạm vi: phanCanh[pc].",
   "doKiem": "Tương quan tốc độ máy–nv cực đại ở trễ = tre ± 0.05 s; máy dừng sau nv ≥ 0.8*tre; py thấp hơn mắt nv ≥ 0.4 m.",
   "viDu": "@kythuat KT136 canh=C1 pc=S02 nv=LAN sau=1.5 cao=0.9"
  },
@@ -7543,7 +7543,7 @@
     "moTa": "phân cảnh chịu tác động"
    }
   },
-  "tacDong": "Trong [t-3,t]: nhin của nv khóa diem, khung đặt diem ở một phần ba khung; nguoi[thuc].dat = phía đối diện diem qua nv, cách nv 0.7 m, an=1 đúng tại t (trước đó sau vật che); nv.giat k 1 tại t+0.15, tu: thuc.mat.",
+  "tacDong": "Trong [t-3,t]: nhin của nv khóa diem, khung đặt diem ở một phần ba khung; nguoi[thuc].dat = phía đối diện diem qua nv, cách nv 0.7 m, an=1 đúng tại t (trước đó sau vật che); nv.giat k 1 tại t+0.15, tu: thuc.mat. Phạm vi: phanCanh[pc].",
   "doKiem": "Trên khung, khoảng cách thuc–diem ≥ 0.45 bề ngang; góc mắt nv–thuc tại t ≥ 100 độ; giat trễ 0.1–0.25 s sau an.",
   "viDu": "@kythuat KT137 canh=C1 nv=LAN thuc=BONG t=12 diem=cua1 pc=S02"
  },
@@ -7699,7 +7699,7 @@
     "macDinh": 0.8,
     "min": 0.4,
     "max": 1.5,
-    "moTa": "im"
+    "moTa": "thời gian im lặng"
    },
    "nv": {
     "kieu": "nguoi",
@@ -7766,7 +7766,7 @@
     "macDinh": 4,
     "min": 2,
     "max": 12,
-    "moTa": "truoc"
+    "moTa": "khoảng đi trước"
    }
   },
   "tacDong": "thuc.dat trên tia máy→mat(nv) kéo dài thêm 2.5 m, an=1 từ pc.tu; khoá tầm nhìn: đầu nv che ≥ 90% mat thuc suốt [t-truoc,t]; tại t: nv.dang 'DT052' k 0.7; máy khóa, net = d(thuc) từ t+0.4.",
@@ -7826,7 +7826,7 @@
     "macDinh": 0.7,
     "min": 0.35,
     "max": 1.6,
-    "moTa": "khep"
+    "moTa": "thời gian khép"
    }
   },
   "tacDong": "C.vat[vat].track.goc: 95 → 0 trong [t,t+khep] với nv.tay bám mép cánh; C.hienTuong += {ma:'HT-guong',t0:t,ts:{guong:vat,thuc:thuc}}; thuc.an=1 chỉ trong gương (trongGuong) tại 0.6 m sau nv; nv.nhin tới gương tại t+khep+0.25, quay lại tại +0.7 và phòng trống.",
@@ -8069,7 +8069,7 @@
     "moTa": "góc, độ"
    }
   },
-  "tacDong": "nguoi[thuc].xoay += {t0:t,t1:t+lau,yaw:y0+goc}; nhin khóa theo thân (dau 0) để đầu không đi trước; tốc độ góc theo ss; xóa nhac và am mới trong [t,t+lau]; may khóa; phân cảnh cắt khi mặt mới lộ 3/4 (≥ 0.75*goc).",
+  "tacDong": "nguoi[thuc].xoay += {t0:t,t1:t+lau,yaw:y0+goc}; nhin khóa theo thân (dau 0) để đầu không đi trước; tốc độ góc theo ss; xóa nhac và am mới trong [t,t+lau]; may khóa; phân cảnh cắt khi mặt mới lộ 3/4 (≥ 0.75*goc). Phạm vi: phanCanh[pc].",
   "doKiem": "Tốc độ góc đỉnh ≤ 65 độ/s; góc lúc cắt = 0.75–0.9*goc; số am mới bắt đầu trong đoạn = 0; máy dời 0.",
   "viDu": "@kythuat KT146 canh=C1 thuc=BONG pc=S02 t=9 lau=4.2 goc=150"
  },
@@ -8095,10 +8095,10 @@
    },
    "pc": {
     "kieu": "phanCanh",
-    "macDinh": "phân",
+    "macDinh": null,
     "min": null,
     "max": null,
-    "moTa": "cảnh trước"
+    "moTa": "phân cảnh trước"
    },
    "pc2": {
     "kieu": "phanCanh",
@@ -8124,7 +8124,7 @@
   },
   "tacDong": "Tại mốc cắt tc giữa pc và lần xuất hiện kế (pc2): nguoi[thuc] dời tới nv + (thuc-nv)*ti bằng cặp an/di 0 s trong phân cảnh xen; may của pc2 = may của pc; dang giữ cùng ma và pha.",
   "doKiem": "d(thuc,nv) ở pc2 / pc = ti ± 0.03; chênh tư thế máy < 1 mm; chênh tư thế khớp thuc < 1 cm; lúc dời thuc ngoài mọi khung.",
-  "viDu": "@kythuat KT147 canh=C1 pc=phân pc2=S03 thuc=BONG ti=0.5"
+  "viDu": "@kythuat KT147 canh=C1 pc=S02 pc2=S03 thuc=BONG ti=0.5"
  },
  {
   "id": "KT148",
@@ -8225,7 +8225,7 @@
     "macDinh": 0.16,
     "min": 0.1,
     "max": 0.3,
-    "moTa": "sap"
+    "moTa": "thời gian sập"
    }
   },
   "tacDong": "Chọn thoai đang phát tại t của nv: cắt dai = t - thoai.t, khau về 0 trong 2 khung; C.vat[vat].track.goc: góc hiện → 0 trong sap ('vao'); am 'cua-sap' vol ≤ -8 tại t+sap, nen giảm 8 dB trong 1.2 s sau; nv.giat t+sap+0.1, nhin cửa.",
@@ -8451,7 +8451,7 @@
     "macDinh": 1,
     "min": 0,
     "max": 600,
-    "moTa": "tu"
+    "moTa": "giá trị lúc đầu"
    },
    "t": {
     "kieu": "giay",
@@ -8688,10 +8688,10 @@
    },
    "pc": {
     "kieu": "phanCanh",
-    "macDinh": "phân",
+    "macDinh": null,
     "min": null,
     "max": null,
-    "moTa": "cảnh mẫu"
+    "moTa": "phân cảnh mẫu"
    },
    "lan": {
     "kieu": "so",
@@ -8710,7 +8710,7 @@
   },
   "tacDong": "Chọn lan phân cảnh có cùng khuôn với pc (thiếu thì chèn bản sao 2.5 s giữa các phân cảnh khác); C.vat[vat].track.truot = x0 + buoc*i, bậc đặt giữa hai lần xuất hiện; không am, không suKien thay.",
   "doKiem": "Độ mở hằng trong từng phân cảnh (đổi < 1 mm); dãy độ mở giữa các lần là cấp số cộng buoc ± 2 mm; số lần = lan.",
-  "viDu": "@kythuat KT157 canh=C1 vat=cua-lua1 pc=phân lan=4 buoc=0.09"
+  "viDu": "@kythuat KT157 canh=C1 vat=cua-lua1 pc=S02 lan=4 buoc=0.09"
  },
  {
   "id": "KT158",
@@ -8914,10 +8914,10 @@
    },
    "pc": {
     "kieu": "phanCanh",
-    "macDinh": "phân",
+    "macDinh": null,
     "min": null,
     "max": null,
-    "moTa": "cảnh người"
+    "moTa": "phân cảnh người"
    },
    "pc2": {
     "kieu": "phanCanh",
@@ -8943,7 +8943,7 @@
   },
   "tacDong": "Chia pc và pc2 thành 2*cap mảnh xen kẽ, mảnh i dài L0*rut^i (L0 sao cho tổng giữ nguyên, tối thiểu 0.5 s); mỗi mảnh giữ giờ cảnh riêng chạy tiếp; am của bên kia nghe xuyên vol -12 dB.",
   "doKiem": "Độ dài mảnh theo cấp số rut ± 1 khung; không nhảy giờ trong từng dòng (mảnh sau nối mảnh trước ± 1 khung); mảnh cuối ≥ 0.5 s.",
-  "viDu": "@kythuat KT161 canh=C1 pc=phân pc2=S03 cap=4 rut=0.72"
+  "viDu": "@kythuat KT161 canh=C1 pc=S02 pc2=S03 cap=4 rut=0.72"
  },
  {
   "id": "KT162",
@@ -9111,7 +9111,7 @@
     "macDinh": 1.3,
     "min": 0.6,
     "max": 3,
-    "moTa": "moi"
+    "moTa": "thời gian cho mỗi góc"
    },
    "chua": {
     "kieu": "so",
@@ -9121,7 +9121,7 @@
     "moTa": "số góc bỏ sót"
    }
   },
-  "tacDong": "nv.nhin và tay cầm đèn lần lượt tới các góc (trừ chua góc cuối theo hatGiong) mỗi moi giây; góc bị chừa nằm trong khung máy; sau đó nv hạ đèn 'DT013', dang 'DT080'.",
+  "tacDong": "nv.nhin và tay cầm đèn lần lượt tới các góc (trừ chua góc cuối theo hatGiong) mỗi moi giây; góc bị chừa nằm trong khung máy; sau đó nv hạ đèn 'DT013', dang 'DT080'. Danh sách góc lấy từ goc.",
   "doKiem": "Mỗi góc được soi có E ≥ 5 lần nền trong ≥ 0.5 s; góc chừa không bao giờ > 1.5 lần nền; góc chừa trong khung ≥ 70% thời gian.",
   "viDu": "@kythuat KT164 canh=C1 nv=LAN goc=boi.goc1,boi.goc2,boi.goc3,boi.goc4 t=7 moi=1.3 chua=1"
  },
@@ -9234,7 +9234,7 @@
     "moTa": "mét trước ngưỡng"
    }
   },
-  "tacDong": "Với di đầu tiên của nv cắt mặt phẳng cửa: tách tại điểm trước ngưỡng mep; đứng giu giây: dang 'DT020', nhin vào trong phòng 1.2 s rồi xuống ngưỡng; am nen phòng trong lẫn vào +6 dB từ lúc đứng; đoạn sau dời +giu, bước đầu ts.nhip 1.2.",
+  "tacDong": "Với di đầu tiên của nv cắt mặt phẳng cửa: tách tại điểm trước ngưỡng mep; đứng giu giây: dang 'DT020', nhin vào trong phòng 1.2 s rồi xuống ngưỡng; am nen phòng trong lẫn vào +6 dB từ lúc đứng; đoạn sau dời +giu, bước đầu ts.nhip 1.2. Đạo cụ chịu: C.vat[vat].",
   "doKiem": "Hông nv cách mặt ngưỡng = mep+0.1 ± 0.1 m trong ≥ 0.9*giu; không bàn chân nào qua vạch trước đó; tổng đường không đổi.",
   "viDu": "@kythuat KT166 canh=C1 nv=LAN vat=cua1 giu=2.6 mep=0.18"
  },
@@ -9294,7 +9294,7 @@
     "moTa": "phân cảnh chịu tác động"
    }
   },
-  "tacDong": "Chuỗi phân cảnh bao quãng di tới diem: cho giờ cảnh chồng lặp, mỗi phân cảnh mới lùi lại (lau-1)/lau phần độ dài phân cảnh trước, góc máy luân phiên trước/sau/chân; n tính lại theo cửa sổ; nv.tho 26.",
+  "tacDong": "Chuỗi phân cảnh bao quãng di tới diem: cho giờ cảnh chồng lặp, mỗi phân cảnh mới lùi lại (lau-1)/lau phần độ dài phân cảnh trước, góc máy luân phiên trước/sau/chân; n tính lại theo cửa sổ; nv.tho 26. Phạm vi: phanCanh[pc].",
   "doKiem": "Tổng thời lượng phim của quãng / thời gian thật của di = lau ± 0.08; mỗi phân cảnh nv vẫn tiến về diem; hai phân cảnh liền nhau đổi hướng máy ≥ 90 độ.",
   "viDu": "@kythuat KT167 canh=C1 nv=LAN diem=cua1 t0=10 lau=1.6 pc=S02"
  },
@@ -9337,7 +9337,7 @@
     "macDinh": "tranh1",
     "min": null,
     "max": null,
-    "moTa": "vat3"
+    "moTa": "đạo cụ thứ ba"
    },
    "t": {
     "kieu": "giay",
@@ -9470,5 +9470,3764 @@
   "tacDong": "Trong [t-dai-0.5,t-0.5]: xóa am bất thường, nhay, hienTuong mới; nv.tho 13, net 'binh', một việc nhà có tay; máy lùi cỡ một nấc; nhac lui -12 dB; điểm căng tính theo (tiếng 0.25, chuyển động 0.25, mới lạ 0.5) phải tụt.",
   "doKiem": "Điểm căng trung bình trong thung lũng ≤ 0.6 lần 6 s trước đó và ≤ 0.4 lần đỉnh tại t; dài ≥ 0.9*dai.",
   "viDu": "@kythuat KT170 canh=C1 t=24 dai=4.5 nv=LAN"
+ },
+ {
+  "id": "KT171",
+  "ten": "Tiếng nghe qua cánh cửa",
+  "truongPhai": "chung",
+  "nhom": "am-thanh",
+  "moTa": "Tiếng người nói sau cửa chỉ còn cái nền ù, không còn chữ. Cửa hé ra một chút và chữ hiện về.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/sound-and-dialogue.md:43-54",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "vat": {
+    "kieu": "vat",
+    "macDinh": "cua1",
+    "min": null,
+    "max": null,
+    "moTa": "đạo cụ chịu tác động"
+   },
+   "tieng": {
+    "kieu": "chuoi",
+    "macDinh": "nguoi-noi",
+    "min": null,
+    "max": null,
+    "moTa": "mã tiếng trong thư viện"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 6,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "dai": {
+    "kieu": "giay",
+    "macDinh": 6,
+    "min": 1,
+    "max": 60,
+    "moTa": "độ dài"
+   },
+   "loc": {
+    "kieu": "so",
+    "macDinh": 750,
+    "min": 400,
+    "max": 1800,
+    "moTa": "Hz khi cửa đóng"
+   },
+   "giam": {
+    "kieu": "so",
+    "macDinh": 15,
+    "min": 8,
+    "max": 24,
+    "moTa": "dB khi cửa đóng"
+   }
+  },
+  "tacDong": "C.am += {t,id:tieng,tai: điểm sau vat,ts:{dai,loc:[[τ,lerp(loc,16000,g(τ)/90)]],giam:[[τ,-giam*(1-g(τ)/90)]]}} với g = C.vat[vat].track.goc; bộ trộn đọc loc/giam theo thời gian.",
+  "doKiem": "Cửa đóng: năng lượng > 2 kHz thấp hơn bản mở ≥ 18 dB; khi goc tăng, tần số cắt tăng đơn điệu; mức tổng chênh đóng/mở = giam ± 2 dB.",
+  "viDu": "@kythuat KT171 canh=C1 vat=cua1 tieng=nguoi-noi t=6 dai=6 loc=750"
+ },
+ {
+  "id": "KT172",
+  "ten": "Có gì đi vòng sau tai",
+  "truongPhai": "my",
+  "nhom": "am-thanh",
+  "moTa": "Tiếng vải cọ bắt đầu bên trái, đi ra sau gáy, hết ở bên phải. Trong khung, cô ấy không nhúc nhích.",
+  "nguon": {
+   "repo": "Emp021/pov-horror-shorts",
+   "duong": "templates/plan/space.py:16-84",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "t0": {
+    "kieu": "giay",
+    "macDinh": 7,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu đoạn, giờ của cảnh"
+   },
+   "t1": {
+    "kieu": "giay",
+    "macDinh": 12,
+    "min": 1,
+    "max": 600,
+    "moTa": "lúc hết đoạn, giờ của cảnh"
+   },
+   "tieng": {
+    "kieu": "chuoi",
+    "macDinh": "vai-co",
+    "min": null,
+    "max": null,
+    "moTa": "mã tiếng trong thư viện"
+   },
+   "r": {
+    "kieu": "so",
+    "macDinh": 0.9,
+    "min": 0.4,
+    "max": 2.5,
+    "moTa": "mét"
+   }
+  },
+  "tacDong": "C.am += {t:t0,id:tieng,ts:{dai:t1-t0,duong:[[t0,nv.mat+r ở -90 độ],[giữa,+r ở 180 độ],[t1,+r ở +90 độ]]}}; bộ trộn tính pan, chênh thời gian hai tai (≤ 0.66 ms) và hạ 3–5 dB trên 4 kHz khi ở sau; không nguoi an=1 trên cung.",
+  "doKiem": "Chênh mức hai kênh đổi dấu đúng một lần; lúc giữa |L-R| < 1 dB và dải > 4 kHz thấp hơn hai đầu ≥ 3 dB.",
+  "viDu": "@kythuat KT172 canh=C1 nv=LAN t0=7 t1=12 tieng=vai-co"
+ },
+ {
+  "id": "KT173",
+  "ten": "Nền bớt đi từng lớp",
+  "truongPhai": "nhat",
+  "nhom": "am-thanh",
+  "moTa": "Dế ngừng. Một lúc sau quạt ngừng. Khi tủ lạnh cũng ngừng, ta mới nghe ra là nãy giờ có gì đó đang lắng tai.",
+  "nguon": {
+   "repo": "Emp021/pov-horror-shorts",
+   "duong": "references/sound.md:21-39",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 16,
+    "min": 6,
+    "max": 600,
+    "moTa": "lúc trống hẳn"
+   },
+   "lop": {
+    "kieu": "chuoi",
+    "macDinh": "de-men,quat,tu-lanh",
+    "min": null,
+    "max": null,
+    "moTa": "các lớp nền đang chạy"
+   },
+   "cach": {
+    "kieu": "so",
+    "macDinh": 3.5,
+    "min": 1,
+    "max": 10,
+    "moTa": "khoảng cách giữa các lần, giây"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   }
+  },
+  "tacDong": "Với lớp thứ i trong lop (m lớp): C.nen[lớp].t1 = t-(m-1-i)*cach, ra 1.2 s; sau t chỉ còn 'phong-trong' vol -52; nv ngẩng đầu (nhin không đích rõ) sau lần mất thứ hai.",
+  "doKiem": "Mức nền là bậc thang giảm m lần, mỗi bậc ≥ 3 dB; khoảng giữa hai bậc = cach ± 0.2 s; sau t RMS -56…-48 dBFS, không phải số 0.",
+  "viDu": "@kythuat KT173 canh=C1 t=16 lop=de-men,quat,tu-lanh cach=3.5 nv=LAN"
+ },
+ {
+  "id": "KT174",
+  "ten": "Dư âm đi qua vết cắt",
+  "truongPhai": "nhat",
+  "nhom": "am-thanh",
+  "moTa": "Cảnh đã đổi sang buổi sáng nắng mà tiếng chuông đêm qua vẫn chưa dứt. Ngày mới không xóa được gì.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/sound-and-dialogue.md:88-99",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh hết"
+   },
+   "sau": {
+    "kieu": "phanCanh",
+    "macDinh": "S03",
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh kế"
+   },
+   "tieng": {
+    "kieu": "chuoi",
+    "macDinh": "chuong-chua",
+    "min": null,
+    "max": null,
+    "moTa": "mã tiếng trong thư viện"
+   },
+   "du": {
+    "kieu": "giay",
+    "macDinh": 2.6,
+    "min": 1,
+    "max": 7,
+    "moTa": "ngân sang cảnh sau"
+   }
+  },
+  "tacDong": "am cấp phim += {t: hết pc - 0.8,id:tieng,vol:-16,ts:{dai:du+0.8,vang:0.7}} không cắt ở mốc dựng; nen của sau vào muộn: vol từ -60 lên trong [cắt+0.4*du, cắt+du].",
+  "doKiem": "Năng lượng của tieng tại mốc cắt ± 0.05 s đổi < 1 dB; còn nghe được (≥ 6 dB trên nền) ở cắt+0.7*du; nen cảnh sau đạt mức đủ sau cắt ≥ 0.9*du.",
+  "viDu": "@kythuat KT174 canh=C1 pc=S02 sau=S03 tieng=chuong-chua du=2.6"
+ },
+ {
+  "id": "KT175",
+  "ten": "Nghe cảnh sau trước khi thấy",
+  "truongPhai": "my",
+  "nhom": "am-thanh",
+  "moTa": "Ta đang nhìn hành lang khô ráo thì nghe nước chảy. Cắt: vòi nước, và bồn đã đầy.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/sound-and-dialogue.md:88-99",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   },
+   "sau": {
+    "kieu": "phanCanh",
+    "macDinh": "S03",
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh sau"
+   },
+   "tieng": {
+    "kieu": "chuoi",
+    "macDinh": "nuoc-chay",
+    "min": null,
+    "max": null,
+    "moTa": "mã tiếng trong thư viện"
+   },
+   "som": {
+    "kieu": "giay",
+    "macDinh": 0.9,
+    "min": 0.3,
+    "max": 2,
+    "moTa": "nghe trước bao lâu"
+   }
+  },
+  "tacDong": "am/nen của phân cảnh sau bắt đầu ở (đầu sau - som) với đường vào 0.5*som, ts.loc 1400→16000 Hz tới mốc cắt; nen của pc giảm 4 dB trong cùng đoạn; hình không đổi. Mã tiếng đặt vào am.id = tieng.",
+  "doKiem": "Tiếng của sau nghe được trước mốc cắt som ± 1 khung; nguồn của nó không có trong khung pc; tại mốc cắt mức đổi ≤ 2 dB.",
+  "viDu": "@kythuat KT175 canh=C1 pc=S02 sau=S03 tieng=nuoc-chay som=0.9"
+ },
+ {
+  "id": "KT176",
+  "ten": "Thừa một tiếng chân",
+  "truongPhai": "nhat",
+  "nhom": "am-thanh",
+  "moTa": "Cô ấy dừng lại. Tiếng chân của cô ấy dừng lại sau đó một bước.",
+  "nguon": {
+   "repo": "FrictionalGames/AmnesiaTheDarkDescent",
+   "duong": "amnesia/src/game/LuxInsanityHandler.cpp:634-662",
+   "giayPhep": "GPL-3.0 (chỉ nguyên lý, tự viết)",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "tre": {
+    "kieu": "so",
+    "macDinh": 0.62,
+    "min": 0.35,
+    "max": 1.5,
+    "moTa": "giây sau bước cuối"
+   },
+   "cach": {
+    "kieu": "so",
+    "macDinh": 2.4,
+    "min": 1,
+    "max": 6,
+    "moTa": "mét sau lưng"
+   },
+   "lan": {
+    "kieu": "so",
+    "macDinh": 1,
+    "min": 1,
+    "max": 2,
+    "moTa": "số bước thừa"
+   }
+  },
+  "tacDong": "Lấy bước cuối tc của mỗi di dài ≥ 4 bước của nv: C.am += {t:tc+tre*(j+1),id: cùng mã tiếng chân của nv,tai: nv - huongDi*cach,vol: chân nv - 2 dB}; nv.nhin không đổi trong 0.5 s rồi dang 'DT020'.",
+  "doKiem": "Số tiếng chân nghe được - số bước của lapBuoc(nv) = lan mỗi lần dừng; phổ tiếng thừa giống tiếng chân nv (tương quan ≥ 0.9); nguồn ở sau lưng ≥ 1 m.",
+  "viDu": "@kythuat KT176 canh=C1 nv=LAN tre=0.62 cach=2.4"
+ },
+ {
+  "id": "KT177",
+  "ten": "Hơi thở ở một bên tai",
+  "truongPhai": "my",
+  "nhom": "am-thanh",
+  "moTa": "Có ai đang thở, rất sát, chỉ ở bên trái. Cô ấy thì đang nín thở.",
+  "nguon": {
+   "repo": "Emp021/pov-horror-shorts",
+   "duong": "references/sound.md:51-66",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "phia": {
+    "kieu": "chuoi",
+    "macDinh": "L",
+    "min": null,
+    "max": null,
+    "moTa": "tai nghe thấy"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 9,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "lan": {
+    "kieu": "so",
+    "macDinh": 3,
+    "min": 1,
+    "max": 8,
+    "moTa": "số lần"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   }
+  },
+  "tacDong": "nv.tho nhip 0 từ t-0.6 tới hết; C.am += lan mục 'tho-sat-tai' cách 2.9 s, vol -25, ts:{pan: phia ±0.95, kho:1}, lần cuối ngắt ở 60%; pc.may cận mặt nv, không có nguoi khác trong khung.",
+  "doKiem": "|L-R| của tiếng thở ≥ 14 dB; biên ngực nv < 1 mm trong suốt; lần cuối dài ≤ 0.65 các lần trước, sau đó ≥ 1.5 s không có tiếng thở.",
+  "viDu": "@kythuat KT177 canh=C1 nv=LAN phia=L t=9 lan=3 pc=S02"
+ },
+ {
+  "id": "KT178",
+  "ten": "Nhạc hóa ra là từ chiếc đài",
+  "truongPhai": "my",
+  "nhom": "am-thanh",
+  "moTa": "Bản nhạc ta tưởng của phim bỗng nhỏ lại, rè đi, và phát ra từ chiếc đài trên kệ. Vậy là nãy giờ cô ấy cũng nghe thấy nó.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/sound-and-dialogue.md:70-86",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "vat": {
+    "kieu": "vat",
+    "macDinh": "dai1",
+    "min": null,
+    "max": null,
+    "moTa": "đạo cụ chịu tác động"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 12,
+    "min": 1,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "doi": {
+    "kieu": "giay",
+    "macDinh": 0.8,
+    "min": 0.2,
+    "max": 2.5,
+    "moTa": "thời gian biến đổi"
+   },
+   "nhac": {
+    "kieu": "chuoi",
+    "macDinh": "ru-cu",
+    "min": null,
+    "max": null,
+    "moTa": "bản nhạc đang chạy"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   }
+  },
+  "tacDong": "nhac[id] tại t: lọc dải toàn phần → 300–4000 Hz, stereo → mono đặt tại vat, vol -6 dB trong doi; từ t coi là am có nguồn: cự ly và che chắn áp vào; nv.nhin vat tại t+doi+0.3, suKien nghe; nv với tay tắt → nhạc ngừng trong 30 ms.",
+  "doKiem": "Năng lượng ngoài 300–4000 Hz giảm ≥ 12 dB sau t+doi; độ rộng stereo < 0.1; nhạc liên tục không đứt pha tại t; tắt trùng lúc tay chạm ± 1 khung.",
+  "viDu": "@kythuat KT178 canh=C1 vat=dai1 t=12 doi=0.8 nhac=ru-cu nv=LAN"
+ },
+ {
+  "id": "KT179",
+  "ten": "Tiếng trầm nghe được trên điện thoại",
+  "truongPhai": "chung",
+  "nhom": "am-thanh",
+  "moTa": "Một tiếng ù thấp nâng cả cảnh lên. Trên điện thoại nó vẫn còn vì bậc tám trên đi cùng.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/genre-playbooks.md:47",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "t0": {
+    "kieu": "giay",
+    "macDinh": 8,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu đoạn, giờ của cảnh"
+   },
+   "t1": {
+    "kieu": "giay",
+    "macDinh": 20,
+    "min": 1,
+    "max": 600,
+    "moTa": "lúc hết đoạn, giờ của cảnh"
+   },
+   "goc": {
+    "kieu": "so",
+    "macDinh": 42,
+    "min": 30,
+    "max": 60,
+    "moTa": "tần số gốc, Hz"
+   },
+   "am2": {
+    "kieu": "so",
+    "macDinh": -7,
+    "min": -14,
+    "max": -3,
+    "moTa": "dB của bậc tám trên"
+   }
+  },
+  "tacDong": "C.nen += {t0,t1,id:'u-tram',vol:-24,ts:{f:[goc,2*goc,3*goc],vol:[0,am2,am2-8],troi:0.15}}, vào 3 s ra 2 s; hạ 5 dB khi có thoai.",
+  "doKiem": "Sau lọc thông cao 90 Hz (mô phỏng loa điện thoại) phần còn lại vẫn ≥ 6 dB trên nền phòng ở dải 80–130 Hz; đỉnh tổng tăng ≤ 1.5 dB.",
+  "viDu": "@kythuat KT179 canh=C1 t0=8 t1=20"
+ },
+ {
+  "id": "KT180",
+  "ten": "Tiếng da thịt ở cự ly quá gần",
+  "truongPhai": "nhat",
+  "nhom": "am-thanh",
+  "moTa": "Ta nghe cô ấy chớp mắt. Nếu nghe được cả tiếng ấy, thì phải nghe được tiếng kia.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/sound-and-dialogue.md:43-54",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   },
+   "nang": {
+    "kieu": "so",
+    "macDinh": 5,
+    "min": 2,
+    "max": 8,
+    "moTa": "dB"
+   },
+   "bo": {
+    "kieu": "chuoi",
+    "macDinh": "nuot,mi-mat,vai-ao,mong-tay",
+    "min": null,
+    "max": null,
+    "moTa": "bộ tiếng nhỏ"
+   }
+  },
+  "tacDong": "Trong pc: mỗi net 'nham', tho, tay và dang của nv sinh C.am tương ứng trong bo, vol gốc + nang, ts.kho 1 (bớt vang 70%), không loc; nen hạ 6 dB, mọi am cách nv > 2 m hạ 5 dB.",
+  "doKiem": "Mỗi sự kiện chớp/nuốt/chạm trong pc có am trong ±40 ms; tỉ số tiếng trực tiếp/vang ≥ 12 dB; mức nền giảm 6 ± 1 dB so với phân cảnh trước.",
+  "viDu": "@kythuat KT180 canh=C1 nv=LAN pc=S02 nang=5 bo=nuot,mi-mat,vai-ao,mong-tay"
+ },
+ {
+  "id": "KT181",
+  "ten": "Bước lên gỗ nghe như bước lên nước",
+  "truongPhai": "nhat",
+  "nhom": "am-thanh",
+  "moTa": "Sàn gỗ khô ráo trong khung. Ba bước chân ấy kêu như lội nước.",
+  "nguon": {
+   "repo": "tự viết",
+   "duong": "",
+   "giayPhep": "của dự án",
+   "kieu": "tu-viet"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "vatLieu": {
+    "kieu": "chuoi",
+    "macDinh": "nuoc-nong",
+    "min": null,
+    "max": null,
+    "moTa": "mặt sàn nghe thấy"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 10,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "lan": {
+    "kieu": "so",
+    "macDinh": 3,
+    "min": 1,
+    "max": 8,
+    "moTa": "số bước sai"
+   }
+  },
+  "tacDong": "Với lan bước đầu tiên của nv sau t: am chân đổi id thành 'buoc-'+vatLieu, giữ giờ, vị trí và mức; nền của bối cảnh (boi.nen) không đổi; nv nhìn xuống sau bước thứ hai rồi bước tiếp nghe lại bình thường.",
+  "doKiem": "Độ lệch giờ am–chạm sàn < 20 ms; trọng tâm phổ của lan bước khác bước thường ≥ 30%; bước thứ lan+1 trở về id gốc.",
+  "viDu": "@kythuat KT181 canh=C1 nv=LAN vatLieu=nuoc-nong t=10 lan=3"
+ },
+ {
+  "id": "KT182",
+  "ten": "Căn phòng vang sai cỡ",
+  "truongPhai": "nhat",
+  "nhom": "am-thanh",
+  "moTa": "Cô ấy nói khẽ trong căn phòng sáu chiếu và tiếng vọng lại như từ một nhà kho. Phòng này lớn hơn ta thấy.",
+  "nguon": {
+   "repo": "Emp021/pov-horror-shorts",
+   "duong": "templates/plan/space.py:16-84",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 9,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "rt": {
+    "kieu": "so",
+    "macDinh": 3.2,
+    "min": 1.2,
+    "max": 8,
+    "moTa": "thời gian vang, giây"
+   },
+   "that": {
+    "kieu": "so",
+    "macDinh": 0.4,
+    "min": 0.2,
+    "max": 1,
+    "moTa": "vang đúng của phòng"
+   }
+  },
+  "tacDong": "Từ t: thoai và am của nv lấy ts.vang với RT60 = rt (trước đó that), trễ phản xạ đầu 45 ms thay cho 6 ms; nen giữ nguyên; nv dừng giữa câu kế tiếp 0.8 s để nghe.",
+  "doKiem": "RT60 đo từ đuôi câu trước t = that ± 20%, sau t = rt ± 20%; mức tiếng trực tiếp không đổi (± 1 dB).",
+  "viDu": "@kythuat KT182 canh=C1 nv=LAN t=9 rt=3.2 that=0.4"
+ },
+ {
+  "id": "KT183",
+  "ten": "Đuôi tiếng đi trước tiếng",
+  "truongPhai": "my",
+  "nhom": "am-thanh",
+  "moTa": "Một hơi hút dần lên từ không đâu cả, rồi dừng đúng lúc cánh cửa chạm khung. Cái đuôi đã đến trước cái đầu.",
+  "nguon": {
+   "repo": "tự viết",
+   "duong": "",
+   "giayPhep": "của dự án",
+   "kieu": "tu-viet"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 13,
+    "min": 1,
+    "max": 600,
+    "moTa": "lúc của tiếng chính"
+   },
+   "dai": {
+    "kieu": "giay",
+    "macDinh": 1.9,
+    "min": 0.6,
+    "max": 4,
+    "moTa": "độ dài"
+   },
+   "tieng": {
+    "kieu": "chuoi",
+    "macDinh": "cua-sap",
+    "min": null,
+    "max": null,
+    "moTa": "mã tiếng trong thư viện"
+   }
+  },
+  "tacDong": "C.am += {t:t-dai,id:tieng,vol:-20,ts:{nguoc:1,dai,vang:0.9}} (đảo mẫu phần đuôi vang, cắt đúng t); tại t đặt am tieng xuôi vol ≤ -12; 60 ms trước t có khe im.",
+  "doKiem": "Đường bao tăng đơn điệu theo dB trong 85% đoạn; kết tại t ± 1 khung; khe 60 ms trước t thấp hơn đỉnh ≥ 25 dB; đỉnh xuôi ≤ đỉnh thoại + 6 dB.",
+  "viDu": "@kythuat KT183 canh=C1 t=13 dai=1.9 tieng=cua-sap"
+ },
+ {
+  "id": "KT184",
+  "ten": "Tim đập là thước đo khoảng cách",
+  "truongPhai": "my",
+  "nhom": "am-thanh",
+  "moTa": "Tim nhanh lên trước khi ta biết vì sao. Nhìn lại mới hiểu nó đo khoảng cách giữa hai người.",
+  "nguon": {
+   "repo": "Emp021/pov-horror-shorts",
+   "duong": "references/sound.md:21-39",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "thuc": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "vai thực thể; null = vai thực thể đầu tiên"
+   },
+   "gan": {
+    "kieu": "so",
+    "macDinh": 1,
+    "min": 0.5,
+    "max": 2,
+    "moTa": "mét"
+   },
+   "xa": {
+    "kieu": "so",
+    "macDinh": 8,
+    "min": 4,
+    "max": 20,
+    "moTa": "mét"
+   },
+   "t0": {
+    "kieu": "giay",
+    "macDinh": 6,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu đoạn, giờ của cảnh"
+   },
+   "t1": {
+    "kieu": "giay",
+    "macDinh": 30,
+    "min": 2,
+    "max": 600,
+    "moTa": "lúc hết đoạn, giờ của cảnh"
+   }
+  },
+  "tacDong": "C.am += 'tim' (hai nhịp thịch–thình) trong [t0,t1], tần số = 62 + 68*(1-cl((d-gan)/(xa-gan))) lần/phút, tính lại từng nhịp theo d(nv,thuc); vol -32→-20; thuc.an=0 và chưa lộ vẫn tính theo vị trí track.",
+  "doKiem": "Tương quan nhịp tim với -d ≥ 0.95; nhịp trong [62,130]; không bước nhảy > 8 lần/phút giữa hai nhịp; mức ≤ thoại - 6 dB.",
+  "viDu": "@kythuat KT184 canh=C1 nv=LAN thuc=BONG gan=1 xa=8"
+ },
+ {
+  "id": "KT185",
+  "ten": "Tiếng đi trên trần nhà",
+  "truongPhai": "my",
+  "nhom": "am-thanh",
+  "moTa": "Năm bước trên gác, từ đầu phòng đến ngay trên đầu cô ấy. Nhà này không có gác.",
+  "nguon": {
+   "repo": "Emp021/pov-horror-shorts",
+   "duong": "references/sound.md:51-66",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 8,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "lan": {
+    "kieu": "so",
+    "macDinh": 5,
+    "min": 3,
+    "max": 12,
+    "moTa": "số lần"
+   },
+   "diem": {
+    "kieu": "diem",
+    "macDinh": "boi.giua",
+    "min": null,
+    "max": null,
+    "moTa": "nơi dừng"
+   }
+  },
+  "tacDong": "C.am += lan mục 'buoc-tran' cách 0.8 s, tai: từ mép phòng tới diem ở cao trần+0.2 m, loc 500 Hz, vol -20→-15; 'bui-roi' vol -36 ở bước cuối; nv.nhin += theo từng nguồn trễ 0.35 s, ngẩng dần; đèn treo track.goc rung 1 độ mỗi bước.",
+  "doKiem": "Cao nguồn ≥ trần; góc ngẩng đầu nv tăng đơn điệu tới ≥ 35 độ; mắt theo nguồn trễ 0.35 ± 0.15 s; cự ly ngang cuối < 0.5 m.",
+  "viDu": "@kythuat KT185 canh=C1 nv=LAN t=8 lan=5 diem=boi.giua"
+ },
+ {
+  "id": "KT186",
+  "ten": "Thế giới lùi xa, chỉ còn mình",
+  "truongPhai": "my",
+  "nhom": "am-thanh",
+  "moTa": "Mọi âm thanh bị kéo ra xa như sau lớp kính, chỉ còn hơi thở và máu trong tai. Rồi thế giới ập về.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/sound-and-dialogue.md:70-86",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 12,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "dai": {
+    "kieu": "giay",
+    "macDinh": 2.4,
+    "min": 1,
+    "max": 5,
+    "moTa": "độ dài"
+   },
+   "lui": {
+    "kieu": "so",
+    "macDinh": 20,
+    "min": 12,
+    "max": 28,
+    "moTa": "dB"
+   }
+  },
+  "tacDong": "Trong [t,t+dai]: bus ngoài (nen, am, nhac, thoai người khác) giảm lui dB và loc 700 Hz, vào 0.4 s ra 0.5 s; C.am 'tho-trong' + 'mau-tai' vol -22 suốt đoạn; tối đa một lần mỗi cảnh. Người chịu: nguoi[nv].",
+  "doKiem": "Bus ngoài thấp hơn trước lui ± 2 dB ở giữa đoạn; tiếng trong nghe được ≥ 8 dB trên bus ngoài; đường trả về ≥ 0.4 s, không vượt mức cũ.",
+  "viDu": "@kythuat KT186 canh=C1 nv=LAN t=12 dai=2.4 lui=20"
+ },
+ {
+  "id": "KT187",
+  "ten": "Lần đầu có nguồn, lần sau thì không",
+  "truongPhai": "chung",
+  "nhom": "am-thanh",
+  "moTa": "Cạch. Là cánh cửa sổ lỏng chốt, cô ấy cài nó lại. Mười phút sau: cạch.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/sound-and-dialogue.md:7-17",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "tieng": {
+    "kieu": "chuoi",
+    "macDinh": "ban-le",
+    "min": null,
+    "max": null,
+    "moTa": "mã tiếng trong thư viện"
+   },
+   "vat": {
+    "kieu": "vat",
+    "macDinh": "cua-so1",
+    "min": null,
+    "max": null,
+    "moTa": "nguồn thật lần đầu"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 5,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "lan2": {
+    "kieu": "giay",
+    "macDinh": 22,
+    "min": 6,
+    "max": 600,
+    "moTa": "lúc nghe lại"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   }
+  },
+  "tacDong": "Lần một: C.am {t,id:tieng,tai:vat}, vat.track.goc lắc 6 độ, nv đi tới, tay chạm vat và khóa (track hằng từ đó); lần hai: C.am {t:lan2,id:tieng,tai: điểm khác phòng ≥ 3 m}, vat không đổi, nv.nhin vat trước rồi mới tới nguồn mới.",
+  "doKiem": "Phổ hai lần giống nhau (tương quan ≥ 0.95); vat vận tốc góc 0 ở lần hai; hai nguồn cách ≥ 3 m; thứ tự mắt: vat rồi nguồn.",
+  "viDu": "@kythuat KT187 canh=C1 tieng=ban-le vat=cua-so1 t=5 lan2=22 nv=LAN"
+ },
+ {
+  "id": "KT188",
+  "ten": "Cùng một câu từ hai phòng",
+  "truongPhai": "nhat",
+  "nhom": "am-thanh",
+  "moTa": "Mẹ gọi xuống ăn cơm, từ dưới bếp. Hai giây sau, mẹ gọi đúng câu ấy, từ phòng bên cạnh.",
+  "nguon": {
+   "repo": "tự viết",
+   "duong": "",
+   "giayPhep": "của dự án",
+   "kieu": "tu-viet"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "nv2": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người thứ hai; null = vai người thứ hai"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 10,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "tre": {
+    "kieu": "giay",
+    "macDinh": 2.2,
+    "min": 0.5,
+    "max": 6,
+    "moTa": "độ trễ"
+   },
+   "diem": {
+    "kieu": "diem",
+    "macDinh": "bep.giua",
+    "min": null,
+    "max": null,
+    "moTa": "nơi câu thứ hai phát ra"
+   }
+  },
+  "tacDong": "thoai câu L của nv2 tại t (nguồn thật, loc 1200); C.am += {t:t+tre,id:'thoai:'+L,tai:diem,vol:-4 so với câu đầu,ts:{loc:1400}} dùng lại cùng wav; nv dừng bước ở câu đầu, sững ở câu sau; nv2 không bao giờ ở diem.",
+  "doKiem": "Hai lần phát cùng wav (sai khác mẫu = 0 trước lọc); hướng nguồn chênh ≥ 60 độ từ nv; nv2 cách diem ≥ 3 m khi câu sau phát.",
+  "viDu": "@kythuat KT188 canh=C1 nv=LAN nv2=MAI t=10 tre=2.2 diem=bep.giua"
+ },
+ {
+  "id": "KT189",
+  "ten": "Nền phòng liền qua mọi cú cắt",
+  "truongPhai": "chung",
+  "nhom": "am-thanh",
+  "moTa": "Người xem không bao giờ nghe thấy vết cắt, nên không bao giờ được nhắc rằng đây là phim.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/sound-and-dialogue.md:19-27",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nen": {
+    "kieu": "chuoi",
+    "macDinh": "phong-dem",
+    "min": null,
+    "max": null,
+    "moTa": "mã nền"
+   },
+   "lech": {
+    "kieu": "so",
+    "macDinh": 1,
+    "min": 0.2,
+    "max": 3,
+    "moTa": "dB cho phép"
+   }
+  },
+  "tacDong": "Gom các phân cảnh liền nhau cùng cảnh thành một khoảng; C.nen của chúng thay bằng một mục duy nhất phủ hết +0.5 s hai đầu, vòng lặp theo on_vong; chuyển cảnh khác phòng nối chéo 0.35 s (equal-power).",
+  "doKiem": "Trong ±0.1 s quanh mỗi mốc cắt cùng cảnh, RMS nền lệch ≤ lech dB và không có bước nhảy mẫu > 3 lần độ lệch chuẩn.",
+  "viDu": "@kythuat KT189 canh=C1 nen=phong-dem lech=1"
+ },
+ {
+  "id": "KT190",
+  "ten": "Tiếng chốt đi trước chuyển động",
+  "truongPhai": "nhat",
+  "nhom": "am-thanh",
+  "moTa": "Tiếng chốt cửa kêu trước, rồi tay nắm mới xoay. Thứ tự ấy không có trong nhà ai cả.",
+  "nguon": {
+   "repo": "tự viết",
+   "duong": "",
+   "giayPhep": "của dự án",
+   "kieu": "tu-viet"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "vat": {
+    "kieu": "vat",
+    "macDinh": "cua1",
+    "min": null,
+    "max": null,
+    "moTa": "đạo cụ chịu tác động"
+   },
+   "som": {
+    "kieu": "so",
+    "macDinh": 0.45,
+    "min": 0.15,
+    "max": 1.5,
+    "moTa": "giây"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 9,
+    "min": 0.5,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "tieng": {
+    "kieu": "chuoi",
+    "macDinh": "lo-xo-khoa",
+    "min": null,
+    "max": null,
+    "moTa": "mã tiếng trong thư viện"
+   }
+  },
+  "tacDong": "Với lần đổi đầu tiên sau t của C.vat[vat].track.tay hoặc goc (giờ tv): am gắn kèm đặt lại ở tv-som (bình thường là tv ± 0.02); các đạo cụ khác giữ đồng bộ; không thêm am khác trong khoảng giữa. Mã tiếng đặt vào am.id = tieng.",
+  "doKiem": "am.t - tv = -som ± 1 khung; mọi cặp am–chuyển động khác lệch ≤ 40 ms; khoảng giữa có RMS ≤ nền + 1 dB.",
+  "viDu": "@kythuat KT190 canh=C1 vat=cua1 som=0.45 t=9 tieng=lo-xo-khoa"
+ },
+ {
+  "id": "KT191",
+  "ten": "Kiểm tra hai lần, lần sau đã khác",
+  "truongPhai": "nhat",
+  "nhom": "tam-ly",
+  "moTa": "Cô ấy khóa cửa, kéo thử, chắc chắn. Quay lại lần hai, nó đang hé.",
+  "nguon": {
+   "repo": "Emp021/pov-horror-shorts",
+   "duong": "references/story.md:13-22",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "vat": {
+    "kieu": "vat",
+    "macDinh": "cua1",
+    "min": null,
+    "max": null,
+    "moTa": "đạo cụ chịu tác động"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 6,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "cach": {
+    "kieu": "giay",
+    "macDinh": 9,
+    "min": 3,
+    "max": 40,
+    "moTa": "khoảng cách giữa các lần, giây"
+   },
+   "lech": {
+    "kieu": "so",
+    "macDinh": 14,
+    "min": 4,
+    "max": 60,
+    "moTa": "độ"
+   }
+  },
+  "tacDong": "Lượt một tại t: nv.tay chạm vat.tay, track.tay vặn, goc=0, am 'khoa-dong'; lượt hai tại t+cach: nv.di trở lại; C.vat[vat].track.goc bậc 0→lech tại thời điểm vat ngoài khung giữa hai lượt, không am; nv sững 1.2 s rồi nhìn tay mình.",
+  "doKiem": "Lượt một goc=0 sau khi chạm; lượt hai goc=lech trước khi nv chạm; trong khoảng giữa không suKien cham nào vào vat.",
+  "viDu": "@kythuat KT191 canh=C1 nv=LAN vat=cua1 t=6 cach=9 lech=14"
+ },
+ {
+  "id": "KT192",
+  "ten": "Lời giải thích hợp lý bị lấy mất",
+  "truongPhai": "my",
+  "nhom": "tam-ly",
+  "moTa": "Là cành cây gõ vào kính, tất nhiên rồi. Cô ấy mở rèm ra và nhà này không có cái cây nào.",
+  "nguon": {
+   "repo": "Emp021/pov-horror-shorts",
+   "duong": "references/story.md:13-22",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "vat": {
+    "kieu": "vat",
+    "macDinh": "rem1",
+    "min": null,
+    "max": null,
+    "moTa": "tấm rèm"
+   },
+   "tieng": {
+    "kieu": "chuoi",
+    "macDinh": "go-kinh",
+    "min": null,
+    "max": null,
+    "moTa": "mã tiếng trong thư viện"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 5,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "lat": {
+    "kieu": "giay",
+    "macDinh": 16,
+    "min": 5,
+    "max": 600,
+    "moTa": "lúc mở rèm"
+   }
+  },
+  "tacDong": "Tại t: am tieng tai:vat, nv nhìn, 'DT080', net 'cuoimim'; tại lat: nv.tay kéo C.vat[vat].track.keo 0→1 trong 0.6 s, cảnh ngoài cửa trống; tieng vang đúng lúc rèm đã mở, tai: mặt kính phía trong; net 'kinhhoang'.",
+  "doKiem": "Lần một có phản ứng hạ (nhịp thở ≤ 16) trong 1.5 s; lần hai tiếng phát khi rèm ≥ 0.95 mở và không vật nào cách kính < 0.3 m phía ngoài.",
+  "viDu": "@kythuat KT192 canh=C1 nv=LAN vat=rem1 tieng=go-kinh t=5 lat=16"
+ },
+ {
+  "id": "KT193",
+  "ten": "Chân không nghe lời",
+  "truongPhai": "my",
+  "nhom": "tam-ly",
+  "moTa": "Mắt cô ấy ở cửa, vai cô ấy ở cửa, bàn chân thì không. Cơ thể đã bỏ phiếu và phe chạy trốn thua.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/blocking-and-staging.md:38-54",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "diem": {
+    "kieu": "diem",
+    "macDinh": "cua1",
+    "min": null,
+    "max": null,
+    "moTa": "lối thoát"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 10,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "dai": {
+    "kieu": "giay",
+    "macDinh": 3,
+    "min": 1,
+    "max": 8,
+    "moTa": "độ dài"
+   },
+   "nga": {
+    "kieu": "so",
+    "macDinh": 0.14,
+    "min": 0.05,
+    "max": 0.25,
+    "moTa": "mét thân chồm về lối thoát"
+   }
+  },
+  "tacDong": "nv: xóa di trong [t,t+dai]; nhin khóa diem; dang 'DT060' k = nga/0.2 hướng diem; tay += {dich: điểm về phía diem 0.5 m,kieu:'mo'}; run {k:0.5}; bàn chân giữ nguyên (không lapBuoc).",
+  "doKiem": "Ngực dời về diem ≥ 0.8*nga trong khi hai bàn chân dời < 3 mm; góc mắt–diem < 5 độ ≥ 80% đoạn.",
+  "viDu": "@kythuat KT193 canh=C1 nv=LAN diem=cua1 t=10 dai=3 nga=0.14"
+ },
+ {
+  "id": "KT194",
+  "ten": "Mảnh ký ức chen ngang",
+  "truongPhai": "nhat",
+  "nhom": "tam-ly",
+  "moTa": "Trong nửa giây, căn phòng có nắng và có người. Rồi lại là căn phòng này.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/editing-and-assembly.md:63-77",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh hiện tại"
+   },
+   "canhCu": {
+    "kieu": "canh",
+    "macDinh": "C2",
+    "min": null,
+    "max": null,
+    "moTa": "cảnh quá khứ cùng nơi"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 12,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "khung": {
+    "kieu": "so",
+    "macDinh": 14,
+    "min": 6,
+    "max": 36,
+    "moTa": "số khung"
+   }
+  },
+  "tacDong": "Tách pc tại t; chèn phanCanh {canh:canhCu,n:khung,may: bản sao tư thế máy pc tại t,hau: hạt +0.6}; am của canhCu chỉ một tiếng cười vol -26 ngân qua mốc cắt; đoạn sau pc nối tiếp đúng giờ cảnh.",
+  "doKiem": "Chênh tư thế máy hai bên < 1 mm; độ sáng trung bình chênh ≥ 25 L*; đúng một lần chen, dài khung; giờ cảnh của pc không mất khung nào.",
+  "viDu": "@kythuat KT194 canh=C1 pc=S02 canhCu=C2 t=12 khung=14"
+ },
+ {
+  "id": "KT195",
+  "ten": "Chỉ còn đôi mắt cử động",
+  "truongPhai": "nhat",
+  "nhom": "tam-ly",
+  "moTa": "Cô ấy thức và không cử động được. Chỉ đôi mắt đi theo thứ đang đi quanh giường.",
+  "nguon": {
+   "repo": "Emp021/pov-horror-shorts",
+   "duong": "templates/src/pov/life.ts:12-18",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "thuc": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "vai thực thể; null = vai thực thể đầu tiên"
+   },
+   "t0": {
+    "kieu": "giay",
+    "macDinh": 6,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu đoạn, giờ của cảnh"
+   },
+   "t1": {
+    "kieu": "giay",
+    "macDinh": 18,
+    "min": 3,
+    "max": 600,
+    "moTa": "lúc hết đoạn, giờ của cảnh"
+   }
+  },
+  "tacDong": "nv: dang nằm/ngồi toc 0, xóa di/xoay/tay/giat trong [t0,t1]; nhin += thuc.mat mỗi 0.4 s với dau:0; tho nhip 24 sau 0.25; thuc.di vòng quanh nv bán kính 1.4 m nửa vòng; t1: giat k 1 và mọi kênh trở lại.",
+  "doKiem": "Tốc độ mọi khớp nv (trừ mắt, ngực) < 1 cm/s trong [t0,t1]; con ngươi quét ≥ 40 độ, tương quan với phương vị thuc ≥ 0.9.",
+  "viDu": "@kythuat KT195 canh=C1 nv=LAN thuc=BONG t0=6 t1=18"
+ },
+ {
+  "id": "KT196",
+  "ten": "Mắt tuần tra mỗi lúc một nhanh",
+  "truongPhai": "my",
+  "nhom": "tam-ly",
+  "moTa": "Cửa, cửa sổ, góc phòng, ghế. Cửa, cửa sổ, góc phòng, ghế. Cô ấy đang giữ cả căn phòng bằng mắt.",
+  "nguon": {
+   "repo": "Emp021/pov-horror-shorts",
+   "duong": "templates/src/pov/life.ts:12-18",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "t0": {
+    "kieu": "giay",
+    "macDinh": 5,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu đoạn, giờ của cảnh"
+   },
+   "t1": {
+    "kieu": "giay",
+    "macDinh": 25,
+    "min": 4,
+    "max": 600,
+    "moTa": "lúc hết đoạn, giờ của cảnh"
+   },
+   "dau": {
+    "kieu": "so",
+    "macDinh": 2.4,
+    "min": 1,
+    "max": 5,
+    "moTa": "giây mỗi điểm nhìn lúc đầu"
+   },
+   "cuoi": {
+    "kieu": "so",
+    "macDinh": 0.7,
+    "min": 0.35,
+    "max": 1.5,
+    "moTa": "giây lúc cuối"
+   },
+   "diemQuet": {
+    "kieu": "chuoi",
+    "macDinh": "cua1,cua-so1,boi.goc,ghe1",
+    "min": null,
+    "max": null,
+    "moTa": "danh sách điểm nhìn"
+   }
+  },
+  "tacDong": "nv.nhin += các điểm trong diemQuet lần lượt, thời gian đậu = lerp(dau,cuoi,u) nhân (1±0.15) theo hatGiong; kênh dau 0.3 cho điểm gần, 1 cho điểm ở rìa; tho tăng 14→24. Khoảng tác dụng [t0,t1].",
+  "doKiem": "Thời gian đậu trung bình nửa sau ≤ 0.6 nửa đầu; cuối ≤ cuoi+15%; mỗi điểm được nhìn ≥ 2 lần.",
+  "viDu": "@kythuat KT196 canh=C1 nv=LAN t0=5 t1=25 diemQuet=cua1,cua-so1,boi.goc,ghe1"
+ },
+ {
+  "id": "KT197",
+  "ten": "Tầm nhìn thắt lại theo nỗi sợ",
+  "truongPhai": "my",
+  "nhom": "tam-ly",
+  "moTa": "Khung hình khép vào quanh thứ cô ấy sợ, hai bên rìa chết dần. Không nhân vật nào nói gì về chuyện đó.",
+  "nguon": {
+   "repo": "FrictionalGames/AmnesiaTheDarkDescent",
+   "duong": "amnesia/src/game/LuxPlayerHelpers.cpp:1260-1338",
+   "giayPhep": "GPL-3.0 (chỉ nguyên lý, tự viết)",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   },
+   "siet": {
+    "kieu": "so",
+    "macDinh": 9,
+    "min": 4,
+    "max": 18,
+    "moTa": "độ fov giảm khi sợ nhất"
+   },
+   "toi": {
+    "kieu": "so",
+    "macDinh": 0.8,
+    "min": 0.3,
+    "max": 1.4,
+    "moTa": "tăng tối góc"
+   }
+  },
+  "tacDong": "s(t) = mức sợ của nv (0–1, lên nhanh 0.4 s, xuống 5 s, kích bởi giat và suKien thay); may.khoa của pc lấy mẫu 6 lần/giây: fov -= siet*s; hau.toiGoc += toi*s trung bình của pc; máy không dời.",
+  "doKiem": "Tương quan fov với -s ≥ 0.95; fov giảm tối đa siet ± 0.3 độ; rìa khung tối hơn tâm thêm ≥ 0.15 dừng sáng khi s = 1; vị trí máy dời 0.",
+  "viDu": "@kythuat KT197 canh=C1 nv=LAN pc=S02 siet=9 toi=0.8"
+ },
+ {
+  "id": "KT198",
+  "ten": "Đứng xa dần người đáng tin",
+  "truongPhai": "my",
+  "nhom": "tam-ly",
+  "moTa": "Hai người vẫn nói chuyện bình thường. Chỉ có khoảng cách giữa họ nói thật.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/blocking-and-staging.md:17-36",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "nv2": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người thứ hai; null = vai người thứ hai"
+   },
+   "t0": {
+    "kieu": "giay",
+    "macDinh": 6,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu đoạn, giờ của cảnh"
+   },
+   "t1": {
+    "kieu": "giay",
+    "macDinh": 24,
+    "min": 4,
+    "max": 600,
+    "moTa": "lúc hết đoạn, giờ của cảnh"
+   },
+   "them": {
+    "kieu": "so",
+    "macDinh": 1.1,
+    "min": 0.4,
+    "max": 2.5,
+    "moTa": "mét"
+   }
+  },
+  "tacDong": "nv.di += 3 lần dịch nhỏ trong [t0,t1], mỗi lần ngay sau một thoai của nv2, lùi/ngang them/3 mét ra xa nv2 và về phía lối ra; nhin về nv2 giữ khi nghe, cụp khi nói; nv2 không di.",
+  "doKiem": "d(nv,nv2) tăng bậc 3 lần, tổng them ± 0.1 m; mỗi bậc bắt đầu 0.3–1.2 s sau hết câu của nv2; d(nv,cửa) giảm.",
+  "viDu": "@kythuat KT198 canh=C1 nv=LAN nv2=MAI t0=6 t1=24"
+ },
+ {
+  "id": "KT199",
+  "ten": "Né nhìn một thứ suốt cả phim",
+  "truongPhai": "nhat",
+  "nhom": "tam-ly",
+  "moTa": "Cô ấy lau mọi khung ảnh trừ một khung. Ta nhận ra trước khi cô ấy chịu nhìn.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/blocking-and-staging.md:266-274",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "vat": {
+    "kieu": "vat",
+    "macDinh": "anh-tho",
+    "min": null,
+    "max": null,
+    "moTa": "đạo cụ chịu tác động"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 40,
+    "min": 10,
+    "max": 600,
+    "moTa": "lúc buộc phải nhìn"
+   }
+  },
+  "tacDong": "Trước t: mọi nhin.dich của nv có tia lệch vat < 12 độ bị dời ra 20 độ; quỹ đạo quét đi qua vat bị tách nhanh (nhanh 2.2); vat đặt trong khung ≥ 3 phân cảnh; tại t: nhin = vat, giữ 3 s, tho 0, chân bước lại 0.6 m.",
+  "doKiem": "Trước t thời gian mắt ở trong 8 độ quanh vat = 0 s dù vat trong khung ≥ 10 s; sau t ≥ 2.5 s liên tục.",
+  "viDu": "@kythuat KT199 canh=C1 nv=LAN vat=anh-tho t=40"
+ },
+ {
+  "id": "KT200",
+  "ten": "Nói chuyện với chỗ trống",
+  "truongPhai": "nhat",
+  "nhom": "tam-ly",
+  "moTa": "Cô ấy hỏi, chờ, gật đầu, rồi cười. Chiếc ghế đối diện hẳn đã trả lời rất hay.",
+  "nguon": {
+   "repo": "tự viết",
+   "duong": "",
+   "giayPhep": "của dự án",
+   "kieu": "tu-viet"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "vat": {
+    "kieu": "vat",
+    "macDinh": "ghe1",
+    "min": null,
+    "max": null,
+    "moTa": "đạo cụ chịu tác động"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 6,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "lan": {
+    "kieu": "so",
+    "macDinh": 3,
+    "min": 2,
+    "max": 8,
+    "moTa": "số câu"
+   },
+   "nghe": {
+    "kieu": "so",
+    "macDinh": 2.3,
+    "min": 1,
+    "max": 6,
+    "moTa": "giây chờ câu trả lời"
+   }
+  },
+  "tacDong": "thoai của nv: lan câu cách nhau (dài câu + nghe*(0.8+0.4h)); nhin khóa điểm mắt người ngồi trên vat; giữa các câu: net đổi nhẹ tại 60% khoảng chờ, 'gật' qua dang 'DT061' k 0.25; không am nào trong khoảng chờ; vat đứng yên.",
+  "doKiem": "Khoảng chờ trung bình = nghe ± 15% và không bằng nhau (độ lệch ≥ 8%); có đổi net trong từng khoảng; 0 người ngồi trên vat.",
+  "viDu": "@kythuat KT200 canh=C1 nv=LAN vat=ghe1 t=6 lan=3 nghe=2.3"
+ },
+ {
+  "id": "KT201",
+  "ten": "Thấy chính mình ở đằng kia",
+  "truongPhai": "nhat",
+  "nhom": "tam-ly",
+  "moTa": "Cô ấy dừng ở đầu hành lang. Cuối hành lang, một người cùng chiếc áo ấy cũng vừa dừng, quay lưng lại.",
+  "nguon": {
+   "repo": "tự viết",
+   "duong": "",
+   "giayPhep": "của dự án",
+   "kieu": "tu-viet"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "thuc": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "dùng hồ sơ hình người giống nv"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 11,
+    "min": 1,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "xa": {
+    "kieu": "so",
+    "macDinh": 4.5,
+    "min": 2.5,
+    "max": 9,
+    "moTa": "mét"
+   }
+  },
+  "tacDong": "vai[thuc].hs = sao chép vai[nv].hs; thuc.dat = nv + huongNhin*xa, yaw = yaw nv (thấy gáy); mọi dang/xoay/tay của nv trong [t,t+4] chép sang thuc trễ 0 s; thuc.an = 1 từ trước t 1 s; khi nv giơ tay, thuc dừng bắt chước. Phạm vi: phanCanh[pc].",
+  "doKiem": "Tham số ngoại hình hai vai giống 100%; sai số khớp (bỏ vị trí) < 1 cm trong đoạn đồng bộ; góc mặt thuc–máy > 120 độ.",
+  "viDu": "@kythuat KT201 canh=C1 nv=LAN thuc=BONG pc=S02 t=11 xa=4.5"
+ },
+ {
+  "id": "KT202",
+  "ten": "Mất một khoảng thời gian",
+  "truongPhai": "nhat",
+  "nhom": "tam-ly",
+  "moTa": "Cô ấy chớp mắt. Ngoài cửa sổ trời đã tối, và cô ấy vẫn đứng nguyên như vậy.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/editing-and-assembly.md:63-77",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "den": {
+    "kieu": "den",
+    "macDinh": "cua-so-1",
+    "min": null,
+    "max": null,
+    "moTa": "ánh ngoài trời"
+   },
+   "den2": {
+    "kieu": "den",
+    "macDinh": "tran",
+    "min": null,
+    "max": null,
+    "moTa": "đèn thứ hai"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 14,
+    "min": 1,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   }
+  },
+  "tacDong": "Tách pc tại t (giữa cái chớp, net 'nham' 0.15 s): phần sau dùng cùng may, cùng tư thế nv (dang cùng ma, pha), C.den[den] bậc 1→0.08, den2 bậc 0→0.9, khiQuyen.mauSac 'lanh', track.kim đồng hồ +6 giờ; nen đổi 'phong-ngay'→'phong-dem'.",
+  "doKiem": "Chênh tư thế khớp nv qua mốc < 1 cm, máy < 1 mm; hướng sáng chính đổi ≥ 60 độ; đồng hồ nhảy đúng 180 độ kim giờ; độ trễ nhận ra (nhin cửa sổ) 0.8–2 s.",
+  "viDu": "@kythuat KT202 canh=C1 pc=S02 nv=LAN den=cua-so-1 den2=tran t=14"
+ },
+ {
+  "id": "KT203",
+  "ten": "Nỗi sợ lên nhanh, xuống chậm",
+  "truongPhai": "chung",
+  "nhom": "tam-ly",
+  "moTa": "Chuyện đã qua nửa phút rồi mà tay cô ấy vẫn chưa hết run. Cơ thể nhớ lâu hơn phim.",
+  "nguon": {
+   "repo": "FrictionalGames/AmnesiaTheDarkDescent",
+   "duong": "amnesia/src/game/LuxPlayerHelpers.cpp:1535-1650",
+   "giayPhep": "GPL-3.0 (chỉ nguyên lý, tự viết)",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "len": {
+    "kieu": "so",
+    "macDinh": 0.35,
+    "min": 0.1,
+    "max": 1,
+    "moTa": "hằng số lên, giây"
+   },
+   "xuong": {
+    "kieu": "so",
+    "macDinh": 7,
+    "min": 3,
+    "max": 20,
+    "moTa": "hằng số xuống, giây"
+   }
+  },
+  "tacDong": "Tính s(t) từ mọi suKien (thấy 1, chạm 0.8, nghe 0.45) và giat: ds = (kích - s)/len khi lên, -s/xuong khi xuống; viết lại tho {nhip:13+15s,sau:0.35+0.6s}, run {k:0.5*max(0,s-0.35)}, net 'so' k s mỗi 0.5 s; không ghi đè mục do người viết đặt tay. Người chịu: nguoi[nv].",
+  "doKiem": "Sau mỗi kích: s đạt 63% trong len ± 20%, giảm một nửa ở 0.69*xuong ± 20%; tương quan nhịp thở–s ≥ 0.98.",
+  "viDu": "@kythuat KT203 canh=C1 nv=LAN len=0.35 xuong=7"
+ },
+ {
+  "id": "KT204",
+  "ten": "Chọn sai mà có lý",
+  "truongPhai": "my",
+  "nhom": "tam-ly",
+  "moTa": "Cửa ra ở bên trái. Tiếng em gái khóc ở bên phải. Cô ấy nhìn hai bên và ta biết mình cũng sẽ chọn sai.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/blocking-and-staging.md:38-54",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "diem": {
+    "kieu": "diem",
+    "macDinh": "cua1",
+    "min": null,
+    "max": null,
+    "moTa": "lối ra"
+   },
+   "nguon": {
+    "kieu": "diem",
+    "macDinh": "cua2",
+    "min": null,
+    "max": null,
+    "moTa": "nơi có tiếng"
+   },
+   "tieng": {
+    "kieu": "chuoi",
+    "macDinh": "khoc",
+    "min": null,
+    "max": null,
+    "moTa": "tiếng gọi sang hướng sai"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 12,
+    "min": 1,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   }
+  },
+  "tacDong": "am tieng tai:nguon tại t; nv.nhin: nguon (t+0.4), diem (t+1.4), nguon (t+2.3) với đầu; xoay 25 độ về diem rồi trả lại; di tới nguon từ t+3.2 kiểu 'ronren'; suKien nguyenNhan = tiếng khóc.",
+  "doKiem": "Mắt đổi đích đúng 3 lần; ngực quay về diem ≥ 15 độ rồi về nguon; quãng đường cuối cùng giảm d(nv,nguon), tăng d(nv,diem).",
+  "viDu": "@kythuat KT204 canh=C1 nv=LAN diem=cua1 nguon=cua2 tieng=khoc t=12"
+ },
+ {
+  "id": "KT205",
+  "ten": "Nghi thức tự trấn an bị hụt nhịp",
+  "truongPhai": "chung",
+  "nhom": "tam-ly",
+  "moTa": "Bốn cái gõ, luôn luôn bốn cái, rồi mới đi ngủ. Lần này chỉ có ba, và cô ấy đứng lại.",
+  "nguon": {
+   "repo": "tự viết",
+   "duong": "",
+   "giayPhep": "của dự án",
+   "kieu": "tu-viet"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "vat": {
+    "kieu": "vat",
+    "macDinh": "hop1",
+    "min": null,
+    "max": null,
+    "moTa": "vật để gõ"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 5,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "moi": {
+    "kieu": "so",
+    "macDinh": 4,
+    "min": 2,
+    "max": 7,
+    "moTa": "số cái gõ mỗi lượt"
+   },
+   "lan": {
+    "kieu": "so",
+    "macDinh": 3,
+    "min": 2,
+    "max": 6,
+    "moTa": "số lượt đúng"
+   }
+  },
+  "tacDong": "Mỗi lượt: nv.tay gõ vat moi lần cách 0.28 s, am 'go-ngon'; các lượt cách 6–9 s; ở lượt lan+1 chỉ moi-1 cái: tay dừng lơ lửng trên mặt vat 1.8 s (kiểu 'mo', hở 3 cm), am có nguồn khác ở xa gõ nốt cái cuối trễ 2.2 s.",
+  "doKiem": "Số chạm mỗi lượt đầu = moi; lượt cuối moi-1; tiếng thứ moi có nguồn cách tay nv ≥ 2 m; tay giữ cao 2–5 cm trong ≥ 1.5 s.",
+  "viDu": "@kythuat KT205 canh=C1 nv=LAN vat=hop1 t=5 moi=4 lan=3"
+ },
+ {
+  "id": "KT206",
+  "ten": "Người kia nhìn thì không có gì",
+  "truongPhai": "my",
+  "nhom": "tam-ly",
+  "moTa": "Cô ấy chỉ vào góc phòng. Anh ấy nhìn, bật đèn, nhún vai, và khi anh ấy quay đi thì nó lại ở đó.",
+  "nguon": {
+   "repo": "Emp021/pov-horror-shorts",
+   "duong": "references/story.md:13-22",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "nv2": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người thứ hai; null = vai người thứ hai"
+   },
+   "thuc": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "vai thực thể; null = vai thực thể đầu tiên"
+   },
+   "diem": {
+    "kieu": "diem",
+    "macDinh": "boi.goc",
+    "min": null,
+    "max": null,
+    "moTa": "điểm trong cảnh"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 9,
+    "min": 1,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   }
+  },
+  "tacDong": "thuc.an theo cửa sổ nhìn của nv2: 1 khi góc mắt nv2–diem > 45 độ, 0 trong lúc ≤ 45 độ (đổi khi diem ngoài khung hoặc bị nv2 che); nv tay chỉ diem tại t; nv2.nhin diem [t+0.8,t+2.8], net 'nghi', rồi quay lại nv.",
+  "doKiem": "Số khung thuc.an=1 khi nv2 nhìn diem = 0; an=1 trước t ≥ 2 s và trở lại ≤ 1.5 s sau khi nv2 quay đi; không lần đổi an nào lộ trong khung.",
+  "viDu": "@kythuat KT206 canh=C1 nv=LAN nv2=MAI thuc=BONG diem=boi.goc t=9"
+ },
+ {
+  "id": "KT207",
+  "ten": "Hơi thở trên kính, bên kia không có ai",
+  "truongPhai": "nhat",
+  "nhom": "ky-xao",
+  "moTa": "Một quầng mờ nở ra trên mặt kính rồi co lại, đều đặn như người ngủ. Phía bên kia chỉ có vườn.",
+  "nguon": {
+   "repo": "Emp021/pov-horror-shorts",
+   "duong": "references/look.md:3-10",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "vat": {
+    "kieu": "vat",
+    "macDinh": "cua-so1",
+    "min": null,
+    "max": null,
+    "moTa": "đạo cụ chịu tác động"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 9,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "lan": {
+    "kieu": "so",
+    "macDinh": 3,
+    "min": 1,
+    "max": 8,
+    "moTa": "số lần"
+   },
+   "cao": {
+    "kieu": "so",
+    "macDinh": 1.45,
+    "min": 0.5,
+    "max": 2,
+    "moTa": "độ cao, mét"
+   },
+   "rong": {
+    "kieu": "so",
+    "macDinh": 0.16,
+    "min": 0.06,
+    "max": 0.35,
+    "moTa": "bán kính vệt, mét"
+   }
+  },
+  "tacDong": "C.hienTuong += {ma:'HT-hoi',t0:t,ts:{mat:vat,loai:'hoi',dat:[u giữa,cao],track:{r: mỗi chu kỳ 3.4 s: 0.3*rong→rong trong 1.1 s, rồi tan 2.3 s,dam:[…0.75→0.1…]}}}; am 'tho-sat-kinh' vol -32 đồng pha; không nguoi trong 1.5 m phía ngoài.",
+  "doKiem": "Bán kính vệt dao động đúng lan chu kỳ 3.4 ± 0.1 s; vệt sau bắt đầu trên nền vệt trước còn ≥ 10%; số nguoi cách kính < 1.5 m = 0.",
+  "viDu": "@kythuat KT207 canh=C1 vat=cua-so1 t=9 lan=3 cao=1.45"
+ },
+ {
+  "id": "KT208",
+  "ten": "Cánh cửa mọc trên tường trống",
+  "truongPhai": "my",
+  "nhom": "ky-xao",
+  "moTa": "Trên bức tường cô ấy đã sơn hôm qua có một đường nứt thẳng. Rồi bốn đường. Rồi một cánh cửa.",
+  "nguon": {
+   "repo": "tự viết",
+   "duong": "",
+   "giayPhep": "của dự án",
+   "kieu": "tu-viet"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "diem": {
+    "kieu": "diem",
+    "macDinh": "tuong-dong.giua",
+    "min": null,
+    "max": null,
+    "moTa": "chỗ trên tường"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 14,
+    "min": 2,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "hien": {
+    "kieu": "giay",
+    "macDinh": 5,
+    "min": 1.5,
+    "max": 15,
+    "moTa": "thời gian hiện"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "tay": {
+    "kieu": "so",
+    "macDinh": 1,
+    "min": 0,
+    "max": 1,
+    "moTa": "1 = tay nắm tự xoay sau khi hiện"
+   }
+  },
+  "tacDong": "C.hienTuong += {ma:'HT-cua',t0:t,ts:{dat:diem,rong:0.82,cao:2.02,track:{vien:[[t,0],[t+0.4*hien,1]],khoi:[[t+0.4*hien,0],[t+hien,1]],tay:[[t+hien+1,0],[t+hien+3,40*tay]]}}}; mảng tường đó giữ trong khung máy cả trước lẫn sau; nv quay lưng tới t+hien; suKien thay tại đó.",
+  "doKiem": "Tại t-0.1 mặt tường quanh diem phẳng (lệch sâu < 1 mm) và máy đã thấy nó ≥ 2 s; tại t+hien có khối cửa lồi ≥ 3 cm; nv nhìn thấy sau t+hien; vien và khoi tăng đơn điệu.",
+  "viDu": "@kythuat KT208 canh=C1 diem=tuong-dong.giua t=14 hien=5 nv=LAN tay=1"
+ },
+ {
+  "id": "KT209",
+  "ten": "Người trong gương chậm một nhịp",
+  "truongPhai": "nhat",
+  "nhom": "ky-xao",
+  "moTa": "Cô ấy hạ tay. Người trong gương nhìn cô ấy hạ tay, rồi mới hạ.",
+  "nguon": {
+   "repo": "tự viết",
+   "duong": "",
+   "giayPhep": "của dự án",
+   "kieu": "tu-viet"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "vat": {
+    "kieu": "vat",
+    "macDinh": "guong1",
+    "min": null,
+    "max": null,
+    "moTa": "đạo cụ chịu tác động"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "tre": {
+    "kieu": "so",
+    "macDinh": 0.7,
+    "min": 0.25,
+    "max": 2.5,
+    "moTa": "độ trễ"
+   },
+   "t0": {
+    "kieu": "giay",
+    "macDinh": 8,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu đoạn, giờ của cảnh"
+   },
+   "t1": {
+    "kieu": "giay",
+    "macDinh": 16,
+    "min": 1,
+    "max": 600,
+    "moTa": "lúc hết đoạn, giờ của cảnh"
+   }
+  },
+  "tacDong": "C.hienTuong += {ma:'HT-guong',t0,t1,ts:{guong:vat,nv,tre:[[t0,0],[t0+1.5,tre],[t1-0.1,tre],[t1,0]],mat:'nv'}}: ảnh gương của nv lấy tư thế t-tre, riêng mắt ảnh khóa vào nv; căn phòng trong gương không trễ.",
+  "doKiem": "Trễ giữa cổ tay thật và cổ tay ảnh (đã lật) = tre ± 0.04 s giữa đoạn; đồ đạc trong gương trễ 0; khi nv đứng yên ≥ 2*tre hai bên trùng < 5 mm.",
+  "viDu": "@kythuat KT209 canh=C1 vat=guong1 nv=LAN tre=0.7 t0=8"
+ },
+ {
+  "id": "KT210",
+  "ten": "Máy an ninh rớt khung đúng lúc",
+  "truongPhai": "my",
+  "nhom": "ky-xao",
+  "moTa": "Hình đứng lại chưa tới nửa giây. Khi chạy tiếp, góc phòng có thêm một người.",
+  "nguon": {
+   "repo": "jnMetaCode/ai-shortfilm-prompts",
+   "duong": "templates/found-footage-horror.md:66-87",
+   "giayPhep": "MIT (phần không thuộc Mx-Shell)",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 7,
+    "min": 0.5,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "rot": {
+    "kieu": "so",
+    "macDinh": 9,
+    "min": 3,
+    "max": 30,
+    "moTa": "số khung mất"
+   },
+   "thuc": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "vai thực thể; null = vai thực thể đầu tiên"
+   }
+  },
+  "tacDong": "Tách pc tại t: thêm phanCanh {cùng may, tu:t, den:t, n:rot, k0} vẽ lặp đúng một khung, rồi phần sau mở ở tu = t+rot/24 (giờ cảnh không trôi dài); thuc.an bật 1 tại t+rot/48; hau.may.nhieu 0.8 đúng rot khung; nen lặp đoạn 30 ms trong khoảng đó.",
+  "doKiem": "rot khung liền nhau giống hệt; giờ cảnh trước/sau liên tục theo đồng hồ; an đổi trong khoảng mất; chỉ một lần trong pc.",
+  "viDu": "@kythuat KT210 canh=C1 pc=S02 t=7 rot=9 thuc=BONG"
+ },
+ {
+  "id": "KT211",
+  "ten": "Nhìn đêm bằng hồng ngoại",
+  "truongPhai": "my",
+  "nhom": "ky-xao",
+  "moTa": "Không đèn nào sáng, nhưng máy vẫn thấy. Đồ đạc xám xanh và hai đốm mắt sáng lên trước khi thấy người.",
+  "nguon": {
+   "repo": "jnMetaCode/ai-shortfilm-prompts",
+   "duong": "templates/found-footage-horror.md:38-64",
+   "giayPhep": "MIT (phần không thuộc Mx-Shell)",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   },
+   "den": {
+    "kieu": "den",
+    "macDinh": "hong-ngoai",
+    "min": null,
+    "max": null,
+    "moTa": "đèn gắn máy"
+   },
+   "thuc": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "vai thực thể; null = vai thực thể đầu tiên"
+   },
+   "mat": {
+    "kieu": "so",
+    "macDinh": 0.9,
+    "min": 0.4,
+    "max": 1.5,
+    "moTa": "độ sáng mắt phản quang"
+   }
+  },
+  "tacDong": "hau.may = {loai:'hong-ngoai'}: bỏ màu, ngả lục xám, hạt 1.8; C.den mọi đèn thường 0, den gắn tại máy, tầm 6 m, suy giảm bình phương; mắt thuc và nv phát sáng mat khi góc nhìn–máy < 35 độ. Phạm vi: phanCanh[pc].",
+  "doKiem": "Độ bão hòa trung bình < 8%; E ở 6 m ≤ 1/16 E ở 1.5 m; mắt thấy được ở cự ly mà thân L* < 8; góc > 35 độ thì mắt tắt.",
+  "viDu": "@kythuat KT211 canh=C1 pc=S02 den=hong-ngoai thuc=BONG mat=0.9"
+ },
+ {
+  "id": "KT212",
+  "ten": "Lau mãi không sạch, dấu tay ở phía trong",
+  "truongPhai": "nhat",
+  "nhom": "ky-xao",
+  "moTa": "Cô ấy lau dấu tay trên kính mà nó không nhòe đi. Dấu tay ở mặt bên kia của tấm kính.",
+  "nguon": {
+   "repo": "tự viết",
+   "duong": "",
+   "giayPhep": "của dự án",
+   "kieu": "tu-viet"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "vat": {
+    "kieu": "vat",
+    "macDinh": "cua-so1",
+    "min": null,
+    "max": null,
+    "moTa": "đạo cụ chịu tác động"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 8,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "lan": {
+    "kieu": "so",
+    "macDinh": 2,
+    "min": 1,
+    "max": 4,
+    "moTa": "lượt lau"
+   },
+   "diem": {
+    "kieu": "diem",
+    "macDinh": "cua-so1.giua",
+    "min": null,
+    "max": null,
+    "moTa": "điểm trong cảnh"
+   }
+  },
+  "tacDong": "C.hienTuong += {ma:'HT-hoi',t0:0,ts:{mat:vat,loai:'ban-tay',phia:'trong',dat:diem,dam:0.7}} và lớp hơi sương phia:'ngoai' dam 0.4; nv.tay quét diem lan lượt (biên 0.22 m): chỉ lớp ngoài bị xóa theo đường tay; am 'khan-kinh' vol -24.",
+  "doKiem": "Sau mỗi lượt, lớp sương ngoài trong vùng quét ≤ 0.05; dam dấu tay đổi < 1%; nv đứng khác phía với mặt mang dấu.",
+  "viDu": "@kythuat KT212 canh=C1 vat=cua-so1 nv=LAN t=8 lan=2 diem=cua-so1.giua"
+ },
+ {
+  "id": "KT213",
+  "ten": "Máy tự chỉnh sáng chậm một nhịp",
+  "truongPhai": "my",
+  "nhom": "ky-xao",
+  "moTa": "Đèn tắt, hình tối sầm, rồi máy quay tự mò ra ánh sáng. Trong lúc nó mò, ta gần như mù.",
+  "nguon": {
+   "repo": "LearnPrompt/awesome-seedance",
+   "duong": "agents/skills/seedance-retro-dv-home-video/SKILL.md:34-45",
+   "giayPhep": "MIT (chỉ cấu trúc; prompt thuộc tác giả từng ca)",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   },
+   "den": {
+    "kieu": "den",
+    "macDinh": "tran",
+    "min": null,
+    "max": null,
+    "moTa": "đèn chịu tác động"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 8,
+    "min": 0.5,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "thich": {
+    "kieu": "giay",
+    "macDinh": 1.3,
+    "min": 0.5,
+    "max": 3,
+    "moTa": "hằng số thích nghi"
+   },
+   "bu": {
+    "kieu": "so",
+    "macDinh": 0.9,
+    "min": 0.4,
+    "max": 1.5,
+    "moTa": "số dừng sáng"
+   }
+  },
+  "tacDong": "C.den[den] += bậc [t,1]→[t+0.05,0.1]; hau.phoi của pc thành khóa theo giờ: p(τ) = bu*(1-exp(-(τ-t)/thich)), hau.hat tăng cùng chiều 1→1.8; khi den bật lại phơi trở về 0 theo cùng hằng số nên cháy sáng thoáng qua.",
+  "doKiem": "Độ sáng trung bình khung tụt ≥ 2 dừng trong 0.1 s, hồi 63% phần bù tại t+thich ± 0.15 s; hạt tăng đơn điệu theo phơi.",
+  "viDu": "@kythuat KT213 canh=C1 pc=S02 den=tran t=8 thich=1.3 bu=0.9"
+ },
+ {
+  "id": "KT214",
+  "ten": "Hành lang dài thêm khi bước tới",
+  "truongPhai": "nhat",
+  "nhom": "ky-xao",
+  "moTa": "Mỗi bước cô ấy đi tới, cánh cửa lùi lại gần một bước. Chân cô ấy vẫn làm đúng việc của nó.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/cinematic-language.md:101-119",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "vat": {
+    "kieu": "vat",
+    "macDinh": "cua1",
+    "min": null,
+    "max": null,
+    "moTa": "cửa cuối hành lang"
+   },
+   "t0": {
+    "kieu": "giay",
+    "macDinh": 8,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu đoạn, giờ của cảnh"
+   },
+   "t1": {
+    "kieu": "giay",
+    "macDinh": 18,
+    "min": 2,
+    "max": 600,
+    "moTa": "lúc hết đoạn, giờ của cảnh"
+   },
+   "theo": {
+    "kieu": "so",
+    "macDinh": 0.75,
+    "min": 0.3,
+    "max": 1,
+    "moTa": "phần tốc độ cửa lùi theo người"
+   }
+  },
+  "tacDong": "C.vat[vat].track.z += theo từng bước: Δz = theo*quãng hông nv từ t0, chỉ tăng trong lúc bàn chân chạm sàn; bối cảnh có đoạn tường lặp để lấp; nv.di giữ tốc độ; đèn gắn cửa dời theo; am bước vẫn đúng. Khoảng tác dụng [t0,t1].",
+  "doKiem": "Tốc độ nv ≥ 0.5 m/s mà d(nv,vat) chỉ giảm (1-theo) ± 0.05 lần quãng đi; không hở tường: độ sâu nền liên tục.",
+  "viDu": "@kythuat KT214 canh=C1 nv=LAN vat=cua1 t0=8 t1=18"
+ },
+ {
+  "id": "KT215",
+  "ten": "Người trong ảnh đổi dáng",
+  "truongPhai": "nhat",
+  "nhom": "ky-xao",
+  "moTa": "Ở lần nhìn đầu, cả nhà trong ảnh nhìn vào máy. Lần thứ ba, họ nhìn sang trái, nơi cánh cửa.",
+  "nguon": {
+   "repo": "tự viết",
+   "duong": "",
+   "giayPhep": "của dự án",
+   "kieu": "tu-viet"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "vat": {
+    "kieu": "vat",
+    "macDinh": "anh1",
+    "min": null,
+    "max": null,
+    "moTa": "đạo cụ chịu tác động"
+   },
+   "lan": {
+    "kieu": "so",
+    "macDinh": 3,
+    "min": 2,
+    "max": 5,
+    "moTa": "số lần thấy"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh cận đầu tiên"
+   }
+  },
+  "tacDong": "C.vat[vat].track.bien (chỉ số biến thể của ảnh: góc đầu các hình nhân trong ảnh) bậc 0,1,…,lan-1 đổi giữa các lần ảnh vào khung; biến thể i quay đầu các hình nhân i/(lan-1)*55 độ về phía cửa gần nhất; không am, nv chỉ nhìn lần cuối. Phạm vi: phanCanh[pc].",
+  "doKiem": "bien hằng trong mỗi phân cảnh, tăng 1 giữa các lần; hướng đầu trong ảnh ở lần cuối lệch hướng cửa < 10 độ; khung ảnh dời 0.",
+  "viDu": "@kythuat KT215 canh=C1 vat=anh1 lan=3 nv=LAN pc=S02"
+ },
+ {
+  "id": "KT216",
+  "ten": "Hạt hình dày lên khi nó ở gần",
+  "truongPhai": "my",
+  "nhom": "ky-xao",
+  "moTa": "Hình bắt đầu sạn đi mỗi khi có ai đó ở gần máy. Ta học được tín hiệu này trước cả nhân vật.",
+  "nguon": {
+   "repo": "LearnPrompt/awesome-seedance",
+   "duong": "agents/skills/seedance-retro-dv-home-video/SKILL.md:34-45",
+   "giayPhep": "MIT (chỉ cấu trúc; prompt thuộc tác giả từng ca)",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "thuc": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "vai thực thể; null = vai thực thể đầu tiên"
+   },
+   "gan": {
+    "kieu": "so",
+    "macDinh": 1.5,
+    "min": 0.5,
+    "max": 4,
+    "moTa": "mét"
+   },
+   "xa": {
+    "kieu": "so",
+    "macDinh": 9,
+    "min": 4,
+    "max": 20,
+    "moTa": "mét"
+   },
+   "hat": {
+    "kieu": "so",
+    "macDinh": 2.2,
+    "min": 1.2,
+    "max": 3.5,
+    "moTa": "mức hạt tối đa"
+   }
+  },
+  "tacDong": "Mọi phân cảnh: d = min cự ly máy–thuc trong phân cảnh (theo track, kể cả khi thuc khuất hoặc an=0 mà chưa lộ); hau.hat = lerp(hat,1,cl((d-gan)/(xa-gan))); hau.toiGoc +0.2*(1-cl(…)); các tham số khác giữ.",
+  "doKiem": "Tương quan hạng giữa hau.hat và -d qua các phân cảnh ≥ 0.95; phân cảnh không có thuc trong 20 m có hat = 1 ± 0.05.",
+  "viDu": "@kythuat KT216 canh=C1 thuc=BONG gan=1.5 xa=9"
+ },
+ {
+  "id": "KT217",
+  "ten": "Giờ in trên hình chạy sai",
+  "truongPhai": "my",
+  "nhom": "ky-xao",
+  "moTa": "Góc màn hình ghi 03:07:12, 03:07:13, 03:07:12, 03:07:11. Người trong hình vẫn đi tới.",
+  "nguon": {
+   "repo": "jnMetaCode/ai-shortfilm-prompts",
+   "duong": "templates/found-footage-horror.md:38-64",
+   "giayPhep": "MIT (phần không thuộc Mx-Shell)",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 6,
+    "min": 1,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "gio": {
+    "kieu": "chuoi",
+    "macDinh": "03:07:12",
+    "min": null,
+    "max": null,
+    "moTa": "giờ bắt đầu"
+   },
+   "toc": {
+    "kieu": "so",
+    "macDinh": -1,
+    "min": -3,
+    "max": 0,
+    "moTa": "tốc độ đồng hồ sau t"
+   }
+  },
+  "tacDong": "hau.may = {loai:'an-ninh',gio,track:[[tu,gio],[t,gio+(t-tu)],[den,gio+(t-tu)+toc*(den-t)]]}; mọi track trong cảnh chạy bình thường; không suKien, không am. Phạm vi: phanCanh[pc].",
+  "doKiem": "Giờ đọc từ hau tăng 1 s/s trước t và theo toc sau t ± 1 khung; vận tốc hông nv trước/sau t lệch < 5%.",
+  "viDu": "@kythuat KT217 canh=C1 pc=S02 t=6 gio=03:07:12 toc=-1"
+ },
+ {
+  "id": "KT218",
+  "ten": "Gương không soi người",
+  "truongPhai": "my",
+  "nhom": "ky-xao",
+  "moTa": "Cô ấy đứng thẳng trước gương. Gương có bồn rửa, có cửa sổ, có chiếc khăn, không có cô ấy.",
+  "nguon": {
+   "repo": "tự viết",
+   "duong": "",
+   "giayPhep": "của dự án",
+   "kieu": "tu-viet"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "vat": {
+    "kieu": "vat",
+    "macDinh": "guong1",
+    "min": null,
+    "max": null,
+    "moTa": "đạo cụ chịu tác động"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 9,
+    "min": 0,
+    "max": 600,
+    "moTa": "lúc bắt đầu, giờ của cảnh"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   }
+  },
+  "tacDong": "C.hienTuong += {ma:'HT-guong',t0:t,ts:{guong:vat,nv,anNguoi:1}}; bật trong lúc nv cúi rửa mặt (đầu ngoài vùng gương) tại t-0.4; pc.may chéo 25–40 độ để thấy lưng nv và mặt gương; nv giơ tay chạm gương tại t+2.",
+  "doKiem": "Trong vùng gương số điểm ảnh thuộc nv = 0 mà đồ đạc sau lưng vẫn đủ; thời điểm bật nv ngoài vùng phản chiếu; tay–mặt gương < 1 cm tại t+2.5.",
+  "viDu": "@kythuat KT218 canh=C1 vat=guong1 nv=LAN t=9 pc=S02"
+ },
+ {
+  "id": "KT219",
+  "ten": "Bùng nổ chia năm",
+  "truongPhai": "my",
+  "nhom": "dung-phim",
+  "moTa": "Sau ba cú máy dài, phim bỗng thở gấp. Mỗi nhát cắt chưa kịp hiểu đã có nhát sau.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/genre-playbooks.md:46",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh lúc bùng nổ"
+   },
+   "chia": {
+    "kieu": "so",
+    "macDinh": 5,
+    "min": 3,
+    "max": 7,
+    "moTa": "chia độ dài cho mấy"
+   },
+   "so": {
+    "kieu": "so",
+    "macDinh": 5,
+    "min": 3,
+    "max": 9,
+    "moTa": "số mảnh"
+   }
+  },
+  "tacDong": "L = trung vị độ dài 3 phân cảnh trước pc; chia pc thành so mảnh dài L/chia*(0.8…1.25 theo hatGiong), mỗi mảnh đổi cỡ ≥ 2 nấc hoặc góc ≥ 30 độ quanh cùng trục hành động; giờ cảnh nối liền giữa các mảnh.",
+  "doKiem": "Trung vị mảnh / L = 1/chia ± 15%; không mảnh < 10 khung; hai mảnh liền đổi góc ≥ 30 độ hoặc cỡ ≥ 2 nấc; không vượt trục 180.",
+  "viDu": "@kythuat KT219 canh=C1 pc=S02 chia=5 so=5"
+ },
+ {
+  "id": "KT220",
+  "ten": "Dồn nhịp rồi thả",
+  "truongPhai": "my",
+  "nhom": "dung-phim",
+  "moTa": "Cắt nhanh dần như leo thang, rồi một khung tĩnh dài không có gì. Chỗ thả ấy mới là nơi sợ.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/editing-and-assembly.md:164-173",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh đầu chuỗi"
+   },
+   "so": {
+    "kieu": "so",
+    "macDinh": 5,
+    "min": 3,
+    "max": 8,
+    "moTa": "số phân cảnh"
+   },
+   "dau": {
+    "kieu": "so",
+    "macDinh": 4.5,
+    "min": 2,
+    "max": 10,
+    "moTa": "giây"
+   },
+   "ti": {
+    "kieu": "so",
+    "macDinh": 0.7,
+    "min": 0.55,
+    "max": 0.85,
+    "moTa": "tỉ lệ"
+   },
+   "tha": {
+    "kieu": "giay",
+    "macDinh": 6.5,
+    "min": 4,
+    "max": 12,
+    "moTa": "độ dài cú thả"
+   }
+  },
+  "tacDong": "so phân cảnh từ pc: độ dài = dau*ti^i (sửa tu/den, n tính lại), phân cảnh so+1 = tha giây, khóa đơn, toàn cảnh; nhac tắt ở mốc thả, chỉ còn nen.",
+  "doKiem": "ln(độ dài) tuyến tính theo i với R² ≥ 0.98; cú thả ≥ 3.5 lần mảnh cuối; máy tĩnh trong cú thả.",
+  "viDu": "@kythuat KT220 canh=C1 pc=S02 so=5 dau=4.5"
+ },
+ {
+  "id": "KT221",
+  "ten": "Cắt muộn hơn người ta muốn",
+  "truongPhai": "nhat",
+  "nhom": "dung-phim",
+  "moTa": "Việc đã xong rồi, cô ấy đã ngồi xuống rồi. Phim vẫn chưa chịu cắt.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/director_styles/44_ari_aster.md",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   },
+   "them": {
+    "kieu": "giay",
+    "macDinh": 3.6,
+    "min": 1.5,
+    "max": 8,
+    "moTa": "giữ thêm"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   }
+  },
+  "tacDong": "Tìm tk = lúc mọi khớp nv trong pc có tốc độ < 2 cm/s lần cuối; phanCanh[pc].den = tk + them; khóa máy, kéo mọi track cảnh đứng yên trừ tho, chop và một chuyển động nền < 10 px/s; dãy phân cảnh sau dời.",
+  "doKiem": "den - tk = them ± 1 khung; trong đoạn thêm nv có thở, chớp (≥ 1 lần) nhưng không di; không nhac mới vào.",
+  "viDu": "@kythuat KT221 canh=C1 pc=S02 them=3.6 nv=LAN"
+ },
+ {
+  "id": "KT222",
+  "ten": "Cú thở sau cơn sốc",
+  "truongPhai": "chung",
+  "nhom": "dung-phim",
+  "moTa": "Một khung rộng, cô ấy ngồi bệt, vai lên xuống. Phim cũng cần thở trước khi làm lại.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/editing-and-assembly.md:164-173",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh có cú sốc"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "dai": {
+    "kieu": "giay",
+    "macDinh": 3.2,
+    "min": 2,
+    "max": 6,
+    "moTa": "độ dài"
+   }
+  },
+  "tacDong": "Chèn phanCanh ngay sau pc: {canh,tu:pc.den,den:+dai,may: toàn cảnh tĩnh cao 1.4 m, nv ≤ 0.35 chiều cao khung}; nv.dang 'DT081', tho {nhip:26→17}; am của cú sốc ngân tắt, không suKien mới trong dai; dãy sau dời.",
+  "doKiem": "Phân cảnh liền sau cú sốc dài dai ± 1 khung, cỡ rộng hơn pc ≥ 3 nấc; nhịp thở giảm ≥ 30% trong đoạn; 0 suKien mới.",
+  "viDu": "@kythuat KT222 canh=C1 pc=S02 nv=LAN dai=3.2"
+ },
+ {
+  "id": "KT223",
+  "ten": "Ba lần giống nhau, lần thứ tư lệch",
+  "truongPhai": "my",
+  "nhom": "dung-phim",
+  "moTa": "Cửa, tủ, gầm giường. Cửa, tủ, gầm giường. Đến lượt thứ tư, gầm giường thì không.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/editing-and-assembly.md:164-173",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhóm phân cảnh mẫu"
+   },
+   "lan": {
+    "kieu": "so",
+    "macDinh": 3,
+    "min": 2,
+    "max": 5,
+    "moTa": "số lần"
+   },
+   "khac": {
+    "kieu": "chuoi",
+    "macDinh": "co-nguoi",
+    "min": null,
+    "max": null,
+    "moTa": "khác ở lần cuối: cua-mo, den-tat, co-nguoi, nguoc"
+   }
+  },
+  "tacDong": "Dựng lan chuỗi 3 mảnh giống nhau về may và độ dài (chép khoa, chỉ đổi vật nhìn), chuỗi thứ lan+1 giữ mảnh 1–2, mảnh 3 dài thêm 60% và áp khac (bật an, tắt den, mở cửa hoặc đảo hướng máy) tại nửa mảnh. Phạm vi: phanCanh[pc].",
+  "doKiem": "Độ dài mảnh tương ứng của các chuỗi đầu lệch ≤ 1 khung; chuỗi cuối khác đúng ở mảnh 3; có đúng một thay đổi trạng thái.",
+  "viDu": "@kythuat KT223 canh=C1 pc=S02 lan=3 khac=co-nguoi"
+ },
+ {
+  "id": "KT224",
+  "ten": "Cắt đi theo tiếng",
+  "truongPhai": "chung",
+  "nhom": "dung-phim",
+  "moTa": "Nghe trước, rồi mắt được đưa tới. Ta có cảm giác chính tai mình vừa ra lệnh cho máy quay.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/editing-and-assembly.md:63-77",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   },
+   "sau": {
+    "kieu": "phanCanh",
+    "macDinh": "S03",
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh sau"
+   },
+   "tre": {
+    "kieu": "so",
+    "macDinh": 7,
+    "min": 4,
+    "max": 12,
+    "moTa": "khung từ lúc tiếng tới lúc cắt"
+   },
+   "tieng": {
+    "kieu": "chuoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "tiếng dẫn, trống = tiếng lớn nhất trong 2 s cuối"
+   }
+  },
+  "tacDong": "Lấy am a có giờ gần cuối pc nhất (hoặc tieng); mốc cắt tc = a.t + tre/24: phanCanh[pc].den = tc, sau.tu = tc; aim của sau lệch về hướng a.tai ≤ 25 độ; nếu a ở trong pc quá sớm thì cắt pc ngắn lại.",
+  "doKiem": "tc - a.t = tre ± 1 khung; góc trục máy phân cảnh sau với nguồn tiếng ≤ 25 độ; giờ cảnh liền mạch qua mốc.",
+  "viDu": "@kythuat KT224 canh=C1 pc=S02 sau=S03 tre=7"
+ },
+ {
+  "id": "KT225",
+  "ten": "Cắt hai hình trùng khớp",
+  "truongPhai": "nhat",
+  "nhom": "dung-phim",
+  "moTa": "Chiếc gương tròn trên tường thành vầng trăng, thành cái đĩa trên bàn. Hai nơi dính vào nhau ở đúng chỗ không nên.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/editing-and-assembly.md:63-77",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   },
+   "sau": {
+    "kieu": "phanCanh",
+    "macDinh": "S03",
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh sau"
+   },
+   "vat": {
+    "kieu": "vat",
+    "macDinh": "guong1",
+    "min": null,
+    "max": null,
+    "moTa": "đạo cụ chịu tác động"
+   },
+   "vat2": {
+    "kieu": "vat",
+    "macDinh": "dia1",
+    "min": null,
+    "max": null,
+    "moTa": "đạo cụ thứ hai"
+   },
+   "sai": {
+    "kieu": "so",
+    "macDinh": 0.04,
+    "min": 0.01,
+    "max": 0.1,
+    "moTa": "phần khung"
+   }
+  },
+  "tacDong": "Giải may.khoa của sau (d, tx, ty, fov giữ) sao cho tâm và đường kính trên khung của vat2 tại sau.tu bằng của vat tại pc.den; net đặt ở vat2; nen nối chéo 0.5 s.",
+  "doKiem": "Độ lệch tâm trên khung < sai bề ngang; tỉ số đường kính 0.95–1.05; hai cảnh khác nhau (canh khác hoặc phòng khác).",
+  "viDu": "@kythuat KT225 canh=C1 pc=S02 sau=S03 vat=guong1 vat2=dia1 sai=0.04"
+ },
+ {
+  "id": "KT226",
+  "ten": "Cắt khi khung vừa trống",
+  "truongPhai": "nhat",
+  "nhom": "dung-phim",
+  "moTa": "Cô ấy vừa ra khỏi khung thì phim cắt, như thể không gian tự quyết định khi nào xong việc.",
+  "nguon": {
+   "repo": "jnMetaCode/ai-shortfilm-prompts",
+   "duong": "templates/camera-move-library.md:88-97",
+   "giayPhep": "MIT (phần không thuộc Mx-Shell)",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   },
+   "sau": {
+    "kieu": "phanCanh",
+    "macDinh": "S03",
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh sau"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "khung": {
+    "kieu": "so",
+    "macDinh": 9,
+    "min": 0,
+    "max": 48,
+    "moTa": "khung trống trước khi cắt"
+   }
+  },
+  "tacDong": "te = khung cuối có bất kỳ khớp nào của nv trong khung pc; phanCanh[pc].den = te + khung/24 (kể cả khi phải rút ngắn); sau.tu không đổi, sau mở bằng khung chưa có nv ≥ 6 khung rồi nv mới vào.",
+  "doKiem": "Khung cuối pc và 6 khung đầu sau đều không có điểm ảnh nv; den - te = khung ± 1 khung.",
+  "viDu": "@kythuat KT226 canh=C1 pc=S02 sau=S03 nv=LAN khung=9"
+ },
+ {
+  "id": "KT227",
+  "ten": "Chen toàn cảnh nuốt mất người",
+  "truongPhai": "nhat",
+  "nhom": "dung-phim",
+  "moTa": "Từ gương mặt đẫm mồ hôi nhảy thẳng ra toàn cảnh căn nhà. Cô ấy chỉ còn bằng một que diêm.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/genre-playbooks.md:42",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh cận"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   },
+   "dai": {
+    "kieu": "giay",
+    "macDinh": 2.6,
+    "min": 1.5,
+    "max": 6,
+    "moTa": "độ dài"
+   },
+   "nho": {
+    "kieu": "so",
+    "macDinh": 0.14,
+    "min": 0.06,
+    "max": 0.25,
+    "moTa": "chiều cao người trên khung"
+   }
+  },
+  "tacDong": "Chèn phanCanh sau pc: máy lùi theo trục cũ tới khoảng cách cho nv cao nho khung (lùi qua cửa nếu cần, tia không bị chặn), aim để nv ở 1/3 dưới, khóa; am ngoài trời/nền phòng mức cũ, tiếng người giảm theo cự ly. Độ dài chen = dai.",
+  "doKiem": "Chiều cao nv trên khung trước/sau ≥ 5 lần; vùng không có nv ≥ 90% khung; góc trục máy hai phân cảnh lệch < 5 độ.",
+  "viDu": "@kythuat KT227 canh=C1 pc=S02 nv=LAN dai=2.6 nho=0.14"
+ },
+ {
+  "id": "KT228",
+  "ten": "Ba nhát cắt tiến cùng trục",
+  "truongPhai": "my",
+  "nhom": "dung-phim",
+  "moTa": "Cắt gần hơn. Cắt gần hơn nữa. Máy không lia, không đẩy, nó chỉ hiện ra ở chỗ gần hơn.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/cinematic-language.md:315-330",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   },
+   "diem": {
+    "kieu": "diem",
+    "macDinh": "BONG.mat",
+    "min": null,
+    "max": null,
+    "moTa": "điểm trong cảnh"
+   },
+   "so": {
+    "kieu": "so",
+    "macDinh": 3,
+    "min": 2,
+    "max": 4,
+    "moTa": "số nhát"
+   },
+   "ti": {
+    "kieu": "so",
+    "macDinh": 0.55,
+    "min": 0.4,
+    "max": 0.75,
+    "moTa": "khoảng cách còn lại mỗi nhát"
+   },
+   "dai": {
+    "kieu": "so",
+    "macDinh": 0.6,
+    "min": 0.35,
+    "max": 1.2,
+    "moTa": "giây mỗi nhát"
+   }
+  },
+  "tacDong": "Chia [pc.den - so*dai, pc.den] thành so mảnh: p_i = diem + (p0-diem)*ti^i, aim = diem, fov giữ, khóa đơn mỗi mảnh; giờ cảnh liền; đối tượng đứng yên; am không đổi qua các nhát.",
+  "doKiem": "Cỡ đối tượng trên khung tăng 1/ti ± 3% mỗi nhát; hướng máy lệch < 0.5 độ; vị trí đối tượng trong không gian dời < 5 mm.",
+  "viDu": "@kythuat KT228 canh=C1 pc=S02 diem=BONG.mat so=3 ti=0.55"
+ },
+ {
+  "id": "KT229",
+  "ten": "Đen hẳn mà tiếng vẫn sống",
+  "truongPhai": "nhat",
+  "nhom": "dung-phim",
+  "moTa": "Màn hình đen và cô ấy vẫn đang thở trong đó. Không có gì để nhìn thì nghe mới thấy.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/sound-and-dialogue.md:88-99",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh trước quãng đen"
+   },
+   "dai": {
+    "kieu": "giay",
+    "macDinh": 1.4,
+    "min": 0.6,
+    "max": 3,
+    "moTa": "độ dài"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   }
+  },
+  "tacDong": "Chèn phanCanh {canh: cùng cảnh,tu:pc.den,den:+dai,hau:{phoi:-12,hat:0}}; mọi am, nen, tho tiếp tục đúng giờ cảnh, không nhac; khung cuối mở lại bằng cắt thẳng; C.den không bị sửa. Người chịu: nguoi[nv].",
+  "doKiem": "Độ sáng trung bình mọi khung trong quãng < 0.5% và dài dai ± 1 khung; RMS tiếng trong quãng lệch < 3 dB so với 1 s trước; số nhac = 0.",
+  "viDu": "@kythuat KT229 canh=C1 pc=S02 dai=1.4 nv=LAN"
+ },
+ {
+  "id": "KT230",
+  "ten": "Vào muộn ra sớm",
+  "truongPhai": "my",
+  "nhom": "dung-phim",
+  "moTa": "Phim luôn bước vào khi việc đã bắt đầu. Người xem không bao giờ có chỗ để nghỉ.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/editing-and-assembly.md:204-215",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "dau": {
+    "kieu": "so",
+    "macDinh": 0.5,
+    "min": 0,
+    "max": 2,
+    "moTa": "giây giữ trước thay đổi đầu"
+   },
+   "cuoi": {
+    "kieu": "so",
+    "macDinh": 0.7,
+    "min": 0,
+    "max": 3,
+    "moTa": "giây giữ sau thay đổi cuối"
+   },
+   "san": {
+    "kieu": "so",
+    "macDinh": 1.2,
+    "min": 0.5,
+    "max": 3,
+    "moTa": "dài tối thiểu, giây"
+   }
+  },
+  "tacDong": "Với mỗi phân cảnh không gắn cờ giữ: t1st = thay đổi nhìn/nghe được đầu tiên (khớp > 3 cm/s, track đạo cụ, am, đèn), tlast = thay đổi cuối; tu = max(tu,t1st-dau), den = min(den,tlast+cuoi), nếu ngắn hơn san thì nới đều hai phía; dồn lại dãy.",
+  "doKiem": "Khung chết đầu mỗi phân cảnh ≤ dau, cuối ≤ cuoi; không phân cảnh < san; tổng thời lượng phim giảm; phân cảnh có cờ giữ đổi 0.",
+  "viDu": "@kythuat KT230 canh=C1 dau=0.5 cuoi=0.7"
+ },
+ {
+  "id": "KT231",
+  "ten": "Phá nhịp đều như máy đếm",
+  "truongPhai": "chung",
+  "nhom": "dung-phim",
+  "moTa": "Khi các cú cắt đều nhau, người xem đoán được lúc nào an toàn. Bản dựng lấy lại quyền đó.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/editing-and-assembly.md:204-215",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "lech": {
+    "kieu": "so",
+    "macDinh": 0.3,
+    "min": 0.1,
+    "max": 1,
+    "moTa": "giây, coi là giống nhau"
+   },
+   "doi": {
+    "kieu": "so",
+    "macDinh": 0.22,
+    "min": 0.1,
+    "max": 0.5,
+    "moTa": "phần độ dài được đổi"
+   }
+  },
+  "tacDong": "Quét bộ ba phân cảnh liền có |Δ độ dài| < lech: mảnh giữa dài ×(1+doi) hoặc ×(1-doi) (chọn chiều không cắt vào thoai hay suKien), bù trừ ở phân cảnh kế dài nhất; lặp tới khi hết bộ ba.",
+  "doKiem": "Số bộ ba liền nhau có ba độ dài chênh < lech = 0; tổng độ dài phim đổi ≤ 0.5 s; không thoai nào bị cắt.",
+  "viDu": "@kythuat KT231 canh=C1 lech=0.3 doi=0.22"
+ },
+ {
+  "id": "KT232",
+  "ten": "Hai nơi tưởng cùng lúc",
+  "truongPhai": "my",
+  "nhom": "dung-phim",
+  "moTa": "Cô ấy gọi điện cho em, em nhấc máy, hai chị em nói chuyện. Rồi chuông nhà cô ấy điểm mười hai, còn chuông nhà em đã điểm từ lâu rồi.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/editing-and-assembly.md:175-187",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "canh2": {
+    "kieu": "canh",
+    "macDinh": "C2",
+    "min": null,
+    "max": null,
+    "moTa": "cảnh thứ hai"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   },
+   "t": {
+    "kieu": "giay",
+    "macDinh": 20,
+    "min": 4,
+    "max": 600,
+    "moTa": "lúc lộ ra"
+   },
+   "truoc": {
+    "kieu": "so",
+    "macDinh": 3600,
+    "min": 60,
+    "max": 40000,
+    "moTa": "giây lệch thật"
+   },
+   "moc": {
+    "kieu": "chuoi",
+    "macDinh": "chuong-dong-ho",
+    "min": null,
+    "max": null,
+    "moTa": "tiếng mốc chung"
+   }
+  },
+  "tacDong": "Xen kẽ phân cảnh của canh và canh2 như cùng giờ tới t; canh2 thực ra có gioThat = gioThat(canh) - truoc; tại t: am moc ở canh, và trong canh2 cùng moc đã ghi suKien ở đầu cảnh; đồng hồ (track.kim) hai cảnh lệch truoc, chỉ vào khung sau t. Phạm vi: phanCanh[pc].",
+  "doKiem": "Trước t không khung nào để lộ kim đồng hồ của canh2; hiệu kim hai cảnh = truoc mod 12 giờ; số lần xen kẽ trước t ≥ 4.",
+  "viDu": "@kythuat KT232 canh=C1 canh2=C2 pc=S02 t=20 truoc=3600 moc=chuong-dong-ho"
+ },
+ {
+  "id": "KT233",
+  "ten": "Chặn lộ diện khi chưa đủ dấu hiệu",
+  "truongPhai": "chung",
+  "nhom": "qa",
+  "moTa": "Người xem không bao giờ bị dọa bằng thứ rơi từ trên trời xuống. Cú nào cũng có gốc, kể cả khi họ chỉ nhận ra lúc xem lại.",
+  "nguon": {
+   "repo": "62656456/ai-film-skills",
+   "duong": "skills/horror-design/references/genre-presets.md:44-52",
+   "giayPhep": "Apache-2.0",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "can": {
+    "kieu": "so",
+    "macDinh": 2,
+    "min": 1,
+    "max": 4,
+    "moTa": "số dấu hiệu tối thiểu"
+   },
+   "cua": {
+    "kieu": "so",
+    "macDinh": 25,
+    "min": 8,
+    "max": 90,
+    "moTa": "giây nhìn ngược lại"
+   },
+   "doi": {
+    "kieu": "so",
+    "macDinh": 6,
+    "min": 0,
+    "max": 30,
+    "moTa": "giây được dời tối đa"
+   }
+  },
+  "tacDong": "Với mỗi suKien lo-dien tại t: đếm suKien nghe|thay|cham cùng nguồn trong [t-cua,t-1]; thiếu thì dời cả chùm lộ diện (an, am, giat, nhin liên quan) tới sau dấu hiệu thứ can + 2 s nếu độ dời ≤ doi, không được thì trả lỗi nêu mã cảnh và số dấu hiệu đang có.",
+  "doKiem": "Sau khi chạy: mọi lo-dien có ≥ can dấu hiệu trong cửa sổ; cài bản thử thiếu một dấu hiệu phải ra đúng một lỗi hoặc một lần dời.",
+  "viDu": "@kythuat KT233 canh=C1 can=2 cua=25"
+ },
+ {
+  "id": "KT234",
+  "ten": "Trần ba lần đổi sáng mạnh mỗi giây",
+  "truongPhai": "chung",
+  "nhom": "qa",
+  "moTa": "Ánh sáng có thể hỏng mà không được làm đau mắt ai. Đèn chập thưa và lệch nhịp còn đáng sợ hơn đèn nháy.",
+  "nguon": {
+   "repo": "Emp021/pov-horror-shorts",
+   "duong": "templates/plan/flicker.py:35-55",
+   "giayPhep": "MIT",
+   "kieu": "chuyen-the"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nguong": {
+    "kieu": "so",
+    "macDinh": 0.2,
+    "min": 0.1,
+    "max": 0.4,
+    "moTa": "phần đổi coi là mạnh"
+   },
+   "tran": {
+    "kieu": "so",
+    "macDinh": 3,
+    "min": 1,
+    "max": 3,
+    "moTa": "lần trong 1 s"
+   }
+  },
+  "tacDong": "Cộng mọi C.den và nhay (mức × cuong × phần khung được soi), lấy mẫu 24 lần/giây; gom cực trị có biên > nguong; cửa sổ 1 s nào vượt tran thì nới các bậc gần nhau: bỏ bậc nhỏ nhất, dãn khoảng cách ≥ 0.34 s, làm mềm cạnh 2 khung.",
+  "doKiem": "Mọi cửa sổ 1 s có ≤ tran lần đổi vượt nguong; đường mức sau sửa giữ tổng thời gian tối lệch < 15%; bản thử 8 lần/giây bị sửa.",
+  "viDu": "@kythuat KT234 canh=C1 nguong=0.2 tran=3"
+ },
+ {
+  "id": "KT235",
+  "ten": "Tối mà vẫn đọc được",
+  "truongPhai": "chung",
+  "nhom": "qa",
+  "moTa": "Xem trên điện thoại ngoài trời vẫn biết trong phòng có ai. Bóng tối là chỗ giấu, không phải chỗ hỏng.",
+  "nguon": {
+   "repo": "Emp021/pov-horror-shorts",
+   "duong": "references/look.md:3-10",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "l": {
+    "kieu": "so",
+    "macDinh": 9,
+    "min": 5,
+    "max": 16,
+    "moTa": "L* tối thiểu ở chủ thể"
+   },
+   "dien": {
+    "kieu": "so",
+    "macDinh": 0.12,
+    "min": 0.05,
+    "max": 0.3,
+    "moTa": "phần khung phải đọc được"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   }
+  },
+  "tacDong": "Ước lượng độ rọi tại mat, nguc của nv và 32 điểm nền trong khung pc; nếu chủ thể < l hoặc phần đọc được < dien: tăng đèn vòm từng 0.01 (trần 0.12), rồi tăng đèn viền cùng phía nguồn có sẵn; không thêm đèn không nguồn; cửa sổ tối do kỹ thuật khác khai báo thì bỏ qua.",
+  "doKiem": "L* chủ thể ≥ l ở ≥ 90% khung ngoài các cửa sổ tối đã khai; đèn vòm ≤ 0.12; tỉ lệ sáng–tối trên mặt giảm không quá 25%.",
+  "viDu": "@kythuat KT235 canh=C1 l=9 dien=0.12 pc=S02"
+ },
+ {
+  "id": "KT236",
+  "ten": "Khung tĩnh phải có gì đó đổi",
+  "truongPhai": "chung",
+  "nhom": "qa",
+  "moTa": "Máy đứng yên là lựa chọn, hình đứng yên là lỗi. Trong mọi cú tĩnh phải có ít nhất một thứ sống.",
+  "nguon": {
+   "repo": "thuexemayhanoi/youtube-phimtruong",
+   "duong": "motion_v6/check.py:280-306",
+   "giayPhep": "cùng chủ",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   },
+   "nguong": {
+    "kieu": "so",
+    "macDinh": 6,
+    "min": 2,
+    "max": 20,
+    "moTa": "px ở 1080p"
+   },
+   "cua": {
+    "kieu": "giay",
+    "macDinh": 3,
+    "min": 1.5,
+    "max": 8,
+    "moTa": "cửa sổ"
+   }
+  },
+  "tacDong": "Với mỗi cửa sổ cua giây của phân cảnh có máy tĩnh: cộng chuyển động chiếu lên khung của nguoi (gồm thở, chớp), đạo cụ, đèn; dưới nguong thì thêm theo thứ tự: tho sau +0.1, chop, rèm/đèn treo đang có track ±0.5 độ; tuyệt đối không thêm rung máy hay hạt. Phạm vi: phanCanh[pc].",
+  "doKiem": "Mọi cửa sổ có độ dời lớn nhất ≥ nguong hoặc đổi sáng ≥ 3%; độ dời máy vẫn = 0; cửa sổ gắn cờ 'đứng lại' (kỹ thuật 'Mọi thứ cùng đứng lại') được miễn.",
+  "viDu": "@kythuat KT236 canh=C1 pc=S02 nguong=6 cua=3"
+ },
+ {
+  "id": "KT237",
+  "ten": "Máy không đi xuyên đồ đạc",
+  "truongPhai": "chung",
+  "nhom": "qa",
+  "moTa": "Không khoảnh khắc nào máy quay chui qua tường. Người xem tin vào căn phòng cho tới khi chính căn phòng phản bội họ.",
+  "nguon": {
+   "repo": "Emp021/pov-horror-shorts",
+   "duong": "templates/src/engine/core/keepApart.ts",
+   "giayPhep": "MIT",
+   "kieu": "chuyen-the"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "pc": {
+    "kieu": "phanCanh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "phân cảnh chịu tác động"
+   },
+   "dem": {
+    "kieu": "so",
+    "macDinh": 0.22,
+    "min": 0.1,
+    "max": 0.5,
+    "moTa": "mét quanh máy"
+   },
+   "cho": {
+    "kieu": "so",
+    "macDinh": 3,
+    "min": 0,
+    "max": 10,
+    "moTa": "phần trăm khung được phép che chủ thể"
+   }
+  },
+  "tacDong": "Với mỗi mẫu 1/12 s của may.khoa: kiểm hộp cản bối cảnh, đạo cụ theo track và thân nguoi trong bán kính dem; vi phạm thì đẩy p dọc pháp tuyến gần nhất ra dem+0.02, làm mượt ±0.5 s; tia p→chủ thể bị che quá cho% thì xoay quanh chủ thể từng 5 độ cùng phía trục 180. Phạm vi: phanCanh[pc].",
+  "doKiem": "Khoảng nhỏ nhất máy–vật ≥ dem ở mọi mẫu; che chủ thể ≤ cho%; góc đổi so với bản gốc ≤ 25 độ; không đổi bên trục.",
+  "viDu": "@kythuat KT237 canh=C1 pc=S02 dem=0.22 cho=3"
+ },
+ {
+  "id": "KT238",
+  "ten": "Tiếng đáng sợ phải nghe ra được",
+  "truongPhai": "chung",
+  "nhom": "qa",
+  "moTa": "Tiếng cọ ở sau cửa phải nghe được trên loa điện thoại, nếu không thì cảnh ấy không tồn tại.",
+  "nguon": {
+   "repo": "Emp021/pov-horror-shorts",
+   "duong": "templates/plan/heard.py:19-40",
+   "giayPhep": "MIT",
+   "kieu": "chuyen-the"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "du": {
+    "kieu": "so",
+    "macDinh": 3,
+    "min": 0,
+    "max": 10,
+    "moTa": "dB dư so với nền ở dải tốt nhất"
+   },
+   "toida": {
+    "kieu": "so",
+    "macDinh": 4,
+    "min": 0,
+    "max": 8,
+    "moTa": "dB được nâng"
+   }
+  },
+  "tacDong": "Với mỗi am có ngheThay hoặc gắn suKien: phổ 1/3 quãng tám từ 250 Hz đến 10 kHz của am (sau cự ly, loc) so với tổng phần còn lại trong cùng cửa sổ; dư < du thì hạ nen/nhac 1 dB mỗi bước (tới 6 dB) trong ±0.5 s, còn thiếu mới nâng am ≤ toida.",
+  "doKiem": "Mọi am được đánh dấu có ≥ 1 dải đạt dư ≥ du; không am nào được nâng > toida; đỉnh trộn ≤ -1 dBTP; tiếng cố ý dưới ngưỡng có cờ 'ngam' được miễn.",
+  "viDu": "@kythuat KT238 canh=C1 du=3 toida=4"
+ },
+ {
+  "id": "KT239",
+  "ten": "Đồ vật không tự nhảy chỗ qua vết cắt",
+  "truongPhai": "chung",
+  "nhom": "qa",
+  "moTa": "Chiếc cốc ở tay trái thì cảnh sau vẫn ở tay trái. Chỉ những thứ được khai là ma quỷ mới có quyền dời chỗ.",
+  "nguon": {
+   "repo": "wuwangzhang1216/DirectorSKILL",
+   "duong": "references/failure-modes.md:316-346",
+   "giayPhep": "MIT",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "vi": {
+    "kieu": "so",
+    "macDinh": 0.03,
+    "min": 0.01,
+    "max": 0.1,
+    "moTa": "mét"
+   },
+   "doGoc": {
+    "kieu": "so",
+    "macDinh": 4,
+    "min": 1,
+    "max": 15,
+    "moTa": "độ"
+   }
+  },
+  "tacDong": "Với mỗi cặp phân cảnh liền cùng cảnh: so trạng thái mọi vat, cam, an, den tại den(trước) và tu(sau) có tính giờ cảnh; khác quá vi/doGoc mà không có kyThuat hoặc hienTuong khai phạm vi thì sửa: bậc track dời về trước mốc cắt (diễn ra trong khung) hoặc hoàn nguyên; ghi lý do.",
+  "doKiem": "Số sai khác không khai báo sau khi chạy = 0; các kỹ thuật đổi đồ có khai (KT005, 'Cửa mở thêm mỗi lần nhìn lại') giữ nguyên; cài một lỗi giả phải bị bắt.",
+  "viDu": "@kythuat KT239 canh=C1 vi=0.03 doGoc=4"
+ },
+ {
+  "id": "KT240",
+  "ten": "Phản xạ đúng tốc độ người",
+  "truongPhai": "chung",
+  "nhom": "qa",
+  "moTa": "Cô ấy giật mình sau tiếng động, không phải cùng lúc và không phải trước. Sai một phần mười giây là thành diễn.",
+  "nguon": {
+   "repo": "62656456/ai-film-skills",
+   "duong": "skills/horror-design/references/COMMON-12-SECTION-PROTOCOL.md:36-43",
+   "giayPhep": "Apache-2.0",
+   "kieu": "y-tuong"
+  },
+  "thamSo": {
+   "canh": {
+    "kieu": "canh",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "cảnh áp dụng; null = cảnh đang dựng"
+   },
+   "nhanh": {
+    "kieu": "so",
+    "macDinh": 0.15,
+    "min": 0.1,
+    "max": 0.25,
+    "moTa": "giây sớm nhất"
+   },
+   "cham": {
+    "kieu": "so",
+    "macDinh": 1.4,
+    "min": 0.6,
+    "max": 3,
+    "moTa": "giây muộn nhất"
+   },
+   "nv": {
+    "kieu": "nguoi",
+    "macDinh": null,
+    "min": null,
+    "max": null,
+    "moTa": "nhân vật người; null = vai người đầu tiên"
+   }
+  },
+  "tacDong": "Với mỗi giat, net và nhin của nv có nguyên nhân là suKien s: trễ r = t - s.t; r < nhanh thì dời t = s.t + nhanh + 0.05*h (h theo hatGiong); r > cham và không có cờ 'tre' thì kéo về cham; phần sau của chuỗi dời theo để giữ thứ tự mắt–đầu–vai.",
+  "doKiem": "Mọi phản ứng có nguyên nhân nằm trong [nhanh,cham] trừ mục có cờ; thứ tự mắt < đầu < vai không đổi; các trễ không trùng nhau (độ lệch ≥ 0.02 s).",
+  "viDu": "@kythuat KT240 canh=C1 nhanh=0.15 cham=1.4 nv=LAN"
  }
 ]
