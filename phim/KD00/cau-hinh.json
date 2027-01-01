@@ -1,0 +1,30 @@
+{
+ "ma": "KD00",
+ "ten": "Bài thử chuyển động: nghe ở cửa",
+ "nguon": "kich-ban.ink",
+ "seed": 11,
+ "fps": 24,
+ "truongPhai": "my",
+ "ngonNgu": "en",
+ "vai": {
+  "LAN": {
+   "nguoi": "NG01"
+  }
+ },
+ "khai": {
+  "loai": "ban-ky-thuat",
+  "tatNhac": true,
+  "noiDungAI": true
+ },
+ "gocPhu": {
+  "ngang": [
+   3.0,
+   1.0,
+   -0.15,
+   0.2,
+   0.88,
+   -0.2,
+   40
+  ]
+ }
+}
