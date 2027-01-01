@@ -3,7 +3,9 @@
 Ngày 2027-01-01. Mọi con số dưới đây là kết quả chạy thật trên nhánh `studio/kinhdi-3d`, ghi kèm commit vì các phần khác vẫn đang đẩy.
 
 ## Tình trạng
-- `npm run thu` tại ebb9b0c: 345 đạt, **3 trượt**: KT106, KT117, KT132 (nhóm kỹ thuật 2, không thuộc phần F). KT106 và KT117 đạt ở bbc0faf, trượt từ 8df9f3e, sau khi `ky-thuat/tro-ly.js` đổi cách ước giờ đi. Đã báo phiên chính.
+- `npm run thu` tại 9c33683: 379 đạt, **3 trượt**, đều ngoài phần F: KT106, KT132 (kỹ thuật 2) và "JP01: không khớp nào quá tầm ở mọi khung". Đã báo phiên chính.
+- Thử riêng từng mục trong kho: chỉ còn HT06 và KT106 trượt.
+- JP01 dựng nháp 640x360 tại 2604433, `qa/sau.py` chấm đạt: −14,1 LUFS, đỉnh thật −1,9 dBTP, tiếng lệch hình khoảng 13 ms, bóng người chênh nền 27 đến 32 bậc L* (cần 8). Đã xem tờ khung, **CHƯA NGHE**, chưa xem cả phim chạy.
 - QA video `thu/qa_sau.py`: 17/17.
 - Workflow `dung` chạy trọn trên máy GitHub: soát, quay, ghép KD00 640x360, lượt 53112100397 xanh.
 - Workflow `kiem` chạy được và báo đúng, nhưng **chưa lượt nào xanh**. Lượt 53116234566 (4898085) đỏ vì ba bài KT nói trên, vì JP01 đang soạn dở có tay hụt cửa 5,5 cm, và vì một bài của phần F quá giờ; bài này đã làm nhẹ từ bảy trang trình duyệt xuống bốn.
