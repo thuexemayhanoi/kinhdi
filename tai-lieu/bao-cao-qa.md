@@ -35,7 +35,7 @@ Ngày 2027-01-01. Mọi con số dưới đây là kết quả chạy thật tr�
 | HT06 bụi trong chùm sáng gần như vô hình | bật, tắt khác 9 điểm ảnh, tối đa 5/255 ở 854x480 | **còn**, đã báo phiên chính |
 
 ## Giới hạn, nên biết khi đọc số
-- Bài đảo thứ tự khung cho phép lệch tới 6/255 trên 0,05% số điểm ảnh. Lúc đầu khung 287 của KD00 lệch tối đa 4/255; phiên Người đã sửa điểm sáng trong mắt và tóc ở 0c665d5.
+- Bài đảo thứ tự khung: lúc đầu khung 287 của KD00 lệch tới 4/255; từ 0c665d5 (phần Người sửa) cả bảy khung và chỗ nối hai luồng giống hệt nhau. Bài thử nay chỉ cho lệch 1/255.
 - `qa/luat.mjs` mới đo 12 luật: LC01, 04, 05, 18, 19, LM02, 03, 04, LN01, 02, 03, 08, 13 cùng ba phép đo lộ diện. Các luật còn lại trong `LUAT-KINH-DI.md` chưa có phép đo. Tất cả chỉ là cảnh báo, kể cả luật ghi mức "lỗi", vì ngưỡng chưa được đối chiếu với phim thật.
 - Va chạm người với tường, đồ đạc chỉ đúng khi bối cảnh và đạo cụ khai đủ `can`. Khối thân là các quả cầu, chưa đo ngón tay xuyên vật.
 - Lệch tiếng hình đo bằng khớp giờ các tiếng ngắn; cần ít nhất 3 tiếng rõ mới có kết luận.
