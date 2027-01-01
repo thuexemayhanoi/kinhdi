@@ -1,0 +1,11 @@
+#!/usr/bin/env node
+// HỘP BAO NGƯỜI từng khung, tính từ bộ xương chiếu qua máy quay: node qa/hop.mjs <phim.json> <ra.json> [W H]
+// qa/sau.py dùng để đo chuyển động trong vùng người tách khỏi nền. Hộp tính bằng điểm ảnh [x0,y0,x1,y1], góc trên bên trái là 0,0.
+import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
+import { CanhSong, mayLuc } from '../dong-co/canh-song.js'; import { taiThuVien, chup, chieuMay, hopNguoi, hopBoi, hopVat, catHop } from './do.mjs';
+export function hopPhim(film, tv = taiThuVien(), { W = 1920, H = 1080 } = {}) {
+  const nho = {}, khung = [], nin = []; for (const p of film.phanCanh) { const c = nho[p.canh] ||= new CanhSong(film, p.canh, tv), tg = hopBoi(c.boi); for (let j = 0; j < p.n; j++) { const t = p.tu + (j + .5) / film.fps, m = mayLuc(p.may, t), ch = chieuMay(m, W / H), q = {}; let vat; for (const k of Object.keys(c.nguoi)) { const s = chup(c.nguoi[k], t); if (s.an) continue; const h = hopNguoi(s, ch, m, W / H); if (!h) continue; const x0 = Math.max(0, Math.round((h[0] + 1) / 2 * W)), x1 = Math.min(W, Math.round((h[2] + 1) / 2 * W)), y0 = Math.max(0, Math.round((1 - h[3]) / 2 * H)), y1 = Math.min(H, Math.round((1 - h[1]) / 2 * H)); if (x1 - x0 < 8 || y1 - y0 < 8) continue;
+        vat ||= [...tg, ...hopVat(c, t)]; const che = [s.mat, s.nguc, s.hong].every(d => vat.some(b => catHop(b, m.pos, d) != null)); if (!che) q[k] = [x0, y0, x1, y1]; const T = film.canh[p.canh].nguoi[k], im = [...(T.nin || []), ...(film.canh[p.canh].nin || [])].some(d => Array.isArray(d) ? t >= d[0] && t <= d[1] : t >= d.t0 && t <= d.t1); if (im || c.nguoi[k].hs.thucThe) nin.push([khung.length, k]); }
+      khung.push(q); } } return { W, H, fps: film.fps, phanCanh: film.phanCanh.map(p => ({ id: p.id, k0: p.k0, n: p.n })), khung, nin };
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) { const [f, ra, W, H] = process.argv.slice(2); if (!ra) { console.error('node qa/hop.mjs <phim.json> <ra.json> [W H]'); process.exit(2); } const h = hopPhim(JSON.parse(fs.readFileSync(f, 'utf8')), undefined, { W: +W || 1920, H: +H || 1080 }); fs.mkdirSync(path.dirname(path.resolve(ra)), { recursive: true }); fs.writeFileSync(ra, JSON.stringify(h)); console.log(`${h.khung.length} khung, ${h.khung.filter(k => Object.keys(k).length).length} khung có người`); }
