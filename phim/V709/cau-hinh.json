@@ -1,0 +1,14 @@
+{
+ "ma": "V709",
+ "ten": "Bài thử khẩu hình: tiếng Anh, tiếng Việt, thì thầm, nói to",
+ "nguon": "kich-ban.ink",
+ "seed": 709,
+ "fps": 24,
+ "truongPhai": "my",
+ "ngonNgu": "en",
+ "vai": {
+  "MIA": { "nguoi": "NG01", "giong": "en-nu-1" },
+  "LAN": { "nguoi": "NG02", "giong": "vi-nu-1", "ngonNgu": "vi" }
+ },
+ "khai": { "loai": "ban-ky-thuat", "tatNhac": true, "noiDungAI": true }
+}

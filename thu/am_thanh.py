@@ -260,7 +260,7 @@ def thu_khau():
     K, D = khau.khau_hinh(x, sr, "pa su", "en", "pa su", chi_tiet=True)
     K = np.array(K)
     tai = lambda t, c: np.interp(t, K[:, 0], K[:, c])
-    dat("khẩu hình 30 mẫu mỗi giây, mọi số trong 0..1", abs(np.diff(K[:, 0]).mean() - 1 / 30) < 1e-3 and K[:, 1:].min() >= 0 and K[:, 1:].max() <= 1)
+    dat("khẩu hình 60 mẫu mỗi giây, mọi số trong 0..1", abs(np.diff(K[:, 0]).mean() - 1 / 60) < 1e-3 and K[:, 1:].min() >= 0 and K[:, 1:].max() <= 1)
     dat("a mở to, u chúm và khép bớt", tai(.25, 1) > .5 and tai(.72, 3) > .6 and tai(.72, 1) < .35, [round(float(v), 2) for v in (tai(.25, 1), tai(.72, 3), tai(.72, 1))])
     p = next(d for d in D if d[0] == "p")
     dat("p thì môi khép hẳn", tai((p[1] + p[2]) / 2, 1) < .06)

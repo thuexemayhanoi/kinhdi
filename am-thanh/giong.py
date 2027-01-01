@@ -7,7 +7,7 @@
     python3 am-thanh/giong.py may                                phần nào đã cài
 
 thoai.json: danh sách câu, hoặc cả phim.json: [{id, chu, ngonNgu, giong, kieu, toc, wav}].
-giong.json: {id: {dai, wav, khau, giong, am, kiem}}. Câu không đọc được thì vắng mặt, in `thieu-giong`; phim vẫn trộn được.
+giong.json: {id: {dai, wav, khau, giong, am, gio, kiem}}. `gio` là [[âm, giây đầu, giây cuối]] lấy từ chính mô hình giọng. Câu không đọc được thì vắng mặt, in `thieu-giong`; phim vẫn trộn được.
 WAV có sẵn (`wav`) được giữ nguyên nội dung, chỉ tính thời lượng và khẩu hình.
 
 Trong chữ: "..." là ngập ngừng, [nghi 0.8] là nghỉ đúng 0,8 giây.
@@ -27,6 +27,7 @@ import unicodedata
 DAY = pathlib.Path(__file__).resolve()
 GOC = DAY.parents[1]
 NHA = pathlib.Path(os.environ.get("KINHDI_GIONG", pathlib.Path.home() / ".cache" / "kinhdi")).expanduser()
+GIO_PHIEN = 1   # đổi khi cách lấy giờ âm vị thay đổi: câu trong cache được đọc lại một lần, tiếng ra y hệt
 PHIEN = "1"   # đổi khi cách xử lý tiếng thay đổi, để bỏ cache cũ
 
 # Giọng tổng hợp có sẵn trong model, không nhái ai. Tên nội bộ chỉ nằm ở đây, không bao giờ đưa vào câu đọc.
@@ -41,7 +42,8 @@ GIONG = {
 MAC_DINH = {"en": "en-nu-1", "ja": "ja-nu-1", "vi": "vi-nu-1"}
 # kiểu nói: (tốc độ, nghỉ giữa câu, nghỉ ở dấu ba chấm)
 KIEU = {"thuong": (1.0, .32, .55), "cham": (.86, .5, .8), "so": (.93, .42, .7), "gap": (1.14, .16, .3), "yeu": (.88, .5, .85),
-        "thi-tham": (.9, .42, .7)}
+        "thi-tham": (.9, .42, .7), "to": (.97, .3, .5), "het": (1.0, .25, .4)}
+GANG = {"to": .6, "het": 1.0}   # mức gắng giọng
 
 KOKORO = {"kokoro-v1.0.onnx": "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5",
           "voices-v1.0.bin": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"}
@@ -124,6 +126,10 @@ def tung_cau(viec, lam):
     return xong
 
 
+TRE_KOKORO = -.05   # giờ trong mạng đi sau tiếng ra hai khung 25 ms; đo bằng tương quan với độ to, gió, F1 trên cả giọng nữ và nam
+LOP_CHU_Y, DAU_CHU_Y = 6, {1: .145, 2: .200, 0: .255}   # các đầu chú ý bám chữ của VieNeu v3 Turbo và khoảng nhìn trước (giây) của từng đầu
+
+
 def tho_kokoro(viec):
     import numpy as np
     import soundfile as sf
@@ -138,11 +144,18 @@ def tho_kokoro(viec):
             # chuỗi trả thẳng có kèm dấu cao độ ở cuối, chỉ lấy âm vị của từng từ
             v["am"] = "".join(t.phonemes + t.whitespace for t in may["ja"](v["chu"])[1]).strip()
         if "k" not in may and ("ra" in v or v["ngonNgu"] != "ja"):
-            may["k"] = Kokoro(str(NHA / "kokoro/kokoro-v1.0.onnx"), str(NHA / "kokoro/voices-v1.0.bin"))
+            import onnxruntime as ort
+            s = ort.InferenceSession(mo_dau_ra(NHA / "kokoro/kokoro-v1.0.onnx", ["/encoder/Clip_output_0"]), providers=["CPUExecutionProvider"])
+            s._model_path = str(NHA / "kokoro/kokoro-v1.0.onnx")
+            k = may["k"] = Kokoro.from_session(s, str(NHA / "kokoro/voices-v1.0.bin"))
+            k.has_timings = True
         if v["ngonNgu"] != "ja":
             v["am"] = may["k"].tokenizer.phonemize(v["chu"], "en-gb" if v.get("ten", "").startswith("b") else "en-us")
         if "ra" in v:
-            x, sr = may["k"].create(v["am"], voice=v["ten"], speed=v["toc"], is_phonemes=True)
+            k, sr = may["k"], 24000   # gọi thẳng bước trong: create() thấy có giờ thì tự chèn thêm nghỉ, tiếng sẽ khác bản cũ
+            giong_, _, lo = k._prepare(v["am"], v["ten"], v["toc"], "en-us", True, .25, .1)
+            x, gio = k._create_batches(lo, giong_, v["toc"], True)
+            v["gioKyTu"] = [[g.phoneme, round(float(g.start) + TRE_KOKORO, 4), round(float(g.end) + TRE_KOKORO, 4)] for g in gio]
             sf.write(v["ra"], np.asarray(x, np.float32), sr, subtype="FLOAT")
     return tung_cau(viec, lam)
 
@@ -162,11 +175,59 @@ def tho_vieneu(viec):
     from vieneu import Vieneu
     tts = Vieneu(mode="v3turbo", backend="onnx", backbone_repo=str(m / "vieneu-v3-turbo"), onnx_dir=str(m / "vieneu-v3-turbo/onnx_int8"))
 
+    nghe = nghe_chu_y(tts, orl, m / "vieneu-v3-turbo/onnx_int8")
+
     def lam(v):
         np.random.seed(v["seed"] % 2 ** 32)
+        nghe.clear()
         x = tts.infer(v["chu"], voice=v["ten"], apply_watermark=False, temperature=.7)
         sf.write(v["ra"], np.asarray(x, np.float32), 48000, subtype="FLOAT")
+        # câu dài bị cắt thành nhiều đợt, hoặc đọc lại vì nghi nói thêm: chỉ tin khi đúng một đợt khớp độ dài tiếng
+        hop = [q for q in nghe if q["am"] is not None and (len(q["A"]) - 1) * 3840 <= len(x) <= (len(q["A"]) + 1) * 3840]
+        v["am"] = " ".join(dict.fromkeys(q["am"] for q in nghe if q["am"]))
+        if hop and len({q["am"] for q in nghe if q["am"]}) == 1:
+            v["chuY"] = dict(cat=hop[-1]["cat"], A=np.round(np.stack(hop[-1]["A"]), 3).tolist())
     return tung_cau(viec, lam)
+
+
+def nghe_chu_y(tts, orl, d):
+    """Ghi lại lúc đọc mỗi khung 80 ms thì mô hình đang nhìn vào âm vị nào. Chỉ đọc thêm đầu ra, không đổi tiếng.
+    Không gắn được (đổi bản thư viện) thì trả danh sách rỗng, khẩu hình tự căn bằng tiếng."""
+    import numpy as np
+    import onnxruntime as ort
+    nhat = []
+    try:
+        e = next(v for v in vars(tts).values() if isinstance(v, orl.OnnxV3LiteEngine))
+        lop = f"/Softmax_{LOP_CHU_Y}_output_0"
+        so = ort.SessionOptions()
+        so.intra_op_num_threads = e.ort_intra_op_threads
+        so.add_session_config_entry("session.intra_op.allow_spinning", "0")
+        so.add_session_config_entry("session.model_external_initializers_file_folder_path", str(d))
+        mo = {k: ort.InferenceSession(mo_dau_ra(d / f"vieneu_{f}.onnx", [lop]), so, providers=["CPUExecutionProvider"])
+              for k, f in (("sess_pre", "prefill"), ("sess_dec", "decode_step"))}
+    except Exception as loi:
+        print(f"bỏ câu -- không lấy được giờ âm vị tiếng Việt, sẽ căn bằng tiếng: {loi!r}", file=sys.stderr)
+        return nhat
+
+    class Nghe:
+        def __init__(self, ten):
+            self.ten = ten
+
+        def run(self, ra, vao):
+            q = mo[self.ten].run(ra, vao)
+            if self.ten == "sess_pre":
+                nhat.append(dict(am=nhat[-1]["am"], cat=nhat[-1]["cat"], A=[]) if nhat and nhat[-1]["A"] else dict(nhat.pop(), A=[]))
+            a, c = q[-1][0][:, -1], nhat[-1]["cat"]
+            nhat[-1]["A"].append(a[list(DAU_CHU_Y), 2:2 + len(c)])
+            return q[:-1]
+    goc = e._build_rows
+
+    def hang(am, *a):
+        o = e.tokenizer.encode(am, add_special_tokens=False)
+        nhat.append(dict(am=am, cat=[list(c) for c in o.offsets], A=[]))
+        return goc(am, *a)
+    e._build_rows, e.sess_pre, e.sess_dec = hang, Nghe("sess_pre"), Nghe("sess_dec")
+    return nhat
 
 
 def tho_nghe(viec):
@@ -182,6 +243,24 @@ def tho_nghe(viec):
         doan, _ = w.transcribe(x, language=v["ngonNgu"], beam_size=3, condition_on_previous_text=False)
         v["nghe"] = " ".join(d.text.strip() for d in doan)
     return viec
+
+
+def _varint(n):
+    r = b""
+    while n > 127:
+        r += bytes([n & 127 | 128])
+        n >>= 7
+    return r + bytes([n])
+
+
+def mo_dau_ra(tep, ten):
+    """Nội dung file ONNX có thêm đầu ra cho các tensor nằm giữa mạng, không đổi trọng số nên tiếng không đổi.
+    Protobuf cho nối hai bản tin lại thì các trường lặp được gộp, nên chỉ cần nối một GraphProto chỉ chứa `output`."""
+    g = b""
+    for t in ten:
+        v = b"\x0a" + _varint(len(t.encode())) + t.encode()
+        g += b"\x62" + _varint(len(v)) + v
+    return pathlib.Path(tep).read_bytes() + b"\x3a" + _varint(len(g)) + g
 
 
 THO = {"kokoro": tho_kokoro, "vieneu": tho_vieneu, "nghe": tho_nghe}
@@ -228,18 +307,64 @@ def thi_tham(x, sr):
     return loc(ra, sr * .44, 260) if sr == 48000 else ra
 
 
-def tia(x, sr, lang=1e9):
-    """Cắt lặng hai đầu, rút khoảng lặng lạ ở giữa về nửa giây."""
+def to_tieng(x, sr, k):
+    """Giọng thường → nói to: dây thanh đóng gấp nên dải 1–4 kHz nổi lên, tiếng đều và hơi gắt. Không đổi cao độ, không đổi giờ."""
+    import numpy as np
+    from scipy.ndimage import gaussian_filter1d
+    from scipy.signal import butter, sosfiltfilt
+    y = x + sosfiltfilt(butter(1, [1100, 4200], "band", fs=sr, output="sos"), x) * 1.5 * k
+    bao = np.sqrt(gaussian_filter1d(y * y, .012 * sr) + 1e-9)
+    y = y * (bao / (np.percentile(bao, 95) + 1e-9) + .03) ** (-.35 * k)
+    y /= np.abs(y).max() + 1e-9
+    return np.tanh(y * (1 + 1.2 * k)) / np.tanh(1 + 1.2 * k) * np.abs(x).max()
+
+
+def gio_goc(v, x, sr):
+    """Giờ từng âm trong một mảnh vừa đọc, trước khi cắt lặng: [[âm, đầu, cuối]] hoặc None."""
+    import numpy as np
+    from khau import am_viet, can_am, chuoi_am, moi_cuoi_viet
+    if v.get("gioKyTu"):
+        g = v["gioKyTu"]
+        am = chuoi_am("".join(q[0][:1] or " " for q in g), True)
+        if v["ngonNgu"] == "ja":
+            am = [("ɯ" if a[0] == "u" else a[0], *a[1:]) for a in am]
+        return [[a, g[i][1], g[j - 1][2]] for a, _, i, j in am]
+    if v.get("chuY") and v["ngonNgu"] == "vi":
+        am = chuoi_am(am_viet(v["am"]), True)
+        A = np.array(v["chuY"]["A"])   # khung × đầu × mẩu chữ
+        t = np.arange(len(A)) - .5
+        k = np.arange(0, len(x) / sr, .01)
+        P = np.zeros((len(am), len(k)))
+        for m, (a, b) in enumerate(v["chuY"]["cat"]):
+            h = sum(np.interp(k, t * .08 + tre, A[:, d, m], left=0, right=0) for d, tre in enumerate(DAU_CHU_Y.values())) / len(DAU_CHU_Y)
+            for i, e in enumerate(am):
+                P[i] += h * max(0, min(b, e[3]) - max(a, e[2])) / max(1, b - a)
+        tong = P.sum(0)
+        P = np.where(tong > .25, P / np.maximum(tong, 1e-6), 1)   # chỗ không đầu nào nhìn tới thì để tiếng quyết
+        return [list(d) for d in can_am(x, sr, [a[:2] for a in moi_cuoi_viet(am)], (k, P))[0]] or None
+    return None
+
+
+def doi_gio(gio, f, dai):
+    """Áp phép đổi giờ f, bỏ âm rơi hẳn vào phần đã cắt."""
+    if gio is None:
+        return None
+    ra = [[a, min(max(f(t0), 0), dai), min(max(f(t1), 0), dai)] for a, t0, t1 in gio]
+    return [q for q in ra if q[2] - q[1] > .004 or q[0] != "_"]
+
+
+def tia(x, sr, lang=1e9, ca_gio=False):
+    """Cắt lặng hai đầu, rút khoảng lặng lạ ở giữa về nửa giây. `ca_gio`: trả kèm hàm đổi giờ cũ → giờ mới."""
     import numpy as np
     h = sr // 100
     n = len(x) // h
     if n < 3:
-        return x
+        return (x, lambda t: t) if ca_gio else x
     e = 10 * np.log10((x[:n * h] ** 2).reshape(n, h).mean(1) + 1e-12)
     co = e > max(np.percentile(e, 95) - 42, -62)
     vt = np.flatnonzero(co)
     if not len(vt):
-        return x[:0]
+        return (x[:0], lambda t: 0) if ca_gio else x[:0]
     a, b = max(0, vt[0] - 3), min(n, vt[-1] + 7)
     giu = np.zeros(n, bool)
     giu[a:b] = True
@@ -258,6 +383,9 @@ def tia(x, sr, lang=1e9):
     m = min(len(y) // 2, int(.008 * sr))
     y[:m] *= np.linspace(0, 1, m)
     y[-m:] *= np.linspace(1, 0, m)
+    if ca_gio:
+        con = np.r_[0, np.cumsum(giu)] * h / sr
+        return y, lambda t: float(np.interp(t, np.arange(n + 1) * h / sr, con))
     return y
 
 
@@ -321,7 +449,7 @@ def doc_cau(c, may):
 
 
 def doc(ds, tam, lan):
-    """Đọc một loạt câu, trả {khoa: (tiếng 48 kHz, âm vị, bản có thanh để nghe lại)}."""
+    """Đọc một loạt câu, trả {khoa: (tiếng 48 kHz, âm vị, bản có thanh để nghe lại, giờ từng âm hoặc None)}."""
     import soundfile as sf
     viec = {"kokoro": [], "vieneu": []}
     for q in ds:
@@ -329,26 +457,37 @@ def doc(ds, tam, lan):
         for i, (c, _) in enumerate(q["manh"]):
             viec[q["bo"]].append(dict(chu=c, ngonNgu=q["nn"], ten=q["ten"], toc=round(q["toc"] * (1 - .03 * lan), 3),
                                       seed=int(q["khoa"][:8], 16) + 977 * lan, ra=str(tam / f"{q['khoa']}-{i}.wav")))
-    am = {v["ra"]: v.get("am") for bo in viec for v in goi_tho(bo, viec[bo], tam)}
+    am = {v["ra"]: v for bo in viec for v in goi_tho(bo, viec[bo], tam)}
     ra = {}
     for q in ds:
-        manh, thanh, ipa, sr = [], [], [], 48000
+        manh, thanh, ipa, gio, luc, sr = [], [], [], [], .03, 48000
         for i, (_, nghi) in enumerate(q["manh"]):
             f = str(tam / f"{q['khoa']}-{i}.wav")
             if f not in am or not pathlib.Path(f).exists():
                 break
             x, sr = sf.read(f)
-            x = tia(x, sr, .6)
+            g = gio_goc(am[f], x, sr)
+            x, doi = tia(x, sr, .6, True)
+            g = doi_gio(g, doi, len(x) / sr)
             if q["bo"] == "vieneu" and abs(q["toc"] - 1) > .02:   # bộ tiếng Việt không có tham số tốc độ
                 x = co_gian(x, sr, q["toc"])
+                g = doi_gio(g, lambda t: t / q["toc"], len(x) / sr)
             thanh.append((x, nghi))
             if q["kieu"] == "thi-tham":
                 x = thi_tham(x, sr)
+            elif q["kieu"] in GANG:
+                x = to_tieng(x, sr, GANG[q["kieu"]])
             manh.append((x, nghi))
-            ipa.append(am[f] or "")
+            ipa.append(am[f].get("am") or "")
+            if gio is not None and g:
+                gio += ([["_", gio[-1][2], luc + g[0][1]]] if gio else []) + [[a, luc + t0, luc + t1] for a, t0, t1 in g]
+            else:
+                gio = None   # một mảnh không có giờ thì cả câu căn bằng tiếng
+            luc += len(x) / sr + nghi
         else:
             if manh:
-                ra[q["khoa"]] = (ghep(manh, sr), " , ".join(ipa) if all(ipa) else None, ghep(thanh, sr))
+                ra[q["khoa"]] = (ghep(manh, sr), " , ".join(ipa) if all(ipa) else None, ghep(thanh, sr),
+                                   [[a, round(t0, 3), round(t1, 3)] for a, t0, t1 in gio] if gio else None)
     return ra
 
 
@@ -374,7 +513,7 @@ def chay(vao, ra, nghe_lai=True, lam_lai=False):
     sys.path.insert(0, str(DAY.parent))
     import do as Do
     from dsp import loc
-    from khau import khau_hinh
+    from khau import KHAU_PHIEN, khau_hinh
     from tron import tim_wav
     P = json.loads(pathlib.Path(vao).read_text(encoding="utf-8"))
     ds = P["thoai"] if isinstance(P, dict) else P
@@ -402,13 +541,20 @@ def chay(vao, ra, nghe_lai=True, lam_lai=False):
         f = kho / f"{q['khoa']}.json"
         if lam_lai or not f.exists():
             return False
-        return not (nghe_lai and may["nghe"]) or "ngheLai" in json.loads(f.read_text(encoding="utf-8"))["kiem"]
+        j = json.loads(f.read_text(encoding="utf-8"))
+        if j.get("gioPhien") != GIO_PHIEN:   # câu đọc từ trước khi có giờ âm vị
+            return False
+        if j.get("khauPhien") != KHAU_PHIEN and (kho / f"{q['khoa']}.wav").exists():   # chỉ tính lại hình miệng, không đọc lại giọng
+            x, sr = sf.read(kho / f"{q['khoa']}.wav")
+            j |= dict(khau=khau_hinh(x, sr, q["c"]["chu"], q["nn"], j.get("am"), gio=j.get("gio")), khauPhien=KHAU_PHIEN)
+            f.write_text(json.dumps(j, ensure_ascii=False), encoding="utf-8")
+        return not (nghe_lai and may["nghe"]) or "ngheLai" in j["kiem"]
     moi = {q["khoa"]: q for q in can if not xong_roi(q)}
     sai = []
     for lan in range(3):   # câu nghe lại thấy sai chữ thì đọc lại, tối đa hai lần
         xong = doc(list(moi.values()), tam, lan)
         con = {}
-        for khoa, (x, am, thanh) in xong.items():
+        for khoa, (x, am, thanh, gio) in xong.items():
             q = moi[khoa]
             x = loc(x, cao=70)
             x *= 10 ** ((-20 - Do.lufs(np.r_[np.zeros(24000), x, np.zeros(24000)])) / 20)
@@ -419,7 +565,8 @@ def chay(vao, ra, nghe_lai=True, lam_lai=False):
             am_tiet = max(1, len(re.findall(r"[aeiouyăâêôơưɐ-ʯ]+", chuan_chu(q["c"]["chu"], q["nn"]), re.I)) if q["nn"] != "ja" else len(chuan_chu(q["c"]["chu"], "ja")))
             kiem = kiem_tieng(x) | dict(amTietGiay=round(am_tiet / max(.2, len(x) / 48000 - .09), 1), lanDoc=lan + 1)
             (kho / f"{khoa}.json").write_text(json.dumps(dict(
-                dai=round(len(x) / 48000, 3), khau=khau_hinh(x, 48000, q["c"]["chu"], q["nn"], am), giong=q["ma"], am=am, kiem=kiem), ensure_ascii=False), encoding="utf-8")
+                dai=round(len(x) / 48000, 3), khau=khau_hinh(x, 48000, q["c"]["chu"], q["nn"], am, gio=gio), giong=q["ma"], am=am,
+                gio=gio, gioTu=("mo-hinh" if gio else "can-tieng"), gioPhien=GIO_PHIEN, khauPhien=KHAU_PHIEN, kiem=kiem), ensure_ascii=False), encoding="utf-8")
         if nghe_lai and may["nghe"] and xong:
             nghe = goi_tho("nghe", [dict(f=str(tam / f"{k}.nghe.wav"), ngonNgu=moi[k]["nn"], khoa=k) for k in xong], tam)
             amvi = {}

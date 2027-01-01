@@ -1,9 +1,9 @@
 name: Cài giọng đọc
-description: Model giọng (có kiểm sha256) lấy từ cache, thiếu thì tải. Mọi máy của một lượt dùng chung câu đã đọc ở máy lập kế hoạch.
+description: Model giọng Anh, Nhật, Việt (có kiểm sha256 hoặc commit) lấy từ cache, thiếu thì tải. Sửa giong.py hay khau.py chỉ làm đọc hoặc tính lại câu, không tải lại model. Mọi máy của một lượt dùng chung câu đã đọc ở máy lập kế hoạch.
 runs:
   using: composite
   steps:
     - uses: actions/cache@v6
-      with: { path: ~/.cache/kinhdi, key: "giong-${{ runner.os }}-en-ja-${{ hashFiles('am-thanh/giong.py', 'am-thanh/khoa-goi/**') }}" }
+      with: { path: ~/.cache/kinhdi, key: "giong-${{ runner.os }}-en-ja-vi-${{ hashFiles('am-thanh/giong.py', 'am-thanh/khau.py', 'am-thanh/khoa-goi/**') }}", restore-keys: "giong-${{ runner.os }}-en-ja-vi-" }
     - shell: bash
-      run: python3 am-thanh/giong.py cai en ja && python3 am-thanh/giong.py may
+      run: python3 am-thanh/giong.py cai en ja vi && python3 am-thanh/giong.py may

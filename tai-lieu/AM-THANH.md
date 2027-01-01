@@ -60,10 +60,10 @@ Số -28 là độ to tự nhiên; thư viện tự cân mức, bỏ thành ph�
 
 `python3 am-thanh/giong.py cai en ja vi nghe-lai` cài vào `~/.cache/kinhdi` (khoảng 2,3 GB, đổi chỗ bằng `KINHDI_GIONG`). Phiên bản gói ghim trong `am-thanh/khoa-goi/`, model ghim theo sha256 hoặc commit. Model không nằm trong repo. `giong.py giong` liệt kê giọng, `giong.py may` cho biết bộ nào đã cài.
 
-- `kieu`: `thuong`, `cham`, `so`, `gap`, `yeu`, `thi-tham`. Thêm `[nghi 0.8]` trong câu để nghỉ 0,8 giây.
+- `kieu`: `thuong`, `cham`, `so`, `gap`, `yeu`, `thi-tham`, `to`, `het`. Thêm `[nghi 0.8]` trong câu để nghỉ 0,8 giây.
 - Có sẵn bản thu thì ghi `wav` trong câu thoại.
 - Bộ nghe lại chép lời rồi so với kịch bản, lệch nhiều thì đọc lại. Câu thì thầm được nghe ở bản trước khi đổi thành thì thầm. Vẫn lệch thì ghi `kiem.dungChu: false`.
-- Khẩu hình 30 mẫu mỗi giây, căn âm vị vào tiếng. Chữ Việt dùng bảng chữ cái, tiếng Anh và Nhật dùng âm vị của Kokoro.
+- Khẩu hình 60 mẫu mỗi giây, `[t, mo, rong, tron, khep, rang, luoi, ham]`; bảng cũ bốn cột vẫn chạy. Giờ từng âm lấy từ chính mô hình giọng (`gio` trong `giong.json`), WAV có sẵn thì căn âm vị vào tiếng. Chi tiết: `tai-lieu/v7/khau-hinh.md`.
 
 ## Giấy phép
 
