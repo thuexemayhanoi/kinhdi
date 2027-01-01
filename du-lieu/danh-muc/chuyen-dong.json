@@ -40,11 +40,11 @@
   {"ma": "DT072", "ten": "Trốn sau đồ đạc, chỉ hở mắt", "nhom": "nấp", "truongPhai": "chung"},
   {"ma": "DT080", "ten": "Thở ra, vai buông", "nhom": "hồi tĩnh", "truongPhai": "chung"},
   {"ma": "DT081", "ten": "Chống gối thở", "nhom": "hồi tĩnh", "truongPhai": "chung"},
-  {"ma": "DT082", "ten": "Tựa tường trượt ngồi xuống", "nhom": "hồi tĩnh", "truongPhai": "chung"},
   {"ma": "DT090", "ten": "Thực thể đứng bất động, đầu lệch", "nhom": "thực thể", "truongPhai": "chung"},
   {"ma": "DT091", "ten": "Thực thể gập dần về trước", "nhom": "thực thể", "truongPhai": "chung"},
   {"ma": "DT092", "ten": "Thực thể quay đầu quá góc", "nhom": "thực thể", "truongPhai": "chung"},
   {"ma": "DT093", "ten": "Ngồi ghế bất động", "nhom": "thực thể", "truongPhai": "chung"},
   {"ma": "DT094", "ten": "Ngồi ghế yên", "nhom": "nghỉ", "truongPhai": "chung"},
-  {"ma": "DT095", "ten": "Thực thể bò chậm trên sàn", "nhom": "thực thể", "truongPhai": "chung"}
+  {"ma": "DT100", "ten": "Ôm vật sát ngực bằng hai tay", "nhom": "sợ", "truongPhai": "chung"},
+  {"ma": "DT101", "ten": "Tự ôm lấy mình, khép vai", "nhom": "sợ", "truongPhai": "chung"}
 ] }

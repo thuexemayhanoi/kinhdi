@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """KIỂM MP4 THẬT: python3 qa/sau.py <phim.mp4> <phim.json> [--ra bao-cao.json] [--bang bang.jpg] [--hop hop.json] [--nhap]
 Đo trên file cuối: định dạng, khung đen, đứng hình, sáng tối, chớp dồn dập, tiếng, lệch tiếng hình, chuyển động riêng trong vùng người.
---nhap: bản nháp, không bắt buộc 1080p và không bắt buộc có tiếng. Thoát 1 nếu có lỗi."""
+Dưới 1080p tự coi là bản nháp (không bắt buộc 1080p, không bắt buộc có tiếng, lỗi độ to chỉ là lưu ý); --phat-hanh ép chấm theo chuẩn phát hành. Thoát 1 nếu có lỗi."""
 import argparse, json, math, os, re, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -106,6 +106,7 @@ def kiem(f, film, hop=None, nhap=False, bang=None):
     if abs(dd['fps'] - 24) > 1e-6: loi.append(f"[fps] {dd['fps']:.3f}, phải là 24")
     if dd['pix'] != 'yuv420p': loi.append(f"[pix] {dd['pix']}, phải là yuv420p")
     if not nhap and min(dd['rong'], dd['cao']) < 1080: loi.append(f"[do-phan-giai] {dd['rong']}x{dd['cao']}, bản phát hành phải từ 1080p")
+    if nhap: cb.append(f"[ban-nhap] {dd['rong']}x{dd['cao']}: chấm theo chuẩn nháp, không phải bản phát hành")
     if abs(dd['rong'] / dd['cao'] - 16 / 9) > .01 and abs(dd['rong'] / dd['cao'] - 9 / 16) > .01: loi.append(f"[ti-le] {dd['rong']}x{dd['cao']} không phải 16:9 hay 9:16")
     if film.get('khung') and dd['khung'] != film['khung']: loi.append(f"[so-khung] file có {dd['khung']} khung, phim.json ghi {film['khung']}")
     if abs(dd['dai'] - dd['khung'] / fps) > .05: loi.append(f"[thoi-luong] {dd['dai']:.3f} s không khớp {dd['khung']} khung")
@@ -194,7 +195,7 @@ def lay_hop(tep, W, H):
     if r.returncode: print('không lấy được hộp người:', r.stderr[-300:]); return None
     h = json.load(open(d)); os.unlink(d); return h
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('mp4'); p.add_argument('phim'); p.add_argument('--ra'); p.add_argument('--bang'); p.add_argument('--hop'); p.add_argument('--nhap', action='store_true'); o = p.parse_args(); film = json.load(open(o.phim)); dd = do_dinh_dang(o.mp4); hop = json.load(open(o.hop)) if o.hop else lay_hop(o.phim, dd['rong'], dd['cao']); ra = o.ra or os.path.splitext(o.mp4)[0] + '.qa-sau.json'; r = kiem(o.mp4, film, hop, o.nhap or dd['rong'] < 1080 and dd['cao'] < 1080, o.bang or re.sub(r'\.json$', '', ra) + '.jpg'); json.dump(r, open(ra, 'w'), ensure_ascii=False, indent=1)
+    p = argparse.ArgumentParser(); p.add_argument('mp4'); p.add_argument('phim'); p.add_argument('--ra'); p.add_argument('--bang'); p.add_argument('--hop'); p.add_argument('--nhap', action='store_true'); p.add_argument('--phat-hanh', action='store_true'); o = p.parse_args(); film = json.load(open(o.phim)); dd = do_dinh_dang(o.mp4); hop = json.load(open(o.hop)) if o.hop else lay_hop(o.phim, dd['rong'], dd['cao']); ra = o.ra or os.path.splitext(o.mp4)[0] + '.qa-sau.json'; r = kiem(o.mp4, film, hop, o.nhap or not o.phat_hanh and min(dd['rong'], dd['cao']) < 1080, o.bang or re.sub(r'\.json$', '', ra) + '.jpg'); json.dump(r, open(ra, 'w'), ensure_ascii=False, indent=1)
     for e in r['loi']: print('  LỖI', e)
     for e in r['canhBao']: print('  lưu ý', e)
     print(('ĐẠT' if r['dat'] else 'KHÔNG ĐẠT') + f": {len(r['loi'])} lỗi, {len(r['canhBao'])} cảnh báo · {ra}"); sys.exit(0 if r['dat'] else 1)

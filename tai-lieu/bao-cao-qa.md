@@ -1,0 +1,55 @@
+# Báo cáo phần F: QA, Master Matrix, vận hành
+
+Ngày 2027-01-01. Mọi con số dưới đây là kết quả chạy thật trên nhánh `studio/kinhdi-3d`.
+
+## Tình trạng
+- `npm run thu`: 270/270 đạt lúc viết (commit bbc0faf). QA video `thu/qa_sau.py`: 17/17.
+- Workflow `dung` chạy trọn trên máy GitHub: soát, quay, ghép KD00 640x360, lượt 53112100397 xanh.
+- Workflow `kiem`: lượt đầu chạy hết (e8ed2b2) **đỏ** ở 4 bài diễn xuất, trùng đúng 4 bài trượt trên bản cài sạch ở đây. Bốn bài đó đã sửa. Kết quả các lượt sau xem mục "CI" ở cuối.
+- **CHƯA NGHE** tiếng của bất kỳ phim nào. Phần tiếng mới được đo bằng máy.
+
+## Đã làm
+| Việc | File | Kiểm bằng |
+|---|---|---|
+| Soát trước khi dựng | `qa/truoc.mjs`, `qa/do.mjs` | `thu/qa.test.js`, 32 bài, trong đó 26 ca cố tình gây lỗi, ca nào cũng bị bắt |
+| Luật kinh dị đo được, báo lộ sớm, che chi tiết | `qa/luat.mjs` | `thu/qa-luat.test.js` |
+| Đảo thứ tự khung, chỗ nối hai luồng | `qa/dao-khung.mjs` | khớp, đạo cụ, đèn, máy lệch 0; điểm ảnh xem bảng dưới |
+| Bảng số từng khung CSV và JSON | `qa/bang-khung.mjs` | nêu khung gây sai số lớn nhất |
+| Chấm MP4 thật, tờ khung có mốc giây | `qa/sau.py`, `qa/hop.mjs` | `thu/qa_sau.py` tạo MP4 hỏng rồi đo |
+| Hồi quy bộ xương với bản gốc hoathinh da9bdd0 | `thu/hoi-quy-xuong.test.js`, mẫu `thu/mau/xuong-goc.json` | 2 vóc × 137 khung × 11 khớp, lệch dưới 0,1 mm |
+| Kiểm kê và thử riêng từng mục | `qa/kiem-ke.mjs`, `qa/kiem_tieng.py` | `du-lieu/bang-chung.json` |
+| Master Matrix 240 + 240 + tích hợp nguồn | `cong-cu/matrix.py`, `du-lieu/danh-muc/` | đếm bằng công thức, trạng thái tính từ kho |
+| Ghép hai bản cùng mốc giây | `cong-cu/so-sanh.py` | đã xem khung mẫu |
+| Cài đặt, kiểm trên bản cài sạch | `cai-dat.sh`, `qa/cai-sach.sh` | chạy trong container này và máy GitHub |
+| Actions | `.github/workflows/kiem.yml`, `dung.yml` | xem trên |
+| Tài liệu | `AGENTS.md`, `CLAUDE.md`, `tai-lieu/huong-dan/` | ví dụ trong tài liệu được biên dịch tự động |
+
+## QA đã tìm ra lỗi thật
+| Lỗi | Trị đo | Kết cục |
+|---|---|---|
+| Bàn tay lật khi trộn hai động tác | ngón tay nhảy 8–22 cm trong một khung, ở 10 động tác | đã sửa trong `xuong.js` |
+| Bàn chân nhảy khi vào thế ngồi, quỳ, ngã | tới 35 cm | đã sửa trong `dien-xuat.js` |
+| Tay hụt núm khi cửa mở xa (phim mẫu `loi.json`) | 7,4 cm | phiên chính đã giảm còn 12 mm ở KD00 |
+| Mắt hụt đích khi ngoái −110° sau khi gộp hai phần | 21,5° | đã sửa trong `khop.js`: kẹp đúng góc cổ thật |
+| HT06 bụi trong chùm sáng gần như vô hình | bật, tắt khác 9 điểm ảnh, tối đa 5/255 ở 854x480 | **còn**, đã báo phiên chính |
+
+## Giới hạn, nên biết khi đọc số
+- Dựng khung 287 của KD00 theo thứ tự khác nhau lệch tối đa 4/255 ở dưới 0,01% điểm ảnh; các khung còn lại giống hệt. Bài thử cho phép tới 6/255 trên 0,05% số điểm. Nguyên nhân chưa tra, nghi ở mô phỏng tóc và vải.
+- `qa/luat.mjs` mới đo 12 luật: LC01, 04, 05, 18, 19, LM02, 03, 04, LN01, 02, 03, 08, 13 cùng ba phép đo lộ diện. Các luật còn lại trong `LUAT-KINH-DI.md` chưa có phép đo. Tất cả chỉ là cảnh báo, kể cả luật ghi mức "lỗi", vì ngưỡng chưa được đối chiếu với phim thật.
+- Va chạm người với tường, đồ đạc chỉ đúng khi bối cảnh và đạo cụ khai đủ `can`. Khối thân là các quả cầu, chưa đo ngón tay xuyên vật.
+- Lệch tiếng hình đo bằng khớp giờ các tiếng ngắn; cần ít nhất 3 tiếng rõ mới có kết luận.
+- Người đứng xa, chỉ thở nhẹ dưới một điểm ảnh thì báo `nguoi-gan-nhu-im` ở mức lưu ý, không phải lỗi.
+- REVIEWED trong matrix do tác nhân phiên F xem **một khung tĩnh 400x226** cho mỗi mục, không phải xem trong phim. Cột "Chủ kênh duyệt" để trống hoàn toàn.
+- Kiểm kê băm cả mã dùng chung, nên sửa lõi là hàng trăm mục tụt về BUILT. Chạy `node qa/kiem-ke.mjs --thu` để thử lại; CI tự làm việc này trước khi lập matrix.
+- Lượt `kiem` đang chờ bị lượt mới hơn thay thế khi nhiều phiên đẩy dồn dập, đó là cách GitHub xếp hàng, không phải lỗi.
+- Nút Run workflow của `dung` chỉ hiện khi file có ở nhánh mặc định. Hiện dùng `phim/_yeu-cau.json`.
+
+## Tự chấm
+| Phần | Điểm | Lý do |
+|---|---|---|
+| QA trước khi dựng | 8,5 | bắt lỗi thật nhiều lần, có thử ngược; trừ vì chưa đo ngón tay, mới 12 luật |
+| QA sau khi dựng | 8 | 17 ca gây lỗi đều bắt; ngưỡng cháy sáng, quá tối chưa chỉnh theo phim thật |
+| Hồi quy xương | 9 | so trực tiếp với bản gốc chạy trong trình duyệt |
+| Master Matrix | 8 | trạng thái trung thực, tự tụt hạng; phần xem mới dừng ở ảnh tĩnh |
+| Actions, cài đặt | 8 | đã chạy thật; `dung` mới thử với KD00, một khúc |
+| Tài liệu | 8 | ví dụ được thử tự động |

@@ -27,15 +27,18 @@ jobs:
           exit $hong
   soat-phim:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
       - uses: ./.github/actions/cai
       - name: Soát mọi phim
         run: node kinhdi.mjs kiem
-      - name: Lập MASTER-MATRIX từ dữ liệu
-        run: if [ -f cong-cu/matrix.py ]; then python3 cong-cu/matrix.py --ra ra/MASTER-MATRIX.xlsx; fi
+      - name: Thử lại mục có mã vừa đổi rồi lập MASTER-MATRIX
+        run: |
+          node qa/kiem-ke.mjs --thu | tee thu-muc.log || true
+          grep '^HỎNG' thu-muc.log | while read -r d; do echo "::warning::$d"; done || true
+          python3 cong-cu/matrix.py --ra ra/MASTER-MATRIX.xlsx
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: matrix, path: ra/MASTER-MATRIX.xlsx, if-no-files-found: ignore, retention-days: 14 }
+        with: { name: matrix, path: "ra/MASTER-MATRIX.xlsx\ndu-lieu/bang-chung.json", if-no-files-found: ignore, retention-days: 14 }

@@ -1,6 +1,6 @@
 { "ten": "Thực thể", "muc": [
-  {"ma": "TT01", "ten": "Kẻ gõ lại", "truongPhai": "my", "moTa": "Chỉ hiện bằng nhịp gõ bắt chước, cánh tay dài quá khuỷu một đốt; không bao giờ thấy trọn người"},
-  {"ma": "TT02", "ten": "Người đứng cuối sảnh", "truongPhai": "my", "moTa": "Dáng cao, đầu lệch, không nhúc nhích khi bị nhìn; gần hơn một cánh cửa sau mỗi lần đèn chớp"},
+  {"ma": "TT01", "ten": "Bóng người gầy cao", "truongPhai": "chung", "moTa": "Đã có trong kho"},
+  {"ma": "TT02", "ten": "Người đàn bà tóc che mặt", "truongPhai": "chung", "moTa": "Đã có trong kho"},
   {"ma": "TT03", "ten": "Người khách mặc áo mưa", "truongPhai": "my", "moTa": "Áo mưa nhỏ nước dù trời khô; mặt ở trong bóng mũ"},
   {"ma": "TT04", "ten": "Bà ngồi xe lăn không bánh", "truongPhai": "my", "moTa": "Trượt đi đều tăm tắp, chân không chạm sàn"},
   {"ma": "TT05", "ten": "Người bắt chước giọng", "truongPhai": "my", "moTa": "Đứng sau cửa kính mờ, miệng mở không khớp lời"},

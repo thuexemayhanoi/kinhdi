@@ -1,8 +1,8 @@
 { "ten": "Diễn viên", "muc": [
-  {"ma": "NG01", "ten": "Nữ trông nhà thuê", "truongPhai": "my", "moTa": "27 tuổi, tóc nâu búi vội, áo len mỏng, quần jean; đi chân tất"},
-  {"ma": "NG02", "ten": "Nam ca đêm", "truongPhai": "my", "moTa": "34 tuổi, thợ bảo trì, áo khoác công nhân, đèn pin gài thắt lưng"},
-  {"ma": "NG03", "ten": "Bà chủ nhà cũ", "truongPhai": "my", "moTa": "68 tuổi, áo len cài cúc, đi chậm, tay hay vịn đồ đạc"},
-  {"ma": "NG04", "ten": "Chị y tá về muộn", "truongPhai": "my", "moTa": "31 tuổi, đồng phục xanh, giày đế êm, mắt mỏi"},
+  {"ma": "NG01", "ten": "Nữ trông nhà (Mỹ)", "truongPhai": "my", "moTa": "27 tuổi, tóc nâu búi vội, áo len mỏng, quần jean; đi chân tất"},
+  {"ma": "NG02", "ten": "Người vợ (Nhật)", "truongPhai": "nhat", "moTa": "Đã có trong kho"},
+  {"ma": "NG03", "ten": "Người đàn ông", "truongPhai": "chung", "moTa": "Đã có trong kho"},
+  {"ma": "NG04", "ten": "Cụ bà", "truongPhai": "chung", "moTa": "Đã có trong kho"},
   {"ma": "NG05", "ten": "Anh môi giới nhà", "truongPhai": "my", "moTa": "42 tuổi, sơ mi xắn tay, chùm chìa khóa, nói để tự trấn an"},
   {"ma": "NG06", "ten": "Người mẹ đơn thân", "truongPhai": "my", "moTa": "36 tuổi, áo choàng ngủ bông, tóc rối, luôn nhìn về phía phòng con"},
   {"ma": "NG07", "ten": "Ông hàng xóm", "truongPhai": "my", "moTa": "71 tuổi, áo sọc ca rô, lưng còng nhẹ, tai nghễnh ngãng"},
@@ -17,10 +17,10 @@
   {"ma": "NG16", "ten": "Cô giáo thực tập", "truongPhai": "nhat", "moTa": "23 tuổi, áo len cổ tròn, cặp giấy tờ"},
   {"ma": "NG17", "ten": "Anh thợ sửa tatami", "truongPhai": "nhat", "moTa": "50 tuổi, khăn quấn đầu, tay chai, quỳ rất quen"},
   {"ma": "NG18", "ten": "Nhân viên nhà tắm công cộng", "truongPhai": "nhat", "moTa": "39 tuổi, áo thun, khăn vắt vai"},
-  {"ma": "NG19", "ten": "Nữ biên tập viên đài", "truongPhai": "nhat", "moTa": "33 tuổi, tóc buộc thấp, nói nhỏ"},
   {"ma": "NG20", "ten": "Ông lái tàu nghỉ hưu", "truongPhai": "nhat", "moTa": "69 tuổi, áo khoác mỏng, đồng hồ quả quýt"},
   {"ma": "NG21", "ten": "Anh thuê trọ", "truongPhai": "nhat", "moTa": "24 tuổi, áo nỉ rộng, tóc che mắt"},
   {"ma": "NG22", "ten": "Chị thợ may kimono", "truongPhai": "nhat", "moTa": "47 tuổi, kính gọng mảnh, thước dây quanh cổ"},
   {"ma": "NG23", "ten": "Người đưa thư vùng núi", "truongPhai": "nhat", "moTa": "52 tuổi, áo mưa, túi chéo"},
-  {"ma": "NG24", "ten": "Nữ cảnh sát trực đêm", "truongPhai": "nhat", "moTa": "35 tuổi, sơ mi đồng phục, dáng thẳng, chần chừ ở ngưỡng cửa"}
+  {"ma": "NG24", "ten": "Nữ cảnh sát trực đêm", "truongPhai": "nhat", "moTa": "35 tuổi, sơ mi đồng phục, dáng thẳng, chần chừ ở ngưỡng cửa"},
+  {"ma": "NG25", "ten": "Nam ca đêm", "truongPhai": "my", "moTa": "34 tuổi, thợ bảo trì, áo khoác công nhân, đèn pin gài thắt lưng"}
 ] }
