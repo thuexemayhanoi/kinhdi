@@ -40,9 +40,9 @@ MAI (t=5.0 net=longo): Hello? Is somebody there?
 @dungday MAI t=19.0 nhanh=1.15
 @nhin MAI -6.2,1.3,1.6 t=20.6 nhanh=1.1
 @giat MAI t=22.6 k=.6 tu=BONG.mat
-@nhin MAI BONG.mat t=22.4
+@nhin MAI BONG.mat t=23.0
 // quay hẳn lại đối mặt rồi mới bịt miệng: đứng úp mặt vào tường thì không ai thấy phản ứng
-@xoay MAI 82 t=23.1 dai=1.3
+@xoay MAI 82 t=22.75 dai=1.3
 @phan MAI kieu=chemieng t=24.6 tu=BONG.mat dai=6.5 muc=1
 @net MAI ninhtho t=24.8 k=.9
 @tho MAI t=24.9 nhip=1 sau=.05
@@ -52,7 +52,7 @@ MAI (t=5.0 net=longo): Hello? Is somebody there?
 @quay S02 MQ05 A=MAI tuCo=lung denCo=trung tu=4.8 den=9.1
 @quay S03 may tu=9.1 den=11.4 khoa=-4.0,1.5,1.35,3.5,1.25,.7,30
 @quay S04 may tu=11.4 den=15.5 khoa=-2.0,1.3,3.1,-3.8,1.1,.8,46>-2.9,1.2,3.1,-4.4,.95,.8,46
-@quay S05 may tu=15.5 den=20.8 khoa=-3.2,.8,2.9,-5.0,.6,.8,46
+@quay S05 may tu=15.5 den=20.8 khoa=-6.3,.5,2.5,-5.3,.62,.8,54>-6.3,.55,2.45,-5.3,.8,.8,52
 @quay S06 may tu=20.8 den=24.4 khoa=-3.1,1.25,2.6,-5.2,1.15,.8,42
 @quay S07 may tu=24.4 den=27.4 khoa=-4.3,1.38,1.75,-5.95,1.22,.82,36>-4.5,1.38,1.6,-5.95,1.26,.82,34
 @quay S08 may tu=27.4 den=30 khoa=-6.42,1.58,1.25,-3.4,1.28,.72,40>-6.40,1.58,1.22,-3.4,1.30,.72,37
