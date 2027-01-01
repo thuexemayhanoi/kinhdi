@@ -55,7 +55,7 @@
 "HT03": {"bam":"3f476dc337","dat":true,"phep":"so khung bật và tắt","so":{"phim":"KYXAO","diemDoi":26935,"khac":8.034}},
 "HT04": {"bam":"93d96820fe","dat":true,"phep":"so khung bật và tắt","so":{"phim":"KYXAO","diemDoi":3260,"khac":0.316}},
 "HT05": {"bam":"1def956d6b","dat":true,"phep":"so khung bật và tắt","so":{"phim":"HT05MAU","diemDoi":4212,"khac":0.931}},
-"HT06": {"bam":"56c7ce2dfc","dat":false,"phep":"so khung bật và tắt","so":{"phim":"KYXAO","diemDoi":6,"khac":0.001},"loi":["bật hay tắt hình cũng như nhau"]},
+"HT06": {"bam":"0409697ec2","dat":true,"phep":"so khung bật và tắt","so":{"phim":"KYXAO","diemDoi":56,"khac":0.022}},
 "HT07": {"bam":"a6277d1465","dat":true,"phep":"so khung bật và tắt","so":{"phim":"KYXAO","diemDoi":7762,"khac":4.134}},
 "HT08": {"bam":"57b91fc2b9","dat":true,"phep":"so khung bật và tắt","so":{"phim":"KYXAO","diemDoi":18993,"khac":3.908}},
 "HT10": {"bam":"78bc187f12","dat":true,"phep":"so khung bật và tắt","so":{"phim":"KYXAO","diemDoi":332,"khac":0.031}},
