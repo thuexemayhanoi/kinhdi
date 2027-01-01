@@ -84,6 +84,6 @@ node qa/dao-khung.mjs ra/KD00/KD00-854.phim.json
 
 ## Checkpoint
 
-Mở xem được: `KD00`, `KD00-ngang`, `KD00-tay`, `TX01`, `US01`, `US01-cctv`, `JP01`, `KD00-AB` (trước | sau). Trong `KD00-AB`, bản trước còn dùng thân tạm chưa có mặt, nên khác biệt gồm cả phần da thịt chứ không riêng chuyển động. MP4, ảnh và dữ liệu đo nằm ở `ra/` và artifact của workflow `dung`, không có trong git.
+Mở xem được: `KD00`, `KD00-ngang`, `KD00-tay`, `TX01`, `US01`, `US01-cctv`, `JP01`, `KD00-AB` (trước | sau). Trong `KD00-AB`, bản trước còn dùng thân tạm chưa có mặt, nên khác biệt gồm cả phần da thịt chứ không riêng chuyển động. MP4, ảnh và dữ liệu đo nằm ở `ra/` và artifact của workflow `dung`, không có trong git. Bản chốt 1280x720: artifact `phim-KD00-1280`, `phim-US01-1280`, `phim-JP01-1280` của lượt [53126514631](https://github.com/thuexemayhanoi/kinhdi/actions/runs/53126514631), giữ 14 ngày; máy đo đạt cả ba.
 
 Việc kế tiếp, không bắt buộc: thêm đèn phụ cho mặt ở US01 23,7–27 s; cho tay hạ liền khi buông ghế ở JP01.
