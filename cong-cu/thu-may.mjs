@@ -1,0 +1,11 @@
+// Dựng thử cả 24 kiểu máy trên cảnh mẫu, in số đo, ghi phim tạm để chụp ảnh: node cong-cu/thu-may.mjs [tile] [ra.json] [MQ05 …]
+import fs from 'node:fs'; import { CanhSong } from '../dong-co/canh-song.js'; import { KIEU_MAY, dungMay, kiemMay } from '../dong-co/may-quay.js'; import { docTep } from '../thu-vien/doc.js';
+export const TV = { DT: docTep(fs.readFileSync(new URL('../thu-vien/dong-tac.txt', import.meta.url), 'utf8')), nguoi: JSON.parse(fs.readFileSync(new URL('../du-lieu/nguoi.json', import.meta.url))) };
+export const phimMay = () => JSON.parse(fs.readFileSync(new URL('../thu/mau/may-quay.json', import.meta.url)));
+// khoảng thời gian và vai phụ hợp với ý của từng kiểu
+export const BAI = { MQ01: [0, 7], MQ02: [9.5, 13.5], MQ03: [8.6, 11], MQ04: [1, 6], MQ05: [9.5, 13.5], MQ06: [9.6, 13.6, { B: 'HOA' }], MQ07: [9.6, 13.6], MQ08: [1, 6], MQ09: [10, 13], MQ10: [9.6, 13], MQ11: [5.6, 7.6], MQ12: [9.6, 12], MQ13: [9.6, 13], MQ14: [9.6, 12.6, { B: 'HOA' }], MQ15: [1, 6], MQ16: [1, 5], MQ17: [15.5, 19.5], MQ18: [0, 12], MQ19: [10, 13], MQ20: [9.6, 12], MQ21: [9.6, 12, { A: 'LAN' }], MQ22: [1, 7], MQ23: [9.6, 13.5], MQ24: [9.6, 13, { B: 'HOA' }] };
+if (process.argv[1]?.endsWith('thu-may.mjs')) {
+  const tile = +(process.argv[2] || 16 / 9), ra = process.argv[3], chi = process.argv.slice(4), film = phimMay(), c = new CanhSong(film, 'C1', TV); if (c.loi.length) throw Error(c.loi.join('\n'));
+  for (const ma of Object.keys(KIEU_MAY)) { if (chi.length && !chi.includes(ma)) continue; const [tu, den, q = {}] = BAI[ma], t0 = Date.now(); let may; try { may = dungMay({ ma, A: 'LAN', ...q }, { canhSong: c, tu, den, tile }); } catch (e) { console.log(ma, 'LỖI', e.message); continue; } const m = kiemMay(may, { canhSong: c, tu, den, tile }); console.log(ma, KIEU_MAY[ma].ten.padEnd(26), `xuyên ${m.xuyen.toFixed(2)} che ${m.che.toFixed(2)} ngoài ${m.ngoai.toFixed(2)} H ${m.Htb.toFixed(2)}/${may.yDo.H?.toFixed?.(2)} fov ${may.khoa[0][7].toFixed(0)}→${may.khoa.at(-1)[7].toFixed(0)} tốc ${m.toc.toFixed(2)} quay ${m.quay.toFixed(0)}°/s khóa ${may.khoa.length} ${Date.now() - t0}ms`, m.ai.join(), (may.canhBao || []).join(' · ')); film.phanCanh.push({ id: ma, canh: 'C1', tu, den, n: Math.round((den - tu) * 24), k0: 0, may }); }
+  if (ra) fs.writeFileSync(ra, JSON.stringify(film));
+}
