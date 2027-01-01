@@ -41,3 +41,4 @@ DT093 | Ngồi ghế bất động | thực thể | 6.00 | 0 ngoighe B:dogoi gat
 DT094 | Ngồi ghế yên | nghỉ | 4.00 | 0 ngoighe B:dogoi ; 2 ngoighe B:dogoi ng2 qd4 @mem ; 4 ngoighe B:dogoi @mem ; lap
 # thêm cho thư viện kỹ thuật
 DT100 | Ôm vật sát ngực bằng hai tay | sợ | 3.00 | 0 thu B:omtim ng3 gat6 vs.35 ; 1.5 thu B:omtim ng4 gat7 vs.45 @mem ; 3 thu B:omtim ng3 gat6 vs.35 @mem ; lap
+DT101 | Tự ôm lấy mình, khép vai | sợ | 3.20 | 0 co B:omtay ng5 gat10 vs.8 ; 1.6 co B:omtay ng6 gat12 vs.9 ngh1 @mem ; 3.2 co B:omtay ng5 gat10 vs.8 @mem ; lap
