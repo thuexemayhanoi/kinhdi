@@ -1,10 +1,10 @@
 {
  "nhom": "15",
  "ten": "Tương tác hai nhân vật",
- "diem": 7,
+ "diem": 7.5,
  "trangThai": "HOLD",
  "nguoiCham": "phiên E",
- "commit": "e794b92",
+ "commit": "be8f947",
  "bangChung": [
   {
    "phim": "V710",
@@ -58,11 +58,6 @@
   }
  ],
  "con": [
-  {
-   "phim": "V713",
-   "giay": 11.6,
-   "loi": "khung chuyển từ chạy sang dừng hai chân rời sàn 1,6 cm (ngưỡng 1)"
-  },
   {
    "phim": "V711",
    "giay": 17,

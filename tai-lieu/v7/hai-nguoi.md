@@ -37,6 +37,5 @@ Mỗi tầng hỏi lồng nhau có bộ xương riêng nên không ghi đè kh�
 - **15 hai người, HOLD**: phần đã xem đạt (gọi và quay lại, đối thoại, chạm vai, ôm, kéo, dìu, đỡ dậy từ ghế, chộp vai, đẩy ra, rượt đuổi, trốn–tìm, nhường đường, đối mặt thực thể trong V718). Xuyên thân lớn nhất 2,3 cm (ngưỡng 2,5).
 
 ## Checkpoint: còn lại
-1. V713 đã dùng bộ chạy `hoang`, `chay` của phiên A. Còn 1–3 khung lúc chuyển từ chạy sang dừng (giây 10,4–11,6) hai chân rời sàn 1,6 cm.
-2. Đỡ dậy từ sàn sau khi ngã: chờ lớp toan-than của phiên B. `@doday` hiện chỉ tự cho đứng khi B đang `@ngoi`.
-3. V710 4,4–9,3 s: chấm nhiễu ở cổ áo sơ mi NG03 khi nhìn từ sau (phần F). V713 8,2 s: đuôi ngựa vắt qua mặt khi quay nhanh (phần F).
+1. Đỡ dậy từ sàn sau khi ngã: chờ lớp toan-than của phiên B. `@doday` hiện chỉ tự cho đứng khi B đang `@ngoi`.
+2. V710 4,4–9,3 s: chấm nhiễu ở cổ áo sơ mi NG03 khi nhìn từ sau (phần F). V713 8,2 s: đuôi ngựa vắt qua mặt khi quay nhanh (phần F).
