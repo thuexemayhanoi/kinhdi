@@ -6,8 +6,8 @@ import { khopPhu } from './khop.js';
 export const X = { hong: 0, giua: 1, nguc: 2, co: 3, dau: 4 };
 const TEN = ['vai', 'canhA', 'canhM', 'canhB', 'cangA', 'cangM', 'cangB', 'tay', 'duiA', 'duiB', 'cang', 'ban', 'mui'];
 for (const [i, s] of ['L', 'R'].entries()) { TEN.forEach((t, j) => X[t + s] = 5 + i * 28 + j); for (let n = 0; n < 5; n++) for (let d = 0; d < 3; d++) X['ng' + s + n + d] = 5 + i * 28 + 13 + n * 3 + d; }
-X.lung = 61;
-export const SO_XUONG = 62;
+X.lung = 61; X.gau = 62;   // gau: gấu áo, bám hông nhưng có độ trễ riêng do nguoi.js cộng thêm
+export const SO_XUONG = 63;
 const q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), qv = new THREE.Quaternion(), M4 = new THREE.Matrix4(), MOT = V(1, 1, 1), a = V(), b = V(), c = V(), d = V(), e = V(), u = V();
 const goc2 = x => ((x + PI) % TAU + TAU) % TAU - PI;
 // góc từ trục x của khung Q tới vectơ w, quay quanh trục `truc`
@@ -44,7 +44,7 @@ export class KhungDa {
   // J → ma trận thế giới của mọi xương
   tinh(J, D) {
     const M = this.M, k = this.k, r = this.r, dat = (n, O, Qq) => M[X[n]].compose(O, Qq, MOT), lan = !this.nghi;
-    dat('hong', J.hong, J.Qh); const eo = J.eo || a.copy(J.hong).lerp(J.nguc, .48); dat('giua', eo, J.Qeo || q0.copy(J.Qh).slerp(J.Qc, .34)); dat('lung', b.copy(eo).lerp(J.nguc, .6), J.Qlung || q0.copy(J.Qh).slerp(J.Qc, .72)); dat('nguc', J.nguc, J.Qc); dat('co', J.co, J.Qco || q0.copy(J.Qc).slerp(J.Qd, .45)); dat('dau', J.dau, J.Qd);
+    dat('hong', J.hong, J.Qh); dat('gau', J.hong, J.Qh); const eo = J.eo || a.copy(J.hong).lerp(J.nguc, .48); dat('giua', eo, J.Qeo || q0.copy(J.Qh).slerp(J.Qc, .34)); dat('lung', b.copy(eo).lerp(J.nguc, .6), J.Qlung || q0.copy(J.Qh).slerp(J.Qc, .72)); dat('nguc', J.nguc, J.Qc); dat('co', J.co, J.Qco || q0.copy(J.Qc).slerp(J.Qd, .45)); dat('dau', J.dau, J.Qd);
     for (const s of ['L', 'R']) {
       const A = J['vai' + s], B = J['khuyu' + s], C = V((s === 'R' ? -1 : 1) * (D[s][28] || 0), 0, 0).applyQuaternion(J.Qtay[s]).add(J['co_tay' + s]), R = r[s] ||= {}, truc = V(), N = V();
       // xương xoay không xoắn: từ khung cha Q, hướng nghỉ `luu` tới hướng hiện tại; góc xoắn còn lại tính riêng và chia dần dọc chi

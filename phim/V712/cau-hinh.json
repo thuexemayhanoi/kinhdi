@@ -1,0 +1,22 @@
+{
+ "ma": "V712",
+ "ten": "Bài thử tóc, áo, váy: đi, quay, chạy, dừng",
+ "nguon": "kich-ban.ink",
+ "seed": 17,
+ "fps": 24,
+ "truongPhai": "my",
+ "ngonNgu": "en",
+ "vai": {
+  "AN": {
+   "nguoi": "NG26"
+  },
+  "BINH": {
+   "nguoi": "NG27"
+  }
+ },
+ "khai": {
+  "loai": "ban-ky-thuat",
+  "tatNhac": true,
+  "noiDungAI": true
+ }
+}

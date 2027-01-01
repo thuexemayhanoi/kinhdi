@@ -1,0 +1,42 @@
+# V7 phiên F: tóc và quần áo (nhóm 16, 17)
+
+## Đã làm
+- **Mô phỏng liền mạch cả cảnh.** Trước đây mỗi phân cảnh khởi động lại dây và vải từ nửa giây trước chỗ cắt: cùng khung thì dựng thứ tự nào cũng ra như nhau, nhưng cắt máy là tóc và váy mất đà. Nay bước 60 Hz luôn tính từ đầu cảnh (hoặc từ lần `nhayCho` gần nhất), cất mốc mỗi nửa giây. Dựng xuôi, ngược, lẻ, chia luồng ra y hệt từng đỉnh; cắt máy giữa lúc chạy tóc và váy vẫn đang bay.
+- **Khởi động rủ hẳn nếp** (170 bước hãm dần), hết cảnh váy xẹp xuống trong nửa giây đầu.
+- **Tóc** (`hinh/nguoi/chum-toc.js`): sợi dẫn Verlet, mỗi sợi kéo 3–4 lọn con mảnh, sợi kề níu nhau nên tóc đi thành mảng. Một chùm là một lưới. Tóc buông mọc từ đường rẽ, che hết chân tóc; `mai` = tóc mái; `phu` = phủ mặt; đuôi ngựa dày và dài tùy ý.
+- **Vật cản bám đúng áo thật** (`hinh/nguoi/vat-can.js`): dò mặt trước, mặt sau, ngực của chính chiếc áo lúc nghỉ rồi gắn theo xương. Cúi, ngồi, bò, nằm vẫn đúng chỗ. Có sàn, lấy theo độ cao chân người (`J.R.y` hoặc `X.san`).
+- **Vải** (`hinh/nguoi/vai-ao.js`): một lớp `VaiRu` dùng cho váy, tà áo khoác, ống quần rộng, tay loe, khăn quàng. Mỗi nút có dây giữ: gần đường may thì sát, xuống gấu thì thả rộng; ngồi hoặc bò thì thu ngắn lại nên vải không lọt qua đùi, không trượt khỏi gối. Bàn tay luôn ở ngoài tà áo.
+- **Gấu áo thường** (len, sơ mi, áo phông của mọi người mẫu cũ): xương `gau` trễ theo hông, lệch tối đa 1,2 cm, xoắn tối đa 9°. Không phải khai gì.
+
+## Người mẫu và cách khai
+`NG26` tóc buông có mái, áo khoác dài, khăn, quần rộng. `NG27` đuôi ngựa dài, váy liền, tay loe. Khai trong `du-lieu/nguoi.json` hoặc `vai.<TÊN>.hs` của phim:
+
+| Khóa | Nghĩa |
+|---|---|
+| `toc: { kieu: "dai", dai: .36, mai: .044, phu: 1 }` | dài tính từ ngang tai (m), dài mái, phủ mặt |
+| `toc: { kieu: "duoingua", dai: .40, to: 1.25 }` | đuôi ngựa dài, độ dày |
+| `ao: { loai: "khoac", ta: .72, taCao: .085, taXoe: .12 }` | áo khoác, dài tà, chỗ may so với hông, độ xòe |
+| `ao: { tayLoe: { dai: .25, xoe: .065 } }` | tay loe may dưới khuỷu |
+| `quan: { loai: "rong", xoe: .05 }` | ống quần rộng bằng vải thật |
+| `khan: { mau, so, dai: .46 }` | khăn quàng, màu sọc, dài mỗi đầu |
+
+Không có lệnh kịch bản mới: tóc áo tự theo động tác.
+
+## Kiểm
+```
+node --test thu/v7-toc-ao.test.js
+node qa/v7/toc-ao.mjs ra/V712/V712-854.phim.json            # --loi xuyen | cung | rung | san để gài lỗi
+node cong-cu/do-vai.mjs ra/V712/V712-854.phim.json 48 0 90  # giá mỗi khung
+node cong-cu/dai-khung.mjs ra/V712/V712-854.phim.json tam/x.jpg 0 84-112:4 4
+```
+Giá mỗi khung 854x480, trước → sau, máy 4 nhân, đo hai lượt:
+
+| Cảnh | Trước (ms) | Sau (ms) | Riêng tóc áo |
+|---|---|---|---|
+| KD00, một người | 328 / 342 | 335 / 342 | 0,7 → 1,1 |
+| JP01, một người | 283 / 282 | 285 / 276 | 3,0 → 4,2 |
+| Bốn người cũ cùng cảnh | 361 | 380 (+5%) | 18 → 26 |
+| V712, áo khoác + khăn + quần rộng | chưa có | 226 | 17 (8% khung) |
+
+Trang mới mở vào giữa cảnh phải chạy từ đầu cảnh tới đó: chừng 0,2 s cho mỗi giây cảnh với người mặc nhiều vải nhất, 0,05 s với người cũ; chỉ tốn một lần cho mỗi luồng.
+
