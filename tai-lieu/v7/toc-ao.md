@@ -44,6 +44,8 @@ Trang mới mở vào giữa cảnh phải chạy từ đầu cảnh tới đó:
 - **16 tóc: 7,5.** V712 3,5–4,2 s tóc buông quất qua mặt rồi dạt ra sau khi quay; 4,8–6,2 s bay theo đà chạy; 6,3–7 s dừng thì đổ về trước, lắng trong nửa giây. 11,9–14 s đuôi ngựa văng, nảy theo nhịp chân.
 - **17 quần áo: 7,5.** V712 1–3 s tà áo và váy lê sau bước; 4,8–6,2 s tà áo, ống quần, khăn cùng bay; 12–14 s váy ôm gối trước, đuôi váy kéo dài phía sau. Thử thêm ngồi ghế, ngã ngồi chống tay, khom bò, ngồi thụp: vải nằm trên đùi, trải ra sàn, không lọt.
 
+- **Ngã, bò, trườn, ôm đầu (V704, V705, V714 của phần B)**: đã xem, thử thêm với NG26 và NG27 mặc vào cùng động tác. Tóc rũ theo trọng lực, khăn vắt qua lưng, váy và áo khoác trải trên sàn. Gối từng chui lọt giữa các nút vải (V714 9,7 s); nay tâm mỗi ô vải cũng va chạm, và phép đo xét cả mặt vải.
+
 ## Còn lại
 | Phim, giây | Lỗi |
 |---|---|
@@ -51,6 +53,6 @@ Trang mới mở vào giữa cảnh phải chạy từ đầu cảnh tới đó:
 | V712 5,8–6,1 | mái ngắn bị gió ép cuộn lên trán hơi vón khi chạy |
 | V712 1–3 | tay áo khoác là lưới gắn da, chỉ tay loe của NG27 mới là vải thật |
 | Mọi phim | áo len, sơ mi cũ chỉ có gấu trễ; ống tay cũ chưa có độ trễ riêng |
-| Chưa thử | nằm hẳn, trườn và bò tay–gối của phiên B; chuyện đó cần xem lại khi B đẩy lên |
+| V714 9,7–9,8 | thực thể tì tay lên gối, bàn tay chìm vào váy, chỉ thấy đầu ngón |
 
 Vải không chạm đồ đạc (ghế, tường) và không chạm người khác.
