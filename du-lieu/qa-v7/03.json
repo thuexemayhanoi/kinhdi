@@ -1,0 +1,26 @@
+{
+ "nhom": "03",
+ "ten": "Xoay người và bước lùi",
+ "diem": 7,
+ "trangThai": "PASS",
+ "nguoiCham": "tác nhân dựng phim (phiên A), không phải chủ kênh",
+ "commit": "943a1c5",
+ "bangChung": [
+  {
+   "phim": "V702",
+   "giay": 3.7,
+   "thay": "xoay 180°: đầu, vai rồi hông, chân đặt từng bước"
+  },
+  {
+   "phim": "V702",
+   "giay": 7,
+   "thay": "lùi: mũi chân chạm sau trước, gót hạ sau"
+  },
+  {
+   "phim": "KD00",
+   "giay": 9.9,
+   "thay": "giật mình quay lại, chân theo thân"
+  }
+ ],
+ "con": []
+}

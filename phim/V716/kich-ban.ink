@@ -1,4 +1,4 @@
-// V716 — 18 giây: bước xuống thềm, bước qua cây gỗ chắn lối, lên cầu thang, xách nặng đi trên chiếu nghỉ rồi xuống lại.
+// V716 — 29 giây: bước xuống thềm, bước qua thanh gỗ chắn lối, lên cầu thang, quay lại trên chiếu nghỉ rồi xuống.
 @canh C1 BC04 dai=29 mau=my
 @nen nha-ngoai-o vol=-8
 @vao LAN -5.6 -.2 90 net=binh

@@ -1,0 +1,32 @@
+{
+ "nhom": "02",
+ "ten": "Đi bộ và rón rén",
+ "diem": 7,
+ "trangThai": "PASS",
+ "nguoiCham": "tác nhân dựng phim (phiên A), không phải chủ kênh",
+ "commit": "943a1c5",
+ "bangChung": [
+  {
+   "phim": "V701",
+   "giay": 2,
+   "thay": "gót chạm trước, gối duỗi khi chống, tay vung ngược chân"
+  },
+  {
+   "phim": "V701",
+   "giay": 12,
+   "thay": "rón rén: khom nhẹ, hai tay thấp giữ thăng bằng, mũi chạm trước"
+  },
+  {
+   "phim": "KD00",
+   "giay": 2,
+   "thay": "hết dáng ngồi xổm, tay trái hạ thấp"
+  }
+ ],
+ "con": [
+  {
+   "phim": "V717",
+   "giay": 6,
+   "loi": "khập khiễng nhìn chính diện thân đổ còn nhẹ"
+  }
+ ]
+}

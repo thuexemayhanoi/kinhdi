@@ -1,0 +1,32 @@
+{
+ "nhom": "04",
+ "ten": "Trọng lượng và quán tính",
+ "diem": 7,
+ "trangThai": "PASS",
+ "nguoiCham": "tác nhân dựng phim (phiên A), không phải chủ kênh",
+ "commit": "943a1c5",
+ "bangChung": [
+  {
+   "phim": "V716",
+   "giay": 9.4,
+   "thay": "dồn hẳn lên một chân rồi mới nhấc chân kia qua thanh gỗ"
+  },
+  {
+   "phim": "V716",
+   "giay": 14.5,
+   "thay": "lên bậc, hông lên theo chân chịu lực"
+  },
+  {
+   "phim": "V703",
+   "giay": 3.5,
+   "thay": "dừng chạy, ngực còn chồm tới"
+  }
+ ],
+ "con": [
+  {
+   "phim": "V716",
+   "giay": 22,
+   "loi": "bước trên chiếu nghỉ hơi dè dặt"
+  }
+ ]
+}

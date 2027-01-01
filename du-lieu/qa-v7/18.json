@@ -1,0 +1,26 @@
+{
+ "nhom": "18",
+ "ten": "Chuyển tiếp giữa các động tác",
+ "diem": 7,
+ "trangThai": "PASS",
+ "nguoiCham": "tác nhân dựng phim (phiên A), không phải chủ kênh",
+ "commit": "943a1c5",
+ "bangChung": [
+  {
+   "phim": "V703",
+   "giay": 1.1,
+   "thay": "đứng yên chuyển sang chạy: đổ người, bước ngắn trước"
+  },
+  {
+   "phim": "V703",
+   "giay": 13.5,
+   "thay": "từ đứng hạ xuống chống gối, liền mạch"
+  },
+  {
+   "phim": "V702",
+   "giay": 10.2,
+   "thay": "rẽ gắt mà không khựng"
+  }
+ ],
+ "con": []
+}
