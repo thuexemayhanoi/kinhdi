@@ -2,7 +2,7 @@
 @canh C1 BC00 dai=12 mau=my
 @vat den1 VD02
 @nen phong-dem vol=-8
-@vao LAN .95 .72 212 cam=R:den1 the=DT011 net=longo k=.6
+@vao LAN -.72 1.0 152 cam=R:den1 the=DT011 net=longo k=.6
 @tho LAN t=0 nhip=14 sau=.4
 @nhin LAN cua1.tay t=0
 @di LAN .17,-.36 t=.15 kieu=ronren yaw=184 den=3.9
@@ -25,4 +25,4 @@
 @dang LAN DT014 t=9.6 tron=.6
 @di LAN .14,-.66 t=10.75 kieu=lui den=11.7 yaw=12
 @run LAN t=10.4 den=12 k=.45
-@quay S01 may tu=0 den=12 khoa=2.55,1.35,2.35,.28,.92,-.35,37
+@quay S01 may tu=0 den=12 khoa=2.72,1.38,1.25,-.02,.86,-.06,42

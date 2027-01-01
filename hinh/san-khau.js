@@ -1,6 +1,8 @@
 // SÂN KHẤU: bộ dựng hình, đèn có nguồn, hậu kỳ. Chạy bằng WebGL2 phần mềm trên CPU.
 // Chuỗi: cảnh (HDR, MSAA 4x) → bóng tiếp xúc nửa độ phân giải → lóa → phơi sáng, chỉnh màu, hạt.
 import { THREE, V, cl } from './nen.js';
+// Đèn cầm tay có tâm sáng lùi sau đầu đèn (`gan`): bỏ phần sáng nằm trước khoảng đó để bàn tay cầm đèn không bị cháy trắng. Cờ nhận biết là độ giảm 1.35.
+const GIAM_CAM_TAY = 1.35, CU = 'getDistanceAttenuation( lightDistance, spotLight.distance, spotLight.decay )'; if (!THREE.ShaderChunk.lights_pars_begin.includes(CU)) throw Error('three.js đổi mã đèn, xem lại san-khau.js'); THREE.ShaderChunk.lights_pars_begin = THREE.ShaderChunk.lights_pars_begin.replace(CU, CU + ' * ( abs( spotLight.decay - 1.35 ) < .001 ? smoothstep( .41, .47, lightDistance ) : 1. )');
 const RAD = Math.PI / 180, c3 = h => new THREE.Color(h);
 const PHU = `varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
 const AO = `varying vec2 v; uniform sampler2D tS; uniform mat4 P, Pi; uniform vec2 px; uniform float bk;
@@ -37,7 +39,7 @@ export function taoSanKhau({ W, H, ms = 4, bong = 1024 }) {
     if (def.loai === 'bau') { o = new THREE.HemisphereLight(mau, def.dat || '#222222', I); cha.add(o); }
     else if (def.loai === 'huong') { o = new THREE.DirectionalLight(mau, I); o.position.set(...def.p); o.target.position.set(...(def.den || [0, 0, 0])); cha.add(o, o.target); if (def.bong) { o.castShadow = true; const r = def.rong || 4; Object.assign(o.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: .5, far: 24 }); } }
     else if (def.loai === 'diem') { o = new THREE.PointLight(mau, I, def.tam || 6, def.giam ?? 2); o.position.set(...def.p); cha.add(o); }
-    else { o = new THREE.SpotLight(mau, I, def.tam || 8, (def.goc || 40) * RAD, def.mem ?? .6, def.giam ?? 2); o.position.set(...def.p); const d = def.den ? def.den : [def.p[0] + def.huong[0], def.p[1] + def.huong[1], def.p[2] + def.huong[2]]; o.target.position.set(...d); cha.add(o, o.target); if (def.bong) { o.castShadow = true; Object.assign(o.shadow.camera, { near: .08, far: def.tam || 8 }); } }
+    else { o = new THREE.SpotLight(mau, I, def.tam || 8, (def.goc || 40) * RAD, def.mem ?? .6, def.gan ? GIAM_CAM_TAY : def.giam ?? 2); o.position.set(...def.p); const d = def.den ? def.den : [def.p[0] + def.huong[0], def.p[1] + def.huong[1], def.p[2] + def.huong[2]]; o.target.position.set(...d); cha.add(o, o.target); if (def.bong) { o.castShadow = true; Object.assign(o.shadow.camera, { near: def.gan || .08, far: def.tam || 8 }); } }
     if (o.castShadow) { o.shadow.mapSize.set(def.boBong || bong, def.boBong || bong); o.shadow.bias = def.lechBong ?? -.0006; o.shadow.normalBias = def.lechPhap ?? .018; o.shadow.radius = def.mep ?? 2.2; }
     return { o, def, dat(k) { o.intensity = I * k; o.visible = k > .002; } };
   };
