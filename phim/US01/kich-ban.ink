@@ -78,3 +78,5 @@ MIA (t=13.0 net=longo): There's nothing in here.
 @kythuat KT023 canh=C1
 @kythuat KT030 canh=C1 t=24
 @kythuat KT140 canh=C1 nv=MIA t=25.8
+// lịch nhịp: giữ 36 khung sau tiếng gõ cuối; đổi số này thì người, máy, tiếng tự dời theo
+@nhip dauHieu=dap1 loDien=xoay2 phanUng=27.17 duAm=36.1 giu=duAm:36
