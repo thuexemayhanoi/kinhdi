@@ -14,7 +14,9 @@ const kep = (v, k, m) => mem(v, GIOI_HAN[k][0] * RAD, GIOI_HAN[k][1] * RAD, m);
 // thân và cổ: gọi trên tư thế P trước khi dựng xương. Thực thể được phép bẻ quá tầm nên không gọi cho chúng.
 export function kepThan(P) {
   P.sr = [kep(P.sr[0], 'lungGap', .15), mem(P.sr[1], -52 * RAD, 52 * RAD, .15), kep(P.sr[2], 'lungNghieng', .1)];
-  P.hd = [kep(P.hd[0], 'coGap', .14), kep(P.hd[1], 'coXoay', .2), kep(P.hd[2], 'coNghieng', .1)]; return P;
+  // bộ xương cho đầu xoay ngược 0,9 phần thân đã vặn, nên góc cổ thật là hd[1] trừ phần đó; kẹp thẳng hd[1] thì mắt hụt đích khi ngoái xa
+  const x = P.hr[1] + P.sr[1], a = Math.abs(x), u = Math.min(1, Math.max(0, (2.3 - a) / 1)), bu = .9 * Math.min(1.1, Math.max(-1.1, x)) * u * u * (3 - 2 * u);
+  P.hd = [kep(P.hd[0], 'coGap', .14), kep(P.hd[1] - bu, 'coXoay', .2) + bu, kep(P.hd[2], 'coNghieng', .1)]; return P;
 }
 // mắt cá: độ ngửa của bàn chân so với cẳng chân. Dương = cẳng chân đổ về trước
 export function gocMatCa(J, s) { const u = t1.copy(J['goi' + s]).sub(J['mat_ca' + s]).applyQuaternion(q1.copy(J['Qf' + s]).invert()); return Math.atan2(u.z, u.y); }
