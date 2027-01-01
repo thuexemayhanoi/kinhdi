@@ -14,7 +14,9 @@
 // chạm tay lên mặt kính: tay trong gương tới sau
 @tay MIA R .36,1.40,.035 t=6.2 den=8.8 kieu=mo vao=.9 ra=.7 nghieng=-40
 @am tay-cham t=7.1 tai=guong1.mat vol=-6
-@net MIA nghi t=7.9 k=.6
+@net MIA nghi t=7.9 k=1 dai=.6
+// hiểu ra hai bàn tay không khớp: nghi ngờ ngả sang lo
+@net MIA longo t=9.9 k=.85 dai=.8
 // tiếng sàn phía sau lưng; cô nhìn qua gương ra sau mình
 @am go-ket t=11.6 tai=-.3,0,2.1 vol=-5 ten=ket
 @net MIA binh t=ket+.3 k=1

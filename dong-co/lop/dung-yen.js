@@ -6,11 +6,11 @@ import { cl, lerp, ss, h1 } from '../../hinh/nen.js';
 // vs nhô vai · cui cúi thân · dau gật đầu (dương = cúi) · nghieng nghiêng đầu · ha hạ hông (m) · tay [khép vào, nâng, ra trước] (m) · doi biên dồn chân (m) · moi [ngắn, dài] giây giữa hai động tác · lam các động tác được phép · tho độ vai theo hơi thở · nguc bớt/thêm phập phồng ngực
 const K0 = { vs: 0, cui: 0, dau: 0, nghieng: 0, ha: 0, khep: 0, nang: 0, ra: 0, doi: 0, tho: 0, nguc: 0 }, Y = (o, moi = [99, 99], lam = []) => ({ ...K0, ...o, moi, lam });
 export const YEN = {
-  binh: Y({ doi: .020, tho: .2 }, [5, 9], ['chan', 'tay']), cho: Y({ doi: .026, dau: .02, nghieng: .02, tho: .2 }, [3.5, 6.5], ['chan', 'lieclen', 'vai', 'tay']),
+  binh: Y({ doi: .029, tho: .2 }, [5, 9], ['chan', 'tay']), cho: Y({ doi: .036, dau: .02, nghieng: .02, tho: .2 }, [3.5, 6.5], ['chan', 'lieclen', 'vai', 'tay']),
   canhgiac: Y({ vs: .32, cui: .035, dau: -.03, ha: .010, nang: .035, ra: .035, doi: .006, tho: .15 }, [3, 5.5], ['quet', 'siet']), lo: Y({ vs: .45, cui: .055, dau: .05, ha: .004, khep: .045, nang: .085, ra: .105, doi: .016, tho: 0, nguc: .050 }, [2.6, 5], ['tay', 'chan', 'siet', 'quet']),
-  so: Y({ vs: .90, cui: .060, dau: -.035, ha: .018, khep: .030, nang: .130, ra: .130, doi: 0, tho: 0, nguc: .055 }, [2.4, 4.6], ['co', 'siet', 'quet']), kietsuc: Y({ vs: -.35, cui: .150, dau: .13, nghieng: .03, ha: .014, ra: .020, doi: .024, tho: 1, nguc: -.03 }, [4, 7], ['chan', 'sup']),
+  so: Y({ vs: .90, cui: .060, dau: -.035, ha: .018, khep: .030, nang: .130, ra: .130, doi: 0, tho: 0, nguc: .055 }, [2.4, 4.6], ['co', 'siet', 'quet']), kietsuc: Y({ vs: -.90, cui: .250, dau: .22, nghieng: .05, ha: .022, ra: .045, doi: .036, tho: 1, nguc: -.03 }, [4, 7], ['chan', 'sup']),
   nghe: Y({ vs: .22, cui: .040, dau: .02, nghieng: .15, ha: .004, nang: .030, ra: .030, doi: 0, tho: .05 }, [4, 7], ['nghieng']), nghi: Y({ cui: .020, dau: .10, nghieng: .06, doi: .014, tho: .2 }, [4, 7], ['tay', 'chan']),
-  tron: Y({ vs: .70, cui: .110, dau: .03, ha: .045, khep: .035, nang: .140, ra: .120, tho: .1 }, [3.5, 6], ['quet', 'co']), soc: Y({ vs: .10, cui: -.030, dau: -.05, ha: .006, tho: .1 }), im: Y({}), tat: Y({}),
+  tron: Y({ vs: .70, cui: .110, dau: .03, ha: .045, khep: .035, nang: .140, ra: .120, tho: .1 }, [3.5, 6], ['quet', 'co']), soc: Y({ vs: .10, cui: -.030, dau: -.05, ha: .006, tho: .1 }), im: Y({}), nin: Y({}), tat: Y({}),
 };
 // nét mặt → trạng thái (k của nét dưới .3 thì không tính)
 const TU_NET = { binh: 'binh', vocam: 'binh', lanh: 'binh', tomo: 'canhgiac', nghi: 'canhgiac', quyet: 'canhgiac', suynghi: 'nghi', langnghe: 'nghe', batan: 'lo', longo: 'lo', sonhe: 'lo', so: 'so', camlang: 'soc', kinhhoang: 'so', hoangloan: 'so', ngac: 'soc', banghoang: 'soc', trongrong: 'soc', buon: 'lo', sapkhoc: 'lo', khoc: 'so', met: 'kietsuc', kietsuc: 'kietsuc', nhenhom: 'binh', ninhtho: 'tron' };
@@ -18,7 +18,7 @@ const TU_DANG = { DT003: 'cho', DT020: 'nghe', DT021: 'nghe', DT022: 'nghe', DT0
 export function trangThai(dx, t) {
   for (const q of [...(dx.T.yen || [])].reverse()) if (t >= q.t && (q.den == null || t < q.den)) { if (q.kieu !== 'tudong') return q.kieu; break; }
   const cuoi = (L, f = () => true) => { let r = null; for (const q of L || []) if (t >= q.t && f(q)) r = q; return r; }, tho = cuoi(dx.T.tho), net = cuoi(dx.T.net), d = cuoi(dx.T.dang, q => q.den == null || t < q.den), run = (dx.T.run || []).some(r => t >= r.t0 && t < (r.t1 ?? 1e9) && (r.k ?? .5) > .25), nin = tho && tho.nhip < 5;
-  if (nin && (dx.T.net || []).some(q => Math.abs(q.t - tho.t) < 1 && q.ten === 'langnghe')) return 'nghe'; if (nin) return 'im'; /* nín thở: cả người đứng lại theo */ if (run) return 'so'; const a = net && (net.k ?? 1) >= .3 ? TU_NET[net.ten] : null; if (a && a !== 'binh') return a === 'soc' && t - net.t > 3.5 ? 'so' : a; if (TU_DANG[d?.ma]) return TU_DANG[d.ma]; if (tho && tho.nhip >= 20 && (tho.sau ?? 0) > .6) return 'kietsuc'; return a || 'binh';
+  if (nin && (dx.T.net || []).some(q => Math.abs(q.t - tho.t) < 1 && q.ten === 'langnghe')) return 'nghe'; if (nin) return 'nin'; /* nín thở: cả người đứng lại, giữ nguyên dáng đang có */ if (run) return 'so'; const a = net && (net.k ?? 1) >= .3 ? TU_NET[net.ten] : null; if (a && a !== 'binh') return a === 'soc' && t - net.t > 3.5 ? 'so' : a; if (TU_DANG[d?.ma]) return TU_DANG[d.ma]; if (tho && tho.nhip >= 20 && (tho.sau ?? 0) > .6) return 'kietsuc'; return a || 'binh';
 }
 // các đoạn trạng thái và động tác nhỏ của cả cảnh, tính một lần
 function bang(dx) {
@@ -35,7 +35,7 @@ function bang(dx) {
 }
 const vongCung = (u, a = .25, b = .6) => ss(0, a, u) * (1 - ss(b, 1, u));
 function tinh(dx, t) {
-  const { S, ban, C } = bang(dx); let r = { ...K0 }; S.forEach((s, i) => { const w = i ? ss(0, YEN[s.k].doi || s.k === 'im' ? 1.3 : .8, t - s.t) : 1; if (w > 0) for (const k in K0) r[k] = lerp(r[k], YEN[s.k][k], w); });
+  const { S, ban, C } = bang(dx); let r = { ...K0 }; S.forEach((s, i) => { if (s.k === 'nin' && i) return; const w = i ? ss(0, YEN[s.k].doi || s.k === 'im' ? 1.3 : .8, t - s.t) : 1; if (w > 0) for (const k in K0) r[k] = lerp(r[k], YEN[s.k][k], w); });
   let e = 1; for (const b of ban) e = Math.min(e, 1 - ss(b[0] - .28, b[0], t) * (1 - ss(b[1], b[1] + .7, t)));
   // bên chân chịu lực: đổi sau mỗi lần đi; mới dừng thì trọng lượng lắng xuống bên đó sau nửa giây
   let nb = 0, tb = -9; for (const b of ban) if (t > b[1]) { nb++; tb = b[1]; } const goc = h1(nb * 7.9 + dx.sd) > .5 ? .7 : -.7; let x = goc * (nb ? ss(.35, 1.75, t - tb) : 1);
