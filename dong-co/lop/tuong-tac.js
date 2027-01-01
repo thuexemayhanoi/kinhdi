@@ -2,11 +2,20 @@
 // Hai người không bao giờ hỏi vòng: điểm hẹn của hai bàn tay tính từ tư thế thô (mức 0) của cả hai, mỗi người tự đưa tay tới đó. Xem DienXuat.lucMuc.
 // Lệnh ở đây chỉ đổi thành track sẵn có (nhin, tay, di, cam…) và ba track riêng: nghieng (nghiêng thân có chủ ý), nen `buong` và `cam.tu`, nên bộ soát và máy quay đọc được như lệnh thường.
 import { THREE, V, cl, lerp, ss } from '../../hinh/nen.js';
+import toanThan from './toan-than.js';
+import { thuCoTay } from '../../hinh/nguoi/khop.js';
 const RAD = Math.PI / 180, goc = a => Math.atan2(Math.sin(a), Math.cos(a)), TREN = V(0, 1, 0);
 
 // ——— điểm hẹn: 'chung.<kiểu>.<tôi>.<tay tôi>.<người kia>.<tay người kia>[.<thứ tự>.<vật>.<lệch mm>]' ———
-export function diemChung(CS, [kieu, a, ba, b, bb, thu, vat, lech], t) {
-  const A = CS.nguoi[a], B = CS.nguoi[b]; if (!A || !B) return null;
+export function diemChung(CS, D, t) {
+  const A = CS.nguoi[D[1]], B = CS.nguoi[D[3]]; if (!A || !B) return null;
+  // có người ở trên sàn: thân đổi thế gấp hơn hai bàn tay đang nắm, nên lấy trung bình điểm hẹn trong ±0,14 s. Chỉ phụ thuộc t
+  const gan = [A, B].some(n => (n.T.san || []).some(q => t > q.t - .4 && t < q.t + q.dai + 30)) && ![A, B].every(n => (n.T.san || []).every(q => q.toi === 'dung' && t > q.t + q.dai + .2)); if (!gan) return chungLuc(A, B, D, t);
+  // bảng 60 Hz tính khi cần; mỗi ô chỉ phụ thuộc số ô nên hỏi theo thứ tự nào cũng như nhau
+  const BANG = (CS.bangChung ||= new Map()), kh = D.join('.'), B0 = BANG.get(kh) || BANG.set(kh, { tho: [], muot: [] }).get(kh), tho = j => B0.tho[j = Math.max(0, j)] ||= chungLuc(A, B, D, j / 60), muot = j => B0.muot[j = Math.max(0, j)] ||= (() => { const N = 8, r = [V(), V(), V()]; let tg = 0; for (let i = -N; i <= N; i++) { const w = 1 + Math.cos(Math.PI * i / (N + 1)), q = tho(j + i); ['p', 'ngon', 'phap'].forEach((k, n) => r[n].addScaledVector(V(...q[k]), w)); tg += w; } return r.map(v => v.divideScalar(tg)); })();
+  const x = t * 60, j = Math.floor(x), [p, ngon, phap] = muot(j).map((v, n) => v.clone().lerp(muot(j + 1)[n], x - j)); ngon.normalize(); phap.normalize(); return { ...tho(j), p: p.toArray(), ngon: ngon.toArray(), phap: phap.toArray(), truc: V().crossVectors(ngon, phap.clone().negate()).normalize().toArray() };
+}
+function chungLuc(A, B, [kieu, a, ba, b, bb, thu, vat, lech], t) { const CS = A.tra.canh;
   const doc = (n, s) => { const J = n.lucMuc(t, 0).J; return { vai: J['vai' + s].clone(), nguc: J.nguc.clone(), tam: .547 * n.X.k }; }, p = doc(A, ba), q = doc(B, bb), v = x => [x.x, x.y, x.z];
   if (kieu === 'trao') { // vật dựng đứng giữa hai người; hai bàn tay nắm hai khúc khác nhau của cùng một trục
     const M = V().lerpVectors(p.nguc, q.nguc, .5); M.y = Math.min(p.nguc.y, q.nguc.y) - .10; if (+thu) M.y += (+lech || 0) / 1000;
@@ -14,11 +23,11 @@ export function diemChung(CS, [kieu, a, ba, b, bb, thu, vat, lech], t) {
     return { p: v(M), phap: v(long.negate()), truc: [0, 1, 0], ngon: v(f), ...(h ? { hinh: { ...h, tuDo: 0 } } : {}) };
   }
   // nắm tay: điểm giữa hai vai, thả thấp tới khi cả hai khuỷu chỉ còn hơi gập. Người kéo thì tay căng hơn nên điểm hẹn cao hơn
-  const M = V().lerpVectors(p.vai, q.vai, .5), nua = Math.hypot(p.vai.x - q.vai.x, p.vai.z - q.vai.z) / 2, r = Math.min(p.tam, q.tam) * (kieu === 'keo' ? .965 : .93); M.y = Math.min(p.vai.y, q.vai.y) - Math.sqrt(Math.max(.01, r * r - nua * nua));
+  const M = V().lerpVectors(p.vai, q.vai, .5), nua = Math.hypot(p.vai.x - q.vai.x, p.vai.z - q.vai.z) / 2, r = Math.min(p.tam, q.tam) * (kieu === 'keo' ? .965 : .93); const cheo = p.vai.distanceTo(q.vai) / 2, sau = Math.sqrt(Math.max(.01, r * r - cheo * cheo)), lechCao = Math.abs(p.vai.y - q.vai.y); if (lechCao < .25) M.y = Math.min(p.vai.y, q.vai.y) - Math.sqrt(Math.max(.01, r * r - nua * nua)); const u = ss(.12, .25, lechCao); if (u > 0) { /* một người ở dưới sàn: xuống theo hướng vuông góc với đường nối hai vai, để hai tay cùng với tới */ const d = V().subVectors(q.vai, p.vai).normalize(), g = V(0, -1, 0).addScaledVector(d, d.y).normalize(), N = V().lerpVectors(p.vai, q.vai, .5).addScaledVector(g, Math.min(sau, .22)), D = p.vai.y < q.vai.y ? p : q, v = N.clone().sub(D.vai), l = v.length(), tran = D.tam * .95, l2 = l > tran - .06 ? tran - .06 * Math.exp(-(l - tran + .06) / .06) : l; N.copy(D.vai).addScaledVector(v, l2 / l); /* người ở dưới không chồm được thì người đỡ phải với thêm */ M.lerp(N, lechCao < .25 ? u : 1); }
   // hai lòng bàn tay quay vào nhau trên cùng một pháp tuyến ngang
   const D = V().subVectors(q.vai, p.vai).setY(0).normalize(), f = V().subVectors(M, p.vai).normalize(); let long; if (ba === bb) long = V().crossVectors(TREN, D).multiplyScalar(ba === 'R' ? 1 : -1); else long = V().crossVectors(TREN, ba === 'R' ? D : D.negate()).multiplyScalar(ba === 'R' ? -1 : 1);
   const ng = f.addScaledVector(long, -f.dot(long)).normalize().applyAxisAngle(long, (ba === 'R' ? 1 : -1) * CHEO * RAD), truc = V().crossVectors(ng, long);
-  return { p: v(M), phap: v(long.negate()), truc: v(truc), ngon: v(ng), hinh: { loai: 'hop', kich: [.088, .066, .026], tuDo: 0 } };
+  return { p: v(M), phap: v(long.negate()), truc: v(truc), ngon: v(ng), hinh: { loai: 'hop', kich: [.088, .060, .020], tuDo: 0 } };
 }
 const CHEO = 38;   // độ, mỗi bàn tay chéo đi để ngón ôm được cạnh tay kia chứ không ốp thẳng vào nhau
 
@@ -61,7 +70,8 @@ export const lenh = {
   // @diu A B t= den= [ben=L] : A dìu B. B ở bên `ben` của A, tay gần khoác vai A, tay A đỡ sau lưng B. Viết kèm @di A kieu=le và @dicanh B A xa=.41
   diu(n, { x, o, t }, cx) { const B = cx.nguoi(x[1]), b = o.ben || tayGan(n, t, B), r = ben2(b), d = b === 'L' ? 1 : -1, den = o.den ? cx.gio(o.den) : t + 4; nam(n, b, `${x[1]}.lungThap${r}`, t, den, { kieu: 'long', vao: .8, cuc: [.9, -.5, -.6] }); nam(B, r, `${x[0]}.gay${r}`, t + .2, den, { kieu: 'long', vao: .9, cuc: [.25, .45, -1] }); nghieng(n, t, den, { sr: [.06, 0, d * .07], hr: [0, 0, -d * .02] }); nghieng(B, t, den, { sr: [.16, 0, -d * .09], hr: [.10, 0, -d * .02], hd: [.14, 0, -d * .10], hp: [0, -.035, 0] }); return den; },
   // @doday A B t= den= [tay=R] [kia=R] : A nắm tay B kéo đứng dậy. B đang @ngoi: lệnh tự cho B đứng lên đúng lúc bị kéo
-  doday(n, { x, o, t }, cx) { const B = cx.nguoi(x[1]), s = o.tay || 'R', r = o.kia || 'R', keo = t + 1.0, len = o.len ?? 1.5, den = o.den ? cx.gio(o.den) : keo + len + .25, q = B.ngoi.filter(g => g.den == null && g.t < t).at(-1); if (q) { q.den = +(keo + .12).toFixed(3); q.len = len; } n.nhin.push({ t: t - .15, dich: `${x[1]}.tay${r}`, nhanh: 1, dau: .9 }, { t: keo + .4, dich: x[1] + '.mat', nhanh: 1, dau: 1 }); B.nhin.push({ t: t + .1, dich: `${x[0]}.tay${s}`, nhanh: 1, dau: .9 }, { t: keo + .7, dich: x[0] + '.mat', nhanh: 1, dau: 1 }); lenh.namtay(n, { x, o: { tay: s, kia: r, den: String(den), vao: .8, tre: .3 }, t }, { ...cx, gio: v => +v }); nghieng(n, t, keo + .25, { sr: [.24, 0, 0], hr: [.16, 0, 0], hp: [0, -.07, 0], hd: [-.12, 0, 0] }, { vao: .8, ra: .8 }); nghieng(n, keo, keo + len * .5, { hp: [0, -.03, -.06], sr: [-.05, 0, 0] }, { vao: .5, ra: .7 }); return den; },
+  // B đang ở trên sàn sau @nga: A cúi sâu nắm tay, B gập gối rồi đứng, A lùi theo nhịp kéo. Cho A đứng trước mặt B chừng .8 m
+  doday(n, { x, o, t }, cx) { const B = cx.nguoi(x[1]); if (B.san?.length && B.san.at(-1).toi !== 'dung' && B.san.at(-1).t < t) return dodaySan(n, B, { x, o, t }, cx); const s = o.tay || 'R', r = o.kia || 'R', keo = t + 1.0, len = o.len ?? 1.5, den = o.den ? cx.gio(o.den) : keo + len + .25, q = B.ngoi.filter(g => g.den == null && g.t < t).at(-1); if (q) { q.den = +(keo + .12).toFixed(3); q.len = len; } n.nhin.push({ t: t - .15, dich: `${x[1]}.tay${r}`, nhanh: 1, dau: .9 }, { t: keo + .4, dich: x[1] + '.mat', nhanh: 1, dau: 1 }); B.nhin.push({ t: t + .1, dich: `${x[0]}.tay${s}`, nhanh: 1, dau: .9 }, { t: keo + .7, dich: x[0] + '.mat', nhanh: 1, dau: 1 }); lenh.namtay(n, { x, o: { tay: s, kia: r, den: String(den), vao: .8, tre: .3 }, t }, { ...cx, gio: v => +v }); nghieng(n, t, keo + .25, { sr: [.24, 0, 0], hr: [.16, 0, 0], hp: [0, -.07, 0], hd: [-.12, 0, 0] }, { vao: .8, ra: .8 }); nghieng(n, keo, keo + len * .5, { hp: [0, -.03, -.06], sr: [-.05, 0, 0] }, { vao: .5, ra: .7 }); return den; },
   // @trao A B vat t= [tay=R] [nhan=R] [lech=-.075] : A đưa, B nhận. Mốc đổi chủ là t+1.25, khi hai tay đã cùng chạm. lech: chỗ B nắm, tính dọc thân vật từ chỗ A nắm
   trao(n, { x, o, t }, cx) { const [a, b, vat] = x, B = cx.nguoi(b), s = o.tay || n.cam.filter(c => c.vat === vat && c.t <= t).at(-1)?.ben || 'R', r = o.nhan || 'R', l = o.lech ?? -.075, tc = +(t + (o.cho ?? 1.25)).toFixed(3); if (!n.cam.some(c => c.vat === vat && c.t <= t)) throw Error(`@trao: ${a} không cầm ${vat}`); const d = i => i ? `chung.trao.${b}.${r}.${a}.${s}.1.${vat}.${Math.round(l * 1000)}` : `chung.trao.${a}.${s}.${b}.${r}.0.${vat}.0`;
     nam(n, s, d(0), t, tc + .36, { vao: .75, ra: .6 }); nam(B, r, d(1), t + .38, tc + .55, { vao: .72, ra: .8 }); n.cam.push({ t: tc, ben: s, vat: null }); B.cam.push({ t: tc, ben: r, vat, lech: l, lechSau: +(l * .2).toFixed(4), dai: .3, tu: { ai: a, ben: s } }); B._cam = vat; if (n._cam === vat) n._cam = null;
@@ -76,6 +86,15 @@ export const lenh = {
   // @day A B t= [xa=.55] : A đẩy B ra. Lực tới rồi B mới ngửa người và lùi
   day(n, { x, o, t }, cx) { const B = cx.nguoi(x[1]), vao = .34, tc = t + vao, a = choTai(n, t), b = choTai(B, t), h = huong(a, b) * RAD, xa = o.xa ?? .55; for (const s of ['L', 'R']) nam(n, s, `${x[1]}.nguc${ben2(s)}`, t + (s === 'L' ? .03 : 0), tc + .16, { kieu: 'mo', vao, ra: .55 }); nghieng(n, t, tc + .2, { sr: [.14, 0, 0], hr: [.06, 0, 0] }, { vao: vao, ra: .6 }); nghieng(B, tc + .02, tc + .16, { sr: [-.16, 0, 0], hr: [-.05, 0, 0], hd: [.10, 0, 0] }, { vao: .14, ra: .6 }); B.giat.push({ t: tc + .03, k: o.k ?? .7, tu: [a.x, 1.2, a.z] }); B.net.push({ t: tc + .08, ten: 'ngac', k: .8, dai: .15 }); B.nhin.push({ t: tc + .2, dich: x[0] + '.mat', nhanh: 1.4, dau: 1 }); n.nhin.push({ t: t - .1, dich: x[1] + '.mat', nhanh: 1, dau: 1 }); const q = { t0: tc + .05, t1: +(tc + 1.15).toFixed(3), den: [+(b.x + Math.sin(h) * xa).toFixed(3), +(b.z + Math.cos(h) * xa).toFixed(3)], kieu: 'lui', mat: b.yaw, yaw: b.yaw }; B.di.push(q); cx.su({ t: tc, loai: 'cham', ai: x[0], gi: x[1] }); return q.t1; },
 };
+
+function dodaySan(n, B, { x, o, t }, cx) {
+  const s = o.tay || 'R', r = o.kia || 'L' /* tay phải của B còn chống gối để đứng */, keo = t + 1.15, seat = B.san.at(-1).ra, xong = toanThan.lenh.dungday(B, { x: [x[1]], o: { t: keo, nhanh: o.nhanh ?? .95 }, t: keo }, cx), dung = B.san.at(-1).ra, den = +(xong + .35).toFixed(3), a = choTai(n, t), h = huong({ x: seat[0], z: seat[1] }, a) * RAD, xa = o.xa ?? .86;
+  nam(n, s, `chung.nam.${x[0]}.${s}.${x[1]}.${r}`, t, den, { vao: .95, ra: .55 }); nam(B, r, `chung.nam.${x[1]}.${r}.${x[0]}.${s}`, t + .35, den + .06, { vao: .68, ra: .6 }); cx.su({ t: t + .95, loai: 'cham', ai: x[0], gi: x[1] });
+  n.nhin.push({ t: t - .15, dich: `${x[1]}.tay${r}`, nhanh: 1, dau: .9 }, { t: keo + .5, dich: x[1] + '.mat', nhanh: .9, dau: 1 }); B.nhin.push({ t: t + .05, dich: `${x[0]}.mat`, nhanh: 1, dau: .9 });
+  nghieng(n, t, keo + .55, { sr: [.44, 0, 0], hr: [.52, 0, 0], hp: [0, -.07, -.10], hd: [-.30, 0, 0] }, { vao: .95, ra: xong - keo - .7 });
+  const q = [+(dung[0] + Math.sin(h) * xa).toFixed(3), +(dung[1] + Math.cos(h) * xa).toFixed(3)], di = Math.hypot(q[0] - a.x, q[1] - a.z); if (di > .12) n.di.push({ t0: +(keo - .02).toFixed(3), t1: +(keo + 1.55).toFixed(3), den: q, kieu: 'lui', mat: a.yaw, yaw: a.yaw });
+  return den;
+}
 
 // ——— buông tay ———
 // Động tác bắt đầu đúng lúc nhả (±) là "cử chỉ buông": thân vẫn theo nó, riêng cánh tay vừa nhả thì rơi về cạnh người. Muốn tay ở lại trên cao thì khai @tay … buong=giu, hoặc cho động tác bắt đầu muộn hơn 0,15 s.
@@ -98,7 +117,10 @@ export default {
     tranhThan(dx, c);
   },
   // bàn tay buông: lòng hướng vào đùi và hơi ra sau, ngón cái ra trước. Bộ xương gốc để lòng vuông góc với thân nên khi vung tay trông như ngửa ra trước
-  sau(dx, s) { if (dx.ma_ || !s.J?.Qtay) return; for (const b of ['L', 'R']) { const x = xuoi(s.P['o' + b]); if (s.X.nam[b] || !x) continue; const J = s.J, w = x * (1 - (s.bam?.[b]?.w || 0)) * ss(.22, .40, (J['vai' + b].y - J['co_tay' + b].y) / s.X.k); if (w > 0) J.Qtay[b].multiply(QS.setFromAxisAngle(TRUC_NGON, (b === 'R' ? 1 : -1) * SAP * w)); } },
+  sau(dx, s, t) { if (dx.ma_ || !s.J?.Qtay) return; if (s.san > 0) return tayTrenSan(dx, s, t); for (const b of ['L', 'R']) { const x = xuoi(s.P['o' + b]); if (s.X.nam[b] || !x) continue; const J = s.J, w = x * (1 - (s.bam?.[b]?.w || 0)) * ss(.22, .40, (J['vai' + b].y - J['co_tay' + b].y) / s.X.k); if (w > 0) J.Qtay[b].multiply(QS.setFromAxisAngle(TRUC_NGON, (b === 'R' ? 1 : -1) * SAP * w)); } },
 };
 const xuoi = o => o && typeof o === 'object' ? lerp(xuoi(o.a), xuoi(o.b), o.t) : o === 'xuoi' || o == null ? 1 : 0;   // phần đang ở hướng buông khi hai động tác trộn nhau
+// lớp ngã dựng lại cả người, nên tay đang nắm người khác phải đặt lại sau nó. Chỉ dùng cho điểm trên người khác; chống tay xuống sàn vẫn của lớp ngã
+function tayTrenSan(dx, s, t) { const X = dx.X, J = s.J; for (const q of dx.bam(t)) { if (!q.d?.ngon || q.w < 1e-5) continue; const b = q.ben, G = dx.ganTay(q), cuc = V((b === 'L' ? 1 : -1) * .62, -1, -.30).applyQuaternion(J.Qa).normalize(); /* y như tay lúc đứng, để rời sàn không lệch khuỷu */ J['cuc' + b].normalize().lerp(cuc, ss(0, .7, q.w)); const c0 = J['co_tay' + b].clone(), q0 = J.Qtay[b].clone(), e0 = J['cuc' + b].clone(); let Q = G.Q; for (let i = 0; i < 4; i++) { const g = dx.ganTay(q, Q); J['co_tay' + b].copy(c0); J.Qtay[b].copy(q0); J['cuc' + b].copy(e0); X.bamTay(b, g.T, g.Q, q.w); if (i < 3) Q = thuCoTay(J, b, G.Q, .55, .95); }
+    s.P['k' + b] = q.w > .86 && q.kieu === 'nam' ? 'nam' : 'long'; J['cham' + b] = q.w > .98 ? q.dich : null; s.bam[b] = { w: q.w, dich: q.dich, kieu: q.kieu, hinh: q.d.hinh || null, truc: V(...q.d.truc).applyQuaternion(J.Qtay[b].clone().invert()).toArray() }; } }
 const SAP = -32 * RAD, TRUC_NGON = V(0, 0, 1), QS = new THREE.Quaternion();

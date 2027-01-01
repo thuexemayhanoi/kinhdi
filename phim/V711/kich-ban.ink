@@ -53,3 +53,17 @@
 @ngoi MAI ghe.ngoi t=-3 dai=1.5
 @doday NAM MAI t=.5
 @quay K04 may tu=0 den=5 khoa=-.1,1.3,3.1,0,.92,.9,38
+// ngã ngửa rồi được kéo dậy từ sàn
+@canh C5 BC00 dai=8 mau=my
+@nen nha-ngoai-o vol=-8
+@den tran 0:.62
+@den trang 0:3.4
+@den nen 0:2.3
+@vao MAI .25 .9 270 net=so k=.6
+@vao NAM -1.75 .9 90 net=longo k=.5
+@nhin NAM MAI.mat t=0
+@nhin MAI NAM.mat t=0
+@nga MAI t=.5 kieu=sau
+@di NAM -.28,.9 t=.95 kieu=thuong yaw=90 den=2.9
+@doday NAM MAI t=2.9
+@quay K05 may tu=0 den=8 khoa=-.6,1.1,4.0,-.45,.78,.9,42>-.3,1.15,3.5,-.25,.88,.9,38

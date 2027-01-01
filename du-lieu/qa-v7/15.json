@@ -2,7 +2,7 @@
  "nhom": "15",
  "ten": "Tương tác hai nhân vật",
  "diem": 7.5,
- "trangThai": "HOLD",
+ "trangThai": "PASS",
  "nguoiCham": "phiên E",
  "commit": "be8f947",
  "bangChung": [
@@ -55,13 +55,17 @@
    "phim": "V718",
    "giay": 17.5,
    "thay": "thấy thực thể: khựng, nín thở, lùi từng bước không quay lưng"
-  }
- ],
- "con": [
+  },
   {
    "phim": "V711",
-   "giay": 17,
-   "loi": "đỡ dậy từ sàn sau khi ngã chưa có phim thử, chờ lớp toàn thân"
+   "giay": 24.4,
+   "thay": "cô ngã ngửa, người kia gập người đưa tay, hai bàn tay nắm chặt"
+  },
+  {
+   "phim": "V711",
+   "giay": 26.3,
+   "thay": "kéo lên qua thế quỳ một gối, người đỡ lùi theo nhịp, tay không rời tới lúc đứng"
   }
- ]
+ ],
+ "con": []
 }
