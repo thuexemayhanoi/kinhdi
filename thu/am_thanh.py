@@ -225,6 +225,8 @@ def thu_cu_dong():
     dat("phim lặng: bước chân dưới -30 LUFS, thấp hơn tiếng gõ ít nhất 12 dB", cd["buoc"]["giua"] < -30 and dinh - cd["buoc"]["toNhat"] >= 12, f"bước {cd['buoc']}, to nhất phim {dinh:.1f}")
     dat("vải và hơi thở không to hơn bước chân quá 6 dB", max(cd["vai"]["toNhat"], cd["tho"]["toNhat"]) <= cd["buoc"]["toNhat"] + 6, f"vải {cd['vai']['toNhat']}, thở {cd['tho']['toNhat']}")
     dat("chỉ có tiếng đi lại thì phim vẫn nhỏ, không bị kéo lên -14", Do.lufs(chay(buoc).tong) < -28)
+    bo = chay([may(1 + .55 * i, "tay-cham", -22) for i in range(10)] + [may(8 + .6 * i, "vai", -28) for i in range(4)] + go).cu_dong
+    dat("bò: bàn tay chống sàn và vải cọ liên tiếp cũng dưới -32 LUFS", bo["tay"]["giua"] < -32 and bo["vai"]["giua"] < -32, bo)
     nuot = chay(buoc + go + [dict(t=10, id="nuot-khan", vol=0, muc=-31, pan=0, xa=1.3, vang="kho", ts={})])
     dat("tiếng cơ thể ghi `muc` là cố ý: không bị ghìm như tiếng tự sinh", np.abs(nuot.stem["dong-bo"]).max() > 0 and nuot.cu_dong.get("tho", {}).get("n") == 2)
     cu, tron.TRAN_MAY = tron.TRAN_MAY, 40.0   # cài lại lỗi cũ: cho tiếng cử động nâng chung với cả phim

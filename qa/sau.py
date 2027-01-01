@@ -194,7 +194,7 @@ def kiem(f, film, hop=None, nhap=False, bang=None):
         # MP4 đã trộn lẫn nên khó tách bước chân; bộ trộn có đo riêng lớp cử động, để ngay cạnh phim
         tj = os.path.splitext(f)[0] + '-tieng/tron.json'; cd = json.load(open(tj)).get('cuDong', {}) if os.path.exists(tj) else {}; t['cu_dong'] = cd
         for k, v in cd.items():
-            if v['n'] >= 3 and v['giua'] > N_['buoc']: loi.append(f"[cu-dong-to] {dict(buoc='bước chân', vai='tiếng vải', tho='hơi thở').get(k, k)} {v['giua']} LUFS khi đo riêng, tối đa {N_['buoc']}")
+            if v['n'] >= 3 and v['giua'] > N_['buoc']: loi.append(f"[cu-dong-to] {dict(buoc='bước chân', vai='tiếng vải', tho='hơi thở', tay='bàn tay chống').get(k, k)} {v['giua']} LUFS khi đo riêng, tối đa {N_['buoc']}")
         if t.get('lech_tin', 0) > 5 and abs(t['lech_uoc']) > N_['lech']: loi.append(f"[lech-tieng-hinh] tiếng {'trễ' if t['lech_uoc'] > 0 else 'sớm'} {abs(t['lech_uoc']) * 1000:.0f} ms so với {t['so_moc']} mốc trong phim")
         if os.path.exists(os.path.join(GOC, 'am-thanh', 'do.py')):
             r = chay([sys.executable, os.path.join(GOC, 'am-thanh', 'do.py'), f], text=True)

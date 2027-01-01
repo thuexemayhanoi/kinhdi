@@ -39,7 +39,10 @@ MUC_LOI = -20.0          # LUFS của mỗi câu trước khi đưa cả phim v�
 TRAN_LOI = 9.0           # dB, câu thoại chỉ được nâng tới khoảng -11 LUFS; phim còn nhỏ thì nâng phần khác, không ép giọng bẹt ra
 # Phim lặng thì để lặng. Trước đây cả phim bị nâng 22-28 dB cho đủ -14 LUFS, nên bước chân, vải, hơi thở to ngang cú đập cửa.
 TRAN_NANG = 24.0         # dB, tiếng kể chuyện (người viết đặt) và nhạc; được hơn khi còn dư đỉnh, tức là nâng mà không phải nén
-TRAN_MAY = 7.0           # dB, tiếng cơ thể: bước chân, vải, hơi thở
+TRAN_MAY = 6.0           # dB, tiếng cơ thể: bước chân, vải, hơi thở, bàn tay chống sàn lúc bò và ngã
+# Ngã, bò, trườn làm vải cọ và bàn tay chống liên tiếp: trần mức gốc của từng cú (thước `vol` của bộ biên dịch) trước khi nâng
+TRAN_VOL_MAY = {"vai": -26.0, "tay-cham": -16.0, "tho-vao": -23.0, "tho-ra": -23.0}
+GAN_MAY = 1.5            # mét: cận cảnh không kéo tiếng cơ thể tự sinh to lên theo máy quay
 HON_NEN = 9.0            # dB, lời phải to hơn mọi thứ khác cộng lại ít nhất chừng này trong suốt câu
 TRAN_NEN = -34.0         # nền lặp không được vượt mức này trong bản cuối, kẻo khoảng lặng ù lên và lấn lời
 TRAN_NEN_LANG = -32.0    # phim không lời: nền được rõ hơn vì không có gì để lấn (chủ kênh xin nâng)
@@ -170,6 +173,9 @@ class BanTron:
         ra = set()
         for ma, c in (self.P.get("canh") or {}).items():
             for a in (c.get("am") or []) + [a for h in c.get("hienTuong") or [] for a in h.get("am") or []]:
+                # lớp ngã, bò, đỡ nhau tự gắn tiếng vải và bàn tay vào khớp nhân vật: là tiếng cử động, không phải tiếng kể chuyện
+                if a["id"] in ("vai", "tay-cham") and a.get("muc") is None and str(a.get("tai", "")).split(".")[0] in (self.P.get("vai") or {}):
+                    continue
                 ra.add((ma, a["id"], round(a["t"], 2), round(so(a.get("vol"), 0), 2)))
         return ra
 
@@ -188,7 +194,9 @@ class BanTron:
             # có `pc` là do bộ biên dịch ghi; không khớp danh sách người đặt thì là tiếng tự sinh
             tu_sinh = "pc" in e and (e.get("canh"), ma, round(e.get("tCanh", -1), 2), round(vol, 2)) not in nguoi
             # ghi `muc` là cố ý cho nghe rõ (kỹ thuật nuốt khan, tiếng da thịt) nên không ghìm
-            may = e.get("muc") is None and (ma in CO_THE or ma.startswith("buoc-") and tu_sinh)
+            may = e.get("muc") is None and (ma in CO_THE or ma.startswith(("buoc-", "tay-cham")) and tu_sinh)
+            if may and tu_sinh:
+                vol = min(vol, TRAN_VOL_MAY.get(ma, 0))
             # đồ vật bị người chạm (cửa, tay nắm, ghế) là tiếng kể chuyện, nhưng đặt thấp hơn cú do người viết đặt
             muc = vol + THANG_MAY - (0 if may else 8) if tu_sinh else vol + THANG_KT if vol <= -12 else None
             if e.get("muc") is not None:
@@ -206,6 +214,8 @@ class BanTron:
             phong = None if ma in KHO_TIENG else self._phong(e.get("vang"), f"am {ma}")
             uot = .5 if ma.startswith(("tho-", "nin-", "nuot-", "vai", "buoc-")) else 1.0
             xl, pan, xa = e.get("xl") or {}, so(e.get("pan"), 0), e.get("xa")
+            if may and tu_sinh and xa is not None:
+                xa = max(GAN_MAY, so(xa, 1.5))
             x, tu_huong = xu_ly.ap(x, xl, lambda y: vang(y, "phong-trong"), pan)
             if tu_huong:
                 pan, xa = 0, 1.5
@@ -445,7 +455,7 @@ class BanTron:
         T_, ra = Do.tuc_thoi(sum(self.tho_may.values())) if self.tho_may else [], {}
         nhip = len(T_) / max(self.dai, 1e-6)
         for e in self.P.get("am") or []:
-            k = "buoc" if e["id"].startswith("buoc") else "vai" if e["id"].startswith("vai") else "tho" if e["id"] in CO_THE else None
+            k = "buoc" if e["id"].startswith("buoc") else "vai" if e["id"].startswith("vai") else "tho" if e["id"] in CO_THE else "tay" if e["id"] == "tay-cham" and "pc" in e else None
             if k and len(T_):
                 i = int(e["t"] * nhip)
                 ra.setdefault(k, []).append(float(np.max(T_[max(0, i - 1):i + int(.45 * nhip) + 1], initial=-99)))

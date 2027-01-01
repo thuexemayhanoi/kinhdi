@@ -10,6 +10,8 @@
 @canh C2 BC04 dai=16 mau=my
 @nen nha-ngoai-o vol=-8
 @vao LAN 1.6 .5 -90 net=so
+// có tiếng gõ cuối hành lang nên cô mới sợ
+@am go-cua-trong t=.1 tai=-6,1.3,.5 vol=0 ten=go1
 @nhin LAN -6,1.3,.5 t=0
 @di LAN -.2,.5 t=.3 kieu=so yaw=-90
 @di LAN -1.7,.4 t=+.4 kieu=tham yaw=-90
