@@ -3,6 +3,7 @@
 import { THREE, hatGiong } from '../hinh/nen.js';
 import { luoi, hop, tru, veVan, son, kimLoai } from '../hinh/vat-lieu.js';
 import { bo, goCot, goVan, goMon, tuongDat, canhCua, chieu, sonDen } from './BC11-chung.js';
+import { donNhom } from './BC01-phu.js';
 const R = .78, Z0 = 1.2, Z1 = -13.8, H = 2.36, KA = 1.80, P = 3.0;   // P: bước phòng
 const tam = i => -1.5 - i * P, MO = { i: 1, s: 1 };
 const tham = () => { const map = veVan('BC12-tham', 256, 1024, (x, w, h) => { const r = hatGiong(41); x.fillStyle = '#8e3a34'; x.fillRect(0, 0, w, h); for (let i = 0; i < 26000; i++) { x.fillStyle = r() > .5 ? 'rgba(40,8,8,.20)' : 'rgba(255,190,160,.10)'; x.fillRect(r() * w, r() * h, 2, 2); } const g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(.2, 'rgba(206,170,140,0)'); g.addColorStop(.5, 'rgba(206,170,140,.30)'); g.addColorStop(.8, 'rgba(206,170,140,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); for (const X of [8, w - 20]) { x.fillStyle = '#b08a4e'; x.fillRect(X, 0, 5, h); x.fillRect(X + 9, 0, 2, h); } for (let i = 0; i < 8; i++) { const X = r() * w, Y = r() * h, q = 20 + r() * 60, d = x.createRadialGradient(X, Y, 0, X, Y, q); d.addColorStop(0, 'rgba(24,6,6,.34)'); d.addColorStop(1, 'rgba(24,6,6,0)'); x.fillStyle = d; x.fillRect(0, 0, w, h); } }, { lap: [1, 5] }); return new THREE.MeshStandardMaterial({ color: map ? '#e2d4cc' : '#8e3a34', roughness: .96, map }); };
@@ -30,6 +31,7 @@ export default {
     nguoc: { khoa: [[0, .18, 1.5, -13.2, 0, 1.0, -6, 34, 0]], e: 'deu', lac: 0 },
     thap: { khoa: [[0, .30, .42, .9, -.05, .85, -5, 38, 0]], e: 'deu', lac: 0 },
   },
+  xoa: donNhom,   // xoa(nhóm do dung() trả về)
   dung() {
     const g = new THREE.Group(), L = Z0 - Z1, zm = (Z0 + Z1) / 2, cot = bo(goCot('#563f2f', 51)), xa = bo(goCot('#473427', 52), 60), tr = bo(goVan('#57432f', 53), 90), dat = tuongDat('#a0937a', 7, [1.1, .5]), T = (s, p, m = dat, b = 1) => hop(g, s, m, p, null, b);
     for (let i = 0; i < 9; i++) luoi(g, new THREE.PlaneGeometry(1.84, R * 2).rotateX(-Math.PI / 2).rotateY(Math.PI / 2), goMon(), [0, 0, Z0 - .92 - i * 1.84 + .02], i % 2 ? [0, Math.PI, 0] : null, 0); const th = luoi(g, new THREE.BoxGeometry(.72, .008, L - .1), tham(), [0, .002, zm], null, 0); th.castShadow = false;
