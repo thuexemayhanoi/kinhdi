@@ -2,6 +2,9 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { Do } from '../ky-thuat/do.js'; import { KY_THUAT, apMot, apKyThuat, docLenh } from '../ky-thuat/kho.js';
 const DAY = path.dirname(fileURLToPath(import.meta.url)); export const doc = f => JSON.parse(fs.readFileSync(path.join(DAY, 'mau', f + '.json'), 'utf8'));
+const TIENG = ['tieng.py', 'nhac.py'].map(f => fs.readFileSync(path.join(DAY, '../am-thanh', f), 'utf8')).join('\n') + ['go', 'chieu', 'tham', 'gach', 'be-tong'].map(x => `"buoc-${x}"`).join(' ');
+// mọi tiếng trong phim phải có thật trong kho tiếng
+const tiengLa = F => [...new Set([...Object.values(F.canh).flatMap(c => [...(c.am || []), ...(c.nen || [])]), ...(F.nhac || [])].map(a => a.id))].filter(id => !TIENG.includes(`"${id}"`));
 export const PHIM = { my: doc('phim-my'), nhat: doc('phim-nhat') };
 // film thử: kỹ thuật chung chạy trên cả hai phim; `nen` trong kỹ thuật được phép chọn phim riêng
 export const phimThu = k => k.phimThu ? [].concat(k.phimThu).map(n => [n, PHIM[n]]) : k.truongPhai === 'chung' ? Object.entries(PHIM) : [[k.truongPhai, PHIM[k.truongPhai]]];
@@ -15,7 +18,7 @@ export function thuNhom(nhoms) {
     for (const q of ['id', 'ten', 'truongPhai', 'nhom', 'moTa', 'nguon', 'thamSo', 'ap', 'kiem', 'viDu']) assert.ok(k[q], `thiếu ${q}`); assert.ok(['my', 'nhat', 'chung'].includes(k.truongPhai)); assert.ok(k.nguon.kieu, 'thiếu nguon.kieu'); const L = docLenh(k.viDu); assert.equal(L.id, k.id, 'ví dụ sai mã');
     for (const [ten, F] of phimThu(k)) {
       const truoc = structuredClone(F), chup = JSON.stringify(truoc), ts0 = mauTS(k, ten), A = apMot(truoc, TV, { id: k.id, ts: ts0 });
-      assert.equal(JSON.stringify(truoc), chup, `${ten}: đã sửa phim gốc`); assert.notEqual(JSON.stringify(A.film), chup, `${ten}: không đổi gì`); assert.deepEqual(d.hopLe(A.film), [], `${ten}: phim sau khi áp`);
+      assert.equal(JSON.stringify(truoc), chup, `${ten}: đã sửa phim gốc`); assert.notEqual(JSON.stringify(A.film), chup, `${ten}: không đổi gì`); assert.deepEqual(d.hopLe(A.film), [], `${ten}: phim sau khi áp`); assert.deepEqual(tiengLa(A.film), [], `${ten}: tiếng không có trong kho`);
       const loi = k.kiem(truoc, A.film, A.ts, d); assert.ok(Array.isArray(loi), 'kiem phải trả mảng'); assert.deepEqual(loi, [], `${ten}: phép đo`);
       const B = apMot(truoc, TV, { id: k.id, ts: ts0 }); assert.equal(JSON.stringify(B.film), JSON.stringify(A.film), `${ten}: hai lần áp ra khác nhau`);
       const F2 = { ...structuredClone(truoc), kyThuat: [{ id: k.id, ts: ts0 }] }, c1 = structuredClone(apKyThuat(F2, TV)), c2 = apKyThuat(F2, TV); assert.equal(JSON.stringify(c1), JSON.stringify(c2), `${ten}: áp chồng lần hai`);

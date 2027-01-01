@@ -1,0 +1,3 @@
+{ "phienBan": 1, "ma": "HT05MAU", "ten": "Mẫu HT05: ghế dịch chỗ giữa hai lần nhìn", "fps": 24, "seed": 7, "truongPhai": "my", "khung": 72, "dai": 3, "vai": {},
+  "canh": { "C": { "boi": "BC00", "dai": 3, "nguoi": {}, "vat": { "ghe": { "loai": "VD13", "dat": [0.3, 0, 0.9, 20] } }, "hienTuong": [{ "ma": "HT05", "id": "h", "t0": 0, "t1": 3, "ts": { "vat": "ghe", "buoc": [[0.5, 0.6, -0.3, 60]] } }] } },
+  "phanCanh": [{ "id": "S01", "canh": "C", "tu": 0, "den": 3, "n": 72, "k0": 0, "khongNguoi": 1, "may": { "khoa": [[0, -1.4, 1.5, 3.1, 0.5, 0.6, 0.7, 48, 0]] } }] }

@@ -19,7 +19,7 @@ Hợp đồng chung giữa các phần. Ai sửa định dạng ở đây thì s
       "boi": "BC01", "dai": 12, "khiQuyen": { "toi": 1, "suong": 0.02, "mauSac": "lanh" },
       "nguoi": { "LAN": {
           "dat": [x, z, yaw], "an": [[t, 0|1]],
-          "di":   [{ "t0", "t1", "den": [x,z], "qua": [[x,z]], "kieu": "ronren|thuong|lui|voi|ma", "yaw": 90 }],
+          "di":   [{ "t0", "t1", "den": [x,z], "qua": [[x,z]], "kieu": "ronren|thuong|lui|voi|ma", "yaw": 90, "don": 0.35 }],   // don: dồn trọng tâm sang chân trụ trước bước đầu bao lâu
           "xoay": [{ "t0", "t1", "yaw": 180 }],
           "dang": [{ "t", "ma": "DT001", "tron": 0.3, "toc": 1, "k": 1, "den": 5.2 }],
           "nhin": [{ "t", "dich": [x,y,z] | "cua1.tay" | "MAI.mat" | null, "nhanh": 1, "dau": 1 }],

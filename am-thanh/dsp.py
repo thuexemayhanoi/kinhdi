@@ -206,6 +206,15 @@ def loc_k(x):
     return x
 
 
+def loc_k_tiep(x, tt=None):
+    """loc_k cho từng khúc nối tiếp nhau. Trả (khúc đã lọc, trạng thái để lọc khúc sau)."""
+    moi = []
+    for i, (b, a) in enumerate(_he_so_k()):
+        x, z = lfilter(b, a, x, axis=0, zi=tt[i] if tt else np.zeros((2, x.shape[1])))
+        moi.append(z)
+    return x, moi
+
+
 def to_nhat(x, cua=0.05):
     """Độ to lớn nhất (dB, có trọng số K) trong cửa sổ `cua` giây."""
     y = loc_k(x)

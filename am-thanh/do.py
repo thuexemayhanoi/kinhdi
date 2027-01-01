@@ -16,7 +16,7 @@ from scipy.signal import resample_poly
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from dinh import chenh_rung_theo_giay, meo
-from dsp import SR, loc_k
+from dsp import SR, loc_k, loc_k_tiep
 
 AM_NHO = 1e-12
 
@@ -52,11 +52,15 @@ def ebur128(f):
 
 def _nang_luong_khoi(x):
     """Năng lượng K trong khối 400 ms, bước 100 ms (BS.1770)."""
-    y = loc_k(x if x.ndim == 2 else x[:, None])
-    p = np.r_[0, np.cumsum((y ** 2).sum(1))]
-    h, w = SR // 10, SR * 4 // 10
-    i = np.arange(0, len(y) - w + 1, h)
-    return (p[i + w] - p[i]) / w
+    y = x if x.ndim == 2 else x[:, None]
+    h = SR // 10
+    k = len(y) // h
+    nho, tt = np.zeros(k), None
+    for i in range(0, k, 600):   # từng phút một, giữ trạng thái bộ lọc, để phim dài không ngốn RAM
+        z, tt = loc_k_tiep(y[i * h:min(k, i + 600) * h], tt)
+        nho[i:i + 600] = (z ** 2).sum(1).reshape(-1, h).sum(1)
+    p = np.r_[0, np.cumsum(nho)]
+    return (p[4:] - p[:-4]) / (4 * h)
 
 
 def lufs(x):

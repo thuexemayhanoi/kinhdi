@@ -13,7 +13,9 @@ export const mem = (x, lo, hi, m = .12) => { if (x > hi - m) return hi - m * Mat
 const kep = (v, k, m) => mem(v, GIOI_HAN[k][0] * RAD, GIOI_HAN[k][1] * RAD, m);
 // thân và cổ: gọi trên tư thế P trước khi dựng xương. Thực thể được phép bẻ quá tầm nên không gọi cho chúng.
 export function kepThan(P) {
+  const y0 = P.sr[1]; // phần vặn lưng bị cắt thì cổ quay bù, để đầu vẫn tới đích
   P.sr = [kep(P.sr[0], 'lungGap', .15), mem(P.sr[1], -52 * RAD, 52 * RAD, .15), kep(P.sr[2], 'lungNghieng', .1)];
+  P.hd[1] += y0 - P.sr[1];
   P.hd = [kep(P.hd[0], 'coGap', .14), kep(P.hd[1], 'coXoay', .2), kep(P.hd[2], 'coNghieng', .1)]; return P;
 }
 // mắt cá: độ ngửa của bàn chân so với cẳng chân. Dương = cẳng chân đổ về trước

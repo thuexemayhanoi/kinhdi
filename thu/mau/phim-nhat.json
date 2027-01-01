@@ -17,7 +17,7 @@
       "nen1": {"loai": "VD85", "dat": [2.0, 0, -0.5, 0]},
       "tranh1": {"loai": "VD86", "dat": [1.7, 1.45, -0.985, 0]} },
     "den": {"tran": [[0, 0.5]]},
-    "am": [{"t": 6.0, "id": "san-cot-ket", "vol": -8, "tai": "LAN.chan"}, {"t": 14.0, "id": "giot-nuoc", "vol": -6, "tai": [0, 1, -2.6]}, {"t": 22.0, "id": "giot-nuoc", "vol": -6, "tai": [0, 1, -2.6]}],
+    "am": [{"t": 6.0, "id": "go-gian", "vol": -8, "tai": "LAN.chan"}, {"t": 14.0, "id": "giot-nuoc", "vol": -6, "tai": [0, 1, -2.6]}, {"t": 22.0, "id": "giot-nuoc", "vol": -6, "tai": [0, 1, -2.6]}],
     "nen": [{"t0": 0, "t1": 36, "id": "phong-dem", "vol": -14}],
     "suKien": [{"t": 20.5, "loai": "thay", "ai": "LAN", "gi": "BONG"}] } },
   "phanCanh": [

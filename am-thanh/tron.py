@@ -310,13 +310,14 @@ class BanTron:
         # xuống trước câu 0,2 giây, lên lại trong nửa giây
         w = np.hanning(43)[1:-1]
         ha = np.convolve(np.pad(np.maximum.reduce([np.roll(ha, j) for j in range(-20, 21, 5)]), 20, mode="edge"), w / w.sum(), "valid")
-        g = 10 ** (-np.interp(np.arange(self.n), np.arange(k) * h, ha) / 20)[:, None]
+        g = 10 ** (-np.interp(np.arange(self.n), np.arange(k) * h, ha) / 20)[:, None].astype(np.float32)
         return {ten: v if ten == "thoai" else v * g for ten, v in tho.items()}
 
     # ——— đưa về chuẩn ———
     def chuan(self):
         """Tìm một mức chung cho cả phim. Tiếng va chạm được giữ đỉnh riêng bằng cửa sổ ngắn, nên cú gõ không kéo nền tụt theo."""
-        for (stem, phong), x in self.gui.items():
+        while self.gui:
+            (stem, phong), x = self.gui.popitem()
             self.stem[stem] += vang(x, phong)[:self.n].astype(np.float32)
         duoi = mau(min(.25, self.dai / 4))
         tat = np.linspace(1, 0, duoi)[:, None] ** 1.5
@@ -333,7 +334,7 @@ class BanTron:
             g = {k: 10 ** ((min(db, TRAN_LOI) if k == "thoai" else db) / 20) for k in STEM}
             ra = {}
             for k in STEM:
-                hs = 1.0
+                hs = np.float32(1)
                 if k in muc:
                     d = dinh[k] * g[k]
                     if k in ("dong-bo", "hieu-ung"):
@@ -343,12 +344,14 @@ class BanTron:
                     else:
                         hs = he_so_tu_dinh(d, **muc[k])
                     hs = hs[:, None]
-                ra[k] = self.stem[k] * (g[k] * hs)
-            ra["moi-truong"] = ra["moi-truong"] + self.nen * 10 ** (min(db, TRAN_NEN - nen90) / 20)
+                ra[k] = self.stem[k] * np.float32(g[k]) * hs
+            ra["moi-truong"] = ra["moi-truong"] + self.nen * np.float32(10 ** (min(db, TRAN_NEN - nen90) / 20))
             return self.giu_ro_loi(ra), g
 
         db = DICH - max(-60.0, Do.lufs(sum(self.stem.values()) + self.nen))
+        cu = None
         for lan in range(14):
+            tho = tong = None   # nhả bản cũ trước khi dựng bản mới
             tho, g = dung(db)
             tong = sum(tho.values())
             # lúc dò chỉ nhìn đỉnh mẫu cho nhanh; bản chốt bên dưới mới nội suy tìm đỉnh thật
@@ -358,7 +361,10 @@ class BanTron:
             if db > 45:
                 self.canh_bao.append("phim gần như không có tiếng, không đạt được độ to chuẩn")
                 break
-            db += float(np.clip((DICH - I) * 1.15, -12, 12))
+            # càng ép đỉnh thì nâng 1 dB càng được ít; đoán bước sau theo độ dốc vừa đo
+            doc = np.clip((I - cu[1]) / (db - cu[0]), .25, 1) if cu and abs(db - cu[0]) > .05 else .85
+            cu = (db, I)
+            db += float(np.clip((DICH - I) / doc, -12, 12))
         hs = he_so_ham(tong, TRAN)[:, None]
         giam_nen = min(0.0, TRAN_NEN - nen90 - db) if self.ma_nen else 0.0
         truoc = {k: dinh[k].max() * g[k] for k in muc}

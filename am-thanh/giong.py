@@ -100,8 +100,10 @@ def cai(phan):
         if "ja" in phan:   # lần gọi đầu thư viện tự tải từ điển, làm luôn lúc cài
             subprocess.run([str(PY["kokoro"]), "-c", "import pyopenjtalk; pyopenjtalk.g2p('あ')"], check=True)
     if phan & {"vi", "nghe-lai"}:
-        _venv(PY["vieneu"], ["huggingface_hub", "soundfile==0.14.0"] + (["vieneu==3.8.7", "sea-g2p==0.11.0"] if "vi" in phan else [])
-              + (["faster-whisper==1.2.1"] if "nghe-lai" in phan else []))
+        _venv(PY["vieneu"], ["huggingface_hub==2.6.0", "soundfile==0.14.0"]
+              # ghim cả librosa, numba: để tự chọn thì trình cài lùi về bản cũ không chạy trên Python 3.12
+              + (["vieneu==3.8.7", "sea-g2p==0.11.0", "onnxruntime==1.32.0", "librosa==1.0.1", "numba==0.68.1", "numpy==2.5.5"] if "vi" in phan else [])
+              + (["faster-whisper==1.2.1", "ctranslate2==4.9.5", "scipy==1.18.1"] if "nghe-lai" in phan else []))
         for p in ("vi", "nghe-lai"):
             for kho, ban, ten, mau_ in HF[p] if p in phan else []:
                 print("tải", kho, flush=True)

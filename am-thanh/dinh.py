@@ -16,7 +16,7 @@ def dinh_that(x):
     """Đỉnh thật từng mẫu của một kênh, nội suy 4 lần, tính theo khối 30 giây cho đỡ tốn RAM."""
     n = len(x)
     khoi = 30 * SR
-    ra = np.zeros(n)
+    ra = np.zeros(n, np.float32)
     for i in range(0, n, khoi):
         a, b = max(0, i - 64), min(n, i + khoi + 64)
         u = np.abs(resample_poly(x[a:b], 4, 1)).reshape(-1, 4).max(1)
@@ -34,13 +34,14 @@ def bien_dinh(x):
 def he_so_tu_dinh(d, tran=0.9, cua=0.06):
     """Từ đường đỉnh ra đường âm lượng cần nhân để không vượt trần."""
     if d.max() <= tran:
-        return np.ones(len(d))
+        return np.ones(len(d), np.float32)
+    d = np.asarray(d, np.float32)
     d = np.maximum(d, np.r_[d[1:], 0])
     w = int(cua * SR) | 1
     k = np.hanning(w + 2)[1:-1]
     k /= k.sum()
     g = minimum_filter1d(np.minimum(1, tran / np.maximum(d, 1e-9)), w, mode="nearest")
-    return oaconvolve(np.pad(g, w // 2, mode="edge"), k, "valid")
+    return oaconvolve(np.pad(g, w // 2, mode="edge"), k.astype(np.float32), "valid").astype(np.float32)
 
 
 def he_so_ham(x, tran=0.9, cua=0.06):
