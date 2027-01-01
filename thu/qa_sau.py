@@ -40,6 +40,13 @@ class QASau(unittest.TestCase):
     def test_cat_dinh_roi_ha_nho(self): self.co(do('cat2', am=tieng(he=6) * .6), 'cat-dinh')
     def test_tieng_tre(self): self.co(do('tre', am=tieng(tre=.2)), 'lech-tieng-hinh')
     def test_im_lang(self): self.co(do('im', am=np.zeros(N * HZ // FPS)), 'im-lang')
+    def bong(self, dam, som=False):   # mảng sàn có bóng hiện dần từ giây 2, cạnh mảng nền cùng chất liệu
+        h = []
+        for i in range(N): a = ve(i).astype(np.float32); a[290:340, 430:620] = 130; t = i / FPS; k = min(1, max(0, t - (.2 if som else 2))); a[290:340, 440:500] *= 1 - dam * k; h.append(a.astype(np.uint8))
+        box = dict(BOX, vung=dict(dau={str(i): [[[445, 295], [495, 295], [495, 335], [445, 335]], [[545, 295], [595, 295], [595, 335], [545, 335]]] for i in range(N)})); film = dict(FILM, phanCanh=[dict(id='S01', k0=0, n=N, canh='C', tu=0, den=5)], canh=dict(C=dict(hienTuong=[dict(ma='HT02', ts=dict(hien=[[2, 0], [3, 1]]))]))); return do(f'bong{dam}{som}', h, box=box, film=film)
+    def test_bong_doc_ra(self): r = self.bong(.5); self.assertEqual(r['loi'], []); self.assertGreater(r['so']['vung_nhin'][0]['sau'], 8); self.assertLess(abs(r['so']['vung_nhin'][0]['truoc']), 1)
+    def test_bong_qua_nhat(self): self.co(self.bong(.06), 'bong-kho-doc')
+    def test_bong_lo_som(self): r = self.bong(.5, True); self.assertTrue(any('[bong-lo-som]' in e for e in r['canhBao']))
     def test_khong_tieng(self): r = sau.kiem(dung('khong', TOT), FILM, BOX); self.co(r, 'khong-tieng')
 def mot(ten):   # mỗi bài một tiến trình con, chạy song song cho nhanh
     import io; b = io.StringIO(); r = unittest.TextTestRunner(stream=b, verbosity=0).run(QASau(ten)); return ten, r.wasSuccessful(), b.getvalue()

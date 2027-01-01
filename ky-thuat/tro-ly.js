@@ -152,14 +152,29 @@ export class TroLy {
     }; return o;
   }
   // kéo dài cảnh: mọi thứ từ giờ t trở đi lùi lại `them` giây, khoảng trống được giữ nguyên trạng thái. Việc đi đứng vắt qua t sẽ bị từ chối
+  // MỌI GIỜ của cảnh đi qua đây: b(giờ bắt đầu), e(giờ kết thúc), kh(dãy khóa [[t, …]]). Thêm trường mang giờ mới vào phim thì thêm ở đây
+  moiGio(b, e, kh = K => K.map(k => [b(k[0]), ...k.slice(1)])) {
+    const C = this.C, f = this.film, raw = (ten, K) => K.map(k => ten === 'day' ? [b(k[0]), ...k.slice(1)] : [b(k[0]), e(k[1]), ...k.slice(2)]), den = q => { if (typeof q.den === 'number') q.den = e(q.den); };
+    for (const T of Object.values(C.nguoi || {})) {
+      for (const k of ['di', 'xoay', 'tay', 'run']) for (const q of T[k] || []) { q.t0 = b(q.t0); if (q.t1 != null) q.t1 = e(q.t1); }
+      for (const k of ['dang', 'nhin', 'cam', 'net', 'tho', 'giat', 'dau', 'soi', 'ngoi', 'nhayCho']) for (const q of T[k] || []) { q.t = b(q.t); den(q); }
+      if (T.chop) { T.chop = T.chop.map(q => typeof q === 'number' ? b(q) : { ...q, t0: b(q.t0), t1: e(q.t1) }); if (!T.chop.length) delete T.chop; }
+      for (const k of ['an', 'cao', 'nga']) if (T[k]) T[k] = T[k].map(q => [b(q[0]), ...q.slice(1)]); if (T.gio) T.gio = T.gio.map(q => [b(q[0]), b(q[1]), ...q.slice(2)]);
+    }
+    // ghế đưa có vật lý riêng: day [[t, lực]], giu và ma [[t0, t1, …]] không phải dãy khóa
+    for (const [id, v] of Object.entries(C.vat || {})) for (const k in v.track || {}) if (v.track[k]?.length) v.track[k] = ['day', 'giu', 'ma'].includes(k) && typeof v.track[k][0][2] !== 'string' ? raw(k, v.track[k]) : kh(v.track[k], `vat.${id}.${k}`);
+    for (const k in C.den || {}) if (C.den[k]?.length) C.den[k] = kh(C.den[k], `den.${k}`);
+    for (const k of ['nhay', 'hienTuong', 'nen', 'suaAm']) for (const q of C[k] || []) { if (q.t0 != null) q.t0 = b(q.t0); if (q.t1 != null) q.t1 = e(q.t1); }
+    for (const h of C.hienTuong || []) for (const k of ['hien', 'tay', 'goc', 'k', 'suong', 'gio', 'tre', 'chan']) if (Array.isArray(h.ts?.[k]?.[0])) h.ts[k] = kh(h.ts[k], `ht.${h.id}.${k}`);
+    for (const k of ['am', 'suKien']) for (const q of C[k] || []) q.t = b(q.t); for (const l of f.thoai || []) if (l.canh === this.maCanh) l.t = b(l.t);
+  }
+  // chèn `them` giây ngay tại t (âm là rút bớt đoạn [t + them, t]): mọi thứ từ t trở đi dời cùng nhau
   keoGian(t, them) {
     const s = x => x > t + 1e-6 ? tron6(x + them) : x, sb = x => x >= t - 1e-6 ? tron6(x + them) : x, C = this.C;
-    for (const [nv, T] of Object.entries(C.nguoi || {})) { for (const q of this.nguoi(nv).viec()) if (q.t0 < t - 1e-6 && q.t1 > t + 1e-6) this.loi(`không kéo giãn được tại ${t} s: ${nv} đang bước`); for (const k of ['di', 'xoay', 'tay', 'run']) for (const q of T[k] || []) { q.t0 = sb(q.t0); if (q.t1 != null) q.t1 = s(q.t1); } for (const k of ['dang', 'nhin', 'cam', 'net', 'tho', 'giat', 'dau', 'soi']) for (const q of T[k] || []) { q.t = sb(q.t); if (typeof q.den === 'number') q.den = s(q.den); } T.chop = (T.chop || []).map(q => typeof q === 'number' ? sb(q) : { ...q, t0: sb(q.t0), t1: s(q.t1) }); if (!T.chop.length) delete T.chop; for (const k of ['an', 'cao', 'nga']) if (T[k]) T[k] = T[k].map(q => [sb(q[0]), ...q.slice(1)]); if (T.gio) T.gio = T.gio.map(q => [sb(q[0]), sb(q[1]), ...q.slice(2)]); }
-    const kh = K => { if (!K?.length) return K; const v = lucKhoa(K, t), r = K.map(k => [sb(k[0]), ...k.slice(1)]); if (K[0][0] < t && K[K.length - 1][0] > t) r.push([t, v, 'mem'], [tron6(t + them), v, 'deu']); return r.sort((a, b) => a[0] - b[0]); };
-    for (const v of Object.values(C.vat || {})) for (const k in v.track || {}) v.track[k] = kh(v.track[k]); for (const k in C.den || {}) C.den[k] = kh(C.den[k]);
-    for (const k of ['nhay', 'hienTuong', 'nen']) for (const q of C[k] || []) { q.t0 = sb(q.t0); q.t1 = s(q.t1); } for (const k of ['am', 'suKien']) for (const q of C[k] || []) q.t = sb(q.t); for (const l of this.film.thoai || []) if (l.canh === this.maCanh) l.t = sb(l.t);
+    for (const nv in C.nguoi || {}) for (const q of this.nguoi(nv).viec()) if (q.t0 < t - 1e-6 && q.t1 > t + Math.min(0, them) + 1e-6) this.loi(`không kéo giãn được tại ${t} s: ${nv} đang bước`);
+    this.moiGio(sb, s, K => { const v = lucKhoa(K, t), r = K.map(k => [sb(k[0]), ...k.slice(1)]); if (them > 0 && v != null && K[0][0] < t && K[K.length - 1][0] > t) r.push([t, v, 'mem'], [tron6(t + them), v, 'deu']); return r.sort((a, b) => a[0] - b[0]); });
     const gp = this.gioPhim(t); if (gp != null) { for (const n of this.film.nhac || []) { if (n.t0 >= gp - 1e-6) n.t0 = tron6(n.t0 + them); if (n.t1 > gp + 1e-6) n.t1 = tron6(n.t1 + them); } for (const a of this.film.am || []) if (a.t >= gp - 1e-6) a.t = tron6(a.t + them); }
-    for (const p of this.film.phanCanh) if (p.canh === this.maCanh) { const K = p.may.khoa, m = mayLuc({ ...p.may, lac: 0 }, t), tach = K.length > 1 && K[0][0] < t && K[K.length - 1][0] > t; p.may.khoa = K.map(k => [sb(k[0]), ...k.slice(1)]); if (tach) { const g = [...m.pos, ...m.target, m.fov, m.nghieng, ...(m.net != null ? [m.net] : [])]; p.may.khoa.push([t, ...g], [tron6(t + them), ...g]); p.may.khoa.sort((a, b) => a[0] - b[0]); } const tu = p.tu; p.tu = sb(p.tu); p.den = s(p.den); if (tu >= t - 1e-6 && tu === 0) p.tu = 0; }
+    for (const p of this.film.phanCanh) if (p.canh === this.maCanh) { const K = p.may.khoa || [], tach = them > 0 && K.length > 1 && K[0][0] < t && K[K.length - 1][0] > t, m = tach && mayLuc({ ...p.may, lac: 0 }, t); if (p.may.khoa) p.may.khoa = K.map(k => [sb(k[0]), ...k.slice(1)]); if (tach) { const g = [...m.pos, ...m.target, m.fov, m.nghieng, ...(m.net != null ? [m.net] : [])]; p.may.khoa.push([t, ...g], [tron6(t + them), ...g]); p.may.khoa.sort((a, b) => a[0] - b[0]); } const tu = p.tu; p.tu = sb(p.tu); p.den = s(p.den); if (tu >= t - 1e-6 && tu === 0) p.tu = 0; }
     C.dai = tron6(C.dai + them); this.phanCanh.capNhat(); return this.ban();
   }
 

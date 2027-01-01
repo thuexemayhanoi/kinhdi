@@ -1,7 +1,7 @@
 // KHO KỸ THUẬT: gom các file nhóm trong thư mục này, kiểm tham số, áp danh sách film.kyThuat theo thứ tự. Chạy trong Node.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
-import { TroLy, laThucThe } from './tro-ly.js';
-const DAY = path.dirname(fileURLToPath(import.meta.url)), BO = new Set(['tro-ly.js', 'kho.js', 'do.js', 'chung.js', 'chung-2.js']);
+import { TroLy, laThucThe } from './tro-ly.js'; export { apNhip, lapNhip, doiGio } from './nhip.js';
+const DAY = path.dirname(fileURLToPath(import.meta.url)), BO = new Set(['tro-ly.js', 'kho.js', 'do.js', 'chung.js', 'chung-2.js', 'nhip.js']);
 export const KY_THUAT = {}, NHOM = {};
 for (const f of fs.readdirSync(DAY).filter(f => f.endsWith('.js') && !BO.has(f)).sort()) { const M = (await import(pathToFileURL(path.join(DAY, f)).href)).default; if (!Array.isArray(M)) throw Error(`ky-thuat/${f}: phải export default một mảng kỹ thuật`); for (const k of M) { if (KY_THUAT[k.id]) throw Error(`trùng mã kỹ thuật ${k.id} trong ${f}`); KY_THUAT[k.id] = k; (NHOM[k.nhom] ||= []).push(k.id); } }
 
@@ -34,6 +34,7 @@ const khoaDaAp = m => JSON.stringify([m.id, m.canh || null, m.ts || {}]);
 // áp một kỹ thuật lên bản sao của film; trả { film, ts } với ts đã đủ mặc định
 export function apMot(film, tv, m) { const kt = KY_THUAT[m.id]; if (!kt) throw Error(`không có kỹ thuật ${m.id}`); const f = structuredClone(film), cx = new TroLy(f, tv, { canh: m.canh || m.ts?.canh, id: m.id }), { canh, ...r } = m.ts || {}, ts = kiemThamSo(kt, r, cx); bocNhac(f); kt.ap(cx, ts); cx.chotChan(film); f.phanCanh.length && cx.phanCanh.capNhat(); return { film: f, ts, canh: cx.maCanh }; }
 // áp film.kyThuat theo thứ tự, sửa thẳng vào film (bộ biên dịch giữ tham chiếu này). Mục đã áp được ghi vào film.kyThuatDaAp nên gọi lại không áp chồng
-export function apKyThuat(film, tv) { let f = structuredClone(film); const da = new Set(f.kyThuatDaAp || []); for (const m of film.kyThuat || []) { const h = khoaDaAp(m); if (da.has(h)) continue; f = apMot(f, tv, m).film; da.add(h); } f.kyThuatDaAp = [...da]; for (const k in film) delete film[k]; return Object.assign(film, f); }
+const maSai = L => L.filter(m => !KY_THUAT[m.id]).map(m => `không có kỹ thuật ${m.id}${m.canh ? ` (cảnh ${m.canh})` : ''}`);
+export function apKyThuat(film, tv) { const sai = maSai(film.kyThuat || []); if (sai.length) throw Error(`${sai.join('; ')}; thư viện có ${Object.keys(KY_THUAT).length} mã, xem du-lieu/ky-thuat-de-bai.json`); let f = structuredClone(film); const da = new Set(f.kyThuatDaAp || []); for (const m of film.kyThuat || []) { const h = khoaDaAp(m); if (da.has(h)) continue; f = apMot(f, tv, m).film; da.add(h); } f.kyThuatDaAp = [...da]; for (const k in film) delete film[k]; return Object.assign(film, f); }
 // '@kythuat KT001 t=4.2 nv=LAN' → { id, canh?, ts }
 export function docLenh(s) { const w = String(s).trim().match(/"[^"]*"|\S+/g) || []; if (w[0] !== '@kythuat') throw Error(`lệnh kỹ thuật phải bắt đầu bằng @kythuat: "${s}"`); const id = w[1]; if (!/^KT\d{3}$/.test(id || '')) throw Error(`mã kỹ thuật phải có dạng KT001, nhận "${id || ''}"`); if (!KY_THUAT[id]) throw Error(`không có kỹ thuật ${id}`); const ts = {}; for (const x of s.trim().slice(s.trim().indexOf(id) + id.length).match(/[^\s=]+="[^"]*"|\S+/g) || []) { const i = x.indexOf('='); if (i < 1) throw Error(`${id}: "${x}" phải có dạng tên=giá trị`); let v = x.slice(i + 1).replace(/^"|"$/g, ''); ts[x.slice(0, i)] = v !== '' && Number.isFinite(+v) ? +v : v.includes(',') && v.split(',').every(q => q !== '' && Number.isFinite(+q)) ? v.split(',').map(Number) : v; } const { canh, ...r } = ts; return { id, ...(canh ? { canh } : {}), ts: r }; }

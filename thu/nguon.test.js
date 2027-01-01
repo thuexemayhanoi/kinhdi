@@ -1,0 +1,24 @@
+// BẰNG CHỨNG cho ý lấy từ nguồn ngoài, đo trên ba phim thật (không phải phim mẫu). Bảng đối chiếu: du-lieu/nguon.json, tai-lieu/bao-cao-nguon.md.
+import test from 'node:test'; import assert from 'node:assert/strict'; import path from 'node:path'; import fs from 'node:fs';
+import { bienDich } from '../dong-co/bien-dich.js'; import { CanhSong, mayLuc } from '../dong-co/canh-song.js'; import { soatLuat } from '../qa/luat.mjs'; import { soat } from '../qa/truoc.mjs'; import { GOC, taiThuVien, chup, chieuMay, hopBoi, hopVat, catHop } from '../qa/do.mjs';
+const tv = taiThuVien(), P = {}; for (const m of ['US01', 'JP01']) P[m] = (await bienDich(path.join(GOC, 'phim', m))).film; const ma = (R, m) => R.filter(x => x.ma === m), sao = structuredClone;
+const che = (c, A, B, t) => [...hopBoi(c.boi), ...hopVat(c, t)].some(h => catHop(h, A, B) != null), trong = (may, p) => { const q = chieuMay(may, 16 / 9)(p); return q[2] > 0 && Math.abs(q[0]) < 1 && Math.abs(q[1]) < 1; };
+const phanCanh = (F, t) => F.phanCanh.find(p => t >= p.tu && t < p.den), lechNhin = (c, nv, p, t) => { const s = chup(c.nguoi[nv], t), a = Math.atan2(p[0] - s.mat[0], p[2] - s.mat[2]), b = Math.atan2(s.truoc[0], s.truoc[2]); return Math.abs(((a - b) * 180 / Math.PI + 540) % 360 - 180); };
+
+// ai-film-skills (NEGATIVE-CASE-BOOK, genre-presets): bóng không lộ sớm, có đủ dấu hiệu trước, chỗ lộ nằm trong khung
+test('JP01: bóng người không lộ sớm, đã có dấu hiệu trước, lộ trong khung', () => { const R = soatLuat(P.JP01, tv); for (const m of ['lo-som', 'LC01', 'lo-ngoai-khung', 'che-chi-tiet', 'LN08']) assert.deepEqual(ma(R, m), [], m); });
+test('JP01 thử ngược: bóng hiện từ giây 24 mà sự kiện lộ diện vẫn ở 27,2 thì bị bắt', () => { const F = sao(P.JP01), h = F.canh.C1.hienTuong[0]; h.t0 = 22.5; h.ts.hien = [[22.5, 0], [24, 1]]; const e = ma(soatLuat(F, tv), 'lo-som'); assert.equal(e.length, 1); assert.ok(e[0].t > 22.5 && e[0].t < 27); });
+test('JP01 thử ngược: bỏ các dấu hiệu thì bị bắt', () => { const F = sao(P.JP01); F.canh.C1.suKien = F.canh.C1.suKien.filter(s => s.loai === 'lo-dien'); assert.equal(ma(soatLuat(F, tv), 'LC01').length, 1); });
+
+test('US01: cửa thứ hai không lộ sớm, đủ dấu hiệu, khán giả thấy ngay khi nó có mặt', () => { const R = soatLuat(P.US01, tv); for (const m of ['lo-som', 'LC01', 'lo-ngoai-khung', 'che-chi-tiet', 'LM04']) assert.deepEqual(ma(R, m), [], m); });
+
+// DirectorSKILL (failure-modes, blocking, sound): trục máy, hướng mắt, tiếng ngoài khung
+test('US01: tiếng núm cửa thứ hai lúc 27,02 giây phát ngoài chỗ Mia đang nhìn, khán giả thấy trước, rồi mắt cô mới tới', () => {
+  const F = P.US01, c = new CanhSong(F, 'C1', tv), a = F.canh.C1.am.find(x => x.id === 'tay-nam-xoay' && Math.abs(x.t - 27.02) < .02); assert.ok(a, 'phải có tiếng núm xoay'); const nguon = c.tra(a.tai, a.t).p;
+  assert.ok(lechNhin(c, 'MIA', nguon, 26.9) > 45, 'trước đó cô không nhìn về phía ấy'); assert.ok(trong(mayLuc(phanCanh(F, 27.2).may, 27.2), nguon), 'khán giả thấy núm xoay trong khung'); assert.ok(lechNhin(c, 'MIA', nguon, 29.6) < 25, `sau đó mặt cô hướng về nguồn, lệch ${lechNhin(c, 'MIA', nguon, 29.6).toFixed(0)}°`); });
+test('US01: tiếng gõ lúc 3,55 giây ở sau cửa đóng, máy không thấy nguồn', () => { const F = P.US01, c = new CanhSong(F, 'C1', tv), a = F.canh.C1.am.find(x => x.id === 'go-cua-go'), p = c.tra(a.tai, a.t).p, m = mayLuc(phanCanh(F, a.t).may, a.t); assert.ok(che(c, m.pos, p, a.t)); assert.ok(F.am.some(x => x.id === 'go-cua-go' && (Array.isArray(x.can) ? x.can[0][1] : x.can) === 1), 'tiếng phải bị cửa đóng chắn hết'); });
+test('US01, JP01: không đổi trục, chủ thể không rơi khỏi khung, máy đi phải có lý do', () => { for (const F of Object.values(P)) { const R = soat(F, tv).chiTiet; for (const m of ['doi-truc', 'mat-chu-the', 'LC19']) assert.deepEqual(ma(R, m).map(x => x.noi + ' ' + x.mo), [], `${F.ma} ${m}`); } });
+
+// ai-shortfilm-prompts (found-footage-horror): góc máy an ninh phụ của US01 dùng đúng dữ liệu diễn của bản chính
+test('US01 góc an ninh 26–34 giây: máy đứng chết, sát trần, thấy cả hai cửa và Mia', () => { const g = JSON.parse(fs.readFileSync(path.join(GOC, 'phim/US01/cau-hinh.json'), 'utf8')).gocPhu.cctv, F = P.US01, c = new CanhSong(F, 'C1', tv), may = { khoa: [[g.tu, ...g.khoa]], lac: 0 }; assert.ok(g.khoa[1] > 2.2); let thay = 0, n = 0; for (let t = g.tu + .1; t < g.den; t += .25) { const m = mayLuc(may, t); assert.deepEqual(m.pos, g.khoa.slice(0, 3)); n++; for (const q of ['cuaKho.tay', 'boi.tayHai']) assert.ok(trong(m, c.tra(q, t).p), `${q} ngoài khung lúc ${t}`); if (trong(m, chup(c.nguoi.MIA, t).nguc)) thay++; } assert.ok(thay > n * .9);
+  const F2 = sao(F); F2.phanCanh = [{ id: 'CCTV', canh: 'C1', tu: g.tu, den: g.den, n: (g.den - g.tu) * 24, k0: 0, may }]; F2.khung = F2.phanCanh[0].n; F2.dai = g.den - g.tu; F2.am = []; F2.nhac = []; assert.deepEqual(soat(F2, tv).loi, []); });

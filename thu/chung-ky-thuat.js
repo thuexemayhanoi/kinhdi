@@ -1,13 +1,14 @@
 // Bộ thử dùng chung cho mọi nhóm kỹ thuật. Gọi thuNhom(['dao-dien', …]) trong file *.test.js của mỗi phiên.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { Do } from '../ky-thuat/do.js'; import { KY_THUAT, apMot, apKyThuat, docLenh } from '../ky-thuat/kho.js';
+import { gayLoi } from './phim-loi.js';
 const DAY = path.dirname(fileURLToPath(import.meta.url)); export const doc = f => JSON.parse(fs.readFileSync(path.join(DAY, 'mau', f + '.json'), 'utf8'));
 const TIENG = ['tieng.py', 'nhac.py'].map(f => fs.readFileSync(path.join(DAY, '../am-thanh', f), 'utf8')).join('\n') + ['go', 'chieu', 'tham', 'gach', 'be-tong'].map(x => `"buoc-${x}"`).join(' ');
 // mọi tiếng trong phim phải có thật trong kho tiếng
 const tiengLa = F => [...new Set([...Object.values(F.canh).flatMap(c => [...(c.am || []), ...(c.nen || [])]), ...(F.nhac || [])].map(a => a.id))].filter(id => !id.startsWith('thoai:') && !TIENG.includes(`"${id}"`));
-export const PHIM = { my: doc('phim-my'), nhat: doc('phim-nhat'), phong: doc('phim-phong'), hanhlang: doc('phim-hanh-lang') };
+export const PHIM = { my: doc('phim-my'), nhat: doc('phim-nhat'), phong: doc('phim-phong'), hanhlang: doc('phim-hanh-lang') }; PHIM.loi = gayLoi(PHIM.phong);
 // film thử: kỹ thuật chung chạy trên cả hai phim; `nen` trong kỹ thuật được phép chọn phim riêng
-export const phimThu = k => k.phimThu ? [].concat(k.phimThu).map(n => [n, PHIM[n]]) : k.truongPhai === 'chung' ? Object.entries(PHIM).filter(([n]) => n !== 'hanhlang' && (n !== 'phong' || !k.mau || k.mau.phong)) : [[k.truongPhai, PHIM[k.truongPhai]]];
+export const phimThu = k => k.phimThu ? [].concat(k.phimThu).map(n => [n, PHIM[n]]) : k.truongPhai === 'chung' ? Object.entries(PHIM).filter(([n]) => n !== 'hanhlang' && n !== 'loi' && (n !== 'phong' || !k.mau || k.mau.phong)) : [[k.truongPhai, PHIM[k.truongPhai]]];
 const bien = (k, d) => { const r = []; for (const [t, p] of Object.entries(k.thamSo)) { for (const q of ['min', 'max']) if (p[q] != null && typeof p[q] === 'number') { if (p.kieu === 'giay' && (/^t\d?$|^t[A-Z]/.test(t) || p.max >= 100)) continue; r.push([t, p[q]]); } if (p.kieu === 'chon') for (const v of p.chon) r.push([t, v]); if (p.kieu === 'bat') r.push([t, true], [t, false]); } return r; };
 // tham số mẫu theo từng phim: k.mau = { my: {...}, nhat: {...} }
 export const mauTS = (k, ten) => k.mau?.[ten] || {};
