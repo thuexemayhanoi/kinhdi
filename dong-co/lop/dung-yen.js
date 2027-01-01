@@ -8,7 +8,7 @@ const K0 = { vs: 0, cui: 0, dau: 0, nghieng: 0, ha: 0, khep: 0, nang: 0, ra: 0, 
 export const YEN = {
   binh: Y({ doi: .029, tho: .2 }, [5, 9], ['chan', 'tay']), cho: Y({ doi: .036, dau: .02, nghieng: .02, tho: .2 }, [3.5, 6.5], ['chan', 'lieclen', 'vai', 'tay']),
   canhgiac: Y({ vs: .32, cui: .035, dau: -.03, ha: .010, nang: .035, ra: .035, doi: .006, tho: .15 }, [3, 5.5], ['quet', 'siet']), lo: Y({ vs: .45, cui: .055, dau: .05, ha: .004, khep: .045, nang: .085, ra: .105, doi: .016, tho: 0, nguc: .050 }, [2.6, 5], ['tay', 'chan', 'siet', 'quet']),
-  so: Y({ vs: .90, cui: .060, dau: -.035, ha: .018, khep: .030, nang: .130, ra: .130, doi: 0, tho: 0, nguc: .055 }, [2.4, 4.6], ['co', 'siet', 'quet']), kietsuc: Y({ vs: -.90, cui: .250, dau: .22, nghieng: .05, ha: .022, ra: .045, doi: .036, tho: 1, nguc: -.03 }, [4, 7], ['chan', 'sup']),
+  so: Y({ vs: .90, cui: .048, dau: -.035, ha: .018, khep: .030, nang: .130, ra: .130, doi: 0, tho: 0, nguc: .055 }, [2.4, 4.6], ['co', 'siet', 'quet']), kietsuc: Y({ vs: -.90, cui: .250, dau: .22, nghieng: .05, ha: .022, ra: .045, doi: .036, tho: 1, nguc: -.03 }, [4, 7], ['chan', 'sup']),
   nghe: Y({ vs: .22, cui: .040, dau: .02, nghieng: .15, ha: .004, nang: .030, ra: .030, doi: 0, tho: .05 }, [4, 7], ['nghieng']), nghi: Y({ cui: .020, dau: .10, nghieng: .06, doi: .014, tho: .2 }, [4, 7], ['tay', 'chan']),
   tron: Y({ vs: .70, cui: .110, dau: .03, ha: .045, khep: .035, nang: .140, ra: .120, tho: .1 }, [3.5, 6], ['quet', 'co']), soc: Y({ vs: .10, cui: -.030, dau: -.05, ha: .006, tho: .1 }), im: Y({}), nin: Y({}), tat: Y({}),
 };
@@ -52,7 +52,7 @@ export default {
   chuanBi(dx) { if (dx.ma_) return; dx._yen = null; dx.yenTat = (t, k = 'im') => (dx.T.yen || []).some(q => (q.kieu === k || q.kieu === 'tat') && t >= q.t && (q.den == null || t < q.den)); },
   truoc(dx, c) {
     if (dx.ma_) return; const { t, P } = c, { r, e, x, o } = tinh(dx, t), giu = 1 - Math.max(...['L', 'R'].map(s => tayBan(dx, s, t, 1))); /* tay đang nắm thứ gì cố định thì thân bớt tự do, không kéo tay tuột ra */ dx.yenLuc = { r, e, x, o }; const w = e * giu * (1 - .75 * clip(dx, t)) * (1 - cl(c.chan)), than = .35 + .65 * e, v = than * giu * (1 - .8 * clip(dx, t)) * (1 - cl(c.chan)), th = (c.tho.v - .45) * c.tho.sau;
-    P.hp = [...P.hp]; const dx0 = x * r.doi * w; P.hp[0] += dx0; P.hp[1] -= (r.ha + Math.abs(dx0) * .16 + .010 * o.co) * w; P.hr[2] -= dx0 * 2.0; P.sr[2] += dx0 * 2.6; P.hr[1] += dx0 * 1.6;   // dồn chân: hông lệch và nghiêng, vai nghiêng ngược để đầu ở lại trên bàn chân
+    P.hp = [...P.hp]; const dx0 = x * r.doi * w; P.hp[0] += dx0; P.hp[1] -= (r.ha + Math.abs(dx0) * .16 + .010 * o.co) * w; P.hr[2] -= dx0 * 2.0; P.sr[2] += dx0 * 2.6;   // dồn chân: hông lệch và nghiêng, vai nghiêng ngược để đầu ở lại trên bàn chân
     P.vs += v * (r.vs + .45 * o.co + .35 * o.vai - .25 * o.sup) + v * th * r.tho * .5; P.sr[0] += v * (r.cui + .035 * o.co + .05 * o.sup) + v * th * r.nguc; /* sợ thì thở nông bằng vai, kiệt sức thì cả ngực phập phồng */ P.sr[1] += w * o.quet * .05;
     for (const s of ['L', 'R']) { const d = s === 'L' ? 1 : -1, i = d > 0 ? 0 : 1, k = (.5 + .5 * e) * (1 - .75 * clip(dx, t)) * (1 - cl(c.chan)) * (1 - tayBan(dx, s, t)), f = o.tay[i] + .7 * o.siet; if (k < .01) continue; P['a' + s] = [P['a' + s][0] - d * k * (r.khep + .012 * f), P['a' + s][1] + k * (r.nang + .030 * o.tay[i] + .014 * o.siet + .02 * o.co), P['a' + s][2] + k * (r.ra + .030 * o.tay[i] + .02 * o.co)]; }
   },

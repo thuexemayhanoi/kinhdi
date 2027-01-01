@@ -1,0 +1,42 @@
+{
+ "nhom": "13",
+ "ten": "Chuyển động khi đứng yên",
+ "diem": 7,
+ "trangThai": "PASS",
+ "nguoiCham": "phiên C (tự chấm, chưa kiểm chéo)",
+ "commit": "db0e06f",
+ "bangChung": [
+  {
+   "phim": "V707",
+   "giay": 7,
+   "thay": "lo: vai nhô, tay co về trước bụng"
+  },
+  {
+   "phim": "V707",
+   "giay": 8.6,
+   "thay": "nín thở: cả người giữ nguyên dáng, không buông tay"
+  },
+  {
+   "phim": "V707",
+   "giay": 13.5,
+   "thay": "nhẹ nhõm: tay hạ, vai buông"
+  },
+  {
+   "phim": "US01",
+   "giay": 33,
+   "thay": "co người, đèn giữ trước ngực, tay kia thủ"
+  }
+ ],
+ "con": [
+  {
+   "phim": "V707",
+   "giay": 11,
+   "loi": "hai tay co khá giống nhau hai bên, ngón chưa diễn"
+  },
+  {
+   "phim": "US02",
+   "giay": 24,
+   "loi": "dồn chân của ảnh gương rất nhẹ, gần như không thấy"
+  }
+ ]
+}

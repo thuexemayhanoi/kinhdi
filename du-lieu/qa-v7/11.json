@@ -1,0 +1,37 @@
+{
+ "nhom": "11",
+ "ten": "Chuyển động ánh mắt",
+ "diem": 7,
+ "trangThai": "PASS",
+ "nguoiCham": "phiên C (tự chấm, chưa kiểm chéo)",
+ "commit": "db0e06f",
+ "bangChung": [
+  {
+   "phim": "V708",
+   "giay": 10.5,
+   "thay": "mắt chớp rồi liếc trước, đầu theo sau, đuôi tóc còn trễ"
+  },
+  {
+   "phim": "V708",
+   "giay": 16.4,
+   "thay": "chớp lúc đổi chỗ nhìn, mắt tới điểm mới trước khi miệng khép"
+  },
+  {
+   "phim": "V707",
+   "giay": 3.3,
+   "thay": "liếc về phía tiếng động rồi đầu mới quay"
+  }
+ ],
+ "con": [
+  {
+   "phim": "V707",
+   "giay": 10,
+   "loi": "liếc nhỏ lúc sợ khó thấy ở cỡ trung cảnh"
+  },
+  {
+   "phim": "US01",
+   "giay": 29,
+   "loi": "mắt nhỏ trong cú toàn, chỉ đọc được hướng đầu"
+  }
+ ]
+}

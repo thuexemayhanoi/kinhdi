@@ -58,7 +58,7 @@ MIA (t=13.0 net=longo): There's nothing in here.
 @nghe MIA t=xoay2+.15 tu=boi.tayHai muc=.95 dau=.55
 // không quay ngay: khựng, mắt liếc trước, đầu theo nửa chừng; biết chắc rồi người mới xoay, tay rút về ngực
 @net MIA sonhe t=28.0 k=1 dai=.5
-@dang MIA DT010 t=27.9 tron=.8
+@dang MIA DT010 t=27.9 tron=.8 lat=1
 @nhin MIA boi.tayHai t=28.35 nhanh=.5
 @xoay MIA 138 t=28.75 dai=1.15
 @net MIA so t=29.0 k=1 dai=.5

@@ -1,0 +1,52 @@
+{
+ "nhom": "10",
+ "ten": "Biểu cảm khuôn mặt",
+ "diem": 7.5,
+ "trangThai": "PASS",
+ "nguoiCham": "phiên C (tự chấm, chưa kiểm chéo)",
+ "commit": "db0e06f",
+ "bangChung": [
+  {
+   "phim": "V708",
+   "giay": 5.5,
+   "thay": "nghi ngờ: một mày nhướn, mày kia ép, mí dưới căng, môi mím"
+  },
+  {
+   "phim": "V708",
+   "giay": 9,
+   "thay": "lo: hai đầu mày nhướn và nhíu, khóe miệng xuống"
+  },
+  {
+   "phim": "V708",
+   "giay": 14.5,
+   "thay": "kinh hoàng: mắt mở to, miệng mở kéo ngang; khác hẳn cơn sợ ở 11,5 s"
+  },
+  {
+   "phim": "V708",
+   "giay": 18.5,
+   "thay": "nhẹ nhõm: mí sụp, mày giãn, khóe miệng nhích lên"
+  },
+  {
+   "phim": "US01",
+   "giay": 26.3,
+   "thay": "cú cận nghiêng: nghe chuyển sang sợ đọc được, phòng vẫn tối"
+  },
+  {
+   "phim": "US02",
+   "giay": 10.8,
+   "thay": "ảnh gương: nghi ngờ rồi lo"
+  }
+ ],
+ "con": [
+  {
+   "phim": "JP01",
+   "giay": 16,
+   "loi": "tóc mái che mày Yuki, cảm xúc chỉ đọc qua mắt và miệng"
+  },
+  {
+   "phim": "US01",
+   "giay": 28,
+   "loi": "cú toàn, mặt quá nhỏ để đọc nét"
+  }
+ ]
+}
