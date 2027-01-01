@@ -1,12 +1,12 @@
 // BC11 — NHÀ NHẬT CŨ BAN ĐÊM (JP01). Phòng sáu chiếu mở ra hành lang gỗ, máy đứng ngoài vườn nhìn qua hiên vào.
-// Trục sáng: trăng ở sau nhà → cửa sổ giấy kéo mở → ghế → chiếu → ngưỡng cửa → sàn hành lang. Ghế quay ngang nên bóng rơi về phía máy là bóng nhìn nghiêng.
+// Trục sáng: trăng ở sau nhà → cửa sổ giấy kéo mở → ghế → chiếu → ngưỡng cửa → sàn hành lang. Ghế quay 112° (hơi quay lưng ra cửa): bóng nhìn nghiêng mà nan lưng ghế vẫn hở, không thành một vệt đen.
 // Hệ trục: phòng x ±1.82, z 0…−2.73; hành lang z 0…1.10 chạy dọc x ±4.55; vườn z > 1.10.
 import { THREE, hatGiong } from '../hinh/nen.js';
 import { luoi, hop, tru, kimLoai, phatSang, veVan, son } from '../hinh/vat-lieu.js';
 import { bo, goCot, goVan, goMon, chieu, tuongDat, giay, canhCua, sonDen, giayFusuma } from './BC11-chung.js';
-const X = 1.82, Z = -2.73, KAMOI = 1.80, TRAN = 2.40, HL = 1.10, D = 4.55, GHE = [.15, 0, -1.72, 90];
-// hướng trăng: mỗi mét đi về phía máy thì hạ .60 m, lệch phải .15 m
-const TR = [.15, -.60, 1], NG = [GHE[0], .62, GHE[2]], XA = 7.2, trang = [NG[0] - TR[0] * XA, NG[1] - TR[1] * XA, NG[2] - TR[2] * XA];
+const X = 1.82, Z = -2.73, KAMOI = 1.80, TRAN = 2.40, HL = 1.10, D = 4.55, GHE = [.10, 0, -1.72, 112];
+// hướng trăng: mỗi mét đi về phía máy thì hạ .60 m, lệch phải .05 m
+const TR = [.05, -.60, 1], NG = [GHE[0], .62, GHE[2]], XA = 7.2, trang = [NG[0] - TR[0] * XA, NG[1] - TR[1] * XA, NG[2] - TR[2] * XA];
 const phongNen = (k = .62) => { const map = veVan('BC11-dem', 1024, 512, (x, w, h) => { const r = hatGiong(5), g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#31486b'); g.addColorStop(.55, '#22334c'); g.addColorStop(1, '#0c131c'); x.fillStyle = g; x.fillRect(0, 0, w, h); const m = x.createRadialGradient(w * .5, h * .1, 0, w * .5, h * .1, w * .42); m.addColorStop(0, 'rgba(170,196,232,.55)'); m.addColorStop(1, 'rgba(120,150,200,0)'); x.fillStyle = m; x.fillRect(0, 0, w, h); for (let k = 0; k < 3; k++) for (let i = 0; i < 13; i++) { const X0 = r() * w, W = 3 + k * 3 + r() * 4, b = (r() - .5) * 60, c = ['24,38,56', '13,22,32', '6,10,15'][k]; x.strokeStyle = `rgba(${c},${.55 + k * .2})`; x.lineWidth = W; x.beginPath(); x.moveTo(X0, h); x.quadraticCurveTo(X0 + b * .2, h * .5, X0 + b, 0); x.stroke(); for (let j = 0; j < 20; j++) { const Y = r() * h * .8, a = (r() > .5 ? 0 : Math.PI) + (r() - .2) * .9 * (r() > .5 ? 1 : -1), L = 20 + r() * 46, px = X0 + b * (1 - Y / h); x.fillStyle = `rgba(${c},${.6 + k * .15})`; x.beginPath(); x.moveTo(px, Y); x.quadraticCurveTo(px + Math.cos(a) * L * .5, Y + Math.sin(a) * L * .5 - 5, px + Math.cos(a) * L, Y + Math.abs(Math.sin(a)) * L + 8); x.quadraticCurveTo(px + Math.cos(a) * L * .5, Y + Math.sin(a) * L * .5 + 5, px, Y); x.fill(); } } }); const m = phatSang('#ffffff', k); m.map = map; if (!map) m.color.set('#22334c'); return m; };
 const tranhCuon = () => { const map = veVan('BC11-cuon', 256, 768, (x, w, h) => { const r = hatGiong(17); x.fillStyle = '#4b4636'; x.fillRect(0, 0, w, h); x.fillStyle = '#b7ab8a'; x.fillRect(26, 120, w - 52, h - 220); x.strokeStyle = 'rgba(28,25,20,.85)'; x.lineCap = 'round'; for (const [a, b, c, d, l] of [[92, 210, 160, 200, 15], [126, 180, 120, 330, 17], [74, 290, 178, 276, 12], [120, 300, 70, 410, 13], [126, 320, 186, 400, 15], [100, 470, 168, 462, 11], [132, 440, 130, 580, 16], [84, 560, 178, 552, 14]]) { x.lineWidth = l; x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo((a + c) / 2 + r() * 12, (b + d) / 2 - 9, c, d); x.stroke(); } x.fillStyle = 'rgba(120,34,24,.8)'; x.fillRect(172, 604, 20, 20); for (let i = 0; i < 500; i++) { x.fillStyle = 'rgba(70,48,20,.14)'; x.fillRect(r() * w, r() * h, 2, 3); } }); return new THREE.MeshStandardMaterial({ color: '#cfc8b6', map, roughness: .9 }); };
 export default {
@@ -15,7 +15,7 @@ export default {
   den: {
     trang: { loai: 'chum', p: trang, den: NG, mau: '#a9c6f2', cuong: 20, tam: 14, giam: 0, canGan: 5, goc: 15.5, mem: .25, bong: 1, boBong: 2048, lechBong: -.0008, lechPhap: .006, mep: 2.4 },
     vuon: { loai: 'huong', p: [-3, 5, 7], den: [0, 0, 0], mau: '#7d9cc9', cuong: 1.1 },
-    nen: { loai: 'bau', mau: '#566a88', dat: '#3b352c', cuong: 2.4 },
+    nen: { loai: 'bau', mau: '#566a88', dat: '#3b352c', cuong: 3.1 },
   },
   vat: {
     cuaTruot: { loai: 'VD31', dat: [0, 0, .018, 0], ts: { kieu: 'shoji', seed: 3, mo: .87 } },
@@ -29,13 +29,15 @@ export default {
     ...[-3.64, -X, X, 3.64].map(x => [x - .055, HL - .11, x + .055, HL, 0, TRAN]), [2.33, .15, 2.57, .39, 0, .47],
   ],
   diem: {
-    cua: [0, 1.2, 0], vaoCua: [-.35, 0, -.35], sauGhe: [-.68, 0, -1.72], ngoaiCua: [-.30, 0, .55], hlTrai: [-3.3, 0, .60], hlPhai: [3.2, 0, .68], giuaPhong: [.1, .8, -1.5], bongDau: [.5, 0, .25], cuaSo: [0, 1.25, Z], tokonoma: [-2.3, 1.2, -1.8], andon: [2.45, .3, .27], vuon: [0, 1.2, 4],
+    cua: [0, 1.2, 0], vaoCua: [-.35, 0, -.35], sauGhe: [-.67, 0, -1.42], ngoaiCua: [-.30, 0, .55], hlTrai: [-3.3, 0, .60], hlPhai: [3.2, 0, .68], giuaPhong: [.1, .8, -1.5], bongDau: [.5, 0, .25], cuaSo: [0, 1.25, Z], tokonoma: [-2.3, 1.2, -1.8], andon: [2.45, .3, .27], vuon: [0, 1.2, 4],
   },
+  // nguoc, san: nhìn từ trong phòng ra, bóng đứng thẳng nên người xem đọc ra người ngồi ngay; tinh, sanNgoai: bóng lộn ngược, đọc chậm hơn
   may: {
     tinh: { khoa: [[0, 1.55, 1.62, 4.95, -.02, .68, -.9, 31, 0]], e: 'deu', lac: 0 },
     hanhLang: { khoa: [[0, -3.9, 1.5, .85, .9, .45, .0, 36, 0]], e: 'deu', lac: 0 },
     nguoc: { khoa: [[0, .92, 1.84, -2.62, .16, .38, .1, 50, 0]], e: 'deu', lac: 0 },
-    san: { khoa: [[0, 1.05, 2.02, 2.15, .30, .0, -.62, 40, 0]], e: 'deu', lac: 0 },
+    san: { khoa: [[0, .78, 2.25, -2.05, .28, .0, -.12, 48, 0]], e: 'deu', lac: 0 },
+    sanNgoai: { khoa: [[0, 1.05, 2.02, 2.15, .30, .0, -.62, 40, 0]], e: 'deu', lac: 0 },
   },
   dung() {
     const g = new THREE.Group(), cot = bo(goCot('#5b4534', 21)), xa = bo(goCot('#4b382b', 22), 50), tr = bo(goVan('#5d4837', 23), 80), dat = tuongDat('#9a9077', 1, [1.2, .8]), dat2 = tuongDat('#8a8068', 2, [1.5, .8]), T = (s, p, m = dat) => hop(g, s, m, p);
@@ -45,7 +47,7 @@ export default {
     // —— tường sau và cửa sổ giấy: bốn cánh, hai cánh giữa kéo sang hai bên ——
     const C0 = .52, C1 = 1.90, CW = 1.6; T([X * 2 + .2, C0, .09], [0, C0 / 2, Z - .045]); T([X * 2 + .2, .9, .09], [0, C1 + .45, Z - .045]); for (const s of [-1, 1]) T([X - CW + .05, C1 - C0, .09], [s * (X + CW) / 2, (C0 + C1) / 2, Z - .045]);
     xa.them([CW * 2 + .16, .045, .15], [0, C0 - .005, Z - .03]); xa.them([CW * 2 + .16, .05, .13], [0, C1 + .02, Z - .03]); for (const s of [-1, 1]) xa.them([.06, C1 - C0, .13], [s * (CW + .03), (C0 + C1) / 2, Z - .03]);
-    for (const s of [-1, 1]) for (const k of [0, 1]) { const c = canhCua({ loai: 'shoji', rong: .80, cao: C1 - C0 - .045, koshi: 0, cot: 4, hang: 6, seed: 5 + k + (s + 1), sang: .34, mau: '#4f3c2e', day: .026 }); c.position.set(s * 1.2, C0 + .02, Z - .055 + k * .034); if (!k) c.position.x = s * 1.2; else c.position.x = s * 1.185; g.add(c); }
+    for (const s of [-1, 1]) for (const k of [0, 1]) { const c = canhCua({ loai: 'shoji', rong: .80, cao: C1 - C0 - .045, koshi: 0, cot: 4, hang: 6, seed: 5 + k + (s + 1), sang: .34, mau: '#4f3c2e', day: .026 }); c.position.set(s * 1.2, C0 + .02, Z - .055 + k * .034); if (!k) c.position.x = s * 1.2; else c.position.x = s > 0 ? .99 : -1.185; g.add(c); }
     const nen = new THREE.Mesh(new THREE.PlaneGeometry(9, 4.5), phongNen()); nen.position.set(0, 1.7, Z - 3.2); g.add(nen);
     // —— tokonoma bên trái: bệ cao, thềm sơn đen, cột tròn để vỏ, tranh cuộn ——
     const xT = -X - .55; T([.08, TRAN, 2.8], [xT - .04, TRAN / 2, Z / 2], dat2); T([.55, TRAN, .08], [-X - .275, TRAN / 2, -.90], dat2); T([.09, TRAN, .9], [-X - .045, TRAN / 2, -.45]); hop(g, [.58, .10, 1.77], goVan('#4a3324', 27), [-X - .27, .05, -1.82]); hop(g, [.055, .115, 1.77], sonDen(), [-X + .005, .0575, -1.82]); T([.06, .5, 1.80], [-X, TRAN - .25, -1.82]); const cb = tru(g, .046, .052, TRAN, goCot('#6d5138', 29), [-X, TRAN / 2, -.915]); cb.rotation.y = .6;
