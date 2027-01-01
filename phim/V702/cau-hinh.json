@@ -1,0 +1,11 @@
+{
+ "ma": "V702",
+ "ten": "Bài thử V7: Xoay, lùi, đổi hướng",
+ "nguon": "kich-ban.ink",
+ "seed": 72,
+ "fps": 24,
+ "truongPhai": "my",
+ "ngonNgu": "en",
+ "vai": { "LAN": { "nguoi": "NG01" } },
+ "khai": { "loai": "ban-ky-thuat", "tatNhac": true, "noiDungAI": true }
+}

@@ -45,7 +45,6 @@ export class Xuong {
       const hg = g('hg' + s, V).set(d * .088 * (v.hong[0] / .15), -.02, 0).multiplyScalar(k).applyQuaternion(Qh).add(hong), f = P['f' + s];
       const C = g('ban' + s, V).set(f[0], f[1], f[2]).multiplyScalar(k).applyQuaternion(Qr).add(R), qf = g('Qf' + s, Qn); qf.copy(Qr).multiply(QX([f[4] || 0, f[3] || 0, 0], q));
       const mc = g('mat_ca' + s, V).set(0, DO.matCa * k, -.006 * k).applyQuaternion(qf).add(C);
-      if (this.san && !P.bay) { const h = (this.san(C.x, C.z) - R.y) * (1 - cl(f[1] * 4)); C.y += h; mc.y += h; }
       const cg = g('cg' + s, V).set(Math.sin((f[3] || 0) * .8) + d * .12, .05, 1).applyQuaternion(Qr);
       this.ik(hg, mc, DO.dui * k, DO.cang * k, cg, g('goi' + s, V), g('mc2' + s, V));
       const lech = J['mc2' + s].distanceTo(mc); J['hut' + s] = lech; if (lech > .004) C.add(J['mc2' + s]).sub(mc);   // với không tới: bàn chân đi theo cẳng chân, QA đọc `hut`
@@ -74,7 +73,7 @@ export class Xuong {
     return J.Qtay[s].setFromRotationMatrix(M4.makeBasis(X, V().crossVectors(Z, X), Z));
   }
   // đặt cổ tay vào điểm thế giới (chạm tay nắm, giữ ghế). w = độ bám 0..1, Q = hướng bàn tay mong muốn
-  bamTay(s, T, Q, w) { const J = this.J, k = this.k, D = V().lerpVectors(J['co_tay' + s], T, w); this.ik(J['vai' + s], D, DO.canhTay * k, DO.cangTay * k, J['cuc' + s], J['khuyu' + s], J['co_tay' + s]); if (Q) J.Qtay[s].slerp(Q, w); J['hutTay' + s] = w > .98 ? J['co_tay' + s].distanceTo(T) : 0; }
+  bamTay(s, T, Q, w) { const J = this.J, k = this.k, D = V().lerpVectors(J['co_tay' + s], T, w); this.ik(J['vai' + s], D, DO.canhTay * k, DO.cangTay * k, J['cuc' + s], J['khuyu' + s], J['co_tay' + s]); if (Q) { if (this.cheo && w < 1) this.tronTay(s, J.Qtay[s].clone(), Q, w); else J.Qtay[s].slerp(Q, w); } /* xoay như cổ tay thật: slerp đi đường ngắn nhất nên lật bàn tay khi hai hướng gần đối nhau */ J['hutTay' + s] = w > .98 ? J['co_tay' + s].distanceTo(T) : 0; }
   // vật cản cho vải và tóc: viên nhộng [ax,ay,az, bx,by,bz, r]
   vatCan() { const J = this.J, k = this.k, v = this.v, a = [], c = (A, B, r) => a.push([A.x, A.y, A.z, B.x, B.y, B.z, r * k]); for (const s of ['L', 'R']) { c(J['hg' + s], J['goi' + s], .088 * v.chan); c(J['goi' + s], J['mc2' + s], .068 * v.chan); } c(J.hong, J.nguc, v.eo[0] * .92); return a; }
   vatCanTren() { const J = this.J, k = this.k, v = this.v, a = [], c = (A, B, r) => a.push([A.x, A.y, A.z, B.x, B.y, B.z, r * k]), D = V(0, .165 * k, .005).applyQuaternion(J.Qd).add(J.dau); c(D, D, .104); const g = V(0, .20 * k, 0).applyQuaternion(J.Qc).add(J.nguc); c(J.hong, g, Math.min(v.eo[0], v.nguc[1]) * 1.12); const l = V(v.vx * .75 * k, .195 * k, 0).applyQuaternion(J.Qc).add(J.nguc), r = V(-v.vx * .75 * k, .195 * k, 0).applyQuaternion(J.Qc).add(J.nguc); c(l, r, .078); for (const s of ['L', 'R']) c(J['vai' + s], J['khuyu' + s], .058 * v.tay); return a; }

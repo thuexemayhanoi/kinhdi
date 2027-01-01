@@ -1,0 +1,11 @@
+{
+ "ma": "V701",
+ "ten": "Bài thử V7: Đi thường, đi chậm, rón rén",
+ "nguon": "kich-ban.ink",
+ "seed": 71,
+ "fps": 24,
+ "truongPhai": "my",
+ "ngonNgu": "en",
+ "vai": { "LAN": { "nguoi": "NG01" } },
+ "khai": { "loai": "ban-ky-thuat", "tatNhac": true, "noiDungAI": true }
+}

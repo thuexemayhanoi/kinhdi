@@ -4,7 +4,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
 import { V } from '../hinh/nen.js'; import { CanhSong } from '../dong-co/canh-song.js'; import { taiThuVien, chup, ngang } from './do.mjs';
 import { doKhop, quaTam, kheDen } from '../hinh/nguoi/khop.js'; import { lucNgon } from '../hinh/nguoi/ngon.js';
-export const NGUONG = { truot: 3, lun: .5, lo: 1, nam: 2, xuyenNgon: .3, nhay: 1, den: 0 };   // cm; nhay = lệch khỏi đà trong khung con 1/240 s. Mốc 1 cm: bộ xương gốc đã được chủ kênh chấp nhận nảy gối tới 0,96 cm, bản này không được tệ hơn
+export const NGUONG = { truot: 3, lun: .5, lo: 1, nam: 2, xuyenNgon: .3, nhay: 1, den: 0, bay: 12, bayDai: .2 };   // bay, bayDai: chỉ trong bước chạy, chân thấp nhất cách sàn không quá 12 cm và mỗi lần bay không quá 0,2 s.   // cm; nhay = lệch khỏi đà trong khung con 1/240 s. Mốc 1 cm: bộ xương gốc đã được chủ kênh chấp nhận nảy gối tới 0,96 cm, bản này không được tệ hơn
 export const CA_LOI = ['truot', 'tuot', 'nhay', 'den'];
 const KHOP = ['hong', 'dau', 'khuyuL', 'khuyuR', 'co_tayL', 'co_tayR', 'goiL', 'goiR', 'muiL', 'muiR'];
 // gài lỗi vào diễn viên mà không đụng mã gốc
@@ -15,10 +15,10 @@ function gai(dx, loi) {
 export function doChuyenDong(film, { loi = null, tv = taiThuVien() } = {}) {
   const kho = {}, hang = [], viPham = [], lon = {}, pha = []; let nhay = 0;
   const ghi = (ten, v, r, tran) => { if (v == null || !Number.isFinite(v)) return; if (!lon[ten] || v > lon[ten].cm) lon[ten] = { cm: +v.toFixed(2), khung: r.khung, giay: r.giay }; if (tran != null && v > tran) viPham.push({ loai: ten, cm: +v.toFixed(2), tran, khung: r.khung, giay: r.giay, nv: r.nv }); };
-  for (const p of film.phanCanh) { const c = kho[p.canh] ||= new CanhSong(film, p.canh, tv); for (const [nv, goc] of Object.entries(c.nguoi)) { if (goc.ma_) continue; const dx = gai(goc, loi), neo = { L: null, R: null }, k = goc.X.k;
+  for (const p of film.phanCanh) { const c = kho[p.canh] ||= new CanhSong(film, p.canh, tv); for (const [nv, goc] of Object.entries(c.nguoi)) { if (goc.ma_) continue; const dx = gai(goc, loi), neo = { L: null, R: null }, k = goc.X.k; let bayTu = null;
     for (let j = 0; j < p.n; j++) { const t = p.tu + (j + .5) / film.fps, khung = p.k0 + j, r = { khung, giay: +(khung / film.fps).toFixed(3), phanCanh: p.id, nv }, s = chup(dx, t); if (s.an) continue; const L = dx.luc(t), J = L.J, san = (x, z) => goc.X.san ? goc.X.san(x, z) : 0;
       for (const b of ['L', 'R']) { const m = s['mui' + b]; r['de' + b] = (m[1] - san(m[0], m[2])) * 100; ghi('deLun', -r['de' + b], r, NGUONG.lun); if (s.tru[b] && s.chan < .001) { neo[b] ||= { p: m, tu: r.giay, lon: 0 }; r['truot' + b] = ngang(m, neo[b].p) * 100; neo[b].lon = Math.max(neo[b].lon, r['truot' + b]); ghi('truot', r['truot' + b], r, NGUONG.truot); } else if (neo[b]) { pha.push({ nv, chan: b, tu: neo[b].tu, den: r.giay, cm: +neo[b].lon.toFixed(3) }); neo[b] = null; } }
-      r.deThap = Math.min(r.deL, r.deR); ghi('haiChanLo', r.deThap, r, NGUONG.lo);
+      r.deThap = Math.min(r.deL, r.deR); if (goc.bayLuc?.(t)) { r.bay = bayTu == null ? 0 : t - bayTu; bayTu ??= t; ghi('chanBay', r.deThap, r, NGUONG.bay); if (r.bay > NGUONG.bayDai) viPham.push({ loai: 'bayLau', giay: r.giay, khung, nv, cm: r.bay }); } else { bayTu = null; ghi('haiChanLo', r.deThap, r, NGUONG.lo); }
       for (const b of ['L', 'R']) { const q = L.bam[b]; if (!q?.dich) continue; const cam = L.X.nam[b]; if (!cam && q.w > .98) { const g = s.bam.find(x => x.ben === b); if (g?.ho != null) { r['lech' + b] = g.ho * 100; ghi('lechNam', r['lech' + b], r, NGUONG.nam); } } if (q.hinh && q.w > .98) { let phap; if (!cam) { const d = c.tra(q.dich, t); if (d?.phap) phap = V(...d.phap).applyQuaternion(J.Qtay[b].clone().invert()).toArray(); } const n = lucNgon({ ...q, phap }, b, k, { kt: goc.K?.kt ?? 1, cam }); if (n) { r['xuyenNgon' + b] = n.xuyen * 100; r['ngonCham' + b] = n.cham; ghi('xuyenNgon', r['xuyenNgon' + b], r, NGUONG.xuyenNgon); } } }
       for (const [a, o] of [['L', 'R'], ['R', 'L']]) if (L.X.nam[o] && !L.X.nam[a]) { r.kheDen = Math.min(...kheDen(J, L.X, a, o)) * 100; ghi('denCatTay', -r.kheDen, r, NGUONG.den); }
       const qt = quaTam(doKhop(J)); r.quaTam = qt.length; for (const q of qt) viPham.push({ loai: 'quaTam', chiTiet: String(q.khop || q.ten || q), khung, giay: r.giay, nv });

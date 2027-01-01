@@ -4,10 +4,10 @@ DT001 | Đứng tự nhiên | nghỉ | 5.00 | 0 dung B:nhien ; 2.5 dung B:nhien 
 DT002 | Đứng mỏi, dồn một chân | nghỉ | 6.00 | 0 dung B:nhien ngh2 gat3 ; 3 dung B:nhien ngh3 gat5 tw-2 @mem ; 6 dung B:nhien ngh2 gat3 @mem ; lap
 DT003 | Khoanh tay chờ | nghỉ | 4.00 | 0 dung B:khoanh ; 2 dung B:khoanh ngh1 gat2 @mem ; 4 dung B:khoanh @mem ; lap
 DT010 | Cầm đèn đi dò | cầm đèn | 4.00 | 0 thu R:den L:nhien ng4 ; 2 thu R:den L:nhien ng5 ngh.8 @mem ; 4 thu R:den L:nhien ng4 @mem ; lap
-DT011 | Cầm đèn rón rén, tay trái giữ thăng bằng | cầm đèn | 3.20 | 0 thu R:den L:dangthap ng9 gat-3 ; 1.6 thu R:den L:dotim ng10 gat-3 @mem ; 3.2 thu R:den L:dangthap ng9 gat-3 @mem ; lap
+DT011 | Cầm đèn rón rén, tay trái giữ thăng bằng | cầm đèn | 3.20 | 0 thu R:den L:giuthang ng3 gat-1 ; 1.6 thu R:den L:giuthang2 ng4 gat-2 @mem ; 3.2 thu R:den L:giuthang ng3 gat-1 @mem ; lap
 DT012 | Nâng đèn soi cao | cầm đèn | 1.20 | 0 thu R:den L:nhien ng2 ; .55 dung R:dencao L:nhien ng0 @mem ; 1.2 dung R:dencao L:nhien
 DT013 | Hạ đèn xuống sàn | cầm đèn | 1.20 | 0 dung R:den L:nhien ; .6 dung R:denthap L:nhien ng4 gat8 @mem ; 1.2 dung R:denthap L:nhien ng4 gat8
-DT014 | Đèn run trước ngực | cầm đèn | 2.00 | 0 thu R:denrun L:nemvai ng-2 vs.5 ; 1 thu R:denrun L:nemvai ng-3 vs.7 @mem ; 2 thu R:denrun L:nemvai ng-2 vs.5 @mem ; lap
+DT014 | Đèn run trước ngực | cầm đèn | 2.00 | 0 thu R:denrun L:chehotruoc ng-2 vs.5 ; 1 thu R:denrun L:chehotruoc ng-3 vs.7 @mem ; 2 thu R:denrun L:chehotruoc ng-2 vs.5 @mem ; lap
 DT015 | Cầm đèn, tay trái đưa tới cửa | cầm đèn | .90 | 0 thu R:den L:nhien ng5 ; .9 thu R:den L:dotim ng6 tw-8 @mem
 DT020 | Dừng khựng lắng nghe | nghe | 2.40 | 0 dung B:nhien ; .18 thu B:nhien vs.5 gat-2 @nhanh ; .9 thu B:nhien vs.35 nd6 qd6 @mem ; 2.4 thu B:nhien vs.3 nd7 qd8 @mem
 DT021 | Nghiêng tai về phía tiếng | nghe | 1.60 | 0 thu B:nhien ; .7 nep B:nhien ngh8 nd10 qd-14 ng5 @mem ; 1.6 nep B:nhien ngh9 nd11 qd-16 ng6 @mem
