@@ -27,6 +27,7 @@ import do as Do
 import nhac as M
 import tieng as T
 import vat_can
+import xu_ly
 from dinh import bien_dinh, he_so_ham, he_so_tu_dinh, meo
 from dsp import SR, hat, loc, mau
 from phong import MAC_DINH, PHONG, vang
@@ -63,6 +64,7 @@ class BanTron:
         self.n = mau(self.dai)
         self.stem = {k: np.zeros((self.n, 2), np.float32) for k in STEM}
         self.nen = np.zeros((self.n, 2), np.float32)
+        self.trong = np.zeros((self.n, 2), np.float32)   # tiếng trong đầu nhân vật, không chịu `bus`
         self.gui = {}            # (stem, phòng) → tín hiệu gửi vang, chập một lần cho cả phim
         self.canh_bao = []
         self.ma_la = []
@@ -104,7 +106,7 @@ class BanTron:
         m = min(len(y) - bo, self.n - i)
         if m <= 0:
             return
-        self.stem[stem][i:i + m] += (y[bo:bo + m] * thang).astype(np.float32)
+        (self.trong if stem == "trong" else self.stem[stem])[i:i + m] += (y[bo:bo + m] * thang).astype(np.float32)
         if phong and uot > 0:
             g = self.gui.setdefault((stem, phong), np.zeros((self.n, 2), np.float32))
             # phòng trộn đều hướng: phần gửi vang chỉ giữ một nửa độ lệch trái phải
@@ -116,6 +118,10 @@ class BanTron:
             return None
         if v is None or v is True:
             return MAC_DINH
+        if isinstance(v, str) and v.startswith("rt:"):   # "rt:3.2:45": vang 3,2 giây, phản xạ đầu sau 45 ms
+            rt, tre = float(v.split(":")[1]), float((v.split(":") + [6])[2])
+            co = min(4.0, max(.6, rt ** .8))
+            PHONG.setdefault(v, dict(kich=(5 * co, 6 * co, 2.6 + co), rt=(1.1 * rt, rt, .8 * rt), phan=.8, uot=-7, tre=tre, mo="Phòng khai theo thời gian vang"))
         if v not in PHONG:
             self.canh_bao.append(f"{noi}: kiểu phòng lạ '{v}', dùng {MAC_DINH}")
             return MAC_DINH
@@ -164,6 +170,9 @@ class BanTron:
         nguoi = self._nguoi_dat()
         for i, e in enumerate(self.P.get("am") or []):
             ma, ts = e["id"], e.get("ts") or {}
+            if ma.startswith("thoai:"):
+                self.dat_lai_cau(e)
+                continue
             if ma not in T.KHO:
                 self.ma_la.append(ma)
                 continue
@@ -173,7 +182,7 @@ class BanTron:
             muc = vol + THANG_MAY if may else vol + THANG_KT if vol <= -12 else None
             if e.get("muc") is not None:
                 muc = float(e["muc"])
-            dau = e["t"] - T.moc_cham(ma, ts)
+            dau = e["t"] - (0 if (e.get("xl") or {}).get("nguoc") else T.moc_cham(ma, ts))
             can = self.duong_can(e, dau, 12)
             ts = {k: v for k, v in ts.items() if k != "can"}
             if can is not None and "can" in T.KHO[ma]["ts"]:
@@ -185,8 +194,38 @@ class BanTron:
             nhom = T.KHO[ma]["nhom"]
             phong = None if ma in KHO_TIENG else self._phong(e.get("vang"), f"am {ma}")
             uot = .5 if ma.startswith(("tho-", "nin-", "nuot-", "vai")) else 1.0
-            self.dat(nhom, x, dau, vol if muc is None else 0, so(e.get("pan"), 0), e.get("xa"), phong, uot, 0 if can is None else can)
+            xl, pan, xa = e.get("xl") or {}, so(e.get("pan"), 0), e.get("xa")
+            x, tu_huong = xu_ly.ap(x, xl, lambda y: vang(y, "phong-trong"), pan)
+            if tu_huong:
+                pan, xa = 0, 1.5
+            self.dat("trong" if xl.get("trong") else nhom, x, dau, vol if muc is None else 0, pan, xa, None if xl.get("trong") else phong, uot, 0 if can is None else can)
             self.so_tieng += 1
+
+    def dat_lai_cau(self, e):
+        """`thoai:<id>`: phát lại đúng file WAV của một câu, ở chỗ khác, có lọc."""
+        c = next((c for c in self.P.get("thoai") or [] if c["id"] == e["id"][6:]), None)
+        f = tim_wav((c or {}).get("wav"), self.duong.parent)
+        if f is None:
+            self.thieu_giong.append(dict(id=e["id"], chu=(c or {}).get("chu"), lyDo="không có câu này" if c is None else "chưa có WAV"))
+            return
+        x = loc(Do.doc(f, 1)[:, 0], cao=75)
+        x = x * 10 ** ((MUC_LOI - Do.lufs(np.r_[np.zeros(SR // 2), x, np.zeros(SR // 2)][:, None].repeat(2, 1))) / 20)
+        x, _ = xu_ly.ap(x, e.get("xl") or {})
+        self.dat("dong-bo", x, e["t"], so(e.get("vol"), 0), so(e.get("pan"), 0), e.get("xa"), self._phong(e.get("vang"), e["id"]), 1.0, self.duong_can(e, e["t"], 12) or 0)
+        self.so_tieng += 1
+
+    def dat_bus(self):
+        """Mục `bus` của cảnh: cả thế giới lùi lại, chỉ tiếng trong đầu (`xl.trong`) ở nguyên chỗ."""
+        B = []
+        for ma, c in (self.P.get("canh") or {}).items():
+            for b in c.get("bus") or []:
+                t = self.gio_phim(ma, b["t0"])
+                if t is not None:
+                    B.append((t, t + b["t1"] - b["t0"], float(b.get("giam", 20)), b.get("loc"), float(b.get("vao", .4)), float(b.get("ra", .5))))
+        if B:
+            for x in (*self.stem.values(), *self.gui.values(), self.nen):
+                xu_ly.ap_bus(x, B)
+        self.stem["hieu-ung"] += self.trong
 
     def dat_thoai(self):
         for c in self.P.get("thoai") or []:
@@ -228,7 +267,10 @@ class BanTron:
                 g = cong.setdefault(e["id"], np.zeros(k))
                 i, j = (int(round((dau + (x - s["tu"]) * ti) * 100)) for x in (a, b))
                 v = so(e.get("vol"), 0)
-                g[i:max(i + 1, j + (1 if j >= k - 2 else 0))] = 10 ** ((v - T.KHO[e["id"]]["muc"] if v <= -20 else v) / 20)
+                x = np.full(max(1, j + (1 if j >= k - 2 else 0) - i), 10 ** ((v - T.KHO[e["id"]]["muc"] if v <= -20 else v) / 20))
+                if (e.get("xl") or {}).get("muc"):   # đường tăng giảm của nền, giây kể từ t0 của mục
+                    x *= 10 ** (xu_ly.duong(e["xl"]["muc"], a - so(e.get("t0"), 0) + np.arange(len(x)) / 100) / 20)
+                g[i:i + len(x)] = x[:max(0, k - i)]
                 ts[e["id"]] = e.get("ts") or {}
         w = np.hanning(63)[1:-1]   # nối mượt 0,6 giây, không để lộ chỗ đổi nền
         w /= w.sum()
@@ -269,6 +311,7 @@ class BanTron:
                 self.im.append((a, b, so((e.get("ts") or {}).get("ha"), 15)))
                 continue
             x = M.soan(e["id"], b - a, hat(self.P.get("seed", 1), "nhac", i), e.get("ts"))
+            x, _ = xu_ly.ap(x, e.get("xl") or {}, None, so((e.get("xl") or {}).get("pan"), 0))
             self.dat("nhac", x, a, so(e.get("vol"), 0), 0, None, None)
         if self.im:
             t = np.arange(self.n) / SR
@@ -384,6 +427,7 @@ class BanTron:
         self.dat_am()
         self.dat_nhac()
         self.dat_nen()
+        self.dat_bus()
         self.ha_theo_loi()
         self.chuan()
         return self

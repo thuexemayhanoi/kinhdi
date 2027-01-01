@@ -4,7 +4,7 @@ import { Do } from '../ky-thuat/do.js'; import { KY_THUAT, apMot, apKyThuat, doc
 const DAY = path.dirname(fileURLToPath(import.meta.url)); export const doc = f => JSON.parse(fs.readFileSync(path.join(DAY, 'mau', f + '.json'), 'utf8'));
 const TIENG = ['tieng.py', 'nhac.py'].map(f => fs.readFileSync(path.join(DAY, '../am-thanh', f), 'utf8')).join('\n') + ['go', 'chieu', 'tham', 'gach', 'be-tong'].map(x => `"buoc-${x}"`).join(' ');
 // mọi tiếng trong phim phải có thật trong kho tiếng
-const tiengLa = F => [...new Set([...Object.values(F.canh).flatMap(c => [...(c.am || []), ...(c.nen || [])]), ...(F.nhac || [])].map(a => a.id))].filter(id => !TIENG.includes(`"${id}"`));
+const tiengLa = F => [...new Set([...Object.values(F.canh).flatMap(c => [...(c.am || []), ...(c.nen || [])]), ...(F.nhac || [])].map(a => a.id))].filter(id => !id.startsWith('thoai:') && !TIENG.includes(`"${id}"`));
 export const PHIM = { my: doc('phim-my'), nhat: doc('phim-nhat'), phong: doc('phim-phong') };
 // film thử: kỹ thuật chung chạy trên cả hai phim; `nen` trong kỹ thuật được phép chọn phim riêng
 export const phimThu = k => k.phimThu ? [].concat(k.phimThu).map(n => [n, PHIM[n]]) : k.truongPhai === 'chung' ? Object.entries(PHIM).filter(([n]) => n !== 'phong' || !k.mau || k.mau.phong) : [[k.truongPhai, PHIM[k.truongPhai]]];

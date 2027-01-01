@@ -1013,14 +1013,30 @@ def nhac_may(ts, seed):
     return dat(y, _lach(seed, .6, .5), .17, .5)
 
 
-@tieng("u-tram", "Ù trầm", "moi-truong", "hien-tuong", -34, "Ba âm trầm chồng nhau, trôi rất chậm; goc là tần số gốc (Hz), dai giây", ts=dict(luc=.5, dai=6, goc=55))
+@tieng("u-tram", "Ù trầm", "moi-truong", "hien-tuong", -34, "Ba âm trầm chồng nhau, trôi rất chậm; goc là tần số gốc (Hz), am2 là mức bậc tám trên (dB), dai giây", ts=dict(luc=.5, dai=6, goc=55, am2=-5.2))
 def u_tram(ts, seed):
     d = max(.5, ts["dai"])
     n = mau(d)
     y = np.zeros(n)
-    for k, a in ((1, 1), (2, .55), (3, .25), (4, .12)):
+    b = 10 ** (ts["am2"] / 20)
+    for k, a in ((1, 1), (2, b), (3, b * .455), (4, b * .22)):
         y += a * troi(n, .4, seed + k, .7, 1) * np.sin(2 * np.pi * np.cumsum(ts["goc"] * k * (1 + .004 * troi(n, .3, seed + 9 + k, -1, 1))) / SR + k)
     return y * vao_ra(n, min(3, d * .3), min(2, d * .3))
+
+
+@tieng("buoc-nuoc", "Bước lội nước", "dong-bo", "buoc-chan", -28, "Bàn chân đặt xuống một lớp nước nông: toé nhẹ, bọt vỡ, rồi nước rút", ts=dict(luc=.5, chan="tran"))
+def buoc_nuoc(ts, seed):
+    n = mau(.62)
+    r = rng(seed)
+    t = np.arange(n) / SR
+    toe = loc(r.normal(size=n), 7500, 900) * np.exp(-t / .07) * np.clip(t / .006, 0, 1) * (.5 + .5 * ts["luc"])
+    rut = loc(r.normal(size=n), 3800, 700) * np.exp(-((t - .24) / .11) ** 2) * .30
+    y = toe + rut
+    for _ in range(int(16 + 14 * ts["luc"])):   # mỗi bọt là một tiếng vỡ ngắn, tần số vút lên
+        a, f, d = r.uniform(.01, .42), r.uniform(700, 2600), r.uniform(.012, .035)
+        k = np.maximum(0, t - a)
+        y += (t > a) * r.uniform(.15, .6) * np.exp(-k / d) * np.sin(2 * np.pi * f * k * (1 + 2.2 * k / .1))
+    return y
 
 
 def _nhu(goc, **mac):
