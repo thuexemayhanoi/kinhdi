@@ -79,7 +79,7 @@ File nào nhận mã chuyển thể phải ghi ở đầu: tên repo, commit, đ
 
 | Mã | File nguồn | Dòng | Ý hoặc thuật toán | Quyết định | File đích | Cảnh, bài thử, kết quả | Trạng thái | Kỹ thuật |
 |---|---|---|---|---|---|---|---|---|
-| SEE-01 | `agents/skills/seedance-horror-suspense/SKILL.md` | 8-45 | Chia nhịp theo giây: dấu hiệu đầu, chờ, phản ứng, lộ diện, dư âm; mỗi nhịp có một thay đổi nhìn thấy được | tự viết | ky-thuat/dao-dien.js:78, ky-thuat/nhip.js:5 | JP01 (C1, KT010), US01 (C1, @nhip) · thu/nhip.test.js, thu/ky-thuat-1-dao-dien.test.js · ĐẠT 2027-01-01: đổi độ dài một nhịp thì tiếng, đèn, người, máy phía sau dời cùng nhau, đúng số khung, trên KD00, US01, JP01 | DA-TICH-HOP | KT009, KT010, KT018, KT138, KT165 |
+| SEE-01 | `agents/skills/seedance-horror-suspense/SKILL.md` | 8-45 | Chia nhịp theo giây: dấu hiệu đầu, chờ, phản ứng, lộ diện, dư âm; mỗi nhịp có một thay đổi nhìn thấy được | tự viết | ky-thuat/dao-dien.js:78, ky-thuat/nhip.js:5 | JP01 (C1, KT010), US01 (C1, 36,1 s: @nhip giu=duAm:36) · thu/nhip.test.js, thu/ky-thuat-1-dao-dien.test.js · ĐẠT 2027-01-01: đổi độ dài một nhịp thì tiếng, đèn, người, máy phía sau dời cùng nhau, đúng số khung, trên KD00, US01, JP01 | DA-TICH-HOP | KT009, KT010, KT018, KT138, KT165 |
 | SEE-02 | `agents/skills/seedance-horror-suspense/references/cases.md` | 16-66 | Cấu trúc thời gian của các ca mẫu | tự viết | dự kiến: ky-thuat/suspense.js | — | CHUA-TICH-HOP | — |
 | SEE-03 | `agents/skills/seedance-retro-dv-home-video/SKILL.md` | 34-45 | Hình máy quay gia đình cũ: giờ trên khung, lệch màu, rung có nguyên nhân | tự viết | ky-thuat/ky-xao.js:38, ky-thuat/ky-xao.js:47 | thu/ky-thuat-2.test.js · ĐẠT 2027-01-01: KT213, KT216 đạt phép đo riêng trên phim mẫu, bỏ tác dụng thì trượt | DA-NHAP | KT213, KT216 |
 | SEE-04 | `agents/skills/seedance-storyboard-grid-to-video/SKILL.md` | 34-45 | Từ bảng hình sang cú quay: giữ vật mốc và hướng màn hình qua các ô | tự viết | qa/truoc.mjs:114 | US01, JP01, KD00 (soát trước khi dựng) · thu/qa.test.js, thu/nguon.test.js · ĐẠT 2027-01-01: đổi hướng đi trên màn hình, đổi trục bị bắt | DA-TICH-HOP | — |
@@ -163,7 +163,7 @@ File nào nhận mã chuyển thể phải ghi ở đầu: tên repo, commit, đ
 | Mã | File nguồn | Dòng | Ý hoặc thuật toán | Quyết định | File đích | Cảnh, bài thử, kết quả | Trạng thái | Kỹ thuật |
 |---|---|---|---|---|---|---|---|---|
 | CHS-01 | `skills/horror-shorts/template/tools/check_shots.mjs` | 1-84 | Bốn phép thử: dựng cú xuôi rồi ngược và so điểm ảnh; tay lọt trong áo; ngón xuyên bát; mặt lưới lộn trong ra ngoài bằng thể tích có dấu | tự viết | qa/dao-khung.mjs:12 | KD00 (khung 0, 48, 96, 144, 192, 240, 287) · thu/qa-luat.test.js · ĐẠT 2027-01-01: bảy khung và chỗ nối hai luồng giống hệt từng điểm ảnh | DA-NHAP | — |
-| CHS-02 | `skills/horror-shorts/template/src/main.js` | 42-61 | Đầu mỗi khung trả đèn về đúng vị trí và màu lúc dựng, gọi reset(t) của bối cảnh, rồi mới tính cú | tự viết | hinh/phim.js:20 | KD00, US01, JP01 · thu/qa-luat.test.js · ĐẠT 2027-01-01: dựng xuôi, ngược, riêng lẻ ra cùng hình | DA-TICH-HOP | — |
+| CHS-02 | `skills/horror-shorts/template/src/main.js` | 42-61 | Đầu mỗi khung trả đèn về đúng vị trí và màu lúc dựng, gọi reset(t) của bối cảnh, rồi mới tính cú | tự viết | hinh/phim.js:26 | KD00, US01, JP01 · thu/qa-luat.test.js · ĐẠT 2027-01-01: dựng xuôi, ngược, riêng lẻ ra cùng hình | DA-TICH-HOP | — |
 | CHS-03 | `skills/horror-shorts/template/src/human.js` | 9-21 | Thiếu nhân vật thì báo lỗi rõ thay vì thay bằng người khác | tự viết | qa/truoc.mjs:42, dong-co/bien-dich.js:18 | US01, JP01, KD00 (soát trước khi dựng) · thu/qa.test.js, thu/boi-canh-my.test.js · ĐẠT 2027-01-01: mã người, bối cảnh, đạo cụ, động tác sai đều báo lỗi, không tự thay | DA-TICH-HOP | — |
 | CHS-04 | `skills/horror-shorts/template/src/human.js` | 25-40 | Biến dạng mặt trên CPU có nhớ theo khóa; bản đồ bán kính đầu để khăn, tóc không lọt | tự viết | dự kiến: hinh/nguoi/nguoi.js | — | CHUA-TICH-HOP | — |
 | CHS-05 | `skills/horror-shorts/template/src/anim.js` | 13-75 | Khóa giá trị theo thời gian, rung bằng sin, tay hai đốt có cực khuỷu | bỏ | — | — | CHUA-TICH-HOP | — |
@@ -230,7 +230,7 @@ File nào nhận mã chuyển thể phải ghi ở đầu: tên repo, commit, đ
 | WUX-09 | `modules/wuxia/cong-cu/quay.mjs` | 1-13 | Quay từng phân cảnh, đặt tên file theo mã băm để chạy lại không quay thừa | chuyển thể | cong-cu/quay.mjs | KD00, US01 · KD00 ra đủ 288 khung; chưa có bài thử tự động riêng | DA-GOI | — |
 | WUX-10 | `phim/may/trinh-duyet.mjs` | 1-7 | Mở Chromium không giao diện, WebGL bằng CPU | chuyển thể | cong-cu/trinh-duyet.mjs | KD00, US01 · Chưa có bài thử riêng | DA-GOI | — |
 | WUX-11 | `modules/wuxia/am-thanh/dinh.py` | 1-25 | Giữ đỉnh không bẻ sóng | chuyển thể | am-thanh/dinh.py | KD00 · KD00: −14,1 LUFS, đỉnh thật −1,9 dBTP, méo −78,3 dB | DA-GOI | — |
-| WUX-12 | `phim/may/khau_hinh.py` | 1-63 | Bảng khẩu hình tiếng Việt | chuyển thể | am-thanh/khau.py | Chưa có phim nào có lời đã trộn để kiểm | DA-NHAP | — |
+| WUX-12 | `phim/may/khau_hinh.py` | 1-63 | Bảng khẩu hình tiếng Việt | chuyển thể | am-thanh/khau.py | Chưa có bài thử riêng cho bảng tiếng Việt | DA-NHAP | — |
 
 ### thuexemayhanoi/youtube-phimtruong
 
