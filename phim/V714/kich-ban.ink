@@ -24,7 +24,7 @@
 @phan MIA kieu=lui t=9.3 tu=MA.dau xa=.7 muc=1
 @nhin MIA 3.1,1.2,2.9 t=11.5 nhanh=1.6
 @nhin MIA MA.dau t=12.15 nhanh=1.6
-@phan MIA kieu=omdau t=13.0 dai=3 muc=1
+@phan MIA kieu=omdau t=13.0 dai=5 muc=1
 @quay S01 may tu=0 den=4.6 khoa=3.05,1.45,2.05,.0,1.15,1.15,38>2.9,1.45,2.05,-.2,1.15,1.15,34
 @quay S02 may tu=4.6 den=8.4 khoa=-.9,1.35,2.2,1.7,1.25,1.5,34>-.8,1.35,2.2,1.7,1.28,1.5,31
 @quay S03 may tu=8.4 den=12.9 khoa=1.15,.50,2.15,-2.2,.50,1.15,36>1.0,.45,2.1,-1.5,.38,1.3,38
