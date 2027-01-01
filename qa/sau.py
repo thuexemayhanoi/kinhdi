@@ -6,7 +6,7 @@ import argparse, json, math, os, re, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NGUONG = dict(den_tb=5, den_p99=14, chet=45, chay=6, toi_tb=7, dung_giay=1.0, chop=3, lufs=(-20, -11), lufs_lang=(-32, -11), cu_dong=8, tp=-1.0, lech=0.08, im_nguoi=1.25, dong_nguoi=.0035)
+NGUONG = dict(den_tb=5, den_p99=14, chet=45, chay=6, toi_tb=7, dung_giay=1.0, chop=3, lufs=(-20, -11), lufs_lang=(-32, -11), cu_dong=10, buoc=-32, tp=-1.0, lech=0.08, im_nguoi=1.25, dong_nguoi=.0035)
 def chay(c, **k): return subprocess.run(c, capture_output=True, **k)
 def do_dinh_dang(f):
     r = chay(['ffprobe', '-v', 'error', '-count_packets', '-show_streams', '-show_format', '-of', 'json', f])
@@ -72,7 +72,9 @@ def do_tieng(f, film, o):
     HZ = 48000; x = np.frombuffer(chay(['ffmpeg', '-v', 'error', '-i', f, '-vn', '-ac', '2', '-ar', str(HZ), '-f', 'f32le', '-']).stdout, np.float32).reshape(-1, 2); so['giay'] = len(x) / HZ
     if not len(x): return so, x
     # bước chân so với chỗ to nhất phim, đo trên chính MP4: cử động mà to gần bằng cú nhấn là trộn sai
-    M = [float(v) for v in re.findall(r'\bM:\s*(-?[\d.]+|nan)', r.split('Summary:')[0]) if v != 'nan']; B = [max(M[int(q['t'] * 10):int(q['t'] * 10) + 6], default=-99) for q in film.get('am', []) if str(q.get('id', '')).startswith('buoc') and 'pc' in q]
+    # chỉ tính bước đứng riêng: bước trùng lúc cửa kêu hay có lời thì số đo là của cửa, của lời
+    che = [(q['t'] - .6, q['t'] + 2) for q in film.get('am', []) if not str(q.get('id', '')).startswith(('buoc', 'vai', 'tho-', 'nin-'))] + [((q.get('tPhim') if q.get('tPhim') is not None else q.get('t', 0)) - .6, (q.get('tPhim') if q.get('tPhim') is not None else q.get('t', 0)) + (q.get('dai') or 2) + .5) for q in film.get('thoai') or []]; rieng = lambda t: not any(a < t < b for a, b in che)
+    M = [float(v) for v in re.findall(r'\bM:\s*(-?[\d.]+|nan)', r.split('Summary:')[0]) if v != 'nan']; B = [max(M[int(q['t'] * 10):int(q['t'] * 10) + 6], default=-99) for q in film.get('am', []) if str(q.get('id', '')).startswith('buoc') and 'pc' in q and rieng(q['t'])]
     if len(M) > 10 and len(B) >= 3: so.update(buoc_giua=round(float(np.median(B)), 1), to_nhat=round(max(M), 1))
     a = np.abs(x); dinh = float(a.max()); so['dinh'] = dinh
     # méo: nhiều mẫu liền nhau bẹt ở cùng một đỉnh. Cắt rồi hạ âm lượng hay nén AAC vẫn để lại đỉnh bẹt nên so với đỉnh của từng đoạn 10 ms
@@ -189,6 +191,10 @@ def kiem(f, film, hop=None, nhap=False, bang=None):
             if 'buoc_giua' in t and t['buoc_giua'] > t['to_nhat'] - N_['cu_dong']: loi.append(f"[cu-dong-to] bước chân {t['buoc_giua']} LUFS, chỗ to nhất phim {t['to_nhat']}, phải cách ít nhất {N_['cu_dong']} dB")
             if t['tp'] is not None and t['tp'] > N_['tp'] + .3: loi.append(f"[dinh] true peak {t['tp']} dBTP, quá {N_['tp']}")
             if t['doan_bet'] > 2 or t['mau_cham_tran'] > 20: loi.append(f"[cat-dinh] {t['doan_bet']} đoạn 10 ms bị bẹt đỉnh, {t['mau_cham_tran']} mẫu chạm trần")
+        # MP4 đã trộn lẫn nên khó tách bước chân; bộ trộn có đo riêng lớp cử động, để ngay cạnh phim
+        tj = os.path.splitext(f)[0] + '-tieng/tron.json'; cd = json.load(open(tj)).get('cuDong', {}) if os.path.exists(tj) else {}; t['cu_dong'] = cd
+        for k, v in cd.items():
+            if v['n'] >= 3 and v['giua'] > N_['buoc']: loi.append(f"[cu-dong-to] {dict(buoc='bước chân', vai='tiếng vải', tho='hơi thở').get(k, k)} {v['giua']} LUFS khi đo riêng, tối đa {N_['buoc']}")
         if t.get('lech_tin', 0) > 5 and abs(t['lech_uoc']) > N_['lech']: loi.append(f"[lech-tieng-hinh] tiếng {'trễ' if t['lech_uoc'] > 0 else 'sớm'} {abs(t['lech_uoc']) * 1000:.0f} ms so với {t['so_moc']} mốc trong phim")
         if os.path.exists(os.path.join(GOC, 'am-thanh', 'do.py')):
             r = chay([sys.executable, os.path.join(GOC, 'am-thanh', 'do.py'), f], text=True)

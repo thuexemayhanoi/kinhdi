@@ -42,6 +42,12 @@ class QASau(unittest.TestCase):
     def test_buoc_chan_to_bang_cu_nhan(self):   # chủ kênh chê bước chân quá to: cùng một file, khai là bước chân thì phải bị bắt
         buoc = dict(FILM, am=[dict(t=t, id='buoc-go', vol=-18, pc='S01') for t in MOC]); self.co(do('buoc-to', film=buoc), 'cu-dong-to')
         self.assertFalse(any('[cu-dong-to]' in e for e in do('buoc-khong', film=FILM)['loi']))
+        cua = dict(FILM, am=[*buoc['am'], *(dict(t=t, id='go-cua-go', vol=0) for t in MOC)]); self.assertFalse(any('[cu-dong-to]' in e for e in do('buoc-trung-go', film=cua)['loi']), 'bước trùng lúc gõ cửa thì số đo là của tiếng gõ')
+    def test_lop_cu_dong_to(self):   # bộ trộn đo riêng lớp cử động và ghi cạnh phim
+        for ten, muc, hong in (('lop-nho', -38, False), ('lop-to', -24, True)):
+            os.makedirs(os.path.join(D, ten + '-tieng'), exist_ok=True)
+            with open(os.path.join(D, ten + '-tieng', 'tron.json'), 'w') as q: q.write('{"cuDong": {"buoc": {"n": 9, "giua": %d, "toNhat": %d}}}' % (muc, muc + 4))
+            self.assertEqual(any('[cu-dong-to]' in e for e in do(ten)['loi']), hong, ten)
     def test_im_lang(self): self.co(do('im', am=np.zeros(N * HZ // FPS)), 'im-lang')
     def bong(self, dam, som=False):   # mảng sàn có bóng hiện dần từ giây 2, cạnh mảng nền cùng chất liệu
         h = []

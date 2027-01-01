@@ -38,10 +38,11 @@ STEM = ("thoai", "moi-truong", "dong-bo", "hieu-ung", "nhac")
 MUC_LOI = -20.0          # LUFS của mỗi câu trước khi đưa cả phim về chuẩn
 TRAN_LOI = 9.0           # dB, câu thoại chỉ được nâng tới khoảng -11 LUFS; phim còn nhỏ thì nâng phần khác, không ép giọng bẹt ra
 # Phim lặng thì để lặng. Trước đây cả phim bị nâng 22-28 dB cho đủ -14 LUFS, nên bước chân, vải, hơi thở to ngang cú đập cửa.
-TRAN_NANG = 20.0         # dB, tiếng kể chuyện (người viết đặt) và nhạc; được hơn khi còn dư đỉnh, tức là nâng mà không phải nén
+TRAN_NANG = 24.0         # dB, tiếng kể chuyện (người viết đặt) và nhạc; được hơn khi còn dư đỉnh, tức là nâng mà không phải nén
 TRAN_MAY = 7.0           # dB, tiếng cơ thể: bước chân, vải, hơi thở
 HON_NEN = 9.0            # dB, lời phải to hơn mọi thứ khác cộng lại ít nhất chừng này trong suốt câu
-TRAN_NEN = -36.0         # nền lặp không được vượt mức này trong bản cuối, kẻo khoảng lặng ù lên
+TRAN_NEN = -34.0         # nền lặp không được vượt mức này trong bản cuối, kẻo khoảng lặng ù lên và lấn lời
+TRAN_NEN_LANG = -32.0    # phim không lời: nền được rõ hơn vì không có gì để lấn (chủ kênh xin nâng)
 HA_KHI_NOI = {"nhac": 9.0, "moi-truong": 5.0, "dong-bo": 3.0, "hieu-ung": 2.0}   # dB
 THANG_KT = -6.0          # `vol` tuyệt đối của kho kỹ thuật đổi sang thước `muc` (kẹt gỗ -20 ↔ -26, tay chạm -28 ↔ -34)
 THANG_MAY = -15.0        # `vol` tuyệt đối của bộ biên dịch trừ 15 dB thì trùng thước `muc` trong tieng.py (bước -16 ↔ -31, tay nắm -15 ↔ -30)
@@ -386,6 +387,7 @@ class BanTron:
         muc = {k: dict(tran=TRAN * .97, cua=.06 if k in ("nhac", "thoai") else .016) for k in STEM if k != "moi-truong"}
         dinh = {k: bien_dinh(self.stem[k]) for k in muc}
         dinh_may = {k: bien_dinh(v) for k, v in self.may.items() if v.any()}
+        tran_nen = TRAN_NEN if self.P.get("thoai") else TRAN_NEN_LANG
         nen90 = np.percentile(Do.tuc_thoi(self.nen), 90) if self.ma_nen else -99.0
 
         self.tho_may = {}
@@ -410,7 +412,7 @@ class BanTron:
                     gm = 10 ** (min(db, TRAN_MAY) / 20)
                     self.tho_may[k] = self.may[k] * np.float32(gm) * he_so_tu_dinh(dinh_may[k] * gm, TRAN * .97, .016)[:, None]
                     ra[k] = ra[k] + self.tho_may[k]
-            ra["moi-truong"] = ra["moi-truong"] + self.nen * np.float32(10 ** (min(db, TRAN_NEN - nen90) / 20))
+            ra["moi-truong"] = ra["moi-truong"] + self.nen * np.float32(10 ** (min(db, tran_nen - nen90) / 20))
             return self.giu_ro_loi(ra), g
 
         nang = max(TRAN_NANG, 20 * math.log10(TRAN * .9 / max(1e-6, *(float(v.max()) for v in dinh.values()))))
@@ -429,7 +431,7 @@ class BanTron:
             cu = (db, I)
             db = min(nang, db + float(np.clip((DICH - I) / doc, -12, 12)))
         hs = he_so_ham(tong, TRAN)[:, None]
-        giam_nen = min(0.0, TRAN_NEN - nen90 - db) if self.ma_nen else 0.0
+        giam_nen = min(0.0, tran_nen - nen90 - db) if self.ma_nen else 0.0
         truoc = {k: dinh[k].max() * g[k] for k in muc}
         self.tho = {k: (v * hs).astype(np.float32) for k, v in tho.items()}
         self.tong = tong * hs

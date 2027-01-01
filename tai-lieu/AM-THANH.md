@@ -86,13 +86,13 @@ Chủ kênh chê bước chân quá to (01/2027). Nguyên nhân: cả phim bị 
 
 | Hạng | Trần nâng | Độ to điển hình trong bản cuối |
 |---|---|---|
-| Cú do người viết đặt, nhạc | 20 dB, hơn nếu còn dư đỉnh | -10 đến -20 LUFS |
+| Cú do người viết đặt, nhạc | 24 dB, hơn nếu còn dư đỉnh | -9 đến -17 LUFS |
 | Lời thoại | 9 dB | khoảng -11 đến -14 LUFS |
 | Cửa, tay nắm, ghế tự sinh | như trên, đặt thấp hơn 8 dB | -17 đến -25 LUFS |
 | Bước chân, vải, hơi thở | 7 dB | -34 đến -44 LUFS |
-| Nền | tới -36 LUFS | -36 LUFS |
+| Nền | tới -34 LUFS nếu phim có lời, -32 nếu không lời | như trần |
 
-Bước chân còn đổi theo mặt sàn (`nenTai` của bối cảnh), giày và cách đi (`mucBuoc` trong `bien-dich.js`). Muốn một tiếng cơ thể thật rõ có chủ ý thì ghi `muc` cho nó, khi đó nó không bị ghìm. `tron.json` mục `cuDong` ghi độ to đo được; `qa/sau.py` báo `[cu-dong-to]` nếu bước chân cách chỗ to nhất phim dưới 8 dB.
+Bước chân còn đổi theo mặt sàn (`nenTai` của bối cảnh), giày và cách đi (`mucBuoc` trong `bien-dich.js`). Muốn một tiếng cơ thể thật rõ có chủ ý thì ghi `muc` cho nó, khi đó nó không bị ghìm. `tron.json` mục `cuDong` ghi độ to đo riêng; `qa/sau.py` báo `[cu-dong-to]` nếu trung vị trên -32 LUFS, hoặc bước đứng riêng cách chỗ to nhất phim dưới 10 dB.
 
 ## Giới hạn
 
