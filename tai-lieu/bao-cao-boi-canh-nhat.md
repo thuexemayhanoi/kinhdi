@@ -38,6 +38,7 @@
 ## Còn lại
 - Lúc bóng người đang mờ dần còn hạt nhẹ trong khoảng 1,5 giây.
 - Tia trăng hắt một mảng sáng nhỏ lên nẹp cửa hai bên khi nhìn từ trong phòng.
-- CHƯA XEM: dáng `dua-tay`, `dung` và tóc xõa của HT02; `ts.phu: 0` của gương; ngăn kéo tủ lúc mở; clip chạy liên tục (mới xem khung rời).
+- Dáng `dua-tay` đọc rất rõ ở `san`. Dáng `dung` và tóc xõa đã xem; tóc xõa khó nhận ra hơn búi tóc.
+- CHƯA XEM: `ts.phu: 0` của gương; ngăn kéo tủ lúc mở; clip chạy liên tục (mới xem khung rời).
 - Người trong ảnh thử là lưới tạm của phần A. Cần xem lại chỗ tay nắm lưng ghế khi có lưới thật.
 - BC12: nhấp nháy đèn gần thì phải đặt cùng đợt cho `gan` và `longDen1`. BC13: cho `bong` và `hat`.

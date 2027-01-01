@@ -18,7 +18,7 @@ const layTs = ts => ({ ghe: 'ghe', dang: 'ngoi', cao: 1.58, toc: 'bui', ...ts })
 export function luc(ts0, cx, h, t) {
   const ts = layTs(ts0), K = typeof ts.dang === 'string' ? [[0, ts.dang]] : ts.dang; let P = DANG_BONG[K[0][1]], ngoi = K[0][1] === 'dung' ? 0 : 1, ten = K[0][1]; for (const [a, d] of K.slice(1)) { const u = ss(a, a + (ts.chuyen ?? 1.4), t); if (u <= 0) break; P = tronP(P, DANG_BONG[d], u); ngoi = lerp(ngoi, d === 'dung' ? 0 : 1, u); ten = d; }
   const X = new Xuong({ nu: 1, cao: ts.cao, voc: 'gia' }), J = X.xuong(P, [0, 0, 0], 0), vat = cx.canh?.VAT?.[ts.ghe], p = V(), q = new THREE.Quaternion();
-  if (vat) { const Kh = cx.canh.khungVat(ts.ghe, t), g = khungGhe(cx.canh.trangThaiVat(ts.ghe, t), vat.ts); p.copy(V(0, 0, LUI_NGOI * ngoi + (1 - ngoi) * .55).applyQuaternion(g.q).add(g.p)).applyQuaternion(Kh.q).add(Kh.p); q.copy(Kh.q).multiply(g.q); }
+  if (vat) { const Kh = cx.canh.khungVat(ts.ghe, t), g = khungGhe(cx.canh.trangThaiVat(ts.ghe, t), vat.ts); p.copy(V(0, 0, LUI_NGOI * ngoi + (1 - ngoi) * .24).applyQuaternion(g.q).add(g.p)).applyQuaternion(Kh.q).add(Kh.p); q.copy(Kh.q).multiply(g.q); }
   if (ts.dat && ngoi < .5) { p.set(ts.dat[0], 0, ts.dat[1]); q.setFromAxisAngle(V(0, 1, 0), (ts.dat[2] || 0) * RAD); }
   const t0 = h?.t0 ?? 0, t1 = h?.t1 ?? 1e9, hien = t < t0 || t > t1 ? 0 : cl(lucKhoa(ts.hien, t) ?? ss(t0, t0 + .9, t) * (1 - ss(t1 - .9, t1, t)));
   const ra = v => V(v.x, v.y, v.z).applyQuaternion(q).add(p), dau = ra(V(0, .11 * X.k, .01).applyQuaternion(J.Qd).add(J.dau));
