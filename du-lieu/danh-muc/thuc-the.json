@@ -1,0 +1,14 @@
+{ "ten": "Thực thể", "muc": [
+  {"ma": "TT01", "ten": "Kẻ gõ lại", "truongPhai": "my", "moTa": "Chỉ hiện bằng nhịp gõ bắt chước, cánh tay dài quá khuỷu một đốt; không bao giờ thấy trọn người"},
+  {"ma": "TT02", "ten": "Người đứng cuối sảnh", "truongPhai": "my", "moTa": "Dáng cao, đầu lệch, không nhúc nhích khi bị nhìn; gần hơn một cánh cửa sau mỗi lần đèn chớp"},
+  {"ma": "TT03", "ten": "Người khách mặc áo mưa", "truongPhai": "my", "moTa": "Áo mưa nhỏ nước dù trời khô; mặt ở trong bóng mũ"},
+  {"ma": "TT04", "ten": "Bà ngồi xe lăn không bánh", "truongPhai": "my", "moTa": "Trượt đi đều tăm tắp, chân không chạm sàn"},
+  {"ma": "TT05", "ten": "Người bắt chước giọng", "truongPhai": "my", "moTa": "Đứng sau cửa kính mờ, miệng mở không khớp lời"},
+  {"ma": "TT06", "ten": "Kẻ dưới gầm cầu thang", "truongPhai": "my", "moTa": "Chỉ thấy bàn tay đặt lên bậc, mỗi đêm cao hơn một bậc"},
+  {"ma": "TT07", "ten": "Bóng ngồi ghế", "truongPhai": "nhat", "moTa": "Bóng đổ trên shoji có người ngồi, ghế thì trống"},
+  {"ma": "TT08", "ten": "Cô gái quay lưng", "truongPhai": "nhat", "moTa": "Luôn quay lưng dù camera ở phía nào; tóc ướt thẳng đuột"},
+  {"ma": "TT09", "ten": "Người khách đầu thất", "truongPhai": "nhat", "moTa": "Đi lùi vào nhà, dấu chân hướng ra ngoài"},
+  {"ma": "TT10", "ten": "Đứa trẻ sau rèm muỗi", "truongPhai": "nhat", "moTa": "Hình dáng ngồi trong màn, cao dần mỗi lần gió thổi; không thấy mặt, không bạo lực"},
+  {"ma": "TT11", "ten": "Người lau sàn", "truongPhai": "nhat", "moTa": "Lau mãi một vệt không có; khăn để lại vết nước thành hình bàn tay"},
+  {"ma": "TT12", "ten": "Kẻ ở tầng giữa", "truongPhai": "nhat", "moTa": "Sống trong khe giữa hai tầng trần, nhìn xuống qua mắt gỗ"}
+] }
