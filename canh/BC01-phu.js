@@ -7,6 +7,9 @@ export function khoi(cha, x0, x1, y0, y1, z0, z1, m, lap = [1, 1], bong = 1, xoa
   for (let i = 0; i < P.count; i++) { const nx = Math.abs(N.getX(i)), ny = Math.abs(N.getY(i)); let u = nx > .5 ? P.getZ(i) : P.getX(i), v = ny > .5 ? P.getZ(i) : P.getY(i); if (xoayUV) [u, v] = [v, u]; U.setXY(i, u / lap[0], v / lap[1]); }
   return luoi(cha, g, m, null, null, bong);
 }
+// DỌN BỘ NHỚ của một nhóm đã dựng: gỡ khỏi cảnh, trả lưới, vật liệu, vân và bản đồ bóng cho máy vẽ.
+// Vật liệu dùng chung vẫn còn trong kho: three tự nạp lại nếu dựng lần nữa, nên dọn rồi dựng lại ra đúng hình cũ.
+export function donNhom(g) { const geo = new Set(), vl = new Set(), van = new Set(); g.traverse(o => { if (o.isLight) { o.dispose(); return; } if (o.geometry) geo.add(o.geometry); for (const m of [].concat(o.material || [])) { vl.add(m); for (const v of Object.values(m)) if (v?.isTexture) van.add(v); } }); for (const q of [geo, vl, van]) for (const x of q) x.dispose(); g.removeFromParent(); g.clear(); return { luoi: geo.size, vatLieu: vl.size, van: van.size }; }
 const lv = new Map(), nho = (k, f) => { if (!lv.has(k)) lv.set(k, f()); return lv.get(k); };
 // GIẤY DÁN TƯỜNG nguyên bản: sọc nhạt, cành dương xỉ nhỏ và nụ tròn xen kẽ; ngả vàng, ố chân tường, hở mép nối.
 export const LAP_GIAY = [2.16, 2.6];

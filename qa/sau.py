@@ -161,7 +161,9 @@ def kiem(f, film, hop=None, nhap=False, bang=None):
             if t['doan_bet'] > 2 or t['mau_cham_tran'] > 20: loi.append(f"[cat-dinh] {t['doan_bet']} đoạn 10 ms bị bẹt đỉnh, {t['mau_cham_tran']} mẫu chạm trần")
         if t.get('lech_tin', 0) > 5 and abs(t['lech_uoc']) > N_['lech']: loi.append(f"[lech-tieng-hinh] tiếng {'trễ' if t['lech_uoc'] > 0 else 'sớm'} {abs(t['lech_uoc']) * 1000:.0f} ms so với {t['so_moc']} mốc trong phim")
         if os.path.exists(os.path.join(GOC, 'am-thanh', 'do.py')):
-            r = chay([sys.executable, os.path.join(GOC, 'am-thanh', 'do.py'), f], text=True); so['am_thanh_do'] = (r.stdout or r.stderr).strip()[-1500:]
+            r = chay([sys.executable, os.path.join(GOC, 'am-thanh', 'do.py'), f], text=True)
+            try: q = json.loads(r.stdout); so['am_thanh_do'] = q; (cb if nhap else loi).extend('[am-thanh] ' + e for e in q.get('loi', []) if not e.startswith(('độ to', 'đỉnh thật'))); cb.extend('[am-thanh] ' + e for e in q.get('luuY', []))
+            except ValueError: cb.append('[am-thanh] do.py không chạy được: ' + (r.stderr.strip().splitlines() or ['?'])[-1][:160])
     if bang: so['bang'] = dict(tep=bang, so_khung=ve_bang(f, film, dd, bang, hop))
     return dict(dat=not loi, loi=loi, canhBao=cb, so=so)
 def lay_hop(tep, W, H):

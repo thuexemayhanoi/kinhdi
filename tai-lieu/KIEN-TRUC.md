@@ -31,6 +31,7 @@ Hợp đồng chung giữa các phần. Ai sửa định dạng ở đây thì s
           "dau":  [{ "t", "goc": [cúi, quay trái, nghiêng], "dai": 0.5, "den": 6 }],   // ép góc đầu, độ
           "soi":  [{ "t", "dich", "dai": 0.5 }], "chop": [4.2, { "t0","t1","kieu": "mo", "k": 0 }],
           "gio":  [[t cảnh, t diễn, "deu"|"giu"|"nghi"]],   // đồng hồ riêng: khựng, tua ngược, giật khung; "nghi" = đoạn này chạy giờ thường
+          "nhayCho": [{ "t", "dat": [x, z, yaw] }],         // dời chỗ tức thì, dùng đúng lúc cắt cảnh hoặc lúc bị che
           "cao":  [[t, mét, "mem"]] } },                    // nhấc gốc khỏi sàn
       "vat": { "cua1": { "loai": "VD01", "dat": [x,y,z,yaw], "ts": {}, "track": { "goc": [[t, độ, "mem"]], "tay": [[t, độ, "mem"]] } } },
       "den": { "tran": [[t, mức, "deu"]] }, "nhay": [{ "den": "tran", "t0", "t1", "kieu": "hong|nen|tat", "k": 0.5 }],

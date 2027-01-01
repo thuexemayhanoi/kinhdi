@@ -33,7 +33,8 @@ from phong import MAC_DINH, PHONG, vang
 GOC = pathlib.Path(__file__).resolve().parents[1]
 STEM = ("thoai", "moi-truong", "dong-bo", "hieu-ung", "nhac")
 MUC_LOI = -20.0          # LUFS của mỗi câu trước khi đưa cả phim về chuẩn
-TRAN_LOI = 7.5           # dB, câu thoại chỉ được nâng tới khoảng -12,5 LUFS; phim còn nhỏ thì nâng phần khác, không ép giọng bẹt ra
+TRAN_LOI = 9.0           # dB, câu thoại chỉ được nâng tới khoảng -11 LUFS; phim còn nhỏ thì nâng phần khác, không ép giọng bẹt ra
+HON_NEN = 9.0            # dB, lời phải to hơn mọi thứ khác cộng lại ít nhất chừng này trong suốt câu
 TRAN_NEN = -36.0         # nền lặp không được vượt mức này trong bản cuối, kẻo khoảng lặng ù lên
 HA_KHI_NOI = {"nhac": 9.0, "moi-truong": 5.0, "dong-bo": 3.0, "hieu-ung": 2.0}   # dB
 THANG_MAY = -15.0        # `vol` tuyệt đối của bộ biên dịch trừ 15 dB thì trùng thước `muc` trong tieng.py (bước -16 ↔ -31, tay nắm -15 ↔ -30)
@@ -273,6 +274,29 @@ class BanTron:
             self.stem[ten] *= (10 ** (-db * g / 20)).astype(np.float32)
         self.nen *= (10 ** (-HA_KHI_NOI["moi-truong"] * g / 20)).astype(np.float32)
 
+    def giu_ro_loi(self, tho):
+        """Câu nào vẫn bị lấn sau khi nâng mức thì hạ riêng phần còn lại quanh câu đó."""
+        if not self.cau:
+            return tho
+        h = SR // 100
+        k = self.n // h + 2
+        ha = np.zeros(k)
+        khac = sum(v for ten, v in tho.items() if ten != "thoai")
+        for c, t, d in self.cau:
+            i, j = mau(max(t, 1e-9)), min(self.n, mau(t + d))
+            if j - i < 480:
+                continue
+            hon = 10 * np.log10(((tho["thoai"][i:j] ** 2).mean() + 1e-12) / ((khac[i:j] ** 2).mean() + 1e-12))
+            thieu = float(np.clip(HON_NEN - hon, 0, 16))
+            ha[i // h:j // h + 1] = np.maximum(ha[i // h:j // h + 1], thieu)
+        if not ha.any():
+            return tho
+        # xuống trước câu 0,2 giây, lên lại trong nửa giây
+        w = np.hanning(43)[1:-1]
+        ha = np.convolve(np.pad(np.maximum.reduce([np.roll(ha, j) for j in range(-20, 21, 5)]), 20, mode="edge"), w / w.sum(), "valid")
+        g = 10 ** (-np.interp(np.arange(self.n), np.arange(k) * h, ha) / 20)[:, None]
+        return {ten: v if ten == "thoai" else v * g for ten, v in tho.items()}
+
     # ——— đưa về chuẩn ———
     def chuan(self):
         """Tìm một mức chung cho cả phim. Tiếng va chạm được giữ đỉnh riêng bằng cửa sổ ngắn, nên cú gõ không kéo nền tụt theo."""
@@ -291,9 +315,21 @@ class BanTron:
         def dung(db):
             """Bản trộn ở mức nâng db: nền có trần riêng, lời có trần riêng, từng nhóm được giữ đỉnh."""
             g = {k: 10 ** ((min(db, TRAN_LOI) if k == "thoai" else db) / 20) for k in STEM}
-            ra = {k: self.stem[k] * (g[k] * he_so_tu_dinh(dinh[k] * g[k], **muc[k])[:, None] if k in muc else g[k]) for k in STEM}
+            ra = {}
+            for k in STEM:
+                hs = 1.0
+                if k in muc:
+                    d = dinh[k] * g[k]
+                    if k in ("dong-bo", "hieu-ung"):
+                        # quá trần trên 6 dB thì hạ cả cú như vặn nhỏ, để cú sập vẫn còn đầu đanh và đuôi tắt
+                        cham_ = he_so_tu_dinh(d, 2 * TRAN, .5)
+                        hs = cham_ * he_so_tu_dinh(d * cham_, **muc[k])
+                    else:
+                        hs = he_so_tu_dinh(d, **muc[k])
+                    hs = hs[:, None]
+                ra[k] = self.stem[k] * (g[k] * hs)
             ra["moi-truong"] = ra["moi-truong"] + self.nen * 10 ** (min(db, TRAN_NEN - nen90) / 20)
-            return ra, g
+            return self.giu_ro_loi(ra), g
 
         db = DICH - max(-60.0, Do.lufs(sum(self.stem.values()) + self.nen))
         for lan in range(14):
