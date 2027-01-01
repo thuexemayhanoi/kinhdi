@@ -1,9 +1,9 @@
 # Viết kịch bản
 
-Mỗi phim là thư mục `phim/<MÃ>/` gồm `cau-hinh.json` và `kich-ban.ink` (hoặc `.yarn`). Mã có dạng hai chữ hai số, ví dụ `US02`.
+Mỗi phim là thư mục `phim/<MÃ>/` gồm `cau-hinh.json` và `kich-ban.ink` (hoặc `.yarn`). Mã có dạng hai chữ hai số, ví dụ `US03`.
 
 ```json
-{ "ma": "US02", "ten": "Four Seconds Ahead", "nguon": "kich-ban.ink", "seed": 5, "fps": 24, "truongPhai": "my", "ngonNgu": "en", "vai": { "LAN": { "nguoi": "NG01" } } }
+{ "ma": "US03", "ten": "Four Seconds Ahead", "nguon": "kich-ban.ink", "seed": 5, "fps": 24, "truongPhai": "my", "ngonNgu": "en", "vai": { "LAN": { "nguoi": "NG01" } } }
 ```
 
 Ví dụ chạy được (bài thử `thu/huong-dan.test.js` biên dịch đúng đoạn này):
@@ -45,10 +45,10 @@ LAN (t=6.6 net=so): Is someone there?
 `kieu=` chỉ nhận một giá trị. Nguồn sự thật của cú pháp là `dichLenh` trong `dong-co/bien-dich.js`; mã sai báo số dòng.
 
 ## Vòng làm việc
-1. `node kinhdi.mjs lam US02 --den soat` biên dịch và soát, vài giây. Sửa hết LỖI, đọc từng dòng lưu ý.
-2. `node cong-cu/anh.mjs ra/US02/US02-854.phim.json tam/us02 854 480 0:20 1:60` xem vài khung.
-3. `node kinhdi.mjs lam US02` dựng nháp có tiếng, đọc `*.qa-sau.json`, mở tờ khung `*.qa-sau.jpg`.
-4. Xem và nghe hết phim, chấm vào `phim/US02/danh-gia.json`. Điểm chỉ có hiệu lực với đúng bản đã chấm.
-5. `node kinhdi.mjs lam US02 --rong 1920` bản phát hành.
+1. `node kinhdi.mjs lam US03 --den soat` biên dịch và soát, vài giây. Sửa hết LỖI, đọc từng dòng lưu ý.
+2. `node cong-cu/anh.mjs ra/US03/US03-854.phim.json tam/us02 854 480 0:20 1:60` xem vài khung.
+3. `node kinhdi.mjs lam US03` dựng nháp có tiếng, đọc `*.qa-sau.json`, mở tờ khung `*.qa-sau.jpg`.
+4. Xem và nghe hết phim, chấm vào `phim/US03/danh-gia.json`. Điểm chỉ có hiệu lực với đúng bản đã chấm.
+5. `node kinhdi.mjs lam US03 --rong 1920` bản phát hành.
 
 QA báo nhầm một việc cố ý thì khai trong phim: `nin` cho người đứng im, `choPhep` cho phân cảnh. Đừng nới ngưỡng chung.

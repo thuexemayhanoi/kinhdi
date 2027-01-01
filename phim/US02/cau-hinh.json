@@ -1,0 +1,18 @@
+{
+ "ma": "US02",
+ "ten": "She Left Late",
+ "nguon": "kich-ban.ink",
+ "seed": 33,
+ "fps": 24,
+ "truongPhai": "my",
+ "ngonNgu": "en",
+ "vai": { "MIA": { "nguoi": "NG01" } },
+ "khai": {
+  "noiDungAI": true,
+  "tieuDe": "She Left Late | The Mirror Kept Her",
+  "moTa": "Her reflection is half a second behind. Then she walks away, and it stays.",
+  "hashtag": ["#horror", "#shortfilm", "#mirror"],
+  "tuKhoa": ["mirror horror", "delayed reflection", "horror short film", "3d horror animation", "scary mirror"],
+  "bia": 22
+ }
+}

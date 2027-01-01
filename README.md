@@ -31,6 +31,7 @@ node kinhdi.mjs xuat --chi US01          # gói MP4, ảnh bìa, phụ đề, m�
 | Phim | Nội dung | Dài |
 |---|---|---|
 | `US01` The Second Door | kiểu Mỹ: trông nhà một mình, tiếng gõ từ cánh cửa thứ hai | 37 giây |
+| `US02` She Left Late | kiểu Mỹ, không lời: soi gương rồi bỏ đi, người trong gương còn đứng lại | 30 giây |
 | `JP01` Chiếc ghế trong phòng trống | kiểu Nhật: ghế bập bênh tự đưa, cái bóng ngồi trên ghế trống | 40 giây |
 | `KD00`, `TX01` | bài thử chuyển động, tay chân chạm đồ vật | 12 và 20 giây |
 | `TG08` | bài thử kỹ thuật dài 8 phút, không phải phim để đăng | 8 phút |

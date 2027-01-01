@@ -1,0 +1,24 @@
+{
+ "ban": "e2282363be0d",
+ "nguoiCham": "tác nhân dựng phim, không phải chủ kênh",
+ "xem": "Đã xem 24 khung ở đoạn chạm gương (6,4-11,4 s) và đoạn cuối (19-30 s), cùng 30 khung trải đều của bản dựng ngay trước đó (khác nét mặt và độ nét gương), bản 1280x720",
+ "nghe": "CHƯA NGHE: môi trường không có tai nghe; chỉ có số đo máy",
+ "diem": {
+  "dienXuat": {
+   "so": 7,
+   "canCu": "đi tới gương, chạm kính, rút tay, liếc sau lưng qua gương, bỏ đi. Trừ: phản ứng với tiếng sàn nhỏ vì máy ở sau lưng; cô không tỏ ra nhận thấy ảnh bị trễ"
+  },
+  "hinhAnh": {
+   "so": 8,
+   "canCu": "người và ảnh cùng khung, đọc ra độ trễ ngay; cú cuối áp dần vào mặt. Trừ: 20-25 s ảnh gương gần như đứng yên, có chủ ý"
+  },
+  "anhSang": {
+   "so": 8,
+   "canCu": "đèn bàn rọi một bên mặt trong gương, nền sau tối. Trừ: khung đầu Mia chỉ là bóng đen"
+  },
+  "keChuyen": {
+   "so": 8,
+   "canCu": "độ trễ gieo từ giây 7, lật ở giây 16 khi cô đi mà ảnh còn lại, chốt bằng cái liếc vào khán giả; không cần lời"
+  }
+ }
+}
