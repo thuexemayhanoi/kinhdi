@@ -1,0 +1,13 @@
+{
+ "nhom": "06", "ten": "Vấp ngã và đứng dậy", "diem": 7.5, "trangThai": "PASS", "nguoiCham": "phiên B (xem ảnh và dải khung, chưa nghe)", "commit": "a9e09ec",
+ "bangChung": [
+  {"phim": "V704", "giay": 1.9, "thay": "vấp giữa bước: gối chạm, hông trườn tiếp qua gối, hai tay đỡ lệch nhau một nhịp, khuỷu chùng"},
+  {"phim": "V704", "giay": 10.1, "thay": "ngã ngửa: mông chạm trước, hai tay chống sau lưng, thân ngả thêm rồi bật lại"},
+  {"phim": "V704", "giay": 13.1, "thay": "đứng dậy qua thế quỳ một gối, tay chống đùi, thân chồm trước"},
+  {"phim": "V704", "giay": 2.3, "thay": "đầu gục theo đà sau khi tay đã chạm sàn, rồi mới ngóc"}
+ ],
+ "con": [
+  {"phim": "V704", "giay": 11.2, "loi": "ngồi bệt thở gần 1,5 s, tay và chân ít nhúc nhích"},
+  {"phim": "V704", "giay": 10.1, "loi": "vạt áo len hở khe ở lưng khi ngồi bệt"}
+ ]
+}

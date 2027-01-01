@@ -1,0 +1,44 @@
+# Toàn thân (phiên B): nhóm 01, 06, 07, 14
+
+Chấm trên commit `a9e09ec`. Đã xem ảnh và dải khung, CHƯA NGHE.
+
+| Nhóm | Điểm | Trạng thái |
+|---|---|---|
+| 01 Xương và khớp | 7,5 | PASS |
+| 06 Ngã, đứng dậy | 7,5 | PASS |
+| 07 Bò, trườn | 7,5 | PASS |
+| 14 Phản ứng | 7 | PASS |
+
+## Lệnh mới
+```
+@nga MIA t= kieu=truoc|sap|sau|nghieng|truot|vap|loang [ben=L|R] [chong=0|1] [giu=1]
+@dungday MIA t= [toi=...] [nhanh=]
+@bo MIA x,z t= kieu=goi|nhanh|lui|chui|truon|ma [toc=] [vao=]
+@phan MIA kieu=chemieng|bittai|omdau|ne|khung|nintho|run|lui|nghetuong|nhinkhe|lan|hoang t= tu=
+@thuc MA kieu=troi|cham|khung|theodoi|dautre t= den=
+```
+- Đề bài ghi `@day` cho động tác dậy. Tên đó trùng với `@day A B` (đẩy) của phần hai người, nên đổi thành `@dungday`.
+- `@giat`, ngồi, đứng, tựa tường cũ không đổi lệnh, phim cũ tự hưởng.
+
+## Cách làm
+- Mỗi đoạn trên sàn là một dãy khóa nung thành bảng 60 Hz. Hai khóa bằng nhau thì điểm chống đứng yên tuyệt đối. Không nhớ khung trước, tua ngược ra cùng số.
+- Hông rơi theo rơi tự do, tới sàn còn nguyên đà. Gối, khuỷu đã chống thì hông, vai nhường theo.
+- Giật mình: đầu trước, vai sau 0,03 s trở lên, hông sau nữa, cả người né ra xa nguồn. Có người đỡ thì phần tự chồm và tay chống gối nhả ra.
+
+## Cách kiểm
+```
+node qa/v7.mjs --phim V704,V705,V714
+node --test thu/v7-toan-than.test.js
+```
+- Trên sàn không có chân trụ, nên đo trượt của tay, gối, khuỷu, mũi chân (≤ 3 cm), lún (≤ 0,5 cm), độ hở, gia tốc rơi. Ngưỡng của đoạn đi giữ nguyên.
+- Góc xoay đùi trên sàn đọc từ cẳng chân vì công thức cũ vô nghĩa khi đùi gập ngang: trần 62°, lúc hông sát sàn 95°.
+- Giật mình đo bằng hiệu hai lần dựng có và không có cú giật. Cú chạm vai nhẹ (k < 0,3) chỉ cần nhúc nhích.
+- Gài lỗi: `--loi truot|lun|noi|gay|saiHuong|yeu`, lỗi nào cũng bị bắt.
+
+## Còn lại
+- V705 4,65–4,85 s: đầu lẹm 4 cm vào mép bàn.
+- V714 9,95 s: váy thực thể xuyên người 1,42 cm; 9,6 s gối lộ ngoài váy (phần tóc áo).
+- `kieu=nghieng` chưa có trong phim thử: cổ tay lún 0,8 cm lúc chống dậy, hông khép 33° trong một khung. `kieu=sap`: mũi chân lún 0,6 cm hai khung.
+- Đỡ dậy từ sàn có hai người: chưa làm.
+
+Sửa nhỏ ở file người khác: `bien-dich.js` (bỏ tiếng bước khi ở trên sàn), `qa/do.mjs`, `qa/chuyen-dong.mjs` (biết đoạn trên sàn), `thu-vien/the.js`, `do-vat/kho.js` (bàn VD29).

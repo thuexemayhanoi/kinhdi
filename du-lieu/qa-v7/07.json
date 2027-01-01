@@ -1,0 +1,13 @@
+{
+ "nhom": "07", "ten": "Bò và trườn", "diem": 7.5, "trangThai": "PASS", "nguoiCham": "phiên B (xem ảnh và dải khung, chưa nghe)", "commit": "a9e09ec",
+ "bangChung": [
+  {"phim": "V705", "giay": 1.8, "thay": "từ đứng hạ xuống bò, tay và gối đặt chéo nhau"},
+  {"phim": "V705", "giay": 6.3, "thay": "chui gầm bàn: khuỷu gập, lưng hạ, đầu cúi dưới mặt bàn"},
+  {"phim": "V705", "giay": 15.4, "thay": "trườn: khuỷu này kéo, chân bên kia co đẩy, bụng sát sàn"},
+  {"phim": "V714", "giay": 12.2, "thay": "thực thể bò khựng từng nhịp, khuỷu chìa ngoài, tóc rủ kín mặt"}
+ ],
+ "con": [
+  {"phim": "V705", "giay": 4.7, "loi": "đầu lẹm 4 cm vào mép bàn lúc bắt đầu chui"},
+  {"phim": "V714", "giay": 9.6, "loi": "đầu gối thực thể lộ ra ngoài váy lúc quỳ xuống"}
+ ]
+}

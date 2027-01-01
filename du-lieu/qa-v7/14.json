@@ -1,0 +1,13 @@
+{
+ "nhom": "14", "ten": "Phản ứng kinh dị", "diem": 7, "trangThai": "PASS", "nguoiCham": "phiên B (xem ảnh và dải khung, chưa nghe)", "commit": "a9e09ec",
+ "bangChung": [
+  {"phim": "V714", "giay": 6.2, "thay": "giật mình: đầu trước, vai rồi hông sau, người né ra xa nguồn"},
+  {"phim": "V714", "giay": 7.4, "thay": "bịt miệng, tay kia ôm khuỷu, mắt vẫn dán vào thực thể"},
+  {"phim": "V714", "giay": 14.6, "thay": "ôm đầu, khom người, gối chùng"},
+  {"phim": "V704", "giay": 7.6, "thay": "nghe gõ cửa thì giật, rồi lùi trước khi ngã"}
+ ],
+ "con": [
+  {"phim": "V714", "giay": 16.9, "loi": "thực thể đứng im hơn 1,2 s ở cuối phim"},
+  {"phim": "V714", "giay": 1.8, "loi": "nét mặt MIA đầu phim hơi như cười (phần nét mặt)"}
+ ]
+}
