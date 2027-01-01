@@ -3,7 +3,7 @@
 // Chạy được trong Node. Mọi thứ tính sẵn ở nhịp 60 Hz rồi nội suy, nên quay khung nào trước cũng ra cùng kết quả.
 import { THREE, V, PI, TAU, cl, lerp, ss, EASE, nhieu, h1, bam } from '../hinh/nen.js';
 import { Xuong, guong, DUNG, day, tronP, DO } from '../hinh/nguoi/xuong.js';
-import { kepThan, gocMatCa, thuCoTay, dayKhoiThan, khopPhu, GIOI_HAN } from '../hinh/nguoi/khop.js';
+import { kepThan, gocMatCa, gocHong, thuCoTay, dayKhoiThan, khopPhu, GIOI_HAN } from '../hinh/nguoi/khop.js';
 import { layNet, tronNet } from '../hinh/nguoi/net.js';
 import { lucKhoa } from '../do-vat/tien-ich.js';
 export const HZ = 60, RAD = PI / 180;
@@ -173,6 +173,8 @@ export class DienXuat {
     const O = this.bam(t), tam = (DO.canhTay + DO.cangTay) * k * .965; for (const q of O) { if (!q.d || q.w < 1e-5) continue; const d = q.ben === 'L' ? -1 : 1; let hong = 0, cui = 0, van = 0, xuong = 0; const P0 = { hp: [...P.hp], sr: [...P.sr], hr: [...P.hr], hd: [...P.hd] }; const thapDo = this.ma_ ? 0 : ss(.80, .15, q.d.p[1] / k), tCui = .34 + .72 * thapDo, tXuong = .52 * thapDo; /* đích thấp: khuỵu gối và gập hông, không với suông */ for (let i = 0; i < 7 + Math.round(8 * thapDo); i++) { const J = X.xuong(P, [x, caoY, z], yaw), v = this.ganTay(q).T.sub(J['vai' + q.ben]), l = v.length(), thua = l - tam; if (thua <= .001) break; const m = thua, [lx, lz] = xoayXZ(v.x / l, v.z / l, -yaw), h = Math.min(m * .55, .17 - hong), c = Math.min(Math.max(0, lz) * m * .9 + thapDo * m * .8, tCui - cui), e = Math.min(m * .8 * thapDo, tXuong - xuong), w = Math.min(m * .9, .38 - van); hong += h; cui += c; van += w; xuong += e; P.hp[1] -= e / k; P.hp[2] -= (c * .10 + e * .22) * thapDo / k; P.hp[0] += lx * h / k; P.hp[2] += lz * h / k; P.sr[0] += c * lerp(.7, .62, thapDo); P.hr[0] += c * lerp(.3, .38, thapDo); P.hd[0] -= c * .6; P.sr[1] += d * w; P.hd[1] -= d * w * .8; } for (const o in P0) P[o] = P[o].map((v, i) => lerp(P0[o][i], v, q.w)); /* giải đủ tầm rồi mới lấy theo độ bám: thân vào ra đều, không sập xuống ở cuối */ }
     let J = X.xuong(P, [x, caoY, z], yaw); if (!this.ma_) {
       for (let i = 0; i < 3; i++) { const c = gotThem.L + gotThem.R; kepMatCa(J); if (gotThem.L + gotThem.R === c) break; J = X.xuong(P, [x, caoY, z], yaw); }
+      // chân sau duỗi sát tầm khớp hông (rẽ gắt khi đang bước): xương chậu đổ ra trước phần còn thiếu, thân trên bù lại nên vai và đầu giữ nguyên
+      for (let i = 0; !ngoi && i < 3; i++) { const d = (GIOI_HAN.hongGap[0] + 1) * RAD - Math.min(gocHong(J, 'L'), gocHong(J, 'R')); if (d <= 1e-4) break; P.hr[0] += d; P.sr[0] -= d; J = X.xuong(P, [x, caoY, z], yaw); }
       // tay tự do tránh xuyên thân
       for (let i = 0; i < 3; i++) { let sua = 0; for (const s of ['L', 'R']) { const w = Math.max(0, ...O.filter(q => q.ben === s && q.d).map(q => q.w)); if (w > .97) continue; const d = dayKhoiThan(J, X, s); if (d) { sua = 1; P['a' + s] = P['a' + s].map((v, j) => v + d.getComponent(j) * (1 - ss(.55, .97, w))); } } if (!sua) break; J = X.xuong(P, [x, caoY, z], yaw); }
       for (const s of ['L', 'R']) if (!X.nam[s]) J.Qtay[s].copy(thuCoTay(J, s, J.Qtay[s], 1.02, .55)); }

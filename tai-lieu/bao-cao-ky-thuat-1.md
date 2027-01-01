@@ -18,7 +18,7 @@ Cả 116 kỹ thuật của sáu nhóm đều có mã chạy được và qua b�
 - **Mã sáu nhóm:** mỗi nhóm một file trong `ky-thuat/`, mỗi kỹ thuật một cơ chế và một phép đo riêng.
 - **Sửa đề:** 79 đề được sửa cho làm được, giữ nguyên ID. Lý do nằm ở trường `suaDe` trong `du-lieu/ky-thuat-de-bai.json`.
 - **Lõi mở rộng, phim cũ vẫn chạy:** thêm các track `gio`, `cao`, `nga`, `nhayCho`, `di.don`, `ts.thang`, `soi.tuTay`. Đã ghi trong `tai-lieu/KIEN-TRUC.md`.
-- **Lỗi lõi đã sửa:** mắt rung khi liếc nhanh, mắt và đèn pin lệch đích khi thân xoắn, người khai trước không nhìn thấy người khai sau.
+- **Lỗi lõi đã sửa:** mắt rung khi liếc nhanh, mắt và đèn pin lệch đích khi thân xoắn, người khai trước không nhìn thấy người khai sau, đùi duỗi quá tầm khi rẽ gắt lúc đang bước (lộ ra khi KT023 áp vào JP01).
 - **Bảy đồ vật mới** VD81–VD87: ghế, bóng, chuông, đồng hồ, nến, tranh, vết chân.
 
 ## Cách kiểm
