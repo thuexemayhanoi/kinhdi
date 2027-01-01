@@ -10,10 +10,10 @@ export const san = (x, z) => x < THEM.x1 ? THEM.cao : z < ZB && x >= BAC.x0 ? BA
 export default {
   ma: 'BC04', ten: 'Hành lang khu tập thể cũ có thềm và cầu thang', nen: 'go', vang: 'hanh-lang', kich: [X0, X1, ZT, Z1], ho: ['z1'], san,
   den: {
-    tran1: { loai: 'vom', p: [-3.4, 2.75, .5], den: [-3.3, 0, .35], mau: '#ffdcae', cuong: 17, tam: 7.5, goc: 66, mem: .9, bong: 1 },
-    tran2: { loai: 'vom', p: [1.9, 2.75, .7], den: [2.0, 0, .4], mau: '#ffd6a2', cuong: 19, tam: 7.5, goc: 68, mem: .9, bong: 1 },
-    cuaSo: { loai: 'huong', p: [3.5, 4.2, 6], den: [0, .8, 0], mau: '#9db8ea', cuong: .75, bong: 0 },
-    nen: { loai: 'bau', mau: '#6d7c9a', dat: '#3d332a', cuong: .8 },
+    tran1: { loai: 'vom', p: [-2.7, 2.85, 1.0], den: [-2.6, 0, .55], mau: '#ffdcae', cuong: 21, tam: 9, goc: 74, mem: .9, bong: 1 },
+    tran2: { loai: 'vom', p: [2.1, 2.85, 1.1], den: [2.1, 0, .5], mau: '#ffd6a2', cuong: 21, tam: 9, goc: 74, mem: .9, bong: 1 },
+    cuaSo: { loai: 'huong', p: [3.5, 4.2, 6], den: [0, .8, 0], mau: '#a9bfe8', cuong: 1.15, bong: 0 },
+    nen: { loai: 'bau', mau: '#6d7c9a', dat: '#3d332a', cuong: 1.05 },
   },
   vat: {},
   can: [[X0, ZT - .14, X1, ZT, 0, 3], [X0 - .14, ZT, X0, Z1, 0, 3], [X1, ZT, X1 + .14, Z1, 0, 3]],

@@ -5,10 +5,9 @@ const HZ = 60, goc = a => ((a + PI) % (2 * PI) + 2 * PI) % (2 * PI) - PI;
 
 // bàn chân đang bay, u = 0 rời sàn … 1 chạm sàn. y là độ cao khớp mũi chân, ng > 0 là gót hất lên, ng < 0 là mũi vểnh để gót chạm trước
 export function duongChan(b, u, k, san) {
-  const d = b.d, e = EASE.mem(cl(u * 1.04)), x = lerp(b.tu.x, b.den.x, e), z = lerp(b.tu.z, b.den.z, e), yaw = b.tu.yaw + goc(b.den.yaw - b.tu.yaw) * e;
-  const h0 = san ? san(b.tu.x, b.tu.z) : 0, h1 = san ? san(b.den.x, b.den.z) : 0, len = h1 > h0 + .02, xuong = h1 < h0 - .02;
+  const d = b.d, h0 = san ? san(b.tu.x, b.tu.z) : 0, h1 = san ? san(b.den.x, b.den.z) : 0, len = h1 > h0 + .02, xuong = h1 < h0 - .02, e = EASE.mem(cl(len ? (u - .17) * 1.24 : xuong ? u * 1.22 : u * 1.04)) /* lên: nhấc rồi mới đưa tới; xuống: đưa qua mép rồi mới hạ */, x = lerp(b.tu.x, b.den.x, e), z = lerp(b.tu.z, b.den.z, e), yaw = b.tu.yaw + goc(b.den.yaw - b.tu.yaw) * e;
   // lên bậc thì nhấc sớm cho mũi chân khỏi vấp mép, xuống bậc thì giữ cao tới khi qua mép
-  const nen = lerp(h0, h1, len ? ss(.02, .55, u) : xuong ? ss(.45, .98, u) : e), bac = Math.abs(h1 - h0) > .02 ? .05 : 0;
+  const nen = lerp(h0, h1, len ? ss(.0, .52, u) : xuong ? ss(.50, 1, u) : e), bac = Math.abs(h1 - h0) > .02 ? .05 : 0;
   let y, ng; if (d.chay) { // chạy: gót cuộn lên gần mông ở nửa đầu, rồi cẳng chân vung ra trước và hạ xuống
     y = d.nhac * k * Math.pow(Math.sin(PI * Math.pow(u, .78)), 1.35); ng = d.roi * ss(-.16, .22, u) * (1 - ss(.38, .84, u)) + d.dat * ss(.62, .90, u);
   } else { y = (d.nhac + bac) * k * Math.pow(Math.sin(PI * Math.pow(u, .80)), 1.1); ng = d.roi * (1 - ss(.04, .56, u)) * ss(-.34, .14, u) + d.dat * ss(.52, .88, u); }
@@ -34,27 +33,41 @@ export function quanTinh(X, Z, Yw, doan, ma, muot, thang = []) {
 // mức vật nặng đang mang: [trái, phải, cả hai]
 export function mangLuc(T, t) { const r = [0, 0, 0]; for (const q of T.mang || []) { const w = (q.nang ?? .6) * ss(q.t, q.t + .5, t) * (1 - ss((q.den ?? 1e9) - .4, q.den ?? 1e9, t)), i = q.ben === 'L' ? 0 : q.ben === 'R' ? 1 : 2; r[i] = Math.max(r[i], w); } return r; }
 
+// Dáng riêng của từng kiểu đi: cui = khom thân, vs = nhô vai, dau = rụt hay vươn cổ, L/R = tay không cầm gì đặt ở đâu [ra ngoài, cao, trước, độ theo]
+const DANG = {
+  ronren: { cui: .10, vs: .35, dau: -.05, L: [.17, -.36, .17, .85], R: [.15, -.34, .22, .85] },
+  so: { cui: .07, vs: .75, dau: -.02, L: [-.08, -.15, .215, .95], R: [-.07, -.30, .215, .95] },
+  tham: { cui: .06, vs: .25, dau: -.03, L: [.02, -.16, .40, .9], R: [.12, -.36, .20, .7] },
+  lui: { cui: .01, vs: .30, dau: 0, L: [.09, -.33, .18, .6], R: [.09, -.35, .16, .6] },
+  ngang: { cui: .03, vs: .25, dau: 0, L: [.10, -.36, .12, .6], R: [.10, -.36, .12, .6] },
+  khap: { cui: .05, vs: .1, dau: 0 },
+};
+function dangKieu(dx, P, t) {
+  for (const q of dx.L.duong) { if (t < q.tB - .2 || t > q.t1 + .8) continue; const D = DANG[q.kieu]; if (!D) continue; const w = ss(q.tB - .2, q.tB + .5, t) * (1 - ss(q.t1 + .05, q.t1 + .8, t)); if (w < 1e-4) continue;
+    P.sr[0] += D.cui * .7 * w; P.hr[0] += D.cui * .3 * w; P.vs += D.vs * w; P.hd[0] += D.dau * w;
+    for (const s of ['L', 'R']) { const a = D[s], d = s === 'L' ? 1 : -1; if (!a || dx.vatCam(s, t)) continue; const nghi = ss(-.30, -.44, P['a' + s][1]); /* chỉ dời tay đang buông, động tác đã khai thì giữ */ const k = a[3] * w * nghi; P['a' + s] = [lerp(P['a' + s][0], d * a[0], k), lerp(P['a' + s][1], a[1], k), lerp(P['a' + s][2], a[2], k)]; P['e' + s] = [lerp(P['e' + s][0], d * .6, k), lerp(P['e' + s][1], -.5, k), lerp(P['e' + s][2], -1, k)]; } }
+}
 // Dáng thân và tay khi di chuyển. Hông đi trước, ngực trễ một nhịp, tay trễ hơn nữa; đầu giữ gần thăng bằng.
 export function dangNguoi(dx, P, t, { tv, pha }) {
   const G = dx.G, T = dx.T, ma = dx.ma_, L = (A, tre = 0) => dx.lay(A, Math.max(0, t - tre)), nga = L(G.nga), w = L(G.w) - .5, c = L(G.chay), di = cl(tv * 9), buocM = tv > .001 || Math.abs(nga) > .01 ? 1 : 0;
   P.sr[0] += nga * .7; P.hr[0] += nga * .3;
   if (ma) { P.hr[1] -= pha * .10 * buocM * Math.min(1, tv * 6 + .3); P.sr[1] += pha * .16 * Math.min(1, tv * 5); P.hr[2] += w * .07 * buocM; P.sr[2] -= w * .06 * buocM; return; }
-  const phaN = L(G.pha, .045), phaT = L(G.pha, .07), wN = L(G.w, .07) - .5;
+  dangKieu(dx, P, t); const phaN = L(G.pha, .045), phaT = L(G.pha, .07), wN = L(G.w, .07) - .5;
   P.hr[1] -= pha * lerp(.12, .15, c) * buocM * Math.min(1, tv * 6 + .3); P.sr[1] += phaN * lerp(.21, .34, c) * Math.min(1, tv * 5);
   // hông bên chân nhấc xệ xuống, ngực nghiêng bù lại muộn hơn, đầu giữ thẳng
   P.hr[2] += w * lerp(.13, .10, c); P.sr[2] -= wN * lerp(.11, .05, c); P.hd[2] -= (w - wN) * .05;
   // vai đi trước hông khi xoay
   const xo = goc(dx.lay(G.yaw, Math.min(dx.dai, t + .11)) - dx.lay(G.yaw, t)); P.sr[1] += cl(xo * .55, -.28, .28);
   const tron = L(G.ngoV), lac = L(G.daV), ngh = L(G.nghV); P.hr[0] += tron * (tron < 0 ? .30 : .35); P.sr[0] += tron * (tron < 0 ? .08 : .30) + lac; P.hd[0] += lac * .45; P.hr[2] -= ngh * .45; P.sr[2] -= ngh * .35; P.hd[2] += ngh * .35;
-  const khap = dx.L.duong.find(q => q.dauChan && t > q.t0 && t < q.t1 + .2); if (khap) { const s = khap.dauChan === 'L' ? 1 : -1, m = ss(khap.t0, khap.t0 + .5, t) * (1 - ss(khap.t1 - .3, khap.t1 + .2, t)), de = cl(w * s * 2.2, 0, 1) * m; /* đứng trên chân đau: người đổ sang bên đó và chúi xuống cho nhanh qua */ P.sr[2] -= s * .11 * de; P.sr[0] += .07 * de; P.hp[1] -= .012 * de; }
-  const M = mangLuc(T, t), hai = M[2]; if (M[0] || M[1] || hai) { const lech = M[1] - M[0]; /* xách một bên thì thân ngả sang bên kia; ôm trước ngực thì ngả ra sau */ P.sr[2] -= lech * .15; P.hr[2] -= lech * .05; P.hp[0] += lech * .02; P.sr[0] -= hai * .13; P.sr[0] += Math.abs(lech) * .05; P.hp[1] -= (hai + M[0] + M[1]) * .012; P.hd[2] += lech * .09; }
+  const khap = dx.L.duong.find(q => q.dauChan && t > q.t0 && t < q.t1 + .2); if (khap) { const s = khap.dauChan === 'L' ? 1 : -1, m = ss(khap.t0, khap.t0 + .5, t) * (1 - ss(khap.t1 - .3, khap.t1 + .2, t)), de = cl(w * s * 2.2, 0, 1) * m; /* đứng trên chân đau: người đổ sang bên đó và chúi xuống cho nhanh qua */ P.sr[2] -= s * .25 * de; P.hp[0] += s * .03 * de; P.hd[2] += s * .10 * de; P.sr[0] += .10 * de; P.hp[1] -= .028 * de; }
+  const M = mangLuc(T, t), hai = M[2]; if (M[0] || M[1] || hai) { const lech = M[1] - M[0]; /* xách một bên thì thân ngả sang bên kia; ôm trước ngực thì ngả ra sau */ P.sr[2] -= lech * .20; P.hr[2] -= lech * .06; P.hp[0] += lech * .02; P.sr[0] -= hai * .13; P.sr[0] += Math.abs(lech) * .05; P.hp[1] -= (hai + M[0] + M[1]) * .012; P.hd[2] += lech * .09; }
   for (const [i, s] of ['L', 'R'].entries()) {
     const d = s === 'L' ? 1 : -1, cam = !!dx.vatCam(s, t), nang = Math.max(M[i], hai), a = P['a' + s] , e = P['e' + s] = [...P['e' + s]];
     const q = -d * phaT, bien = cam && c < .05 ? 0 : lerp(1, .12, nang) * (cam ? .45 : 1), v = q * tv * bien; // tay ngược chân cùng bên
     if (c > .001) { const r = [d * lerp(.060, -.035, ss(-.2, .9, q)), -.285 + .10 * q * bien + .03, .10 + q * tv * bien], k = c * (cam ? .30 : 1); for (let j = 0; j < 3; j++) a[j] = lerp(a[j], r[j], k); e[0] = lerp(e[0], d * .50, c); e[1] = lerp(e[1], -.35, c); e[2] = lerp(e[2], -1, c); if (cam) { a[2] += q * .05 * c; a[1] += q * .03 * c; } }
     const g = 1 - c; a[2] += v * g * (v > 0 ? 1.05 : .9); a[1] += g * (v > 0 ? v * .30 : -v * .12); a[0] += d * (Math.max(0, -v) * .10 - Math.max(0, v) * .08) * g; /* vung tới thì gập khuỷu và khép vào trong, vung lui thì duỗi */
     if (!cam) { a[2] += lac * .55; a[0] += d * (Math.abs(ngh) * .12 + Math.max(0, lac) * .30); a[1] += Math.abs(lac) * .30; } /* chới với lấy thăng bằng */
-    if (M[i] && !cam) { a[0] = lerp(a[0], d * -.0 + d * .03, M[i]); a[1] = lerp(a[1], -.535, M[i]); a[2] = lerp(a[2], .03, M[i]); } if (M[1 - i]) { a[0] += d * .16 * M[1 - i]; a[1] += .05 * M[1 - i]; } }
+    if (M[i]) { a[0] = lerp(a[0], d * .085, M[i]); a[1] = lerp(a[1], -.535, M[i]); a[2] = lerp(a[2], .03, M[i]); } if (M[1 - i]) { a[0] += d * .16 * M[1 - i]; a[1] += .05 * M[1 - i]; } }
 }
 export default {
   ten: 'buoc-chan',

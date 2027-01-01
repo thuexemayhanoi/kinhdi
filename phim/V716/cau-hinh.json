@@ -1,0 +1,11 @@
+{
+ "ma": "V716",
+ "ten": "Bài thử V7: thềm, cầu thang, bước qua vật, mang vật nặng",
+ "nguon": "kich-ban.ink",
+ "seed": 76,
+ "fps": 24,
+ "truongPhai": "my",
+ "ngonNgu": "en",
+ "vai": { "LAN": { "nguoi": "NG01" } },
+ "khai": { "loai": "ban-ky-thuat", "tatNhac": true, "noiDungAI": true }
+}

@@ -1,0 +1,11 @@
+{
+ "ma": "V717",
+ "ten": "Bài thử V7: các kiểu đi",
+ "nguon": "kich-ban.ink",
+ "seed": 77,
+ "fps": 24,
+ "truongPhai": "my",
+ "ngonNgu": "en",
+ "vai": { "LAN": { "nguoi": "NG01" } },
+ "khai": { "loai": "ban-ky-thuat", "tatNhac": true, "noiDungAI": true }
+}
