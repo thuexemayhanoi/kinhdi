@@ -40,7 +40,7 @@ export class CanhSong {
   roiLuc(id, t) {
     const v = this.VAT[id]; if (!this.nguoi || v.track.cho?.length) return null; let R = (this.khoRoi ||= {})[id];
     if (!R) { const L = Object.values(this.nguoi).flatMap(n => (n.cam || []).filter(c => c.vat === id).map(c => ({ n, c, het: n.cam.find(x => x.ben === c.ben && x.t > c.t && x.vat !== id) }))).filter(q => q.het && !Object.values(this.nguoi).some(x => x.cam.some(y => y.vat === id && y.t <= q.het.t && y.t > q.c.t))); if (!L.length) { this.khoRoi[id] = []; return null; } if (!L.some(q => q.het.t <= t)) return null; if (this.dangRoi) return null;
-      this.dangRoi = 1; const m0 = this.goiTra.muc, co = this.dangVat.has(id); this.goiTra.muc = null; this.dangVat.add(id); R = []; const dt = 1 / 60;
+      this.dangRoi = 1; const m0 = this.goiTra.muc, co = (this.dangVat ||= new Set()).has(id); this.goiTra.muc = null; this.dangVat.add(id); R = []; const dt = 1 / 60;
       try { for (const { n, c, het } of L) { const T = het.t, K1 = this.vatTrongTay(n, c.ben, T - 1e-6, 2, c.lech || 0), K0 = this.vatTrongTay(n, c.ben, T - dt, 2, c.lech || 0), d = v.dat; if (d && Math.hypot(d[0] - K1.p.x, d[1] - K1.p.y, d[2] - K1.p.z) < .35) continue; let w = [0, 0, 0]; if (het.hat) { const y = n.lay(n.G.yaw, T), g = c.ben === 'L' ? 1 : -1, x = g * het.hat[0], z = het.hat[2]; w = [x * Math.cos(y) + z * Math.sin(y), het.hat[1], -x * Math.sin(y) + z * Math.cos(y)]; } R.push(dungRoi(this, id, T, K1, K0, dt, w)); } } finally { this.dangRoi = 0; this.goiTra.muc = m0; if (!co) this.dangVat.delete(id); }
       R.sort((a, b) => a.t0 - b.t0); this.khoRoi[id] = R; }
     let r = null; for (const q of R) if (q.t0 <= t) r = q; return r;
