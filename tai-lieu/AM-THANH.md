@@ -92,7 +92,7 @@ Chủ kênh chê bước chân quá to (01/2027). Nguyên nhân: cả phim bị 
 | Bước chân, vải, hơi thở | 7 dB | -34 đến -44 LUFS |
 | Nền | tới -36 LUFS | -36 LUFS |
 
-Bước chân còn đổi theo mặt sàn (`nenTai` của bối cảnh), giày và cách đi (`mucBuoc` trong `bien-dich.js`). Muốn một bước thật to có chủ ý thì viết `@am` riêng. `tron.json` mục `cuDong` ghi độ to đo được; `qa/sau.py` báo `[cu-dong-to]` nếu bước chân cách chỗ to nhất phim dưới 8 dB.
+Bước chân còn đổi theo mặt sàn (`nenTai` của bối cảnh), giày và cách đi (`mucBuoc` trong `bien-dich.js`). Muốn một tiếng cơ thể thật rõ có chủ ý thì ghi `muc` cho nó, khi đó nó không bị ghìm. `tron.json` mục `cuDong` ghi độ to đo được; `qa/sau.py` báo `[cu-dong-to]` nếu bước chân cách chỗ to nhất phim dưới 8 dB.
 
 ## Giới hạn
 

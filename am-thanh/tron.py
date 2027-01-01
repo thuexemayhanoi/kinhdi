@@ -46,7 +46,7 @@ HA_KHI_NOI = {"nhac": 9.0, "moi-truong": 5.0, "dong-bo": 3.0, "hieu-ung": 2.0}  
 THANG_KT = -6.0          # `vol` tuyệt đối của kho kỹ thuật đổi sang thước `muc` (kẹt gỗ -20 ↔ -26, tay chạm -28 ↔ -34)
 THANG_MAY = -15.0        # `vol` tuyệt đối của bộ biên dịch trừ 15 dB thì trùng thước `muc` trong tieng.py (bước -16 ↔ -31, tay nắm -15 ↔ -30)
 DICH, TRAN = -14.0, 0.80  # trần 0,80 = -1,9 dBTP, chừa chỗ cho AAC làm đỉnh nhô lên
-# tiếng cơ thể: dù ai đặt cũng chịu trần của tiếng cử động. Hơi thở kề tai, sau cửa, trên kính là của thực thể nên không tính.
+# tiếng cơ thể: dù ai đặt cũng chịu trần của tiếng cử động, trừ khi ghi `muc`. Hơi thở kề tai, sau cửa, trên kính là của thực thể nên không tính.
 CO_THE = {"vai", "vai-cham", "vai-co-vach", "tho-vao", "tho-ra", "tho-gap", "tho-ra-run", "nin-tho", "nuot-khan", "hoi-tac"}
 KHO_TIENG = {"tim", "u-tai", "ha-thanh", "cu-trieu", "hut-gio", "day-cang"}   # nằm trong đầu nhân vật hoặc là nhạc: không vang phòng
 
@@ -186,7 +186,8 @@ class BanTron:
             vol = so(e.get("vol"), 0)
             # có `pc` là do bộ biên dịch ghi; không khớp danh sách người đặt thì là tiếng tự sinh
             tu_sinh = "pc" in e and (e.get("canh"), ma, round(e.get("tCanh", -1), 2), round(vol, 2)) not in nguoi
-            may = ma in CO_THE or ma.startswith("buoc-") and tu_sinh
+            # ghi `muc` là cố ý cho nghe rõ (kỹ thuật nuốt khan, tiếng da thịt) nên không ghìm
+            may = e.get("muc") is None and (ma in CO_THE or ma.startswith("buoc-") and tu_sinh)
             # đồ vật bị người chạm (cửa, tay nắm, ghế) là tiếng kể chuyện, nhưng đặt thấp hơn cú do người viết đặt
             muc = vol + THANG_MAY - (0 if may else 8) if tu_sinh else vol + THANG_KT if vol <= -12 else None
             if e.get("muc") is not None:

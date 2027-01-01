@@ -54,9 +54,12 @@ def tron(P, goc, am=None, nhac=True, nen=True):
         B.dat_nen()
     B.ma_nen = getattr(B, "ma_nen", [])
     B.dat_bus()
-    thang = {k: v.copy() for k, v in B.stem.items()}
-    for (stem, ph), x in B.gui.items():
-        B.stem[stem] += vang(x, ph)[:B.n].astype(np.float32)
+    # bước chân, vải, hơi thở nằm ở `may` cho tới khâu chuẩn mức; ở đây đo trước khâu đó nên cộng lại
+    thang = {k: v + B.may[k] for k, v in B.stem.items()}
+    for (stem, ph, may), x in B.gui.items():
+        (B.may if may else B.stem)[stem] += vang(x, ph)[:B.n].astype(np.float32)
+    for k in B.stem:
+        B.stem[k] = B.stem[k] + B.may[k]
     return B, thang
 
 
