@@ -4,7 +4,7 @@
  "diem": 7,
  "trangThai": "PASS",
  "nguoiCham": "phiên C (tự chấm, chưa kiểm chéo)",
- "commit": "565ed5c",
+ "commit": "88a01cf",
  "bangChung": [
   {
    "phim": "V708",
@@ -20,6 +20,11 @@
    "phim": "V707",
    "giay": 3.3,
    "thay": "liếc về phía tiếng động rồi đầu mới quay"
+  },
+  {
+   "phim": "V716",
+   "giay": 24,
+   "thay": "xuống thang nhìn theo hướng đi, không còn ngoái về điểm khai lúc đầu"
   }
  ],
  "con": [

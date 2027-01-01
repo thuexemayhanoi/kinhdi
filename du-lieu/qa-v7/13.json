@@ -4,7 +4,7 @@
  "diem": 7,
  "trangThai": "PASS",
  "nguoiCham": "phiên C (tự chấm, chưa kiểm chéo)",
- "commit": "565ed5c",
+ "commit": "88a01cf",
  "bangChung": [
   {
    "phim": "V707",
@@ -25,6 +25,11 @@
    "phim": "US01",
    "giay": 33,
    "thay": "co người, đèn giữ trước ngực, tay kia thủ"
+  },
+  {
+   "phim": "V703",
+   "giay": 3.7,
+   "thay": "dừng chạy: ngực ưỡn xẹp, vai nhô, miệng hé theo nhịp thở"
   }
  ],
  "con": [

@@ -7,6 +7,9 @@
 - **24 nét mặt** trong `hinh/nguoi/net.js`. Tên cũ giữ nguyên, số đổi.
 - **Mặt sống (`dong-co/lop/mat-song.js`)**: mắt đổi trước, mày theo, miệng sau; trợn mắt tự dịu sau 1–3 giây; chớp không chu kỳ và rơi vào lúc đổi chỗ nhìn, dứt câu, giật mình; liếc nhỏ; vi biểu cảm; nín thở thì mím môi, thở gấp thì môi và cánh mũi theo nhịp; đang run thì mặt không thể vô cảm.
 - **Đứng yên (`dong-co/lop/dung-yen.js`)**: 10 trạng thái tự chọn từ nét mặt, hơi thở, run, động tác. Mỗi trạng thái có dáng nền và vài động tác nhỏ, thưa, neo theo việc của nhân vật nên kéo giãn nhịp không đổi dáng ở các mốc. Nín thở thì giữ nguyên dáng đang có. Tay đang nắm vật cố định thì thân không tự nhúc nhích.
+- **Thôi nhìn khi đã quay lưng** (`quenNhin` trong `dien-xuat.js`): điểm cố định khai bằng `@nhin` mất hiệu lực khi người đã xoay hay đi về phía khác và để nó lại sau lưng quá 100°. Muốn ngoái lại thì khai `@nhin` mới sau lúc xoay.
+- **Mắt hết tầm**: đích quá sau lưng thì mắt dồn vào khóe chừng một giây rồi nới ra, thỉnh thoảng liếc lại.
+- **Thở dốc sau khi chạy**: tự có sau kiểu đi `chay`, `hoang`, chạy lâu thì dốc hơn, tắt trong vài giây.
 - Thực thể không dùng hai lớp này.
 
 ## Lệnh kịch bản
