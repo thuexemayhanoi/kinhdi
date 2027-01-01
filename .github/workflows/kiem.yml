@@ -35,6 +35,7 @@ jobs:
       - name: Soát mọi phim
         run: node kinhdi.mjs kiem
       - name: Thử lại mục có mã vừa đổi rồi lập MASTER-MATRIX
+        if: '!cancelled()'
         run: |
           node qa/kiem-ke.mjs --thu | tee thu-muc.log || true
           grep '^HỎNG' thu-muc.log | while read -r d; do echo "::warning::$d"; done || true
