@@ -23,7 +23,8 @@ export class Nguoi {
     if (a.ta) this.vai.push(new VaiRu(K, this.g, vaiMat('len', a.mau, { haiMat: 1 }), { ten: 'ta', y: F.H - .045 * kk, dai: a.ta, xoe: .05, hang: 9, cot: 21, ho: .30, le: .03, leThu: .0, mat: AO.goc, trong: F.trongAo, hoRa: .008, nep: .003, soNep: 6, nang: 9 }));
     const mg = tronMat(hs.toi || hs.mong || '#e9bfae', hs.toi ? 1 : .34, { side: THREE.DoubleSide }); for (const s of ['L', 'R']) { const h = hinhTay(K, s, hs.tay || {}); this.luoi['tay' + s] = them(h.da, this.da, 'tay' + s); this.luoi['mong' + s] = them(h.mong, mg, 'mong' + s); this.luoi['mong' + s].castShadow = false; }
     this.dau = new Dau(hs, K); this.g.add(this.dau.g); this.dau.g.matrixAutoUpdate = false; this.Mn0 = new THREE.Matrix4(); this.tiLe = new THREE.Matrix4().makeScale(this.dau.sc, this.dau.sc, this.dau.sc).setPosition(0, NHAC * K.k, .004 * K.k);
-    this.toc = new Toc(hs, this.dau, this.g); this.tay = { L: [...phangDang(DANG_TAY.long), 0], R: [...phangDang(DANG_TAY.long), 0] }; this.tay0 = { L: [...this.tay.L], R: [...this.tay.R] };
+    this.toc = new Toc(hs, this.dau, this.g); for (const b of ['L', 'R']) { const o = this.dau.nhan?.[b]?.G.children[1]; if (o) o.onBeforeRender = () => { if (this.Jm) this.dau.uM.uSang.value = this.sangMat(this.Jm); }; } // tính lúc vẽ, khi mọi đèn đã vào đúng chỗ của khung này
+    this.tay = { L: [...phangDang(DANG_TAY.long), 0], R: [...phangDang(DANG_TAY.long), 0] }; this.tay0 = { L: [...this.tay.L], R: [...this.tay.R] };
   }
   datXuong(J, D) { const M = this.K.tinh(J, D), g = this.dau.g; g.matrix.copy(M[X.dau]).multiply(this.tiLe); // cổ: phần dưới bám theo ngực, tính trong hệ đầu
     this.Mn0.copy(g.matrix).invert().multiply(M[X.nguc]).multiply(this.K.Mn[X.nguc]).multiply(this.K.M0[X.dau]).multiply(this.tiLe); }
@@ -46,7 +47,7 @@ export class Nguoi {
   dung(dx, t, tDau = 0) {
     const al = this.chay(dx, t, tDau), s = dx.luc(t), J = s.J; this.g.visible = !s.an; if (s.an) return s;
     const D = {}; for (const b of ['L', 'R']) { const a = this.tay0[b], c = this.tay[b], d = D[b] = a.map((v, i) => lerp(v, c[i], al)), tu = 1 - (this.bamW?.[b] || 0); for (let n = 0; n < 4; n++) { d[n * 4] += tu * .020 * nhieu(t * .45 + n * 3.1, n + (b === 'L' ? 20 : 30)) + tu * (s.run || 0) * .05 * nhieu(t * 11, n + (b === 'L' ? 50 : 60)); d[n * 4 + 2] += tu * .025 * nhieu(t * .4 + n * 1.7, n + 70); } }
-    this.datXuong(J, D); this.dau.dat(s.net, s.nhin, s.chop, s.khau, t, this.Mn0); this.toc.ve(this.dau.g.matrix, J.Qd, al); for (const v of this.vai) v.ve(al); this.dau.uM.uSang.value = this.sangMat(J); return s;
+    this.datXuong(J, D); this.dau.dat(s.net, s.nhin, s.chop, s.khau, t, this.Mn0); this.toc.ve(this.dau.g.matrix, J.Qd, al); for (const v of this.vai) v.ve(al); this.Jm = J; return s;
   }
   // mức sáng quanh mặt, để điểm phản quang trong mắt không sáng rực khi người đứng trong tối
   sangMat(J) { let r = this.g; while (r.parent) r = r.parent; if (!this.den || this.denN !== r.children.length) { this.den = []; this.denN = r.children.length; r.traverse(o => o.isLight && this.den.push(o)); } let E = 0; const a = V(), b = V(); for (const d of this.den) { if (!d.visible || !d.intensity) continue; let p = d.parent, an = 0; while (p) { if (!p.visible) an = 1; p = p.parent; } if (an) continue; if (d.isHemisphereLight) E += d.intensity * .25; else if (d.isDirectionalLight) E += d.intensity * .30; else { d.getWorldPosition(a); const q = a.distanceToSquared(J.dau); let k = d.intensity / (q + .2) * .30; if (d.isSpotLight) { d.target.getWorldPosition(b).sub(a).normalize(); const c = b.dot(a.clone().subVectors(J.dau, a).normalize()); k *= cl((c - Math.cos(d.angle * 1.15)) / .1, .06, 1); } E += k; } } return cl(.06 + E * .55, .06, 1); }
