@@ -8,6 +8,8 @@ import { lucKhoa } from '../do-vat/tien-ich.js';
 const RAD = Math.PI / 180;
 // Bước chân và hướng nhìn chỉ phụ thuộc bối cảnh, đạo cụ, người, vai, lời thoại và hạt giống. Cùng kho và cùng các đầu vào đó thì khỏi tính lại.
 const KHO_TINH = new WeakMap();
+// đồng hồ riêng của đạo cụ: [[giờ cảnh, giờ vật]]; ngoài khoảng khóa thì chạy đều, giữ nguyên pha
+const gioVat = (K, t) => { const a = K[0], b = K[K.length - 1]; return t <= a[0] ? t + a[1] - a[0] : t >= b[0] ? t + b[1] - b[0] : lucKhoa(K.map(k => [k[0], k[1], k[2] || 'deu']), t); };
 export class CanhSong {
   constructor(film, ma, tv) {
     this.film = film; this.ma = ma; const C = this.C = film.canh[ma]; this.tv = tv; this.loi = []; this.boi = BOI_CANH[C.boi]; if (!this.boi) throw Error(`cảnh ${ma}: không có bối cảnh ${C.boi}`);
@@ -19,7 +21,7 @@ export class CanhSong {
     if (!san) for (const n of Object.values(this.nguoi)) if ((n.T.nhin || []).some(q => typeof q.dich === 'string' && this.nguoi[q.dich.split('.')[0]])) n.tinhNhin();
     if (!san && DienXuat.nguyen()) { kho.set(khoa, Object.fromEntries(Object.entries(this.nguoi))); if (kho.size > 64) kho.delete(kho.keys().next().value); }
   }
-  trangThaiVat(id, t) { return this.VAT[id].f(t); }
+  trangThaiVat(id, t) { const v = this.VAT[id]; return v.f(v.gio ? gioVat(v.gio, t) : t); }
   // khung tọa độ của đạo cụ: đang cầm thì theo bàn tay, không thì theo `dat` hoặc track `cho`
   khungVat(id, t) {
     const v = this.VAT[id], d = lucKhoa(v.track.cho, t) || v.dat || [0, 0, 0, 0], nghi = () => ({ p: V(d[0], d[1], d[2]), q: new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), (d[3] || 0) * RAD).multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), (d[4] || 0) * RAD)) /* d[4]: đặt nằm nghiêng quanh trục x, độ */ }); if ((this.dangVat ||= new Set()).has(id)) return nghi();   // tay đang với tới vật mà vật đang hỏi tay: lấy chỗ vật nằm
@@ -34,7 +36,7 @@ export class CanhSong {
     if (Array.isArray(ten)) return ten.length >= 6 ? { p: ten.slice(0, 3), phap: ten.slice(3, 6), truc: Math.abs(ten[4]) < .9 ? [ten[5], 0, -ten[3]] : [1, 0, 0] } : { p: ten }; if (ten && typeof ten === 'object') return ten; const [a, b = ''] = String(ten).split('.');
     if (a === 'boi') { const p = this.boi.diem?.[b]; return p ? Array.isArray(p) ? { p } : p : null; }
     if (this.nguoi[a]) { const kh = a + t; if (this.dangTinh.has(a)) return this.cho[a] || null; this.dangTinh.add(a); try { const p = this.nguoi[a].diem(b || 'nguc', t); this.cho[a] = { p }; return { p }; } finally { this.dangTinh.delete(a); } }
-    const v = this.VAT[a]; if (!v) return null; const q = v.mod.diem(b, v.f(t), v.ts, t), K = this.khungVat(a, t), P = V(...q.p).applyQuaternion(K.q).add(K.p), h = x => x ? V(...x).applyQuaternion(K.q).toArray() : undefined; return { p: P.toArray(), truc: h(q.truc), phap: h(q.phap), ...(q.hinh ? { hinh: q.hinh } : {}) };
+    const v = this.VAT[a]; if (!v) return null; const q = v.mod.diem(b, this.trangThaiVat(a, t), v.ts, t), K = this.khungVat(a, t), P = V(...q.p).applyQuaternion(K.q).add(K.p), h = x => x ? V(...x).applyQuaternion(K.q).toArray() : undefined; return { p: P.toArray(), truc: h(q.truc), phap: h(q.phap), ...(q.hinh ? { hinh: q.hinh } : {}) };
   }
   // mức sáng của đèn: track × các đợt nháy. `hong` = bóng lỏng, `nen` = lửa nến, `tat` = tắt hẳn trong đợt
   // Đèn bối cảnh có `theo: 'idDen'` là ánh hắt của đèn kia: mức của nó nhân theo đèn gốc, nên tắt hay nháy cùng lúc.

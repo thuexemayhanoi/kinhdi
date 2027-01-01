@@ -199,6 +199,10 @@ class BanTron:
                 continue
             x = Do.doc(f, 1)[:, 0]
             x = loc(x, cao=75)
+            if c.get("cat"):   # câu bị ngắt giữa chừng: dừng đúng `cat` giây, tắt trong 25 ms
+                x = x[:mau(float(c["cat"]))].copy()
+                d = min(len(x), mau(.025))
+                x[-d:] *= np.linspace(1, 0, d)
             x = x * 10 ** ((MUC_LOI - Do.lufs(np.r_[np.zeros(SR // 2), x, np.zeros(SR // 2)][:, None].repeat(2, 1))) / 20)
             giam = -4.0 if c.get("kieu") == "thi-tham" else 0.0
             self.dat("thoai", x, t, so(c.get("vol"), 0) + giam, so(c.get("pan"), 0) * .6, c.get("xa"),
