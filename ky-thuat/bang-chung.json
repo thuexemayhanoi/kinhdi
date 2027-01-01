@@ -1,8 +1,28 @@
 {
+ "KT001": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT002": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT003": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
  "KT004": {
   "thu": "dat",
   "xem": "da xem",
   "ghiChu": "ghế nhích 18 cm giữa phân cảnh, máy khóa"
+ },
+ "KT005": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
  },
  "KT006": {
   "thu": "dat",
@@ -14,20 +34,60 @@
   "xem": "da xem",
   "ghiChu": "thực thể đứng giữa người và cửa"
  },
+ "KT008": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
  "KT009": {
   "thu": "dat",
   "xem": "da xem",
   "ghiChu": "cận mặt trước nhát cắt"
+ },
+ "KT010": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
  },
  "KT011": {
   "thu": "dat",
   "xem": "da xem",
   "ghiChu": "thực thể mờ sau lưng, người không biết; đã nâng sáng nửa bậc"
  },
+ "KT012": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
  "KT013": {
   "thu": "dat",
   "xem": "da xem",
   "ghiChu": "thực thể hiện trong quầng đèn"
+ },
+ "KT014": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT015": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT016": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT017": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT018": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
  },
  "KT019": {
   "thu": "dat",
@@ -38,5 +98,305 @@
   "thu": "dat",
   "xem": "da xem",
   "ghiChu": "khuôn hình cuối trùng khuôn đầu, người đổi chỗ"
+ },
+ "KT021": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT022": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "che miệng, mắt mở to"
+ },
+ "KT023": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT024": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT025": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "bàn tay mở dừng trước núm"
+ },
+ "KT026": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "rụt tay khỏi lưng ghế"
+ },
+ "KT027": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "lùi, đèn vẫn rọi cửa"
+ },
+ "KT028": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT029": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "cúi nghiêng tai, mắt thả xuống"
+ },
+ "KT030": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT031": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT032": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "miệng cười, mắt liếc sang bên"
+ },
+ "KT033": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "hai chân dò từng bước"
+ },
+ "KT034": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "nhìn sượt qua ống kính"
+ },
+ "KT035": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "tay quờ ra sau"
+ },
+ "KT036": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "quay phắt lại, mày nhướng"
+ },
+ "KT037": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "hai tay ôm mình"
+ },
+ "KT038": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT039": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "mắt liếc rất nhẹ, nhỏ trên khung rộng"
+ },
+ "KT040": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT041": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT042": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "hai người phản ứng lệch nhau"
+ },
+ "KT043": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT044": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "gần thêm sau mỗi nhát cắt, rất rõ"
+ },
+ "KT045": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "đi song song trễ nửa nhịp"
+ },
+ "KT046": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "nó giơ tay theo sau 2.4 giây, lật bên"
+ },
+ "KT047": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "đứng úp mặt vào tường"
+ },
+ "KT048": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "đầu bị đà cửa cắt, khom qua, đứng thẳng lại cao hơn hẳn"
+ },
+ "KT049": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "vệt bóng dài trên sàn rồi mới tới thân"
+ },
+ "KT050": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "tiến từng chặng"
+ },
+ "KT051": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "đứng mép sáng"
+ },
+ "KT052": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT053": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "người thứ ba ngồi trên ghế"
+ },
+ "KT054": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT055": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "nó tới chỗ cũ, người che miệng đứng nhìn"
+ },
+ "KT056": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT057": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "lùi khỏi vùng sáng"
+ },
+ "KT058": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "đầu nghiêng trong khe cửa"
+ },
+ "KT059": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "lau mãi một chỗ trên tranh"
+ },
+ "KT060": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "nó đứng đúng chỗ vừa rời"
+ },
+ "KT061": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "giằng núm; cảnh tối, đã mở sáng ống kính"
+ },
+ "KT062": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "cả nhóm cúi, một người đứng thẳng nhìn máy"
+ },
+ "KT063": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "thân quay, mặt còn ở lại"
+ },
+ "KT064": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "tiến từng nấc"
+ },
+ "KT065": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "trôi ngang sau ghế, giấu chân"
+ },
+ "KT066": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "ghế đung đưa"
+ },
+ "KT067": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "ghế dừng ở góc lệch"
+ },
+ "KT068": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "đứng dậy từ thế ngã"
+ },
+ "KT069": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "ngón tay ôm mép cửa"
+ },
+ "KT070": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "quay lưng mà tới gần"
+ },
+ "KT071": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "vọt tới rồi đứng sững"
+ },
+ "KT072": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "thân xoay, mặt ghim"
+ },
+ "KT073": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "đèn pin treo lơ lửng"
+ },
+ "KT074": {
+  "thu": "dat",
+  "xem": "chua xem",
+  "ghiChu": ""
+ },
+ "KT075": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "ghế đổi hướng giữa các cảnh, khó thấy ở khung rộng"
+ },
+ "KT076": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "chuông thứ tư ngược pha"
+ },
+ "KT077": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "lưng nhấp nhô sau sofa"
+ },
+ "KT078": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "bàn tay gõ lưng ghế"
+ },
+ "KT079": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "bóng lăn ra rồi lăn về"
+ },
+ "KT080": {
+  "thu": "dat",
+  "xem": "da xem",
+  "ghiChu": "thân đổ nghiêng qua khe cửa"
  }
 }
