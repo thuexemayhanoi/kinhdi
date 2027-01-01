@@ -1,0 +1,99 @@
+{
+ "nguon": "thuexemayhanoi/hoathinh modules/wuxia/thu-vien/sinh-hoat.txt",
+ "sha": "da9bdd0b5391e88a6447f2b4418fb11ba0b74c09",
+ "ghiChu": "DT không có trong bảng là tự viết cho kinhdi. Bước chân không nằm trong động tác: bộ lập bước của dong-co/dien-xuat.js tự đặt và khóa chân xuống sàn.",
+ "anhXa": [
+  {
+   "goc": "SH045",
+   "tenGoc": "Lùi lại kinh hãi",
+   "dich": [
+    "DT031",
+    "DT041"
+   ],
+   "doi": "bỏ thế chân luisau và quãng dời viết sẵn; tay hạ thấp dần, bước lùi do bộ lập bước"
+  },
+  {
+   "goc": "SH046",
+   "tenGoc": "Co rúm run rẩy",
+   "dich": [
+    "DT032"
+   ],
+   "doi": "bỏ thế tấn trung; run do lớp run riêng thêm vào, không lắc qua lại theo khóa"
+  },
+  {
+   "goc": "SH047",
+   "tenGoc": "Ngã ngồi lết lùi",
+   "dich": [
+    "DT036"
+   ],
+   "doi": "chỉ giữ ngã ngồi chống tay; bỏ đoạn lết"
+  },
+  {
+   "goc": "SH048",
+   "tenGoc": "Giật mình quay lại",
+   "dich": [
+    "DT030",
+    "DT040"
+   ],
+   "doi": "tách giật và quay; bỏ cú xoay 180 độ trong 0,3 giây, mắt và đầu đi trước rồi chân mới xoay"
+  },
+  {
+   "goc": "SH049",
+   "tenGoc": "Há hốc nhìn lên",
+   "dich": [
+    "DT033"
+   ],
+   "doi": "giữ góc ngửa đầu, bỏ lùi chân"
+  },
+  {
+   "goc": "SH090",
+   "tenGoc": "Đẩy cửa bước vào",
+   "dich": [
+    "DT051"
+   ],
+   "doi": "bỏ thế cung, dang hai tay; đẩy bằng vai và một tay"
+  },
+  {
+   "goc": "SH091",
+   "tenGoc": "Gõ cửa",
+   "dich": [
+    "DT050"
+   ],
+   "doi": "hai tiếng thay vì ba, tay kia để tự nhiên"
+  },
+  {
+   "goc": "SH092",
+   "tenGoc": "Nhặt vật dưới đất",
+   "dich": [
+    "DT052"
+   ],
+   "doi": "ngồi xổm thay vì quỳ, chậm hơn 0,4 giây"
+  },
+  {
+   "goc": "SH095",
+   "tenGoc": "Ẩn nấp ló nhìn",
+   "dich": [
+    "DT070"
+   ],
+   "doi": "bỏ thế tấn trung; ló chậm, rụt về chậm"
+  },
+  {
+   "goc": "SH096",
+   "tenGoc": "Rón rén bước",
+   "dich": [
+    "DT011"
+   ],
+   "doi": "bỏ tay vuốt hổ và thế độc bộ; tay phải giữ đèn pin, tay trái giữ thăng bằng"
+  }
+ ],
+ "khongLay": [
+  {
+   "goc": "SH093",
+   "lyDo": "mở cuộn thư: đạo cụ cổ trang"
+  },
+  {
+   "goc": "SH094",
+   "lyDo": "xé thư ném đi: đạo cụ cổ trang"
+  }
+ ]
+}
