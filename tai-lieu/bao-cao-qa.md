@@ -1,11 +1,12 @@
 # Báo cáo phần F: QA, Master Matrix, vận hành
 
-Ngày 2027-01-01. Mọi con số dưới đây là kết quả chạy thật trên nhánh `studio/kinhdi-3d`.
+Ngày 2027-01-01. Mọi con số dưới đây là kết quả chạy thật trên nhánh `studio/kinhdi-3d`, ghi kèm commit vì các phần khác vẫn đang đẩy.
 
 ## Tình trạng
-- `npm run thu`: 270/270 đạt lúc viết (commit bbc0faf). QA video `thu/qa_sau.py`: 17/17.
+- `npm run thu` tại ebb9b0c: 345 đạt, **3 trượt**: KT106, KT117, KT132 (nhóm kỹ thuật 2, không thuộc phần F). KT106 và KT117 đạt ở bbc0faf, trượt từ 8df9f3e, sau khi `ky-thuat/tro-ly.js` đổi cách ước giờ đi. Đã báo phiên chính.
+- QA video `thu/qa_sau.py`: 17/17.
 - Workflow `dung` chạy trọn trên máy GitHub: soát, quay, ghép KD00 640x360, lượt 53112100397 xanh.
-- Workflow `kiem`: lượt đầu chạy hết (e8ed2b2) **đỏ** ở 4 bài diễn xuất, trùng đúng 4 bài trượt trên bản cài sạch ở đây. Bốn bài đó đã sửa. Kết quả các lượt sau xem mục "CI" ở cuối.
+- Workflow `kiem` chạy được và báo đúng, nhưng **chưa lượt nào xanh**. Lượt 53116234566 (4898085) đỏ vì ba bài KT nói trên, vì JP01 đang soạn dở có tay hụt cửa 5,5 cm, và vì một bài của phần F quá giờ; bài này đã làm nhẹ từ bảy trang trình duyệt xuống bốn.
 - **CHƯA NGHE** tiếng của bất kỳ phim nào. Phần tiếng mới được đo bằng máy.
 
 ## Đã làm
@@ -21,7 +22,7 @@ Ngày 2027-01-01. Mọi con số dưới đây là kết quả chạy thật tr�
 | Master Matrix 240 + 240 + tích hợp nguồn | `cong-cu/matrix.py`, `du-lieu/danh-muc/` | đếm bằng công thức, trạng thái tính từ kho |
 | Ghép hai bản cùng mốc giây | `cong-cu/so-sanh.py` | đã xem khung mẫu |
 | Cài đặt, kiểm trên bản cài sạch | `cai-dat.sh`, `qa/cai-sach.sh` | chạy trong container này và máy GitHub |
-| Actions | `.github/workflows/kiem.yml`, `dung.yml` | xem trên |
+| Actions | `.github/workflows/kiem.yml`, `dung.yml` | xem mục Tình trạng |
 | Tài liệu | `AGENTS.md`, `CLAUDE.md`, `tai-lieu/huong-dan/` | ví dụ trong tài liệu được biên dịch tự động |
 
 ## QA đã tìm ra lỗi thật
@@ -34,7 +35,7 @@ Ngày 2027-01-01. Mọi con số dưới đây là kết quả chạy thật tr�
 | HT06 bụi trong chùm sáng gần như vô hình | bật, tắt khác 9 điểm ảnh, tối đa 5/255 ở 854x480 | **còn**, đã báo phiên chính |
 
 ## Giới hạn, nên biết khi đọc số
-- Dựng khung 287 của KD00 theo thứ tự khác nhau lệch tối đa 4/255 ở dưới 0,01% điểm ảnh; các khung còn lại giống hệt. Bài thử cho phép tới 6/255 trên 0,05% số điểm. Nguyên nhân chưa tra, nghi ở mô phỏng tóc và vải.
+- Bài đảo thứ tự khung cho phép lệch tới 6/255 trên 0,05% số điểm ảnh. Lúc đầu khung 287 của KD00 lệch tối đa 4/255; phiên Người đã sửa điểm sáng trong mắt và tóc ở 0c665d5.
 - `qa/luat.mjs` mới đo 12 luật: LC01, 04, 05, 18, 19, LM02, 03, 04, LN01, 02, 03, 08, 13 cùng ba phép đo lộ diện. Các luật còn lại trong `LUAT-KINH-DI.md` chưa có phép đo. Tất cả chỉ là cảnh báo, kể cả luật ghi mức "lỗi", vì ngưỡng chưa được đối chiếu với phim thật.
 - Va chạm người với tường, đồ đạc chỉ đúng khi bối cảnh và đạo cụ khai đủ `can`. Khối thân là các quả cầu, chưa đo ngón tay xuyên vật.
 - Lệch tiếng hình đo bằng khớp giờ các tiếng ngắn; cần ít nhất 3 tiếng rõ mới có kết luận.
