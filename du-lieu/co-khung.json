@@ -1,0 +1,6 @@
+{
+ "nhap": { "rong": 854, "moTa": "ngang 854x480, bản nháp" },
+ "hd": { "rong": 1920, "moTa": "ngang 1920x1080, bản phát hành" },
+ "doc-nhap": { "rong": 480, "doc": true, "moTa": "dọc 480x854, bản nháp" },
+ "doc-hd": { "rong": 1080, "doc": true, "moTa": "dọc 1080x1920, Shorts" }
+}

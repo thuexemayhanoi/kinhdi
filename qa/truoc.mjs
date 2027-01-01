@@ -31,7 +31,7 @@ export function soat(film, tv = taiThuVien(), o = {}) {
   // gộp cùng mã, cùng chỗ, sát nhau trong 0,5 s thành một dòng có khoảng thời gian và trị lớn nhất
   const bao = (muc, ma, noi, t, mo, tri = null) => { const kh = ma + '|' + noi, c = gom.get(kh); if (c && t != null && c.t1 != null && t - c.t1 < .5 && t >= c.t0) { c.t1 = t; if (muc === 'loi') c.muc = 'loi'; if (tri != null && Math.abs(tri) > Math.abs(c.tri ?? 0)) { c.tri = tri; c.mo = mo; c.dinh = t; } return; } const x = { muc, ma, noi, t0: t, t1: t, dinh: t, tri, mo }; gom.set(kh, x); chiTiet.push(x); };
   const loi = (...a) => bao('loi', ...a), cb = (...a) => bao('canhBao', ...a), nguong = (ng, tri, ma, noi, t, mo) => { if (tri > ng[1]) loi(ma, noi, t, mo, tri); else if (tri > ng[0]) cb(ma, noi, t, mo, tri); };
-  const so = { nguoi: {}, vat: {}, may: {}, khung: 0 }, fps = film.fps || 24, tile = o.tile || 16 / 9;
+  const so = { nguoi: {}, vat: {}, may: {}, khung: 0 }, fps = film.fps || 24, tile = o.tile || film.tile || 16 / 9;
   const xong = () => { const ghi = x => `[${x.ma}] ${x.noi}${x.t0 != null ? ` ${x.t0.toFixed(2)}${x.t1 - x.t0 > .05 ? '–' + x.t1.toFixed(2) : ''} s` : ''}: ${x.mo}`; return { loi: chiTiet.filter(x => x.muc === 'loi').map(ghi), canhBao: chiTiet.filter(x => x.muc !== 'loi').map(ghi), so, chiTiet }; };
   // ——— 1. dữ liệu ———
   if (film.phienBan !== 1) loi('dinh-dang', 'phim', null, `phienBan phải là 1, đang là ${film.phienBan}`); if (fps !== 24) loi('dinh-dang', 'phim', null, `fps phải là 24, đang là ${fps}`);

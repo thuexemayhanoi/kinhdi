@@ -80,6 +80,10 @@ Hợp đồng chung giữa các phần. Ai sửa định dạng ở đây thì s
 
 `gocPhu` trong `cau-hinh.json`: `{ "<tên>": { canh, tu, den, khoa: [x,y,z, tx,ty,tz, fov], hau } }`, dựng thêm một góc máy từ cùng dòng thời gian, ra `<MÃ>-<rộng>-<tên>.mp4`.
 
+`khungDoc` trong `cau-hinh.json`: máy riêng cho bản 9:16, `{ "S01": [px,py,pz, tx,ty,tz, fov], "goc.<tên góc phụ>": [...] }`. Ghi nhiều khóa thì chia đều trong cú. Chỉ thay máy, diễn xuất và số khung giữ nguyên. Mã lạ báo lỗi. Cú không khai thì dùng máy `boi.*` có `doc`, hoặc máy MQ tự dàn theo `tile`.
+
+Cỡ khung đặt sẵn (`du-lieu/co-khung.json`): `--co nhap | hd | doc-nhap | doc-hd`; `hd` là 1920x1080, `doc-hd` là 1080x1920. `chiKhiGoi: true` trong `cau-hinh.json`: phim chỉ dựng, xuất khi gọi đúng mã.
+
 Đèn của bối cảnh: `{ loai: 'diem|chum|huong|vom', p, huong|den, mau, cuong, tam, goc, mem, bong }`; `cuong` là mức khi track = 1.
 
 ## Kỹ thuật (`ky-thuat/`)
