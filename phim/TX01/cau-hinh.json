@@ -1,0 +1,30 @@
+{
+ "ma": "TX01",
+ "ten": "Bài thử tiếp xúc: ngồi, đứng dậy, cúi nhặt, tựa tường",
+ "nguon": "kich-ban.ink",
+ "seed": 31,
+ "fps": 24,
+ "truongPhai": "my",
+ "ngonNgu": "en",
+ "vai": {
+  "LAN": {
+   "nguoi": "NG01"
+  }
+ },
+ "khai": {
+  "loai": "ban-ky-thuat",
+  "tatNhac": true,
+  "noiDungAI": true
+ },
+ "gocPhu": {
+  "ngang": [
+   2.95,
+   1.25,
+   1.1,
+   0.35,
+   0.85,
+   1.35,
+   50
+  ]
+ }
+}

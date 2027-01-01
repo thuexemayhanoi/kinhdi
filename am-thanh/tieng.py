@@ -867,6 +867,198 @@ def nen(ma, ten, dai_vong, muc, mo):
     return bo
 
 
+# ————————————————————————————— BỔ SUNG THEO KHO KỸ THUẬT —————————————————————————————
+@tieng("co-nhe", "Cọ nhẹ", "hieu-ung", "co-the", -36, "Một cái cọ rất khẽ của vải hoặc da lên đồ vật, không rõ là gì", ts=dict(luc=.3, dai=.35))
+def co_nhe(ts, seed):
+    d = max(.1, ts["dai"])
+    n = mau(d)
+    x = bang(on(d, seed), 1700, .9) + .5 * loc(on(d, seed + 1), 900, 250)
+    gai = np.clip(loc(on(d, seed + 2), 70) * 9, .1, 2.2)
+    return x * gai * np.sin(np.pi * np.linspace(0, 1, n) ** .7) ** 1.5
+
+
+@tieng("tay-cham", "Bàn tay đặt lên vật", "dong-bo", "co-the", -38, "Lòng bàn tay áp vào tường, kính, vai: bịch rất khẽ rồi da miết", ts=dict(luc=.4))
+def tay_cham(ts, seed):
+    y = np.zeros(mau(.4))
+    dat(y, cong_huong(cham(mau(.2), 4.5) + .1 * cham(mau(.2), 1.2), [(105, .05, .8), (190, .045, 1), (360, .03, .8), (720, .018, .5)]), 0, 3)
+    return dat(y, loc(on(.18, seed), 3200, 500) * np.sin(np.pi * np.linspace(0, 1, mau(.18))) ** 2, .03, .035)
+
+
+@tieng("go-ngon", "Gõ bằng đầu ngón", "dong-bo", "co-the", -30, "Móng và đầu ngón gõ khẽ lên gỗ; so lần, nhip là giây giữa hai lần", ts=dict(luc=.3, so=1, nhip=.28))
+def go_ngon(ts, seed):
+    return _go(ts, seed, [(210, .035, .5), (430, .03, .8), (880, .024, 1), (1650, .018, .9), (2900, .012, .6), (4600, .008, .3)], .9, .5)
+
+
+@tieng("keo-ghe", "Kéo ghế", "dong-bo", "do-vat", -25, "Chân ghế gỗ miết sàn: rung bần bật rồi bật tiếng kêu ngắn; dai giây", ts=dict(luc=.5, dai=.9))
+def keo_ghe(ts, seed):
+    d = max(.25, ts["dai"])
+    n = mau(d)
+    u = np.linspace(0, 1, n)
+    toc = np.sin(np.pi * u ** .8) ** .7 * troi(n, 7, seed, .6, 1.2)
+    k = cong_huong(dinh_truot(n, 34 + 70 * toc, .3, seed), [(150, .06, .8), (285, .05, 1), (520, .04, .9), (940, .03, .7), (1700, .02, .4)])
+    ma = bang(on(d, seed + 1), 1100, 1.1) * .25
+    return (k / (np.abs(k).max() + 1e-9) + ma) * toc * vao_ra(n, .03, .09)
+
+
+@tieng("lan-go", "Vật gỗ lăn", "dong-bo", "do-vat", -28, "Vật tròn lăn trên ván: rầm rì, lộc cộc qua khe; dai giây, chậm dần", ts=dict(luc=.5, dai=2.5))
+def lan_go(ts, seed):
+    d = max(.4, ts["dai"])
+    n = mau(d)
+    toc = (1 - np.linspace(0, 1, n)) ** .7
+    k = cong_huong(dinh_truot(n, 6 + 26 * toc, .25, seed), [(160, .04, .9), (330, .035, 1), (610, .028, .8), (1150, .02, .5)])
+    nen_ = loc(on(d, seed + 1), 900, 90) * np.clip(1 + loc(on(d, seed + 2), 25, 3) * 8, .2, 2)
+    return (k / (np.abs(k).max() + 1e-9) * .8 + nen_ * .25) * (.15 + toc) * vao_ra(n, .05, .2)
+
+
+@tieng("vo-go", "Gỗ vỡ", "hieu-ung", "do-vat", -15, "Thanh gỗ gãy: nứt một loạt rồi vỡ, mảnh vụn rơi theo", ts=dict(luc=.9), moc=.05)
+def vo_go(ts, seed):
+    r = rng(seed)
+    y = np.zeros(mau(1.3))
+    for i in range(9):
+        dat(y, _go_ket(.09, seed + i, np.full(mau(.09), 190.0), [(620, .02, 1), (1400, .014, .9), (2900, .008, .6)]), r.uniform(0, .05) + .004 * i, .25)
+    dat(y, cong_huong(cham(mau(.5), 1.1) + .4 * cham(mau(.5), .35), [(140, .09, .8), (290, .07, 1), (560, .05, 1), (1050, .03, .9), (2100, .02, .7), (3800, .012, .4)]), .05, 3)
+    dat(y, loc(on(.12, seed + 20), 7000, 500) * np.exp(-gio(.12) * 45), .05, .3)
+    for i in range(8):
+        dat(y, cong_huong(cham(mau(.1), .6), [(r.uniform(500, 2600), .02, 1)]), .25 + i * .08 + r.uniform(0, .06), r.uniform(.1, .45) * .8 ** i)
+    return y
+
+
+@tieng("sam", "Sấm", "hieu-ung", "thien-nhien", -16, "Sét xé rồi ầm lăn dài; gan=0..1 càng gần càng có tiếng xé", ts=dict(luc=.8, dai=5, gan=.4))
+def sam(ts, seed):
+    d = max(1.5, ts["dai"])
+    n = mau(d)
+    t = gio(d)[:n]
+    r = rng(seed)
+    bao_ = sum(a * np.clip((t - c) / .05, 0, 1) * np.exp(-np.maximum(0, t - c) / v) for c, a, v in
+               [(.0, 1, d * .16)] + [(r.uniform(.25, d * .5), r.uniform(.3, .8), r.uniform(.3, d * .18)) for _ in range(5)])
+    am_ = loc(on(d, seed), 190 + 160 * ts["gan"], 32) * 2.2 + .35 * loc(on(d, seed + 1), 900, 150)
+    xe = loc(on(d, seed + 2), 7000, 700) * np.clip(loc(on(d, seed + 3), 90) * 9, 0, 3) * np.exp(-t * 9) * ts["gan"]
+    return (am_ * bao_ * troi(n, 3, seed + 4, .6, 1.2) + xe * .8) * vao_ra(n, .01, min(1, d * .25))
+
+
+@tieng("xe-qua", "Xe chạy qua ngoài đường", "moi-truong", "thien-nhien", -31, "Lốp và máy lướt qua sau vách, trầm dần khi đi xa; dai giây", ts=dict(luc=.5, dai=6))
+def xe_qua(ts, seed):
+    d = max(1.5, ts["dai"])
+    n = mau(d)
+    u = np.linspace(-1, 1, n)
+    gan = 1 / (1 + (u * 4) ** 2)
+    f = 62 * (1 - .07 * np.tanh(u * 5))   # Doppler: qua mặt thì tụt cao độ
+    may = sum(a * np.sin(2 * np.pi * k * np.cumsum(f) / SR + k) for k, a in ((1, 1), (2, .8), (3, .4), (4, .25)))
+    lop = loc(on(d, seed), 1500, 180) * .9 + loc(on(d, seed + 1), 480, 90)
+    return (lop + may * .35) * gan * vao_ra(n, .4, .5)
+
+
+@tieng("dien-cup", "Mất điện", "hieu-ung", "dien", -25, "Rơ le nhả, tiếng ù của cả nhà tụt xuống rồi tắt", ts=dict(luc=.6))
+def dien_cup(ts, seed):
+    d = 1.1
+    n = mau(d)
+    t = gio(d)[:n]
+    f = 120 * np.exp(-t * 1.6)
+    u = sum(a * np.sin(2 * np.pi * k * np.cumsum(f) / SR) for k, a in ((1, 1), (2, .6), (3, .35), (5, .15))) * np.exp(-t * 3.4)
+    y = u * .35 * np.minimum(1, t / .01)
+    return dat(y, _lach(seed, 1.3, .5), 0, 1.2)
+
+
+@tieng("dien-len", "Có điện lại", "hieu-ung", "dien", -27, "Rơ le đóng, tiếng ù dâng lên, đèn kêu lách tách", ts=dict(luc=.6))
+def dien_len(ts, seed):
+    d = 1.3
+    n = mau(d)
+    t = gio(d)[:n]
+    u = sum(a * np.sin(2 * np.pi * k * 120 * t) for k, a in ((1, 1), (2, .6), (3, .35), (5, .15)))
+    y = u * .22 * np.clip(t / .25, 0, 1) * np.clip((d - t) / .8, 0, 1)
+    dat(y, _lach(seed, 1.2, .5), 0, 1.2)
+    for i, c in enumerate((.12, .21, .37)):
+        dat(y, _lach(seed + 3 + i, .5, .25), c, .5)
+    return y
+
+
+@tieng("khan-kinh", "Lau kính", "dong-bo", "do-vat", -31, "Khăn hoặc lòng tay miết trên mặt kính ẩm, rít ngắn ở cuối đường", ts=dict(luc=.5, dai=.8))
+def khan_kinh(ts, seed):
+    d = max(.25, ts["dai"])
+    n = mau(d)
+    u = np.linspace(0, 1, n)
+    mem = bang(on(d, seed), 1300, .9) * .5 * np.sin(np.pi * u) ** .8
+    f = 620 + 420 * u + 60 * troi(n, 8, seed + 1, -1, 1)
+    rit = np.sin(2 * np.pi * np.cumsum(f) / SR) + .5 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+    return mem + rit * .10 * np.clip((u - .55) / .2, 0, 1) * np.clip((1 - u) / .1, 0, 1) * np.clip(troi(n, 25, seed + 2, -.3, 1), 0, 1)
+
+
+@tieng("bui-roi", "Bụi rơi từ trần", "moi-truong", "do-vat", -40, "Vữa và bụi lạo xạo rơi xuống sàn", ts=dict(luc=.4, dai=1.2))
+def bui_roi(ts, seed):
+    d = max(.3, ts["dai"])
+    r = rng(seed)
+    y = np.zeros(mau(d + .1))
+    for _ in range(int(70 * d)):
+        q = gio(.02)
+        dat(y, np.sin(2 * np.pi * r.uniform(1800, 5200) * q) * np.exp(-q * r.uniform(250, 600)), d * r.beta(1.4, 2.6), r.uniform(.05, 1) ** 2)
+    return y
+
+
+@tieng("chia-cham", "Chìa chạm ổ khóa", "dong-bo", "cua", -28, "Mũi chìa trượt quanh lỗ khóa, chùm chìa lách cách", ts=dict(luc=.5))
+def chia_cham(ts, seed):
+    r = rng(seed)
+    y = np.zeros(mau(.7))
+    for i in range(6):
+        b = cong_huong(cham(mau(.2), .25), [(r.uniform(2300, 2700), .05, .8), (r.uniform(3900, 4700), .06, 1), (r.uniform(6100, 7200), .04, .6)])
+        dat(y, b, .01 + i * .07 + r.uniform(0, .04), r.uniform(.25, 1) * .85 ** i)
+    return dat(y, loc(on(.16, seed + 1), 5200, 1600) * np.sin(np.pi * np.linspace(0, 1, mau(.16))), .03, .05)
+
+
+@tieng("nhac-may", "Nhấc máy", "dong-bo", "do-vat", -29, "Ống nghe rời giá: nhựa chạm, lẫy bật lên", ts=dict(luc=.5))
+def nhac_may(ts, seed):
+    y = np.zeros(mau(.5))
+    nhua = [(480, .03, .8), (1050, .025, 1), (1900, .018, .7), (3100, .01, .4)]
+    dat(y, cong_huong(cham(mau(.15), .8), nhua), 0, 1)
+    dat(y, cong_huong(cham(mau(.15), .6), nhua), .09, .6)
+    return dat(y, _lach(seed, .6, .5), .17, .5)
+
+
+@tieng("u-tram", "Ù trầm", "moi-truong", "tram", -34, "Ba âm trầm chồng nhau, trôi rất chậm; goc là tần số gốc (Hz), dai giây", ts=dict(luc=.5, dai=6, goc=55))
+def u_tram(ts, seed):
+    d = max(.5, ts["dai"])
+    n = mau(d)
+    y = np.zeros(n)
+    for k, a in ((1, 1), (2, .55), (3, .25), (4, .12)):
+        y += a * troi(n, .4, seed + k, .7, 1) * np.sin(2 * np.pi * np.cumsum(ts["goc"] * k * (1 + .004 * troi(n, .3, seed + 9 + k, -1, 1))) / SR + k)
+    return y * vao_ra(n, min(3, d * .3), min(2, d * .3))
+
+
+def _nhu(goc, **mac):
+    """Tên khác của một tiếng đã có, với tham số mặc định riêng."""
+    k = KHO[goc]
+    return lambda ts, seed: k["ham"]({**k["ts"], **mac, **ts}, seed)
+
+
+# kho kỹ thuật gọi các tên này; mỗi dòng là một tiếng có sẵn, chỉnh tham số cho đúng việc
+tieng("ban-le", "Bản lề kêu", "dong-bo", "cua", -29, "Như ban-le-rit, ngắn", ts=dict(luc=.4, dai=.7, goc=8), moc=KHO["ban-le-rit"]["moc"])(_nhu("ban-le-rit"))
+tieng("cua-dap", "Cửa đập", "hieu-ung", "cua", -12, "Như cua-sap", ts=dict(luc=.9), moc=.12)(_nhu("cua-sap"))
+tieng("khoa-mo", "Mở khóa", "hieu-ung", "cua", -26, "Chốt thụt vào, như khoa-cua", ts=dict(luc=.5), moc=KHO["khoa-cua"]["moc"])(_nhu("khoa-cua"))
+tieng("khoa-dong", "Khóa cứng", "hieu-ung", "cua", -25, "Vặn mà chốt giữ lại, như rung-tay-nam ngắn", ts=dict(luc=.5, dai=.35))(_nhu("rung-tay-nam"))
+tieng("lo-xo-khoa", "Lò xo tay nắm", "hieu-ung", "cua", -32, "Lò xo nén dần khi tay nắm quay, như tay-nam-xoay", ts=dict(luc=.3, dai=1.0))(_nhu("tay-nam-xoay"))
+tieng("cach", "Tay nắm bật về", "hieu-ung", "cua", -28, "Như tay-nam-nha", ts=dict(luc=.6))(_nhu("tay-nam-nha"))
+tieng("go-ket", "Gỗ kẽo kẹt", "hieu-ung", "do-vat", -30, "Một tiếng kẹt ở cuối nhịp đung đưa, như ghe-ket", ts=dict(luc=.5))(_nhu("ghe-ket"))
+tieng("go-vo", "Vật gỗ vỡ", "hieu-ung", "do-vat", -15, "Như vo-go", ts=dict(luc=.9), moc=.05)(_nhu("vo-go"))
+tieng("mong-tay-go", "Móng tay bấu gỗ", "hieu-ung", "co-the", -33, "Như co-mong, nhẹ và ngắn", ts=dict(luc=.3, dai=.7))(_nhu("co-mong"))
+tieng("tay-cham-tuong", "Tay vịn tường", "dong-bo", "co-the", -38, "Như tay-cham", ts=dict(luc=.4))(_nhu("tay-cham"))
+tieng("vai-cham", "Tay đặt lên vai", "hieu-ung", "co-the", -33, "Như tay-cham, mạnh hơn", ts=dict(luc=.6))(_nhu("tay-cham"))
+tieng("vai-co-vach", "Áo cọ vách", "hieu-ung", "co-the", -37, "Như vai, kéo dài", ts=dict(luc=.4, dai=1.1))(_nhu("vai"))
+tieng("cong-tac", "Bấm công tắc", "dong-bo", "dien", -28, "Như cong-tac-tuong", ts=dict(luc=.5))(_nhu("cong-tac-tuong"))
+tieng("cong-tac-nang", "Cầu dao nặng", "hieu-ung", "dien", -23, "Như cong-tac-tuong, nặng tay", ts=dict(luc=1.0))(_nhu("cong-tac-tuong"))
+tieng("o-dien-re", "Ổ điện rè", "moi-truong", "dien", -36, "Như den-ron, chập chờn nhiều", ts=dict(luc=.5, dai=3, chap=1))(_nhu("den-ron"))
+tieng("cao-tan", "Cao tần của tivi", "moi-truong", "dien", -40, "Như u-tai", ts=dict(luc=.3, dai=6))(_nhu("u-tai"))
+tieng("buoc-tran", "Bước chân tầng trên", "hieu-ung", "buoc", -30, "Bước trên ván nghe xuyên qua trần", ts=dict(luc=.7, chan="giay", ket=.6))(
+    lambda ts, seed: vat_can.qua(buoc_go_cu(ts, seed), .96))
+tieng("tho-ra-run", "Thở ra run", "dong-bo", "co-the", -34, "Như tho-ra, run=1", ts=dict(luc=.6, dai=1.6, run=1))(_nhu("tho-ra"))
+tieng("hoi-tac", "Hơi tắc trong họng", "dong-bo", "co-the", -35, "Muốn kêu mà không ra tiếng, như hong-rung ngắn", ts=dict(luc=.3, dai=.5))(_nhu("hong-rung"))
+tieng("tho-sau-cua", "Thở sau cửa", "hieu-ung", "co-the", -33, "Hơi thở chậm nghe qua cánh cửa", ts=dict(luc=.5, dai=2.2))(
+    lambda ts, seed: vat_can.qua(tho_ra({"run": 0, **ts}, seed), .75))
+tieng("tho-sat-tai", "Thở sát tai", "hieu-ung", "co-the", -29, "Như tho-ra, gần và ẩm", ts=dict(luc=.7, dai=1.3))(_nhu("tho-ra"))
+tieng("tho-sat-kinh", "Thở lên kính", "hieu-ung", "co-the", -35, "Như tho-ra", ts=dict(luc=.5, dai=1.1))(_nhu("tho-ra"))
+tieng("tho-trong", "Thở nghe từ bên trong đầu", "hieu-ung", "co-the", -31, "Nhịp thở của chính mình, nghe bí", ts=dict(luc=.6, so=3, nhip=24))(
+    lambda ts, seed: loc(tho_gap(ts, seed), 1300, 120))
+tieng("mau-tai", "Mạch đập trong tai", "hieu-ung", "co-the", -28, "Như tim", ts=dict(luc=.6, so=4))(_nhu("tim"))
+
+
 def _hai_tai(f, seed, chung=.45):
     """Hai tai cùng một không gian: một phần chung, một phần riêng."""
     g, a, b = f(seed), f(seed + 101), f(seed + 202)
@@ -953,6 +1145,19 @@ def hanh_lang(n, seed):
     for k, a in ((1, .05), (2, .035), (4, .012)):
         y += a * np.sin(2 * np.pi * round(120 * k * d) / d * t)[:, None]
     return y
+
+
+@nen("phong-trong", "Phòng trống", 18, -52, "Chỉ còn không khí: dùng khi mọi tiếng quen đã tắt dần")
+def phong_trong(n, seed):
+    return _hai_tai(lambda q: on_vong(n, q, dai_pho(60, 200, 12, 9)) + .05 * on_vong(n, q + 2, dai_pho(300, 1200, 6, 9)), seed)
+
+
+@nen("phong-ngay", "Phòng ban ngày", 22, -44, "Phố xa qua cửa đóng, sáng hơn phong-dem một chút")
+def phong_ngay(n, seed):
+    def f(q):
+        x = on_vong(n, q, dai_pho(90, 420, 12, 9)) * troi_vong(n, 7, q + 1, .6, 1)
+        return x + .2 * on_vong(n, q + 2, dai_pho(400, 2600, 6, 9)) * troi_vong(n, 4, q + 3, .5, 1)
+    return _hai_tai(f, seed)
 
 
 _vong = {}

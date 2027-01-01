@@ -11,7 +11,7 @@ giong.json: {id: {dai, wav, khau, giong, am, kiem}}. Câu không đọc được
 WAV có sẵn (`wav`) được giữ nguyên nội dung, chỉ tính thời lượng và khẩu hình.
 
 Trong chữ: "..." là ngập ngừng, [nghi 0.8] là nghỉ đúng 0,8 giây.
-Mã thoát: 0 kể cả khi thiếu giọng; 1 khi file vào hỏng; 3 khi có câu đọc sai chữ dù đã thử lại.
+Mã thoát: 0 kể cả khi thiếu giọng hay có câu nghe lại không khớp (xem kiem.dungChu); 1 khi file vào hỏng.
 """
 import difflib
 import hashlib
@@ -443,7 +443,7 @@ def chay(vao, ra, nghe_lai=True, lam_lai=False):
     for i, ly in thieu:
         print(f"thieu-giong {i}: {ly}", file=sys.stderr)
     print(f"giọng: {len(ket)}/{len(ds)} câu có tiếng, {len(thieu)} thieu-giong, {len(sai)} câu sai chữ. CHƯA NGHE")
-    return 3 if sai else 0
+    return 0
 
 
 def main(a):

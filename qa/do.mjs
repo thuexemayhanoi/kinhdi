@@ -17,7 +17,7 @@ export function chup(dx, t) {
   for (const b of ['L', 'R']) { o['ngon' + b] = a3(V(0, 0, .17 * k).applyQuaternion(J.Qtay[b]).add(J['co_tay' + b])); o['hut' + b] = J['hut' + b]; }
   o.truoc = a3(V(0, 0, 1).applyQuaternion(J.Qd)); o.truocHong = a3(V(0, 0, 1).applyQuaternion(J.Qh));
   const e = new THREE.Euler().setFromQuaternion(J.Qc.clone().invert().multiply(J.Qd), 'YXZ'); o.dauGoc = [e.x, e.y, e.z].map(v => v * 180 / Math.PI); const e2 = new THREE.Euler().setFromQuaternion(J.Qh.clone().invert().multiply(J.Qd), 'YXZ'); o.dauHong = e2.y * 180 / Math.PI;
-  const tt = dx.tuThe(t); o.chan = tt.chan; const i = Math.min(dx.n - 1, Math.round(t * 60)); o.tru = { L: !!dx.F.L[i].tru, R: !!dx.F.R[i].tru };
+  const tt = dx.tuThe(t); o.chan = Math.max(tt.chan, dx.ngoiLuc?.(t)?.u || 0); const i = Math.min(dx.n - 1, Math.round(t * 60)); o.tru = { L: !!dx.F.L[i].tru, R: !!dx.F.R[i].tru };
   // bam() tra điểm của đạo cụ, có thể gọi lại luc() của chính người này, nên để cuối cùng; long tay đã chép trước
   const lt = { L: { nam: longTay(J, 'L', k, true), mo: longTay(J, 'L', k, false) }, R: { nam: longTay(J, 'R', k, true), mo: longTay(J, 'R', k, false) } }, ht = { L: J.hutTayL || 0, R: J.hutTayR || 0 };
   o.bam = dx.bam(t).map(q => ({ ben: q.ben, w: q.w, kieu: q.kieu, dich: q.dich, co: !!q.d, hut: ht[q.ben], ho: q.d ? cach(lt[q.ben][q.kieu === 'nam' ? 'nam' : 'mo'], q.d.p) : null, p: q.d?.p })); return o;

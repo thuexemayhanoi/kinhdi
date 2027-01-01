@@ -7,8 +7,9 @@ Ra thư mục: tong.wav (-14 LUFS, đỉnh thật ≤ -1 dBTP), tron.json (số 
 --stem thêm thoai.wav, moi-truong.wav, dong-bo.wav, hieu-ung.wav, nhac.wav, cộng lại đúng bằng tong.wav.
 Ra phim.wav: bản tổng ghi đúng tên đó, phần còn lại thành phim.tron.json, phim.srt và thư mục phim.stem/.
 
-Độ to (`vol`, dB): tiếng người viết kịch bản đặt (có trong canh.*.am, canh.*.hienTuong[].am, hoặc phim.json viết tay) thì 0 là mức tự
-nhiên của mã. Tiếng bộ biên dịch tự sinh từ chân, cửa, hơi thở thì `vol` đã là mức thật, xem THANG_MAY.
+Độ to (`vol`, dB): từ -11 trở lên là lệch so với mức tự nhiên của mã, 0 là tự nhiên. Từ -12 trở xuống là mức thật, theo thước
+của kho kỹ thuật (-12 cửa đập, -20 kẹt gỗ, -28 tay chạm tường), vì tiếng nhẹ thì mức tự nhiên đã thấp sẵn rồi. Tiếng bộ biên dịch tự
+sinh từ chân, cửa, hơi thở luôn là mức thật, xem THANG_MAY. Nền: từ -20 trở xuống là LUFS thật. Muốn rõ ràng thì ghi `muc`.
 
 Vật cản (`can`, hoặc `ts.can`): 0..1, 1 là bị cửa đóng che hoàn toàn; [[giây phim, can], ...] khi cửa mở dần;
 hoặc mã cửa ("cua1") để tự lấy góc mở của cửa đó trong cảnh.
@@ -37,6 +38,7 @@ TRAN_LOI = 9.0           # dB, câu thoại chỉ được nâng tới khoảng 
 HON_NEN = 9.0            # dB, lời phải to hơn mọi thứ khác cộng lại ít nhất chừng này trong suốt câu
 TRAN_NEN = -36.0         # nền lặp không được vượt mức này trong bản cuối, kẻo khoảng lặng ù lên
 HA_KHI_NOI = {"nhac": 9.0, "moi-truong": 5.0, "dong-bo": 3.0, "hieu-ung": 2.0}   # dB
+THANG_KT = -6.0          # `vol` tuyệt đối của kho kỹ thuật đổi sang thước `muc` (kẹt gỗ -20 ↔ -26, tay chạm -28 ↔ -34)
 THANG_MAY = -15.0        # `vol` tuyệt đối của bộ biên dịch trừ 15 dB thì trùng thước `muc` trong tieng.py (bước -16 ↔ -31, tay nắm -15 ↔ -30)
 DICH, TRAN = -14.0, 0.80  # trần 0,80 = -1,9 dBTP, chừa chỗ cho AAC làm đỉnh nhô lên
 KHO_TIENG = {"tim", "u-tai", "ha-thanh", "cu-trieu", "hut-gio", "day-cang"}   # nằm trong đầu nhân vật hoặc là nhạc: không vang phòng
@@ -168,6 +170,9 @@ class BanTron:
             vol = so(e.get("vol"), 0)
             # có `pc` là do bộ biên dịch ghi; không khớp danh sách người đặt thì là tiếng tự sinh
             may = "pc" in e and (e.get("canh"), ma, round(e.get("tCanh", -1), 2), round(vol, 2)) not in nguoi
+            muc = vol + THANG_MAY if may else vol + THANG_KT if vol <= -12 else None
+            if e.get("muc") is not None:
+                muc = float(e["muc"])
             dau = e["t"] - T.moc_cham(ma, ts)
             can = self.duong_can(e, dau, 12)
             ts = {k: v for k, v in ts.items() if k != "can"}
@@ -176,11 +181,11 @@ class BanTron:
             la = T.tham_so_la(ma, ts)
             if la:
                 self.canh_bao.append(f"am {ma} lúc {e['t']}: bỏ qua tham số {la}")
-            x = T.tao(ma, ts, hat(self.P.get("seed", 1), i), vol + THANG_MAY if may else None)
+            x = T.tao(ma, ts, hat(self.P.get("seed", 1), i), muc)
             nhom = T.KHO[ma]["nhom"]
             phong = None if ma in KHO_TIENG else self._phong(e.get("vang"), f"am {ma}")
             uot = .5 if ma.startswith(("tho-", "nin-", "nuot-", "vai")) else 1.0
-            self.dat(nhom, x, dau, 0 if may else vol, so(e.get("pan"), 0), e.get("xa"), phong, uot, 0 if can is None else can)
+            self.dat(nhom, x, dau, vol if muc is None else 0, so(e.get("pan"), 0), e.get("xa"), phong, uot, 0 if can is None else can)
             self.so_tieng += 1
 
     def dat_thoai(self):
@@ -205,7 +210,7 @@ class BanTron:
         """Nền khai theo giờ cảnh. Cùng một mã chạy liền qua mọi cú cắt: vòng lặp bám giờ phim, không phát lại từ đầu."""
         h = SR // 100
         k = self.n // h + 2
-        cong = {}
+        cong, ts = {}, {}
         for s in self.P.get("phanCanh") or []:
             ti, dau = self._ti_le(s), s["k0"] / self.fps
             for e in (self.P["canh"].get(s["canh"]) or {}).get("nen") or []:
@@ -213,18 +218,29 @@ class BanTron:
                 b = min(s["den"], so(e.get("t1"), 1e9))
                 if b - a <= 1e-6:
                     continue
-                if e["id"] not in T.KHO or T.KHO[e["id"]]["kieu"] != "nen":
+                if e["id"] not in T.KHO or (T.KHO[e["id"]]["kieu"] != "nen" and "dai" not in T.KHO[e["id"]]["ts"]):
                     self.ma_la.append(e["id"])
                     continue
                 g = cong.setdefault(e["id"], np.zeros(k))
-                i, j = (int(round((dau + (v - s["tu"]) * ti) * 100)) for v in (a, b))
-                g[i:max(i + 1, j + (1 if j >= k - 2 else 0))] = 10 ** (so(e.get("vol"), 0) / 20)
+                i, j = (int(round((dau + (x - s["tu"]) * ti) * 100)) for x in (a, b))
+                v = so(e.get("vol"), 0)
+                g[i:max(i + 1, j + (1 if j >= k - 2 else 0))] = 10 ** ((v - T.KHO[e["id"]]["muc"] if v <= -20 else v) / 20)
+                ts[e["id"]] = e.get("ts") or {}
         w = np.hanning(63)[1:-1]   # nối mượt 0,6 giây, không để lộ chỗ đổi nền
         w /= w.sum()
         im = self._duong_im(k)
         for ma, g in cong.items():
             g = np.convolve(np.pad(g, 30, mode="edge"), w, "valid") * 10 ** (-im / 20)
-            x = T.vong(ma, self.n / SR, hat(self.P.get("seed", 1), ma))[:self.n]
+            if T.KHO[ma]["kieu"] == "nen":
+                x = T.vong(ma, self.n / SR, hat(self.P.get("seed", 1), ma))[:self.n]
+            else:   # tiếng có `dai` (đèn rè, ù trầm, mưa) cũng làm nền được: sinh một mạch phủ đoạn cần
+                co = np.flatnonzero(g > 0)
+                t0, t1 = co[0] / 100, (co[-1] + 1) / 100
+                x = np.zeros((self.n, 2), np.float32)
+                y = T.tao(ma, {**ts[ma], "dai": t1 - t0}, hat(self.P.get("seed", 1), ma))
+                y = np.pad(y if y.ndim == 2 else y[:, None].repeat(2, 1), ((0, self.n), (0, 0)))
+                i = mau(t0) if t0 else 0
+                x[i:] = y[:self.n - i]
             self.nen += (x * np.interp(np.arange(self.n), np.arange(k) * h, g)[:, None]).astype(np.float32)
         self.ma_nen = list(cong)
 
@@ -321,8 +337,8 @@ class BanTron:
                 if k in muc:
                     d = dinh[k] * g[k]
                     if k in ("dong-bo", "hieu-ung"):
-                        # quá trần trên 6 dB thì hạ cả cú như vặn nhỏ, để cú sập vẫn còn đầu đanh và đuôi tắt
-                        cham_ = he_so_tu_dinh(d, 2 * TRAN, .5)
+                        # quá trần trên 12 dB thì hạ cả cú như vặn nhỏ, để cú sập vẫn còn đầu đanh và đuôi tắt
+                        cham_ = he_so_tu_dinh(d, 4 * TRAN, .5)
                         hs = cham_ * he_so_tu_dinh(d * cham_, **muc[k])
                     else:
                         hs = he_so_tu_dinh(d, **muc[k])
