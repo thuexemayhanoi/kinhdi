@@ -18,7 +18,7 @@ export async function taoPhim(film, { W = 854, H = 480, ms = 4, bong = 1024 } = 
     const pc = film.phanCanh[i], o = canh(pc.canh), c = o.c, t = pc.tu + (j + .5) / film.fps; for (const k in kho) kho[k].g.visible = k === pc.canh;
     const q = film.canh[pc.canh].khiQuyen || {}; S.khi(q.mauSac || (film.truongPhai === 'nhat' ? 'nhat' : 'my'), q.o); for (const id in o.den) o.den[id].dat(c.mucDen(id, t));
     for (const [id, n] of Object.entries(c.nguoi)) o.nguoi[id].dung(n, t, pc.tu);
-    for (const [id, k] of Object.entries(o.vat)) { const tt = c.trangThaiVat(id, t), K = c.khungVat(id, t); k.g.position.copy(K.p); k.g.quaternion.copy(K.q); k.cap(tt, t); if (k.den) { k.denG.position.copy(K.p); k.denG.quaternion.copy(K.q); k.den.dat((tt.sang ?? 1) * c.mucDen(id, t)); } }
+    for (const [id, k] of Object.entries(o.vat)) { const tt = c.trangThaiVat(id, t), K = c.khungVat(id, t); k.g.position.copy(K.p); k.g.quaternion.copy(K.q); k.cap(tt, t, k.den ? c.mucDen(id, t) : 1); if (k.den) { k.denG.position.copy(K.p); k.denG.quaternion.copy(K.q); k.den.dat((tt.sang ?? 1) * c.mucDen(id, t)); } }
     for (const [h, k] of o.ht) { const co = t >= h.t0 && t <= h.t1; if (k.g) k.g.visible = co; k.cap?.(co ? (t - h.t0) / (h.t1 - h.t0) : t < h.t0 ? -1 : 2, t, co); }
     const m = mayLuc(pc.may, t); S.cam(m); S.ve(t, pc.hau || {}); return S.renderer.domElement;
   }
