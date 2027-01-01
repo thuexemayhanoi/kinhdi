@@ -46,9 +46,13 @@ function vung(P, q, u) {
 // giật mình có hướng: đầu rụt và quay khỏi nguồn trước, vai gần nguồn nhô và xoay che, hông văng ra sau cùng. Cộng thêm vào phần giật sẵn có
 export function giatHuong(dx, c) {
   if (dx.ma_) return; const { P, t, x, z, yaw } = c; for (const g of dx.T.giat || []) { const u = t - g.t; if (u < 0 || u > 1.8) continue; const k = g.k ?? 1, bao = (tre, len, tat) => ss(0, len, u - tre) * Math.exp(-Math.max(0, u - tre - len) / tat) * k, d0 = bao(0, .08, .30), v0 = bao(.05, .10, .40), h0 = bao(.11, .13, .45); let lx = 0, lz = -.6; if (g.tu) { const dx0 = x - g.tu[0], dz0 = z - g.tu[2], l = Math.hypot(dx0, dz0) || 1; [lx, lz] = quay(dx0 / l, dz0 / l, -yaw); }
-    P.hd[0] -= .10 * lz * d0 * -1; P.hd[2] -= .16 * lx * d0; P.sr[0] += .13 * lz * v0; P.sr[2] -= .12 * lx * v0; P.sr[1] += .16 * lx * v0; P.hr[1] += .07 * lx * h0; P.hp[0] += .030 * lx * h0; P.hp[2] += .030 * lz * h0; P.hp[1] -= .028 * h0;
+    // phần giật gốc trong dien-xuat.js đẩy đầu, ngực, hông cùng một lúc: dời phần ngực trễ 0,05 s, phần hông trễ 0,11 s cho đúng thứ tự đầu → vai → hông
+    const goc = (v, x = v < 0 ? 0 : ss(0, .085, v) * Math.exp(-Math.max(0, v - .085) / .48) * k) => x, a0 = goc(u), lv = goc(u - .05) - a0, lh = goc(u - .11) - a0; P.sr[0] -= .07 * lv; if (g.tu) { P.hp[0] += .05 * lx * lh; P.hp[2] += .05 * lz * lh; }
+    P.hd[0] -= .10 * lz * d0 * -1; P.hd[2] -= .16 * lx * d0; P.sr[0] += .13 * lz * v0; P.sr[2] -= .12 * lx * v0; P.sr[1] += .16 * lx * v0; P.hr[1] += .07 * lx * h0; P.hp[0] += .030 * lx * h0; P.hp[2] += .030 * lz * h0;
     for (const [b, d] of [['L', 1], ['R', -1]]) { if (dx.vatCam(b, t)) continue; const gan = cl(.5 - d * lx * .5) /* tay phía nguồn */, a = v0 * (.35 + .65 * gan) * (g.tay ?? 1); P['a' + b][0] -= d * .09 * a; P['a' + b][1] += .30 * a; P['a' + b][2] += .20 * a; P['e' + b] = [lerp(P['e' + b][0], d * .6, .6 * a), lerp(P['e' + b][1], -1, .6 * a), P['e' + b][2]]; } }
 }
+// phần HẠ hông của cú giật: làm ở `giai`, vì sau lớp `truoc` độ cao hông còn bị tính lại
+export function giatHa(dx, c) { if (dx.ma_) return; for (const g of dx.T.giat || []) { const u = c.t - g.t; if (u < 0 || u > 2.6) continue; const a = (v, L, tat) => v < 0 ? 0 : ss(0, L, v) * Math.exp(-Math.max(0, v - L) / tat) * (g.k ?? 1); c.P.hp[1] += .035 * (a(u, .085, .48) - a(u - .11, .085, .48)) - .020 * a(u - .11, .13, .45); } }
 // phần cộng thêm vào thế đứng: văng thân, run cả người, thực thể
 export function phanTruoc(dx, c) {
   const T = dx.T, { P, t } = c; if (!dx.ma_) for (const b of ['L', 'R']) { const a = P['a' + b], l = Math.hypot(...a), R = .215; if (l < R) { const v = [a[0], a[1] - .05, a[2] + .12], m = Math.hypot(...v), d = (R - l) * (R - l) / R + (R - l) * .55; P['a' + b] = a.map((x, i) => x + v[i] / m * d); } } /* hai dáng tay trộn nhau có lúc kéo cổ tay sát vai, khuỷu gập quá tầm: đẩy bàn tay vòng ra trước */

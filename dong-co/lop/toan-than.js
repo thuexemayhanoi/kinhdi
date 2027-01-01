@@ -1,6 +1,6 @@
 // TOÀN THÂN: ngã, chống tay, bò, trườn, chui, ngồi dậy, đứng dậy, phản ứng, thực thể (phiên B). Bộ kênh và các thế ở ./san/
 //   @nga MIA t= kieu=truoc|sap|sau|nghieng|truot|vap|loang [ben=L|R] [chong=0|1] [nhanh=1]     truoc/vap: chong=0 thì ngã sấp hẳn · loang: loạng choạng không ngã · vap giu=1: vấp nhẹ, lấy lại thăng bằng
-//   @day MIA t= [toi=ngoi|bo|quy|sap|khuyu|dung] [nhanh=1]                                       đổi thế, mặc định đứng hẳn dậy
+//   @dungday MIA t= [toi=ngoi|bo|quy|sap|khuyu|dung] [nhanh=1]                                       đổi thế, mặc định đứng hẳn dậy
 //   @bo MIA x,z t= kieu=goi|nhanh|lui|chui|truon|ma [yaw=] [toc=1]                              đang đứng hay nằm thì tự chuyển sang thế bò trước
 //   @phan MIA kieu=<xem PHAN_UNG> t= [tu=điểm] [muc=.7] [dai=]                                   phản ứng ngắn
 //   @thuc MA kieu=troi|cham|khung|theodoi|dautre t= [den=]                                       thực thể, chỉ khi kịch bản khai
@@ -12,7 +12,7 @@ import { THE, CHUYEN, TOI, duong, than } from './san/the-san.js';
 import { KIEU_BO, keHoach, vietBo } from './san/bo.js';
 import { layThe, tronThe, dungJ, giaiKenh, tachHong, tachE, v3 } from './san/giai.js';
 import { tiepXuc, apDau } from './san/tiep-xuc.js';
-import { PHAN_UNG, phanTruoc, giatHuong, nguLucGiu } from './san/phan-ung.js';
+import { PHAN_UNG, phanTruoc, giatHuong, giatHa, nguLucGiu } from './san/phan-ung.js';
 const TEN = 'toan-than', r4 = v => +v.toFixed(4), ghep = ([X, Z, Y], [x, z, y], k) => { const [a, b] = quay(x * k, z * k, Y * RAD); return [r4(X + a), r4(Z + b), r4(Y + y)]; };
 const caoNguoi = (cx, nv) => { const h = cx.tv?.nguoi?.[cx.film.vai[nv]?.nguoi] || {}; return (h.cao || (h.nu ? 1.64 : 1.76)) / 1.76; };
 // chỗ đứng, hướng và vận tốc lúc t theo các lệnh đi, xoay, dời chỗ đã có
@@ -38,7 +38,7 @@ export const lenh = {
     const c = { truoc: +(o.chong ?? 1) ? 'nga-truoc' : 'nga-sap', vap: +(o.chong ?? 1) ? 'nga-truoc' : 'nga-sap', sap: 'nga-sap', sau: 'nga-sau', ngua: 'truot', truot: 'truot', nghieng: 'nga-nghieng' }[kieu]; if (!c) throw Error('kiểu ngã lạ ' + kieu);
     const e = themChuyen(n, c, t, k, { tu: N.dat, v: N.v, lat: o.ben === 'R' ? 1 : 0, toc }); tieng(cx, c, t, nv); mat([.06, 'ngac', .9, .1], [.55, 'dau', .7, .15], [1.3, 'so', .6, .6]); tho(.05, 2, .1); tho(.75, 30, .9); tho(3.2, 24, .7); suKien(cx, t + .48, nv, 'san'); return e;
   },
-  day(n, { x, o, t }, cx) { t = noiTiep(n, o, t); const nv = x[0], k = caoNguoi(cx, nv), toi = o.toi || 'dung'; if (toi !== 'dung' && !THE[toi] && toi !== 'khuyu') throw Error('thế lạ ' + toi); return chuyenToi(n, toi, t, k, +(o.nhanh || 1), nv, cx); },
+  dungday(n, { x, o, t }, cx) { t = noiTiep(n, o, t); const nv = x[0], k = caoNguoi(cx, nv), toi = o.toi || 'dung'; if (toi !== 'dung' && !THE[toi] && toi !== 'khuyu') throw Error('thế lạ ' + toi); return chuyenToi(n, toi, t, k, +(o.nhanh || 1), nv, cx); },
   bo(n, { x, o, t }, cx) { t = noiTiep(n, o, t);
     const nv = x[0], k = caoNguoi(cx, nv), kieu = o.kieu || 'goi', den = cx.dich(x[1]); if (!KIEU_BO[kieu]) throw Error('kiểu bò lạ ' + kieu); t = chuyenToi(n, kieu === 'truon' ? 'khuyu' : 'bo', t, k, +(o.vao || (kieu === 'nhanh' ? 1.35 : 1)), nv, cx);
     const tu = cuoiSan(n).ra, KH = keHoach(kieu, tu, den, k, { yaw: o.yaw, toc: o.toc }); n.san.push({ t: r4(t), c: 'bo', kieu, tu, den, ra: KH.ra, toi: kieu === 'truon' ? 'khuyu' : 'bo', dai: KH.dai, ...(o.yaw != null ? { yaw: o.yaw } : {}), ...(o.toc ? { nhip: o.toc } : {}), ...(cuoiSan(n).lat ? { lat: 1 } : {}) }); for (let u = .36; u < KH.dai - .1; u += KH.T / 2) cx.c.am.push({ t: r4(t + u), id: kieu === 'truon' ? 'vai' : 'tay-cham', vol: kieu === 'nhanh' ? -15 : kieu === 'truon' ? -20 : -20, tai: nv + '.nguc', ts: {} }); return t + KH.dai;
@@ -98,5 +98,5 @@ function sau(dx, s, t) {
   let p = null, d = null; for (const q of dx.T.nhin || []) if (t >= q.t) d = q; if (d?.dich != null) p = Array.isArray(d.dich) ? d.dich : dx.tra(d.dich, t)?.p; if (p) { const v = V(...p).sub(X.mat()).applyQuaternion(J.Qd.clone().invert()).normalize(); s.nhin = [cl(Math.atan2(v.x, Math.max(.05, v.z)) / .62, -1, 1), cl(Math.asin(cl(v.y, -1, 1)) / .5, -1, 1)]; } else s.nhin = s.nhin.map(v => v * (1 - w));
   s.san = w; s.kenh = c;
 }
-const giai = (dx, c) => { if (!dx.boQuaSan && !nhomLuc(dx, c.t)) tiepXuc(dx, c); };
+const giai = (dx, c) => { if (!dx.boQuaSan && !nhomLuc(dx, c.t)) { giatHa(dx, c); tiepXuc(dx, c); } };
 export default { ten: TEN, lenh, chuanBi, truoc, giai, sau };

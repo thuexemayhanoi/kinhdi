@@ -14,7 +14,7 @@
 @thuc MA kieu=troi t=2.3 den=6.2
 @am go-gian t=3.0 tai=-2.8,0,1.1 vol=-8 ten=n1
 @phan MIA kieu=khung t=n1 tu=-2.2,1.2,1.1 dai=1.6
-@xoay MIA -95 t=4.75 dai=1.1
+@xoay MIA -85 t=4.75 dai=1.3
 @nhin MIA MA.dau t=4.6 nhanh=.9
 @giat MIA t=6.0 k=.9 tu=-2.35,1.4,1.15
 @phan MIA kieu=chemieng t=6.5 tu=MA.dau dai=1.7 muc=.9
