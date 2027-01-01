@@ -19,7 +19,7 @@ export const DANG_DI = {
 };
 const goc = a => ((a + PI) % TAU + TAU) % TAU - PI;                       // về khoảng −π..π
 const xoayXZ = (x, z, y) => [x * Math.cos(y) + z * Math.sin(y), -x * Math.sin(y) + z * Math.cos(y)];
-const lamMuot = (A, s) => { const n = A.length, W = s * HZ; if (W < .3) return A; const r = Math.ceil(W * 2.6), w = []; let tg = 0; for (let i = -r; i <= r; i++) { const g = Math.exp(-(i * i) / (2 * W * W)); w.push(g); tg += g; } const B = new Float64Array(n); for (let k = 0; k < n; k++) { let t = 0; for (let i = -r; i <= r; i++) t += w[i + r] * A[cl(k + i, 0, n - 1)]; B[k] = t / tg; } return B; };
+const lamMuot = (A, s, cat) => { const n = A.length, W = s * HZ; if (cat?.length) { const B = new Float64Array(n), M = [0, ...cat.filter(c => c > 0 && c < n), n]; for (let i = 1; i < M.length; i++) if (M[i] > M[i - 1]) B.set(lamMuot(A.slice(M[i - 1], M[i]), s), M[i - 1]); return B; } if (W < .3) return A; const r = Math.ceil(W * 2.6), w = []; let tg = 0; for (let i = -r; i <= r; i++) { const g = Math.exp(-(i * i) / (2 * W * W)); w.push(g); tg += g; } const B = new Float64Array(n); for (let k = 0; k < n; k++) { let t = 0; for (let i = -r; i <= r; i++) t += w[i + r] * A[cl(k + i, 0, n - 1)]; B[k] = t / tg; } return B; };
 
 export { lucKhoa };
 
@@ -28,11 +28,13 @@ export { lucKhoa };
 export function lapBuoc(track, k = 1) {
   const [x0, z0, y0 = 0] = track.dat, yaw0 = y0 * RAD, B = [], Y = [], D = [], loi = [];
   const rong = .10 * k, chanO = (cx, cz, yaw, ben, r = rong, truoc = 0) => { const s = ben === 'L' ? 1 : -1, [dx, dz] = xoayXZ(s * r, truoc, yaw); return { x: cx + dx, z: cz + dz, yaw: yaw + s * .16 }; };
-  let P = [x0, z0], yaw = yaw0, chan = { L: chanO(x0, z0, yaw0, 'L', rong, .02), R: chanO(x0, z0, yaw0, 'R', rong, -.02) }, tc = -1e9; const dau = { L: { ...chan.L }, R: { ...chan.R } };
+  let P = [x0, z0], yaw = yaw0, chan = { L: chanO(x0, z0, yaw0, 'L', rong, .02), R: chanO(x0, z0, yaw0, 'R', rong, -.02) }, tc = -1e9; const dau = { L: { ...chan.L }, R: { ...chan.R } }, nhay = [];
   const them = (ben, t0, t1, den, d, loai) => { B.push({ ben, t0, t1, tu: { ...chan[ben] }, den, d, loai }); chan[ben] = den; };
-  const viec = [...(track.di || []).map(v => ({ ...v, v: 'di' })), ...(track.xoay || []).map(v => ({ ...v, v: 'xoay' }))].sort((a, b) => a.t0 - b.t0);
+  const viec = [...(track.di || []).map(v => ({ ...v, v: 'di' })), ...(track.xoay || []).map(v => ({ ...v, v: 'xoay' })), ...(track.nhayCho || []).map(v => ({ ...v, t0: v.t, v: 'nhay' }))].sort((a, b) => a.t0 - b.t0);
   const xoayCho = (t0, t1, den) => { const dy = goc(den - yaw), n = Math.max(1, Math.ceil(Math.abs(dy) / (92 * RAD))), dt = (t1 - t0) / (2 * n), a = dy > 0 ? 'L' : 'R', b = a === 'L' ? 'R' : 'L', d = { ...DANG_DI.cham, nhac: .045, dat: .1, roi: .25 }; for (let i = 0; i < n; i++) { const g = yaw + dy * (i + 1) / n; them(a, t0 + 2 * i * dt, t0 + (2 * i + .86) * dt, chanO(P[0], P[1], g, a), d, 'xoay'); them(b, t0 + (2 * i + 1) * dt, t0 + (2 * i + 1.86) * dt, chanO(P[0], P[1], g, b), d, 'xoay'); } Y.push([Math.max(0, t0 - .06), yaw, t1 - dt * .2, yaw + dy]); yaw += dy; };
   for (const v of viec) {
+    // dời chỗ tức thì (lúc cắt cảnh hoặc lúc bị che): không có bước chân, không làm mượt qua mốc này
+    if (v.v === 'nhay') { P = v.dat.slice(0, 2); const y = (v.dat[2] ?? yaw / RAD) * RAD; Y.push([v.t - 1e-4, yaw, v.t - 1e-6, yaw + goc(y - yaw)]); yaw += goc(y - yaw); chan = { L: chanO(...P, yaw, 'L', rong, .02), R: chanO(...P, yaw, 'R', rong, -.02) }; nhay.push({ t: v.t, L: chan.L, R: chan.R }); tc = Math.max(tc, v.t); continue; }
     if (v.t0 < tc - 1e-6) loi.push(`chuyển động chồng thời gian tại ${v.t0.toFixed(2)} s (việc trước xong lúc ${tc.toFixed(2)} s)`);
     if (v.v === 'xoay') { const dy = goc(v.yaw * RAD - yaw), t1 = v.t1 ?? v.t0 + Math.max(.5, Math.abs(dy) * .42); xoayCho(v.t0, t1, yaw + dy); tc = t1; continue; }
     const d = { ...(DANG_DI[v.kieu || 'thuong'] || (loi.push('kiểu đi lạ ' + v.kieu), DANG_DI.thuong)), ...(v.ts || {}) }, lui = v.kieu === 'lui' || v.lui;
@@ -50,7 +52,7 @@ export function lapBuoc(track, k = 1) {
     D.push({ t0: v.t0, t1, moc, taiS, d, tong }); const yA = []; for (let i = 0; i < moc.length; i++) yA.push([moc[i][0], hx(moc[i][1])]); for (let i = 1; i < yA.length; i++) Y.push([yA[i - 1][0], yA[i - 1][1], yA[i][0], yA[i][1]]);
     P = [...v.den]; yaw = yA[yA.length - 1][1]; tc = t1;
   }
-  return { buoc: B, yaw: Y, yaw0, duong: D, dau, loi, xong: tc };
+  return { buoc: B, nhay, yaw: Y, yaw0, duong: D, dau, loi, xong: tc };
 }
 
 const moiNguoi = (ma, seed) => bam(ma + '|' + seed) % 1000;
@@ -64,8 +66,8 @@ export class DienXuat {
   // vật đang cầm ở tay s lúc t
   vatCam(s, t) { let v = null; for (const c of this.cam) if (c.ben === s && t >= c.t) v = c.vat; return v; }
   tinhChan() {
-    const k = this.X.k, L = this.L = lapBuoc(this.T, k), n = this.n = Math.ceil(this.dai * HZ) + 2; this.loi.push(...L.loi); const F = this.F = { L: [], R: [] }, wT = new Float64Array(n), gx = new Float64Array(n), gz = new Float64Array(n), gy = new Float64Array(n), ha = new Float64Array(n), nga = new Float64Array(n), deuA = new Float64Array(n), tayV = new Float64Array(n), pha = new Float64Array(n);
-    for (const s of ['L', 'R']) { const bs = L.buoc.filter(b => b.ben === s); let i = 0; for (let j = 0; j < n; j++) { const t = j / HZ; while (i < bs.length && t >= bs[i].t1) i++; const b = bs[i], truoc = i ? bs[i - 1].den : L.dau[s]; if (!b || t < b.t0) { F[s].push({ ...truoc, y: 0, ng: 0, tru: 1 }); continue; } const u = (t - b.t0) / (b.t1 - b.t0), e = EASE.mem(cl(u * 1.04)), d = b.d; F[s].push({ x: lerp(b.tu.x, b.den.x, e), z: lerp(b.tu.z, b.den.z, e), yaw: b.tu.yaw + goc(b.den.yaw - b.tu.yaw) * e, y: d.nhac * k * Math.pow(Math.sin(PI * Math.pow(u, .85)), 1.15), ng: d.roi * (1 - ss(.0, .45, u)) * ss(-.25, .12, u) + d.dat * ss(.45, .85, u) * (1 - ss(.9, 1, u)), tru: 0 }); } }
+    const k = this.X.k, L = this.L = lapBuoc(this.T, k), n = this.n = Math.ceil(this.dai * HZ) + 2; this.loi.push(...L.loi); const cat = this.catCho = L.nhay.map(q => Math.ceil(q.t * HZ - 1e-6)); const F = this.F = { L: [], R: [] }, wT = new Float64Array(n), gx = new Float64Array(n), gz = new Float64Array(n), gy = new Float64Array(n), ha = new Float64Array(n), nga = new Float64Array(n), deuA = new Float64Array(n), tayV = new Float64Array(n), pha = new Float64Array(n);
+    for (const s of ['L', 'R']) { const bs = [...L.buoc.filter(b => b.ben === s), ...L.nhay.map(q => ({ t0: q.t - 1e-4, t1: q.t - 1e-6, tu: q[s], den: q[s], d: DANG_DI.ma }))].sort((a, b) => a.t0 - b.t0); let i = 0; for (let j = 0; j < n; j++) { const t = j / HZ; while (i < bs.length && t >= bs[i].t1) i++; const b = bs[i], truoc = i ? bs[i - 1].den : L.dau[s]; if (!b || t < b.t0) { F[s].push({ ...truoc, y: 0, ng: 0, tru: 1 }); continue; } const u = (t - b.t0) / (b.t1 - b.t0), e = EASE.mem(cl(u * 1.04)), d = b.d; F[s].push({ x: lerp(b.tu.x, b.den.x, e), z: lerp(b.tu.z, b.den.z, e), yaw: b.tu.yaw + goc(b.den.yaw - b.tu.yaw) * e, y: d.nhac * k * Math.pow(Math.sin(PI * Math.pow(u, .85)), 1.15), ng: d.roi * (1 - ss(.0, .45, u)) * ss(-.25, .12, u) + d.dat * ss(.45, .85, u) * (1 - ss(.9, 1, u)), tru: 0 }); } }
     let iY = 0, yaw = L.yaw0; const dang = j => { const t = j / HZ; for (const q of L.duong) if (t >= q.t0 - .1 && t <= q.t1 + .1) return q; return null; };
     for (let j = 0; j < n; j++) {
       const t = j / HZ; yaw = L.yaw0; for (const [a, ya, b, yb] of L.yaw) { if (t >= b) yaw = yb; else if (t > a) { yaw = ya + goc(yb - ya) * EASE.mem((t - a) / (b - a)); break; } else break; } gy[j] = yaw;
@@ -73,16 +75,16 @@ export class DienXuat {
       let w = .5; for (const b of L.buoc) { const som = Math.min(.24, (b.t1 - b.t0) * .5); if (t > b.t0 - som && t < b.t1) { w = b.ben === 'L' ? .13 : .87; } } wT[j] = w;
       const q = dang(j); ha[j] = q ? q.d.ha * ss(q.t0 - .1, q.t0 + .35, t) * (1 - ss(q.t1 - .25, q.t1 + .1, t)) : 0; nga[j] = q ? q.d.nga * ss(q.t0 - .1, q.t0 + .4, t) * (1 - ss(q.t1 - .35, q.t1 + .1, t)) : 0; deuA[j] = q ? q.d.deu : 0; tayV[j] = q ? q.d.tay : 0;
     }
-    const wm = lamMuot(wT, .085), yaws = lamMuot(gy, .11); const bx = new Float64Array(n), bz = new Float64Array(n);
+    const wm = lamMuot(wT, .085, cat), yaws = lamMuot(gy, .11, cat); const bx = new Float64Array(n), bz = new Float64Array(n);
     for (let j = 0; j < n; j++) { const a = F.L[j], b = F.R[j], w = wm[j]; let x = a.x * w + b.x * (1 - w), z = a.z * w + b.z * (1 - w); const q = dang(j); if (q) { const t = j / HZ, M = q.moc; let s = M[M.length - 1][1]; if (t <= M[0][0]) s = 0; else for (let i = 1; i < M.length; i++) if (t < M[i][0]) { s = lerp(M[i - 1][1], M[i][1], (t - M[i - 1][0]) / (M[i][0] - M[i - 1][0])); break; } const p = q.taiS(s), m = q.d.deu, [nx, nz] = xoayXZ(1, 0, gy[j]), lech = (x - p[0]) * nx + (z - p[1]) * nz; x = lerp(x, p[0] + nx * lech * .75, m); z = lerp(z, p[1] + nz * lech * .75, m); } bx[j] = x; bz[j] = z; }
-    const gX = lamMuot(bx, .10), gZ = lamMuot(bz, .10), haM = lamMuot(ha, .12), ngaM = lamMuot(nga, .14), tayM = lamMuot(tayV, .18);
+    const gX = lamMuot(bx, .10, cat), gZ = lamMuot(bz, .10, cat), haM = lamMuot(ha, .12, cat), ngaM = lamMuot(nga, .14, cat), tayM = lamMuot(tayV, .18, cat);
     // gót nhấc khi thân đã vượt qua chân sau; hông hạ đủ để chân với tới, tính theo chân căng nhất
     const can = new Float64Array(n), tam = (DO.dui + DO.cang) * k * .985, rongH = .088 * (this.X.v.hong[0] / .15) * k;
     for (let j = 0; j < n; j++) { let hx = 9; for (const s of ['L', 'R']) { const f = F[s][j], dx = gX[j] - f.x, dz = gZ[j] - f.z, toi = dx * Math.sin(f.yaw) + dz * Math.cos(f.yaw); if (f.tru) f.ng = Math.max(f.ng, cl((toi - .17 * k) * 2.6, 0, .62)); const sg = s === 'L' ? 1 : -1, [ox, oz] = xoayXZ(sg * rongH, 0, yaws[j]), my = f.y + DO.matCa * k + Math.sin(Math.max(0, f.ng)) * .12 * k, nx = gX[j] + ox - f.x - Math.sin(f.yaw) * (1 - Math.cos(f.ng)) * .12 * k, nz = gZ[j] + oz - f.z - Math.cos(f.yaw) * (1 - Math.cos(f.ng)) * .12 * k, h2 = tam * tam - nx * nx - nz * nz; hx = Math.min(hx, my + Math.sqrt(Math.max(.05, h2))); } can[j] = Math.max(0, (DO.hong - .02) * k - hx + .004) / k; }
-    for (const s of ['L', 'R']) { const g = lamMuot(Float64Array.from(F[s], f => f.ng), .03); F[s].forEach((f, j) => f.ng = g[j]); }
-    const cao = new Float64Array(n); for (let j = 0; j < n; j++) { let m = 0; for (let i = -5; i <= 5; i++) m = Math.max(m, can[cl(j + i, 0, n - 1)]); cao[j] = Math.max(m, haM[j]); } const caoM = lamMuot(cao, .07);
+    for (const s of ['L', 'R']) { const g = lamMuot(Float64Array.from(F[s], f => f.ng), .03, cat); F[s].forEach((f, j) => f.ng = g[j]); }
+    const cao = new Float64Array(n); for (let j = 0; j < n; j++) { let m = 0; for (let i = -5; i <= 5; i++) m = Math.max(m, can[cl(j + i, 0, n - 1)]); cao[j] = Math.max(m, haM[j]); } const caoM = lamMuot(cao, .07, cat);
     // pha vung tay lấy theo chân: tay ngược với chân
-    for (let j = 0; j < n; j++) { const a = F.L[j], b = F.R[j]; pha[j] = ((a.x - b.x) * Math.sin(yaws[j]) + (a.z - b.z) * Math.cos(yaws[j])) / (.6 * k); } this.G = { x: gX, z: gZ, yaw: yaws, ha: caoM, nga: ngaM, tay: tayM, pha: lamMuot(pha, .05), w: wm };
+    for (let j = 0; j < n; j++) { const a = F.L[j], b = F.R[j]; pha[j] = ((a.x - b.x) * Math.sin(yaws[j]) + (a.z - b.z) * Math.cos(yaws[j])) / (.6 * k); } this.G = { x: gX, z: gZ, yaw: yaws, ha: caoM, nga: ngaM, tay: tayM, pha: lamMuot(pha, .05, cat), w: wm };
   }
   lay(A, t) { const x = cl(t * HZ, 0, this.n - 1.001), i = Math.floor(x); return lerp(A[i], A[i + 1], x - i); }
   // tư thế nửa trên từ các mục `dang`, trộn nối tiếp; không tự về mặc định khi mục không ghi `den`
@@ -99,8 +101,8 @@ export class DienXuat {
     let d0 = undefined; for (let j = 0; j < n; j++) { const t = j / HZ, [p, d] = this.diemNhin(t); toc[j] = d?.nhanh || 1; dauK[j] = d?.dau ?? 1; if (!p) { dY[j] = G.yaw[j] + .10 * nhieu(t * .33, this.sd) * (this.ma_ ? 0 : 1); dX[j] = .05; } else { const x = p[0] - G.x[j], z = p[2] - G.z[j], y = p[1] - (1.58 - G.ha[j]) * k - (lucKhoa(this.T.cao, t) || 0); dY[j] = Math.atan2(x, z); dX[j] = -Math.atan2(y, Math.hypot(x, z) || .01); } const dm = d ? (d.t + '|' + d.dich) : null; if (dm !== d0) { if (d0 !== undefined && !this.ma_) this.chopThem.push(t + .03); d0 = dm; } }
     for (let j = 1; j < n; j++) dY[j] = dY[j - 1] + goc(dY[j] - dY[j - 1]);
     // lò xo tắt dần tới hạn
-    const loXo = (x0) => ({ x: x0, v: 0, b(d, w, dt) { const a = w * w * (d - this.x) - 2 * w * this.v; this.v += a * dt; this.x += this.v * dt; return this.x; } }); const tre = (j, s) => cl(Math.round(j - s * HZ), 0, n - 1), dt = 1 / HZ; const re0 = goc(dY[0] - G.yaw[0]), S = { m: loXo(re0), mx: loXo(dX[0]), d: loXo(cl(re0 * .8, -1, 1)), dx: loXo(dX[0] * .7), v: loXo(0), h: loXo(0) };
-    for (let j = 0; j < n; j++) { const e = s => { const q = tre(j, s / toc[j]); return [goc(dY[q] - G.yaw[j]), dX[q]]; }; const [y1, x1] = e(0), [y2, x2] = e(this.ma_ ? 0 : .09), [y3] = e(.20), [y4] = e(.30), c = toc[j], kd = dauK[j]; const vD = Math.abs(y3) > .55 ? cl((Math.abs(y3) - .55) * .75, 0, .62) * Math.sign(y3) : 0, hD = Math.abs(y4) > 1.05 ? cl((Math.abs(y4) - 1.05) * .5, 0, .30) * Math.sign(y4) : 0; A.vy[j] = S.v.b(vD * kd, 5.2 * c, dt); A.hy[j] = S.h.b(hD * kd, 4 * c, dt); const than = A.vy[j] + A.hy[j]; A.dy[j] = S.d.b(cl((y2 - than) * (.55 + .33 * kd), -1.18, 1.18) * (kd > 0 ? 1 : 0), 9.5 * c, dt); A.dx[j] = S.dx.b(cl(x2 * .72, -.62, .55) * kd, 8.5 * c, dt); A.my[j] = S.m.b(y1, 42 * c, dt); A.mx[j] = S.mx.b(x1, 42 * c, dt); }
+    const loXo = (x0) => ({ x: x0, v: 0, b(d, w, dt) { const a = w * w * (d - this.x) - 2 * w * this.v; this.v += a * dt; this.x += this.v * dt; return this.x; } }); let mocCat = 0; const tre = (j, s) => cl(Math.round(j - s * HZ), mocCat, n - 1), dt = 1 / HZ; const re0 = goc(dY[0] - G.yaw[0]), S = { m: loXo(re0), mx: loXo(dX[0]), d: loXo(cl(re0 * .8, -1, 1)), dx: loXo(dX[0] * .7), v: loXo(0), h: loXo(0) };
+    for (let j = 0; j < n; j++) { if (this.catCho.includes(j)) { const y = goc(dY[j] - G.yaw[j]); Object.assign(S, { m: loXo(y), mx: loXo(dX[j]), d: loXo(cl(y * .8, -1, 1)), dx: loXo(dX[j] * .7), v: loXo(0), h: loXo(0) }); mocCat = j; } const e = s => { const q = tre(j, s / toc[j]); return [goc(dY[q] - G.yaw[j]), dX[q]]; }; const [y1, x1] = e(0), [y2, x2] = e(this.ma_ ? 0 : .09), [y3] = e(.20), [y4] = e(.30), c = toc[j], kd = dauK[j]; const vD = Math.abs(y3) > .55 ? cl((Math.abs(y3) - .55) * .75, 0, .62) * Math.sign(y3) : 0, hD = Math.abs(y4) > 1.05 ? cl((Math.abs(y4) - 1.05) * .5, 0, .30) * Math.sign(y4) : 0; A.vy[j] = S.v.b(vD * kd, 5.2 * c, dt); A.hy[j] = S.h.b(hD * kd, 4 * c, dt); const than = A.vy[j] + A.hy[j]; A.dy[j] = S.d.b(cl((y2 - than) * (.55 + .33 * kd), -1.18, 1.18) * (kd > 0 ? 1 : 0), 9.5 * c, dt); A.dx[j] = S.dx.b(cl(x2 * .72, -.62, .55) * kd, 8.5 * c, dt); A.my[j] = S.m.b(y1, 42 * c, dt); A.mx[j] = S.mx.b(x1, 42 * c, dt); }
   }
   netLuc(t) { let r = layNet('binh'); for (const q of this.T.net || []) { if (t < q.t) break; r = tronNet(r, layNet(q.ten, q.k ?? 1), ss(0, q.dai ?? .45, t - q.t)); } return r; }
   thoLuc(t) { let p = 0, n0 = 13, s0 = .35, t0 = 0; for (const q of this.T.tho || []) { if (t < q.t) break; p += (q.t - t0) * n0 / 60; t0 = q.t; n0 = q.nhip ?? 13; s0 = lerp(s0, q.sau ?? .35, ss(0, .35, t - q.t)); } /* độ sâu đổi dần, không nhảy lồng ngực */ p += (t - t0) * n0 / 60; const u = (p + this.sd * .013) % 1, v = u < .42 ? ss(0, .42, u) : 1 - ss(.42, .95, u); return { v, sau: s0, pha: u, nhip: n0 }; }
