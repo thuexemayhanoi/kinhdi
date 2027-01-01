@@ -1,0 +1,41 @@
+# Kiểm mỗi lần đẩy lên nhánh studio: bài thử, soát phim, và MASTER-MATRIX có lập lại được không. Không dựng phim, không xuất bản.
+name: kiem
+on:
+  push:
+    branches: ['studio/**']
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: 'kiem-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  bai-thu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/cai
+      - run: npm run thu
+  tieng-va-video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/cai
+      - name: Bài thử Python (tiếng, QA video)
+        run: |
+          hong=0
+          for f in thu/*.py; do echo "::group::$f"; python3 "$f" || { hong=1; echo "::error file=$f::bài thử trượt"; }; echo "::endgroup::"; done
+          exit $hong
+  soat-phim:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - uses: ./.github/actions/cai
+      - name: Soát mọi phim
+        run: node kinhdi.mjs kiem
+      - name: Lập MASTER-MATRIX từ dữ liệu
+        run: if [ -f cong-cu/matrix.py ]; then python3 cong-cu/matrix.py --ra ra/MASTER-MATRIX.xlsx; fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: matrix, path: ra/MASTER-MATRIX.xlsx, if-no-files-found: ignore, retention-days: 14 }

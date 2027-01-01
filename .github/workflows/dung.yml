@@ -1,0 +1,70 @@
+# Dựng một phim trên máy GitHub: soát → chia khúc theo phân cảnh → quay song song → ghép, trộn tiếng, QA → tải kết quả lên artifact.
+# Hai cách gọi: nút "Run workflow" (khi file này đã có ở main), hoặc sửa phim/_yeu-cau.json trên nhánh studio/** rồi đẩy. Không hẹn giờ, không tự xuất bản.
+name: dung
+on:
+  workflow_dispatch:
+    inputs:
+      ma: { description: 'Mã phim (KD00, US01, JP01)', required: true, default: KD00 }
+      rong: { description: 'Bề rộng khung (854 nháp, 1920 phát hành)', default: '854' }
+      luong: { description: 'Số luồng mỗi máy', default: '4' }
+      seed: { description: 'Hạt giống (để trống = theo phim)', default: '' }
+      khuc: { description: 'Số máy quay song song (để trống = tự chia)', default: '' }
+  push:
+    branches: ['studio/**']
+    paths: ['phim/_yeu-cau.json']
+permissions: { contents: read }
+concurrency: { group: 'dung-${{ github.ref }}-${{ inputs.ma }}', cancel-in-progress: false }
+jobs:
+  ke-hoach:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs: { ma: '${{ steps.kh.outputs.ma }}', rong: '${{ steps.kh.outputs.rong }}', cao: '${{ steps.kh.outputs.cao }}', co: '${{ steps.kh.outputs.co }}', n: '${{ steps.kh.outputs.n }}', khuc: '${{ steps.kh.outputs.khuc }}', khoa: '${{ steps.kh.outputs.khoa }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/cai
+      - id: kh
+        env: { SU_KIEN: '${{ github.event_name }}', YC_MA: '${{ inputs.ma }}', YC_RONG: '${{ inputs.rong }}', YC_LUONG: '${{ inputs.luong }}', YC_SEED: '${{ inputs.seed }}', YC_KHUC: '${{ inputs.khuc }}' }
+        run: node .github/ke-hoach.mjs
+      # phim.json, lời thoại và giọng đã đọc: mọi máy sau dùng đúng một bản
+      - uses: actions/upload-artifact@v7
+        with: { name: ke-hoach, path: ra/, retention-days: 7, include-hidden-files: false }
+  quay:
+    needs: ke-hoach
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy: { fail-fast: false, matrix: { khuc: '${{ fromJSON(needs.ke-hoach.outputs.khuc) }}' } }
+    env: { MA: '${{ needs.ke-hoach.outputs.ma }}', CO: '${{ needs.ke-hoach.outputs.co }}', KHUC: '${{ matrix.khuc }}/${{ needs.ke-hoach.outputs.n }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/cai
+      - uses: actions/download-artifact@v8
+        with: { name: ke-hoach, path: ra/ }
+      # khóa = băm nội dung phân cảnh + mã nguồn dựng; khôi phục gần đúng thì quay.mjs tự bỏ file không khớp băm
+      - uses: actions/cache/restore@v6
+        with: { path: 'ra/*/canh-*', key: 'quay-${{ needs.ke-hoach.outputs.khoa }}-${{ matrix.khuc }}-${{ needs.ke-hoach.outputs.n }}', restore-keys: 'quay-${{ needs.ke-hoach.outputs.ma }}-${{ needs.ke-hoach.outputs.rong }}-' }
+      - run: node kinhdi.mjs lam "$MA" $CO --khuc "$KHUC"
+      - uses: actions/cache/save@v6
+        if: always()
+        with: { path: 'ra/*/canh-*', key: 'quay-${{ needs.ke-hoach.outputs.khoa }}-${{ matrix.khuc }}-${{ needs.ke-hoach.outputs.n }}' }
+      - uses: actions/upload-artifact@v7
+        with: { name: 'canh-${{ matrix.khuc }}', path: 'ra/*/canh-*/*.mp4', retention-days: 3 }
+  ghep:
+    needs: [ke-hoach, quay]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env: { MA: '${{ needs.ke-hoach.outputs.ma }}', CO: '${{ needs.ke-hoach.outputs.co }}', KICH: '${{ needs.ke-hoach.outputs.rong }}x${{ needs.ke-hoach.outputs.cao }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/cai
+      - uses: actions/download-artifact@v8
+        with: { name: ke-hoach, path: ra/ }
+      - uses: actions/download-artifact@v8
+        with: { pattern: 'canh-*', path: tam/canh }
+      - name: Gom phân cảnh, ghép, trộn tiếng, QA
+        run: |
+          mkdir -p "ra/$MA/canh-$KICH"; find tam/canh -name '*.mp4' -exec cp -n {} "ra/$MA/canh-$KICH/" \;
+          node kinhdi.mjs lam "$MA" $CO
+          node -e 'const fs=require("fs"),d="ra/"+process.env.MA;const f=fs.readdirSync(d).filter(x=>x.endsWith(".qa-sau.json"));if(!f.length){console.log("::error::không có kết quả QA");process.exit(1)}let h=0;for(const x of f){const r=JSON.parse(fs.readFileSync(d+"/"+x));for(const e of r.loi){h=1;console.log("::error::"+e)}for(const e of r.canhBao)console.log("::warning::"+e)}process.exit(h)'
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'phim-${{ needs.ke-hoach.outputs.ma }}-${{ needs.ke-hoach.outputs.rong }}', path: "ra/*/*.*\n!ra/*/canh-*\n!ra/*/*.hinh.mp4", retention-days: 14 }

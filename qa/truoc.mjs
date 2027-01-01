@@ -23,7 +23,8 @@ export const NGUONG = {
   ngoaiKhung: .35, cheMat: .5, chop: 3,
 };
 const r3 = x => Math.round(x * 1000) / 1000, muon = (ds, t) => (ds || []).some(q => Array.isArray(q) ? t >= q[0] && t <= q[1] : t >= q.t0 && t <= q.t1);
-export function khoTieng() { const f = ['am-thanh/kho.json', 'du-lieu/am-thanh.json', 'am-thanh/danh-sach.json'].map(x => path.join(GOC, x)).find(x => fs.existsSync(x)); if (!f) return null; const d = JSON.parse(fs.readFileSync(f, 'utf8')); return new Set(Array.isArray(d) ? d.map(x => x.id || x.ma || x) : Object.keys(d.am || d.tieng || d)); }
+// mã tiếng đọc từ mã nguồn kho tiếng (@tieng("…"), @nen("…"), _ghi_buoc("…"), @nhac("…")), nên không cần bảng chép tay
+let KT0; export function khoTieng() { if (KT0 === undefined) { const r = ['tieng.py', 'nhac.py'].map(x => path.join(GOC, 'am-thanh', x)).filter(f => fs.existsSync(f)).flatMap(f => [...fs.readFileSync(f, 'utf8').matchAll(/^@?(?:tieng|nen|_ghi_buoc|nhac)\("([a-z0-9-]+)"/gm)].map(m => m[1])); KT0 = r.length > 20 ? new Set(r) : null; } return KT0; }
 
 export function soat(film, tv = taiThuVien(), o = {}) {
   const chiTiet = [], gom = new Map();
