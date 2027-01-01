@@ -4,7 +4,7 @@
  "diem": 7.5,
  "trangThai": "PASS",
  "nguoiCham": "phiên F",
- "commit": "6a2e0e6",
+ "commit": "2e59c7d",
  "bangChung": [
   {
    "phim": "V712",
@@ -30,6 +30,16 @@
    "phim": "KD00",
    "giay": 10.0,
    "thay": "đuôi ngựa của người cũ văng nhẹ khi quay, dáng đầu không đổi"
+  },
+  {
+   "phim": "V714",
+   "giay": 14.9,
+   "thay": "thực thể bò: tóc dài rũ thẳng xuống sàn che mặt; người ôm đầu (xem bản mặc thử NG26): lọn không kéo giãn"
+  },
+  {
+   "phim": "V704",
+   "giay": 5.1,
+   "thay": "chống tay dậy (xem bản mặc thử NG27): đuôi ngựa rũ xuống rồi văng theo đầu"
   }
  ],
  "con": [

@@ -4,7 +4,7 @@
  "diem": 7.5,
  "trangThai": "PASS",
  "nguoiCham": "phiên F",
- "commit": "6a2e0e6",
+ "commit": "2e59c7d",
  "bangChung": [
   {
    "phim": "V712",
@@ -30,6 +30,21 @@
    "phim": "KD00",
    "giay": 10.0,
    "thay": "gấu áo len trễ nhẹ theo hông"
+  },
+  {
+   "phim": "V714",
+   "giay": 9.7,
+   "thay": "thực thể hạ gối xuống bò: váy trùm kín gối, không lộ chân"
+  },
+  {
+   "phim": "V704",
+   "giay": 10.4,
+   "thay": "cùng động tác, mặc thử NG27: váy nằm trên đùi, trải ra sàn"
+  },
+  {
+   "phim": "V705",
+   "giay": 12.5,
+   "thay": "trườn, mặc thử NG27: váy phủ dọc chân, không lọt sàn"
   }
  ],
  "con": [
@@ -42,6 +57,11 @@
    "phim": "V712",
    "giay": 2.0,
    "loi": "tay áo khoác và tay áo người cũ chưa có độ trễ riêng, chỉ tay loe là vải thật"
+  },
+  {
+   "phim": "V714",
+   "giay": 9.75,
+   "loi": "bàn tay thực thể tì gối chìm vào váy, chỉ thấy đầu ngón"
   }
  ]
 }
