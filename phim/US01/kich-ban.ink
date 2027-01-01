@@ -68,7 +68,11 @@ MIA (t=13.0 net=longo): There's nothing in here.
 @am go-cua-go t=36.1 tai=boi.sauKho qua=cuaKho vol=1
 @chop MIA t=35.3 den=35.7
 @quay S01 boi.rong tu=0 den=7.5
-@quay S02 may tu=7.5 den=17.3 khoa=-1.62,1.74,1.62,-1.28,1.24,-.9,41
+@quay S02 may tu=7.5 den=12.3 khoa=-1.62,1.74,1.62,-1.28,1.24,-.9,41
+// nhìn từ trong kho ra: thấy mặt và môi cô lúc nói
+@quay S02b boi.tuGia tu=12.3 den=15.15
+// quay lại sau vai: khán giả thấy kho trống đúng lúc có tiếng gõ đáp
+@quay S02c may tu=15.15 den=17.3 khoa=-1.62,1.74,1.62,-1.28,1.24,-.9,41
 @quay S03 boi.tuGia tu=17.3 den=21.9
 @quay S04 boi.rong tu=21.9 den=29.7
 @quay S05 boi.tayHai tu=29.7 den=31.8 khongNguoi=1

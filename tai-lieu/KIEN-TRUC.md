@@ -86,6 +86,8 @@ Cỡ khung đặt sẵn (`du-lieu/co-khung.json`): `--co nhap | hd | doc-nhap | 
 
 Đèn của bối cảnh: `{ loai: 'diem|chum|huong|vom', p, huong|den, mau, cuong, tam, goc, mem, bong }`; `cuong` là mức khi track = 1.
 
+Đèn cầm tay (`camTay`, loại `chum`) tự có ánh hắt lại: chín tia trong chùm tìm chỗ rọi trúng, từ đó tỏa ngược nửa cầu về người cầm, cường độ tính từ quang thông và độ phản xạ .5 (`hatLai` trong `hinh/phim.js`). Kịch bản không phải khai gì.
+
 ## Kỹ thuật (`ky-thuat/`)
 Kỹ thuật chạy lúc biên dịch, nhận phim và sửa dữ liệu. Dữ liệu sửa ra phải là thứ bộ dựng thật sự đọc.
 ```js
