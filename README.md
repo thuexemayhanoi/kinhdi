@@ -39,6 +39,7 @@ node kinhdi.mjs xuat --chi US01          # gói MP4, ảnh bìa, phụ đề, m�
 Trong kho: 240 kỹ thuật kinh dị có mã và phép thử riêng, kèm diễn viên, phòng, đồ vật, tiếng động và góc máy. Mục nào đã thử, mục nào mới lên kế hoạch xem ở `MASTER-MATRIX.xlsx`.
 
 - Viết phim mới: `tai-lieu/huong-dan/viet-kich-ban.md`
+- Cho nhân vật cử động: `tai-lieu/huong-dan/chuyen-dong-v7.md`
 - Cấu trúc mã: `tai-lieu/KIEN-TRUC.md`
 - Nguồn tham khảo và giấy phép: `NGUON.md`
 - Dựng trên GitHub: sửa `phim/_yeu-cau.json`, đẩy lên, tải phim ở mục Artifacts của workflow `dung`

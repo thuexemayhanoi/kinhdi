@@ -35,6 +35,7 @@ LAN (t=6.6 net=so): Is someone there?
 | Đi đứng | `@di TÊN x,z t= kieu=thuong,cham,ronren,lui,voi,le,ma yaw= qua= den=` · `@xoay TÊN yaw t= dai=` · `@ngoi TÊN ghe.ngoi t= den=` |
 | Tay | `@tay TÊN L điểm t= den= vao= ra=` · `@cam TÊN R vật t=` · `@tha TÊN R t=` · `@tua TÊN L x,y,z,nx,ny,nz` |
 | Diễn | `@dang TÊN DTxxx t= tron=` · `@nhin TÊN điểm t= nhanh=` · `@soi TÊN điểm t=` (đèn pin) · `@net TÊN so t= k=` · `@tho TÊN t= nhip= sau=` · `@run` · `@chop` · `@dau` |
+| Ngã, bò, phản ứng, hai người | xem `chuyen-dong-v7.md` cùng thư mục |
 | Phản ứng trọn gói | `@nghe` · `@do` · `@dodu` · `@xacnhan` · `@giat` · `@hoitinh` |
 | Đồ vật, đèn | `@keo cua1.goc 7:0 8.5:16:mem` · `@den tran 0:1 5:.2` · `@nhay tran t= den= kieu=hong,nen,tat` |
 | Chuyện lạ | `@ht HTxx id t= den= …` · `@kythuat KTxxx t= …` · `@su loại ai gì t=` |

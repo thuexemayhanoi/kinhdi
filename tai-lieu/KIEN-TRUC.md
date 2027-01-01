@@ -58,6 +58,8 @@ Hợp đồng chung giữa các phần. Ai sửa định dạng ở đây thì s
 | Toán | `hinh/nen.js` | `V, cl, lerp, ss, EASE, nhieu, hatGiong, h1` |
 | Xương | `hinh/nguoi/xuong.js` | `class Xuong { xuong(P, goc, yaw) → J; ik; huongTay; vatCan; vatCanTren }`, `day, tronP, guong, DUNG, VOC` |
 | Diễn xuất | `dong-co/dien-xuat.js` | `new DienXuat(track, hoSo, tra)` → `.luc(t)` trả `{ P, goc, yaw, J, net, nhin, chop, tho, khau }` |
+| Lớp diễn V7 | `dong-co/lop/*.js`, gom ở `dong-co/lop/kho.js` | `{ ten, lenh, chuanBi, truoc, giai, sau }`: bước chân, toàn thân, đứng yên, tương tác, mắt, khẩu hình. Chỉ phụ thuộc track và `t`, không nhớ khung trước |
+| Đo V7 | `qa/v7.mjs`, `qa/v7/*.mjs`, phiếu `du-lieu/qa-v7/<nhóm>.json` | cổng 20 nhóm, không lấy trung bình |
 | Khớp | `hinh/nguoi/khop.js` | thêm khớp dẫn xuất (thắt lưng, xương đòn, đốt cổ, gót, mũi chân) từ `J` mà không đổi bộ xương gốc; `doKhop(J)` góc từng khớp, `quaTam(r)` khớp vượt tầm, `dayKhoiThan` tay lấn thân |
 | Lưới người | `hinh/nguoi/nguoi.js` | `class Nguoi { constructor(S, hoSo); dung(dx, t, tDau); xoa() }` với `dx` là `DienXuat` |
 | Hồ sơ người | `du-lieu/nguoi.json` | `{ NG01: { ten, nu, cao, voc, tuoi, da, mat, toc, ao, ... } }` |

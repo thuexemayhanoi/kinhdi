@@ -16,6 +16,7 @@ bash qa/cai-sach.sh                      # mọi thứ ở trên, trên một b�
 |---|---|
 | Hiểu cấu trúc, định dạng `phim.json` | `tai-lieu/KIEN-TRUC.md` |
 | Viết hoặc sửa phim | `tai-lieu/huong-dan/viet-kich-ban.md`, `tai-lieu/LUAT-KINH-DI.md` |
+| Cho nhân vật đi, chạy, ngã, bò, nói, chạm nhau | `tai-lieu/huong-dan/chuyen-dong-v7.md` |
 | Thêm người, phòng, đồ vật, động tác | `tai-lieu/huong-dan/them-*.md` |
 | Viết kỹ thuật KTxxx | `ky-thuat/HUONG-DAN.md` |
 | Nhận việc đang dở | `tai-lieu/huong-dan/tiep-tuc-sau-gian-doan.md` |
