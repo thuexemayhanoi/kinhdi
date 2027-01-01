@@ -50,3 +50,5 @@ export const pcI = (cx, id, t = 0) => { const P = cx.film.phanCanh; if (id) { co
 export const pcTen = (film, id) => film.phanCanh.find(p => p.id === id);
 export const datMay = (cx, i, m) => { const p = cx.film.phanCanh[i]; p.may = dungMay(m, { canhSong: cx.song(), tu: p.tu, den: p.den, tile: cx.film.tile || 16 / 9 }); cx.ban(); return p; };
 export const tileF = F => F.tile || 16 / 9;
+// như phanCanh.rieng, nhưng gộp mọi mảnh nằm trong [t0, t1] thành đúng một phân cảnh, dù khoảng đó vắt qua vết cắt cũ. Trả số thứ tự
+export function riengLien(cx, t0, t1, may, hau) { const P = cx.film.phanCanh, a = cx.phanCanh.tach(Math.max(0, t0), .2), e = cx.khungGio(Math.min(t1, cx.C.dai)); cx.phanCanh.tach(e, .2); let b = a; while (b + 1 < P.length && P[b + 1].canh === P[a].canh && Math.abs(P[b + 1].tu - P[b].den) < .02 && P[b + 1].den <= e + .25) b++; P[a].den = P[b].den; P.splice(a + 1, b - a); if (may) P[a].may = may; if (hau) P[a].hau = { ...(P[a].hau || {}), ...hau }; else if (may) delete P[a].hau; cx.phanCanh.capNhat(); return a; }
