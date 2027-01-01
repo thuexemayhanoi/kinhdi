@@ -3,7 +3,7 @@
 import { THREE, hatGiong } from '../hinh/nen.js';
 import { go, son, hop, tru, luoi, kimLoai, veVan } from '../hinh/vat-lieu.js';
 import { vai, tien, cau } from '../do-vat/phu-my.js';
-import { khoi, giay, LAP_GIAY, cuaSo, rem, chanTuong, phao, nep } from './BC01-phu.js';
+import { donNhom, khoi, giay, LAP_GIAY, cuaSo, rem, chanTuong, phao, nep } from './BC01-phu.js';
 const X0 = -3, X1 = 3, Z0 = -2.7, Z1 = 2.7, CAO = 2.55, C0 = 1.45, C1 = 2.45, CH = 2.1, OP = .92;
 const gachDo = () => { const map = veVan('gach-lo', 512, 512, (x, w, h) => { const r = hatGiong(401); x.fillStyle = '#6d665b'; x.fillRect(0, 0, w, h); for (let j = 0; j < 10; j++) for (let i = -1; i < 4; i++) { const s = .7 + r() * .45; x.fillStyle = `rgb(${128 * s | 0},${74 * s | 0},${56 * s | 0})`; x.fillRect((i + (j % 2) * .5) * w / 3 + 4, j * h / 10 + 4, w / 3 - 8, h / 10 - 8); } for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(20,14,10,${r() * .2})`; x.fillRect(r() * w, r() * h, 3, 2); } }); return new THREE.MeshStandardMaterial({ color: map ? '#fff' : '#7a4a3a', map, roughness: .95 }); };
 export default {
@@ -28,6 +28,7 @@ export default {
     ngoiSofa: [.62, .47, .05], manHinh: [-2.42, .6, -.18], khungCua: [1.95, 1.55, -2.72], cuaSo: [-1.0, 1.45, -2.6], lo: [2.5, .45, 0], sauVai: [1.3, 1.5, .05],
   },
   may: { rong: [-2.35, 1.5, 2.42, .95, .98, -1.05, 52], tuTivi: [-2.1, 1.05, .2, 1.3, 1.02, -.75, 42], sauVai: [2.1, 1.45, .95, -2.5, .72, -.3, 40], cuaToi: [.15, 1.35, .75, 1.98, 1.3, -3.2, 34], bupBe: [-.95, .82, .85, -.55, .68, 1.85, 32] },
+  xoa: donNhom,   // xoa(nhóm do dung() trả về)
   dung() {
     const g = new THREE.Group(), T = giay({ nen: '#9a8a68', soc: '#918160', hoa: '#6d5638', nu: '#7c8260', cu: 1, seed: 4 }), L = LAP_GIAY, trim = son('#a89c84', { nham: .5, cu: .4, seed: 14 }), tran = son('#a8a292', { nham: .95, cu: .5, seed: 15, lap: [3, 3] }), op = go('#6a4a30', { seed: 82, van: 6, nham: .48, dam: .55 });
     // thảm sàn kín kiểu ngoại ô, thảm bông giữa phòng

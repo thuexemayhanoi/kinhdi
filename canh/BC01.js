@@ -4,7 +4,7 @@
 import { THREE } from '../hinh/nen.js';
 import { go, son, hop, tru, luoi, kimLoai } from '../hinh/vat-lieu.js';
 import { tien, vai } from '../do-vat/phu-my.js';
-import { khoi, giay, LAP_GIAY, veO, thamDai, cuaSo, rem, chanTuong, phao, nep, mocAo, aoTreo } from './BC01-phu.js';
+import { donNhom, khoi, giay, LAP_GIAY, veO, thamDai, cuaSo, rem, chanTuong, phao, nep, mocAo, aoTreo } from './BC01-phu.js';
 export const CAO = 2.6, KHO = [-2.02, -.62, -1.24, -.14];
 // cửa kho và cánh cửa thứ hai dùng CHUNG thông số này, nên không thể khác nhau
 export const TS_CUA = { mau: '#cfc5ae', mauKhung: '#c9c0ab', mauTay: '#9a7f45', cu: .5 };
@@ -44,6 +44,7 @@ export default {
   may: {
     rong: [2.30, 1.52, 3.55, -.62, 1.14, 0, 42], quaVai: [-1.66, 1.62, 1.72, -1.16, 1.20, -.9, 40], canTay: [-.25, 1.22, .85, -.91, 1.0, .03, 30], tuGia: [-.84, 1.38, -.84, -1.32, 1.28, .9, 54], cuaHai: [1.25, 1.32, 1.75, .36, 1.12, 0, 40], tayHai: [1.06, 1.14, .62, .69, 1.0, .06, 30], dauBep: [-4.2, 1.45, 1.1, 0, 1.15, .45, 40],
   },
+  xoa: donNhom,   // xoa(nhóm do dung() trả về)
   dung() {
     const g = new THREE.Group(), T = giay(), L = LAP_GIAY, tran = son('#a8a292', { nham: .95, cu: .55, seed: 15, lap: [3, 2] }), vach = son('#8a8271', { nham: .9, cu: .6, seed: 16 }), trim = son('#c3bba8', { nham: .5, cu: .3, seed: 14 });
     // —— sàn gỗ sồi, ván chạy dọc hành lang; thảm dài ——

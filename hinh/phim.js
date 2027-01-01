@@ -6,6 +6,7 @@ import { CanhSong, mayLuc } from '../dong-co/canh-song.js';
 import { hienLuc, datHien } from './hien.js';
 import { lucKhoa } from '../do-vat/tien-ich.js';
 import { HIEN_TUONG } from '../hien-tuong/kho.js';
+import { donNhom } from '../canh/BC01-phu.js';
 import { docTep } from '../thu-vien/doc.js';
 const lay = async f => (await fetch(f)).text();
 export async function taoPhim(film, { W = 854, H = 480, ms = 4, bong = 1024 } = {}) {
@@ -24,5 +25,7 @@ export async function taoPhim(film, { W = 854, H = 480, ms = 4, bong = 1024 } = 
     for (const [h, k] of o.ht) { const co = t >= h.t0 && t <= h.t1; if (k.g) k.g.visible = co; k.cap?.(co ? (t - h.t0) / (h.t1 - h.t0) : t < h.t0 ? -1 : 2, t, co); }
     const m = mayLuc(pc.may, t); S.cam(m); const hau = { ...pc.may.hau, ...pc.hau }; for (const x in hau) if (Array.isArray(hau[x]) && Array.isArray(hau[x][0])) hau[x] = lucKhoa(hau[x], t); S.ve(t, hau); return S.renderer.domElement;
   }
-  return { S, khung, canh, film };
+  // bỏ hẳn một cảnh khỏi bộ nhớ; gọi khung() lại thì cảnh tự dựng lại từ đầu
+  const xoa = ma => { const o = kho[ma]; if (!o) return null; delete kho[ma]; const r = (o.c.boi.xoa || donNhom)(o.g); for (const n of Object.values(o.nguoi)) n.xoa?.(); return r; };
+  return { S, khung, canh, film, xoa };
 }

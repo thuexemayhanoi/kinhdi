@@ -3,7 +3,7 @@
 import { THREE, hatGiong } from '../hinh/nen.js';
 import { go, son, hop, tru, luoi, kimLoai, veVan } from '../hinh/vat-lieu.js';
 import { ong, vai, tien } from '../do-vat/phu-my.js';
-import { khoi, cuaSo, nep, mocAo } from './BC01-phu.js';
+import { donNhom, khoi, cuaSo, nep, mocAo } from './BC01-phu.js';
 const X0 = -3.4, X1 = 3.0, Z0 = -2.4, Z1 = 2.6, CAO = 2.56, DAM = 2.34, N = 12, R = .198, B = .232, XB = -.55;   // XB = chân bậc dưới cùng
 // tường gạch xi măng sơn trắng ngà, ngấm ẩm từ chân lên, sơn bong
 const gach = () => { const map = veVan('gach-ham', 1024, 1280, (x, w, h) => { const r = hatGiong(301); x.fillStyle = '#b4b0a2'; x.fillRect(0, 0, w, h); const bw = w / 5, bh = h / 13; for (let j = 0; j < 13; j++) for (let i = -1; i < 6; i++) { const X = (i + (j % 2) * .5) * bw, Y = j * bh, s = .9 + r() * .16; x.fillStyle = `rgb(${178 * s | 0},${174 * s | 0},${160 * s | 0})`; x.fillRect(X + 3, Y + 3, bw - 6, bh - 6); x.fillStyle = 'rgba(255,255,245,.20)'; x.fillRect(X + 3, Y + 3, bw - 6, 2); x.fillStyle = 'rgba(40,36,28,.50)'; x.fillRect(X + 3, Y + bh - 5, bw - 6, 3); x.fillRect(X + bw - 5, Y + 3, 3, bh - 6); } const a = x.createLinearGradient(0, h * .35, 0, h); a.addColorStop(0, 'rgba(66,60,40,0)'); a.addColorStop(.6, 'rgba(66,60,40,.30)'); a.addColorStop(1, 'rgba(38,36,26,.72)'); x.fillStyle = a; x.fillRect(0, 0, w, h); for (let i = 0; i < 34; i++) { const X = r() * w, Y = h * (.5 + r() * .5), q = 6 + r() * r() * 46; x.fillStyle = `rgba(${r() > .35 ? '100,94,80' : '188,183,168'},${.18 + r() * .26})`; x.beginPath(); for (let k = 0; k <= 12; k++) { const g = k / 12 * 6.283, l = q * (.6 + r() * .6); x.lineTo(X + Math.cos(g) * l, Y + Math.sin(g) * l * .8); } x.fill(); } x.filter = 'blur(6px)'; for (let i = 0; i < 9; i++) { x.fillStyle = 'rgba(60,46,26,.26)'; x.fillRect(r() * w, 0, 5 + r() * 16, h * (.25 + r() * .6)); } x.filter = 'none'; for (let i = 0; i < 1600; i++) { x.fillStyle = `rgba(${r() > .5 ? '30,26,18' : '240,236,220'},${.05 + r() * .13})`; x.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 3); } }); return new THREE.MeshStandardMaterial({ color: map ? '#ffffff' : '#aaa698', map, roughness: .93 }); };
@@ -32,6 +32,7 @@ export default {
     dayDen: [.20, 1.56, .25], cuaMaySay: [1.28, .52, -1.64], duoiThang: [-2.1, .5, -1.25], dauThang: [-3.1, 3.6, -1.95], cuaSo: [1.15, 2.0, -2.3], noiHoi: [-2.7, 1.0, 1.38], kheBac: [-1.35, .9, -1.45],
   },
   may: { rong: [2.62, 1.58, 2.35, -.62, 1.08, -1.25, 54], maySay: [1.62, 1.15, .1, 1.2, .62, -1.9, 38], tuThang: [-1.55, 2.24, -1.95, .95, .45, -.35, 54], khePhiaSau: [-2.5, .85, -1.2, .9, 1.05, .6, 42], dayDen: [1.2, 1.35, 1.35, .15, 1.72, .2, 36], gocToi: [1.2, 1.4, .1, -2.5, 1.0, 1.1, 46] },
+  xoa: donNhom,   // xoa(nhóm do dung() trả về)
   dung() {
     const g = new THREE.Group(), T = gach(), L = [2.0, 2.6], dm = go('#6f5439', { seed: 71, nham: .82, dam: .6 }), vb = go('#7c6144', { seed: 72, van: 6, nham: .9, dam: .6 }), dong = kimLoai('#a5683e', { nham: .42 }), gang = kimLoai('#3d3c3a', { nham: .62, kim: .6 }), ton = kimLoai('#8d9294', { nham: .38, kim: .7 });
     { const m = beTong(); m.map?.offset.set(-X0 / 6.4, Z0 / -5); khoi(g, X0, X1, -.1, 0, Z0, Z1, m, [6.4, 5]); }   // một tấm vân phủ trọn sàn, không lộ mép lặp
