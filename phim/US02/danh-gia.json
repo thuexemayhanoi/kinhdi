@@ -1,24 +1,24 @@
 {
- "ban": "3253605005c0",
+ "ban": "8806fd9a9f49",
  "nguoiCham": "tác nhân dựng phim, không phải chủ kênh",
- "xem": "Đã xem 15 khung trải đều của bản này (1280x720); hình không đổi so với bản trước, chỉ sửa tiếng; bản nâng nền và tiếng kể chuyện giữ nguyên từng khung hình, chỉ thay tiếng",
- "nghe": "CHƯA NGHE: môi trường không có tai nghe; chỉ có số đo máy, bước chân giữa -44 LUFS, chỗ to nhất phim -12",
+ "xem": "Đã xem 20 khung trải đều và 12 khung ở 6-18 s của bản 1280x720 (lượt dung 53224312489); mã sau đó chỉ đổi cổ áo của người khác, khung mẫu giống hệt từng byte",
+ "nghe": "CHƯA NGHE: môi trường không có tai nghe; chỉ có số đo máy, bước chân đo riêng giữa -45 LUFS, chỗ to nhất phim -12",
  "diem": {
   "dienXuat": {
    "so": 7,
-   "canCu": "đi tới gương, chạm kính, rút tay, liếc sau lưng qua gương, bỏ đi. Trừ: phản ứng với tiếng sàn nhỏ vì máy ở sau lưng; cô không tỏ ra nhận thấy ảnh bị trễ"
+   "canCu": "đi tới gương, chạm kính, rút tay, nghiêng đầu dò ảnh, 14 s quay phắt ra sau, bỏ đi. Trừ: máy ở sau lưng nên nét nghi ngờ đọc qua gương là chính"
   },
   "hinhAnh": {
    "so": 8,
-   "canCu": "người và ảnh cùng khung, đọc ra độ trễ ngay; cú cuối áp dần vào mặt. Trừ: 20-25 s ảnh gương gần như đứng yên, có chủ ý"
+   "canCu": "người và ảnh cùng khung, đọc ra độ trễ ngay; cú cuối áp dần vào mặt"
   },
   "anhSang": {
    "so": 8,
-   "canCu": "đèn bàn rọi một bên mặt trong gương, nền sau tối. Trừ: khung đầu Mia chỉ là bóng đen"
+   "canCu": "đèn bàn rọi một bên mặt trong gương, nền sau tối. Trừ: khung đầu nhân vật chỉ là bóng đen"
   },
   "keChuyen": {
    "so": 8,
-   "canCu": "độ trễ gieo từ giây 7, lật ở giây 16 khi cô đi mà ảnh còn lại, chốt bằng cái liếc vào khán giả; không cần lời"
+   "canCu": "độ trễ gieo từ giây 7, lật ở giây 16 khi cô đi mà ảnh còn lại, chốt bằng cái nhìn vào khán giả"
   }
  }
 }

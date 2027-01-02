@@ -1,20 +1,20 @@
 {
- "ban": "0278422faa21",
+ "ban": "24dce53241e6",
  "nguoiCham": "tác nhân dựng phim, không phải chủ kênh",
- "xem": "Đã xem chuỗi khung trước đó của bản 1280x720: cả phim 0-37 s, cận miệng 12,95-14,4 s, góc máy an ninh; đã xem 18 khung trải đều của bản 1280x720 sửa tiếng từ Actions (lượt dung 53141203014), hình không đổi; bản nâng nền và tiếng kể chuyện giữ nguyên từng khung hình, chỉ thay tiếng",
- "nghe": "CHƯA NGHE: môi trường không có tai nghe; chỉ có số đo máy, bước chân giữa -38 LUFS, chỗ to nhất phim -9",
+ "xem": "Đã xem 20 khung trải đều và 12 khung cỡ lớn ở 12-15,5 s, 23,7-27 s của bản 1280x720 (lượt dung 53224312489); mã sau đó chỉ đổi cổ áo của người khác, khung mẫu giống hệt từng byte",
+ "nghe": "CHƯA NGHE: môi trường không có tai nghe; chỉ có số đo máy, bước chân đo riêng giữa -39 LUFS, chỗ to nhất phim -9",
  "diem": {
   "dienXuat": {
    "so": 7,
-   "canCu": "12,3-15 s nói nhìn vào kho, môi khớp; 26 s quay phắt; 31-33 s lùi ba bước. Trừ: 23,7-27 s nét mặt khuất trong tối"
+   "canCu": "12,5-14,5 s nói vào kho, mày và mắt đổi theo lời; 26 s quay phắt, tóc văng; 31-33 s lùi có chùng gối"
   },
   "hinhAnh": {
    "so": 8,
-   "canCu": "cắt từ toàn, qua vai, trong kho nhìn ra, tới cận núm cửa; S04 bày đủ hai cửa trong một khung"
+   "canCu": "cắt từ toàn, qua vai, trong kho nhìn ra, tới cận núm cửa; cuối phim bày đủ hai cửa trong một khung"
   },
   "anhSang": {
    "so": 7,
-   "canCu": "đèn bàn, trăng, đèn pin đều có nguồn thật; 29 s núm cửa và bóng rõ. Trừ: mặt nghiêng ở S04a tối hẳn"
+   "canCu": "đèn bàn, trăng, đèn pin đều có nguồn; 23,7-27 s đã nhìn được mắt và miệng mà phòng vẫn tối. Trừ: trong kho mặt còn hơi tối"
   },
   "keChuyen": {
    "so": 8,

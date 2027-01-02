@@ -1,20 +1,20 @@
 {
- "ban": "c1baa1466877",
+ "ban": "66ecd8670786",
  "nguoiCham": "tác nhân dựng phim, không phải chủ kênh",
- "xem": "Đã xem chuỗi khung trước đó của bản 854x480: cả phim ở góc 3/4, 16 khung góc ngang, 15 khung cận tay; đã xem 18 khung trải đều của bản 1280x720 sửa tiếng từ Actions (lượt dung 53141203014), hình không đổi; bản nâng nền và tiếng kể chuyện giữ nguyên từng khung hình, chỉ thay tiếng",
- "nghe": "CHƯA NGHE: môi trường không có tai nghe; chỉ có số đo máy, bước chân giữa -41 LUFS, chỗ to nhất phim -15",
+ "xem": "Đã xem 20 khung trải đều và 12 khung cỡ lớn ở 3,5-6 s, 9,5-12 s của bản 1280x720 (lượt dung 53224312489); mã sau đó chỉ đổi cổ áo của người khác, khung mẫu giống hệt từng byte",
+ "nghe": "CHƯA NGHE: môi trường không có tai nghe; chỉ có số đo máy, bước chân đo riêng giữa -41 LUFS, chỗ to nhất phim -15",
  "diem": {
   "dienXuat": {
    "so": 7,
-   "canCu": "0-4 s rón rén hạ trọng tâm; 6,6 s nắm núm; 9,8 s giật mình, mắt và đầu quay trước thân. Trừ: 4-6 s nghe ngóng hơi tĩnh"
+   "canCu": "0-4 s rón rén gối chỉ hơi chùng, tay cầm đèn phía trước, không vung ra sau; 4-6 s rướn đầu nghe; 9,5-11 s giật mình, mắt và đầu quay trước, ép đèn vào ngực rồi lùi"
   },
   "hinhAnh": {
    "so": 7,
-   "canCu": "toàn thân, bàn chân và cửa luôn trong khung, không cắt người. Trừ: máy đứng yên suốt phim vì là bản đo"
+   "canCu": "toàn thân, bàn chân và cửa luôn trong khung. Trừ: máy đứng yên suốt phim vì là bản đo"
   },
   "anhSang": {
    "so": 7,
-   "canCu": "vệt đèn pin theo cổ tay, ánh hắt làm sáng mặt khi áp cửa (4-6 s). Trừ: lõi vệt sáng trên cửa gần cháy"
+   "canCu": "vệt đèn pin theo cổ tay, ánh hắt làm sáng mặt. Trừ: lõi vệt sáng trên cửa gần cháy lúc 4-8 s"
   },
   "keChuyen": {
    "so": 7,

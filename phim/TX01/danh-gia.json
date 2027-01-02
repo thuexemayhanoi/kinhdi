@@ -1,0 +1,24 @@
+{
+ "ban": "81e94e6adb08",
+ "nguoiCham": "tác nhân dựng phim, không phải chủ kênh",
+ "xem": "Đã xem 20 khung trải đều và 6 khung cỡ lớn ở 2-9 s của bản 1280x720 (lượt dung 53224312489); mã sau đó chỉ đổi cổ áo của người khác, khung mẫu giống hệt từng byte",
+ "nghe": "CHƯA NGHE: môi trường không có tai nghe; chỉ có số đo máy, không đo riêng bước chân cho phim này; chỗ to nhất phim -19 LUFS",
+ "diem": {
+  "dienXuat": {
+   "so": 7,
+   "canCu": "ngồi xuống chống tay ra ghế, đứng lên đổ người về trước, nhặt đèn gập gối và hông, tựa tường bằng lòng bàn tay. Trừ: lúc ngồi yên 3-5 s ít biến đổi"
+  },
+  "hinhAnh": {
+   "so": 7,
+   "canCu": "hai góc toàn thân thấy rõ tay, chân, ghế. Trừ: đèn trên sàn nằm sát mép dưới khung"
+  },
+  "anhSang": {
+   "so": 7,
+   "canCu": "đèn bàn ấm, cửa sổ lạnh, đèn pin hắt lên tường. Trừ: nửa đầu phòng khá tối"
+  },
+  "keChuyen": {
+   "so": 7,
+   "canCu": "clip thử động tác, chuỗi ngồi, nghe, nhặt đèn, dò tường đọc được. Trừ: không có chuyện"
+  }
+ }
+}

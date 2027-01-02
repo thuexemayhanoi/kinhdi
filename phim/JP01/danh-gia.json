@@ -1,12 +1,12 @@
 {
- "ban": "454914281bd6",
+ "ban": "0eadf6e007f5",
  "nguoiCham": "tác nhân dựng phim, không phải chủ kênh",
- "xem": "Đã xem 20 khung trải đều của bản 1280x720; đã xem 18 khung trải đều của bản 1280x720 sửa tiếng từ Actions (lượt dung 53141203014), hình không đổi; bản nâng nền và tiếng kể chuyện giữ nguyên từng khung hình, chỉ thay tiếng",
- "nghe": "CHƯA NGHE: môi trường không có tai nghe; chỉ có số đo máy, bước chân giữa -39 LUFS, chỗ to nhất phim -18",
+ "xem": "Đã xem 12 khung trải đều của bản 1280x720 dựng lại sau khi sửa cổ áo, cùng 26 khung của lượt dung 53224312489 (chuyển động như nhau)",
+ "nghe": "CHƯA NGHE: môi trường không có tai nghe; chỉ có số đo máy, bước chân đo riêng giữa -40 LUFS, chỗ to nhất phim -18",
  "diem": {
   "dienXuat": {
    "so": 7,
-   "canCu": "kéo cửa hai tay, bước vào, giữ ghế cho hết lắc, đi ra. Trừ: buông ghế xong tay treo khoảng nửa giây (21,8 s)"
+   "canCu": "kéo cửa, bước vào, giữ ghế cho hết lắc; 20,5-21,5 s buông ghế thì tay hạ dọc thân rồi mới quay đi"
   },
   "hinhAnh": {
    "so": 7,
@@ -14,11 +14,11 @@
   },
   "anhSang": {
    "so": 8,
-   "canCu": "trăng qua cửa đổ bóng lan can và ghế, đèn lồng ấm ở mép; bóng búi tóc chỉ có trong bóng đổ. Trừ: mặt Yuki tối"
+   "canCu": "trăng qua cửa đổ bóng lan can và ghế, đèn lồng ấm ở mép; bóng búi tóc chỉ có trong bóng đổ. Trừ: mặt nhân vật tối"
   },
   "keChuyen": {
    "so": 8,
-   "canCu": "bóng người ngồi hiện trên ghế trống từ 27,4 s, người xem thấy trước nhân vật; không cần lời"
+   "canCu": "bóng người ngồi hiện trên ghế trống, người xem thấy trước nhân vật; không cần lời"
   }
  }
 }

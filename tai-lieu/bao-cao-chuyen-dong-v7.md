@@ -86,6 +86,18 @@ Lượt dựng 1280×720 đầu tiên trượt ở V715 vì tiếng vải -29,6 
 
 Đã sửa trong `am-thanh/tron.py`, thêm hai bài thử. 24 phim trộn lại ở `f31327c` đều đạt `qa/sau.py`: tiếng cử động từ -32,7 LUFS trở xuống, trừ hai cú chống tay lúc ngã ở V715 (-26,4, cổng chỉ xét từ ba cú trở lên). Ngưỡng giữ nguyên. CHƯA NGHE.
 
+## Bản 1280×720
+
+Đã xem cả 24 phim, máy đo sau dựng đạt cả 24. Chưa nghe bằng tai. Khung nhỏ 854 giấu hai lỗi áo, tới cỡ này mới thấy:
+
+| Chỗ | Nguyên nhân | Sửa |
+|---|---|---|
+| V710, V711, V713, V718: gáy áo sơ mi của NG03 lỗ chỗ chấm đen | vành cổ xòe cách lưng hơn 4 cm, đâm ra ngoài hộp tạc nên lưới bị cắt cụt | vành xuôi theo lưng, hộp rộng hơn |
+| V709, JP01: cổ áo len của NG02 lởm chởm | viền cổ dừng ở hai bên, hở mép áo phía trước | viền chạy liền vòng xuống nẹp, mép áo bo tròn |
+| V712, V714: cổ tay áo NG26, NG27, TT02 | cùng kiểu cắt cụt, nhỏ | hộp tạc xuống quá cổ tay |
+
+`thu/nguoi.test.js` có thêm bài kiểm mọi món đồ là lưới kín. Tám phim trên đã dựng lại và xem lại. Mười sáu phim còn lại không có nhân vật nào mặc các món này; khung mẫu của KD00, TX01, US01, US02 trước và sau giống hệt từng byte.
+
 ## Chi phí dựng
 Cùng khung, cùng máy bốn nhân, 854×480, chạy lần lượt; "trước" là `8ade1aa`.
 
