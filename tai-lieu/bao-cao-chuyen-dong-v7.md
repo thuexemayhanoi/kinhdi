@@ -79,6 +79,13 @@ Chưa làm được: bò qua chỗ sàn đổi độ cao (máy báo lỗi lúc d
 - Không nới ngưỡng nào. Hai phép đo được sửa vì đo sai chỗ: cổng V7 trước đó không đọc phép đo khớp nhảy; kiểm kê hiệu ứng chỉ nhìn cú máy đầu.
 - Lỗi chỉ thấy khi xem hình: tay bịt miệng cách mặt vài cm nhìn từ sau vai. Đã sửa và thêm phép đo `qa/v7/ap-mat.mjs`.
 
+## Tiếng cử động
+Lượt dựng 1280×720 đầu tiên trượt ở V715 vì tiếng vải -29,6 LUFS (trần -32). Lần ra hai lỗi ở bộ trộn:
+- Tiếng vải và bàn tay do lớp ngã, bò tự gắn bị coi là tiếng người viết đặt nên không bị ghìm.
+- Phim không có tiếng kể chuyện bị nâng tới 50–117 dB vì trần nâng bỏ quên lớp môi trường; ván sàn cót két dưới chân thành tiếng to nhất phim.
+
+Đã sửa trong `am-thanh/tron.py`, thêm hai bài thử. 24 phim trộn lại ở `f31327c` đều đạt `qa/sau.py`: tiếng cử động từ -32,7 LUFS trở xuống, trừ hai cú chống tay lúc ngã ở V715 (-26,4, cổng chỉ xét từ ba cú trở lên). Ngưỡng giữ nguyên. CHƯA NGHE.
+
 ## Chi phí dựng
 Cùng khung, cùng máy bốn nhân, 854×480, chạy lần lượt; "trước" là `8ade1aa`.
 
