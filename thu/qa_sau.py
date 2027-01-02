@@ -1,5 +1,5 @@
 """CHỨNG MINH QA SAU KHI DỰNG BẮT ĐƯỢC LỖI: tạo MP4 thật, gây từng lỗi, đo lại bằng qa/sau.py. Chạy: python3 thu/qa_sau.py"""
-import os, subprocess, sys, tempfile, unittest, wave
+import json, os, subprocess, sys, tempfile, unittest, wave
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'qa')); import sau
 W, H, N, FPS, HZ = 640, 360, 120, 24, 48000; D = tempfile.mkdtemp(prefix='qasau-'); R = np.random.default_rng(3); NEN = np.kron(R.uniform(25, 120, (60, 140)), np.ones((8, 8))).astype(np.float32); HAT = [R.normal(0, 2.2, (H, W)).astype(np.float32) for _ in range(5)]; HOP = [260, 70, 400, 340]; MOC = [.5, 1.3, 2.05, 2.9, 3.6, 4.4]
@@ -56,6 +56,8 @@ class QASau(unittest.TestCase):
     def test_bong_doc_ra(self): r = self.bong(.5); self.assertEqual(r['loi'], []); self.assertGreater(r['so']['vung_nhin'][0]['sau'], 8); self.assertLess(abs(r['so']['vung_nhin'][0]['truoc']), 1)
     def test_bong_qua_nhat(self): self.co(self.bong(.06), 'bong-kho-doc')
     def test_bong_lo_som(self): r = self.bong(.5, True); self.assertTrue(any('[bong-lo-som]' in e for e in r['canhBao']))
+    def test_can_mat_kin_khung(self):   # cận mặt không còn nền để đo: kết quả vẫn phải là JSON đọc được, không có NaN
+        r = do('kin', box=dict(BOX, khung=[dict(LAN=[0, 0, W, H])] * N)); json.dumps(r, allow_nan=False); self.assertIsNone(r['so']['nguoi']['LAN']['nen_tb'])
     def test_khong_tieng(self): r = sau.kiem(dung('khong', TOT), FILM, BOX); self.co(r, 'khong-tieng')
 def mot(ten):   # mỗi bài một tiến trình con, chạy song song cho nhanh
     import io; b = io.StringIO(); r = unittest.TextTestRunner(stream=b, verbosity=0).run(QASau(ten)); return ten, r.wasSuccessful(), b.getvalue()

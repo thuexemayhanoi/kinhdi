@@ -151,7 +151,7 @@ def kiem(f, film, hop=None, nhap=False, bang=None):
             for x, y in dom(lac, int(fps * .5)): loi.append(f'[hinh-khong-theo-xuong] {k} {giay(x - B)}–{giay(y + 1)} s: bộ xương di chuyển nhưng người trong hình đứng nguyên')
             co = ~np.isnan(v)
             if not co.any(): NG[k] = dict(do_duoc=0, sang=round(float(np.mean(sg)), 1) if sg else None); cb.append(f'[khong-do-duoc] {k}: không đo được chuyển động (quá tối hoặc quá nhỏ)'); continue
-            NG[k] = dict(do_duoc=int(co.sum()), dong_tb=round(float(np.nanmean(v)), 4), dong_nho=round(float(np.nanmin(v)), 4), nen_tb=round(float(np.nanmean(nen)), 4), sang=round(float(np.mean(sg)), 1)); ngung = np.array([co[i] and v[i] < N_['dong_nguoi'] and (i, k) not in im and not cho(i, 'dung-hinh') for i in range(n)])
+            NG[k] = dict(do_duoc=int(co.sum()), dong_tb=round(float(np.nanmean(v)), 4), dong_nho=round(float(np.nanmin(v)), 4), nen_tb=round(float(np.nanmean(nen)), 4) if np.isfinite(nen).any() else None, sang=round(float(np.mean(sg)), 1)); ngung = np.array([co[i] and v[i] < N_['dong_nguoi'] and (i, k) not in im and not cho(i, 'dung-hinh') for i in range(n)])
             for x, y in dom(ngung, int(fps * (N_['im_nguoi'] - B / fps))):
                 d = xg[x:y + 1].mean(); nhe = .03 < d < 1   # xương có thở, có nhúc nhích nhưng dưới một điểm ảnh: người xem thấy gần như im, không phải lỗi dựng
                 (cb if nhe else loi).append(f"[{'nguoi-gan-nhu-im' if nhe else 'nguoi-dung-hinh'}] {k} {giay(x - B)}–{giay(y + 1)} s: vùng người đổi {np.nanmean(v[x:y + 1]) * 100:.2f}% trong khi nền đổi {np.nanmean(nen[x:y + 1]) * 100:.2f}%, xương dời {d:.2f} điểm ảnh")
