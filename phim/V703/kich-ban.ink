@@ -2,6 +2,8 @@
 @canh C1 BC04 dai=15 mau=my
 @nen nha-ngoai-o vol=-8
 @vao LAN -4.0 .9 90 net=so
+// cửa sập sau lưng nên cô bỏ chạy
+@am cua-sap t=.3 tai=-6,1.1,.9 vol=-6 ten=sap1
 @nhin LAN 6,1.35,.9 t=0
 @tho LAN t=0 nhip=26 sau=.8
 @di LAN 1.9,.9 t=.5 kieu=chay yaw=90

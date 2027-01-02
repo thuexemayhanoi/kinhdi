@@ -27,6 +27,7 @@
 @nhin NAM MAI.nguc t=7.0
 // cùng đường: cô quay lại; hắn không chạy nữa, đi tới
 @xoay MAI 278 t=10.0 dai=1.1
+@am cua-sap t=9.8 tai=6.6,1.1,1.1 vol=-6 ten=sap1
 @nhin MAI NAM.mat t=10.1
 @net MAI hoangloan t=10.4 k=.8
 @tho MAI t=10 nhip=34 sau=.9

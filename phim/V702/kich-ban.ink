@@ -5,7 +5,7 @@
 @xoay LAN 45 t=.5 dai=.75
 @xoay LAN -45 t=1.8 dai=.95
 @xoay LAN 135 t=3.3 dai=1.25
-@am go-gian t=5.0 tai=2.8,1,.5 vol=-8 ten=k1
+@am go-gian t=5.0 tai=2.8,1,.5 vol=-2 ten=k1
 @giat LAN t=k1 k=.7 tu=2.8,1.0,.5
 @net LAN so t=5.3 k=.7
 @di LAN -1.15,.62 t=5.7 kieu=lui yaw=100

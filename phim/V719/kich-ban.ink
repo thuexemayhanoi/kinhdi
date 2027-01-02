@@ -3,6 +3,8 @@
 @nen nha-ngoai-o vol=-8
 @vat den1 VD02
 @vao LAN 0 -10.6 0 cam=R:den1 the=DT010 net=so
+// tiếng gõ phía sau: lý do cô dừng và quay lại
+@am go-cua-trong t=4.3 tai=0,1.3,-10.6 vol=-2 ten=go1
 @nhin LAN 0,1.3,1 t=0
 @tho LAN t=0 nhip=26 sau=.8
 @di LAN 0,-4.0 t=.4 kieu=hoang yaw=0

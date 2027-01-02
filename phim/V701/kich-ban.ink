@@ -5,7 +5,7 @@
 @nhin LAN 6,1.35,.6 t=0
 @di LAN -.35,.55 t=.35 kieu=thuong yaw=90
 @di LAN 1.85,.60 t=5.2 kieu=cham yaw=90
-@am go-gian t=9.6 tai=6,1,.5 vol=-9 ten=k1
+@am go-gian t=9.6 tai=6,1,.5 vol=-3 ten=k1
 @nghe LAN t=k1 tu=6,1.1,.5 muc=.45 dang=0
 @net LAN longo t=10.2 k=.7
 @di LAN 2.95,.66 t=10.6 kieu=ronren yaw=90

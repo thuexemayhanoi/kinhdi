@@ -16,7 +16,7 @@
 @net MAI ninhtho t=1.7 k=.9
 @tho MAI t=1.9 nhip=.01 sau=.05
 @xoay NAM 172 t=3.1 dai=.8
-@am go-ket t=3.0 tai=.02,0,.02 vol=2 ten=san1
+@am go-ket t=3.0 tai=.02,0,.02 vol=-4 ten=san1
 @nhin NAM boi.trongXa t=3.0
 @nhin MAI NAM.mat t=2.2 dau=.5
 @nhin NAM -.9,1.2,-2.6 t=4.1

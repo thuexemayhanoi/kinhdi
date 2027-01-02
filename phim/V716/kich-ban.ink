@@ -4,6 +4,7 @@
 @vao LAN -5.6 -.2 90 net=binh
 @nhin LAN 6,1.5,-.6 t=0
 @vat thanh1 VD89 -.3,0,-.5,90
+@am go-tuong t=14.5 tai=-5,1.2,-.4 vol=-2 ten=go1
 @di LAN -3.2,-.4 t=.3 kieu=bac yaw=90
 @di LAN 2.5,-.65 t=+.3 kieu=thuong vuot=-.3,-.5,.17,.2 yaw=90
 @di LAN 5.2,-.65 t=+.2 kieu=bac yaw=90

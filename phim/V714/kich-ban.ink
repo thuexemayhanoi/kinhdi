@@ -12,7 +12,7 @@
 // trôi tới, không tiếng bước chân
 @di MA -2.35,1.15 t=2.4 kieu=ma den=6.0
 @thuc MA kieu=troi t=2.3 den=6.2
-@am go-gian t=3.0 tai=-2.8,0,1.1 vol=-8 ten=n1
+@am go-gian t=3.0 tai=-2.8,0,1.1 vol=-3 ten=n1
 @phan MIA kieu=khung t=n1 tu=-2.2,1.2,1.1 dai=1.6
 @xoay MIA -85 t=4.75 dai=1.3
 @nhin MIA MA.dau t=4.6 nhanh=.9
