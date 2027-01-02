@@ -38,8 +38,8 @@ STEM = ("thoai", "moi-truong", "dong-bo", "hieu-ung", "nhac")
 MUC_LOI = -20.0          # LUFS của mỗi câu trước khi đưa cả phim về chuẩn
 TRAN_LOI = 9.0           # dB, câu thoại chỉ được nâng tới khoảng -11 LUFS; phim còn nhỏ thì nâng phần khác, không ép giọng bẹt ra
 # Phim lặng thì để lặng. Trước đây cả phim bị nâng 22-28 dB cho đủ -14 LUFS, nên bước chân, vải, hơi thở to ngang cú đập cửa.
-TRAN_NANG = 24.0         # dB, tiếng kể chuyện (người viết đặt) và nhạc; được hơn khi còn dư đỉnh, tức là nâng mà không phải nén
-TRAN_MAY = 6.0           # dB, tiếng cơ thể: bước chân, vải, hơi thở, bàn tay chống sàn lúc bò và ngã
+TRAN_NANG = 24.0         # dB, tiếng kể chuyện (người viết đặt) và nhạc
+TRAN_MAY = 6.0           # dB, tiếng cơ thể: bước chân, vải, hơi thở, ván sàn cót két dưới chân, bàn tay chống sàn
 # Ngã, bò, trườn làm vải cọ và bàn tay chống liên tiếp: trần mức gốc của từng cú (thước `vol` của bộ biên dịch) trước khi nâng
 TRAN_VOL_MAY = {"vai": -26.0, "tay-cham": -16.0, "tho-vao": -23.0, "tho-ra": -23.0}
 GAN_MAY = 1.5            # mét: cận cảnh không kéo tiếng cơ thể tự sinh to lên theo máy quay
@@ -194,7 +194,7 @@ class BanTron:
             # có `pc` là do bộ biên dịch ghi; không khớp danh sách người đặt thì là tiếng tự sinh
             tu_sinh = "pc" in e and (e.get("canh"), ma, round(e.get("tCanh", -1), 2), round(vol, 2)) not in nguoi
             # ghi `muc` là cố ý cho nghe rõ (kỹ thuật nuốt khan, tiếng da thịt) nên không ghìm
-            may = e.get("muc") is None and (ma in CO_THE or ma.startswith(("buoc-", "tay-cham")) and tu_sinh)
+            may = e.get("muc") is None and (ma in CO_THE or ma.startswith(("buoc-", "tay-cham", "go-gian")) and tu_sinh)
             if may and tu_sinh:
                 vol = min(vol, TRAN_VOL_MAY.get(ma, 0))
             # đồ vật bị người chạm (cửa, tay nắm, ghế) là tiếng kể chuyện, nhưng đặt thấp hơn cú do người viết đặt
@@ -425,7 +425,7 @@ class BanTron:
             ra["moi-truong"] = ra["moi-truong"] + self.nen * np.float32(10 ** (min(db, tran_nen - nen90) / 20))
             return self.giu_ro_loi(ra), g
 
-        nang = max(TRAN_NANG, 20 * math.log10(TRAN * .9 / max(1e-6, *(float(v.max()) for v in dinh.values()))))
+        nang = TRAN_NANG   # không có ngoại lệ "còn dư đỉnh": phim chỉ có người đi từng bị nâng 50-117 dB, ván sàn cót két thành tiếng nổ
         db = min(nang, DICH - max(-60.0, Do.lufs(sum(self.stem.values()) + sum(self.may.values()) + self.nen)))
         cu = None
         for lan in range(14):

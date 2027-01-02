@@ -227,6 +227,8 @@ def thu_cu_dong():
     dat("chỉ có tiếng đi lại thì phim vẫn nhỏ, không bị kéo lên -14", Do.lufs(chay(buoc).tong) < -28)
     bo = chay([may(1 + .55 * i, "tay-cham", -22) for i in range(10)] + [may(8 + .6 * i, "vai", -28) for i in range(4)] + go).cu_dong
     dat("bò: bàn tay chống sàn và vải cọ liên tiếp cũng dưới -32 LUFS", bo["tay"]["giua"] < -32 and bo["vai"]["giua"] < -32, bo)
+    vang = BanTron(phim(am=buoc + [may(1.1 + .7 * i, "go-gian", -25) for i in range(8)], canh={"C1": {}})).chay()
+    dat("chỉ có người đi trên ván cót két: không chỗ nào to quá -28 LUFS, không nâng quá 24 dB", float(Do.tuc_thoi(vang.tong).max()) < -28 and vang.so_lieu["tangChung"] <= 24, f"to nhất {float(Do.tuc_thoi(vang.tong).max()):.1f}, nâng {vang.so_lieu['tangChung']}")
     nuot = chay(buoc + go + [dict(t=10, id="nuot-khan", vol=0, muc=-31, pan=0, xa=1.3, vang="kho", ts={})])
     dat("tiếng cơ thể ghi `muc` là cố ý: không bị ghìm như tiếng tự sinh", np.abs(nuot.stem["dong-bo"]).max() > 0 and nuot.cu_dong.get("tho", {}).get("n") == 2)
     cu, tron.TRAN_MAY = tron.TRAN_MAY, 40.0   # cài lại lỗi cũ: cho tiếng cử động nâng chung với cả phim
